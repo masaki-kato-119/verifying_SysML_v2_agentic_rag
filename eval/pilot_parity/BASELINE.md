@@ -842,6 +842,78 @@ C:\test\SysMLv2_pilot\sysml-mcp-server\.venv\Scripts\python.exe -I eval\pilot_pa
 .venv\Scripts\python.exe -I eval\pilot_parity\build_rule_confidence.py
 ```
 
+## 段階 E: 0.63.0 → 0.63.1（2026-11-16）
+
+sysml-mcp-server の `vendor` は 2026-11-05 に 0.63.1（`jupyter-sysml-kernel-0.63.1.zip`、`C:\test\SysMLv2_pilot\pilot-0.63.1\`）に
+なっている。ライブラリは 0.63.0 と同じ（配布物に `.index.json` が増えただけで、`vendor` では消してある）。jar で変わったのは
+`FeatureUtil`・`TypeUtil`・`ConnectorUtil`・`FeatureAdapter` の 4 クラス（feature・型・connector の解決まわり）。
+
+**7 つのコーパスすべての正解ラベルを 0.63.1 で作り直した**（`vendor` の jar と `.index.json` の無いライブラリ。各コーパスの
+`labels_0631/`、xpect は `labels_x0631/`。既存のラベルは変えていない）。所要は約 1 時間（開発 12 分、3 つ目の held-out 18 分、
+xpect 9 分ほか）。自作の結果（`labels/local`）は 11-05 のコード（`1e9dbe2`）のものをそのまま使い、xpect だけ今のコードで作り直した。
+
+### 0.63.1 で変わったこと
+
+| コーパス | 比べた正解 | 変わった unit | 変わった指摘 |
+| --- | --- | --- | --- |
+| 開発 | `labels_063` | 0 / 519 | なし |
+| 最初の held-out | `labels_063` | 1 / 131 | 警告 `Bound features should have conforming types` が 9 件消えた |
+| フォルダ単位 | `labels_063` | 3 / 596 | 同じ警告が 9 件消えた |
+| 2 つ目の held-out | `labels_063` | 0 / 53 | なし |
+| 3 つ目の held-out | `labels`（0.63.0） | 9 / 483 | 同じ警告が 18 件消えた |
+| 4 つ目の held-out | `labels`（作ったのが 11-05 の更新の後で、**もともと 0.63.1**） | 0 / 50 | なし |
+| xpect（0.63.0 のソースのテスト） | `labels_x063` | 0 / 521 | なし |
+
+- **エラーは 1 件も変わらなかった。** 消えたのは、0.63.0 で加わった警告 `Bound features should have conforming types` だけ
+  （計 36 件。OMG の Metadata の例、`de4sdv` など）。
+- **原因は jar**: `Metadata Examples` を 3 通りで検証すると、0.63.0 の jar では `.index.json` の有無にかかわらず 10 件、0.63.1 の jar
+  では 0 件。0.63.1 の型・feature の解決の修正で、束縛の両辺の型の判定が変わったと考えられる。
+- **`.index.json` の影響は無かった**: 段階 E（0.63.0）のラベルは `.index.json` を含むライブラリで作ったが、同じ jar で有無を変えても
+  結果は同じだった。
+
+### 結果（Pilot に構文エラーの無い入力の行 + 種類。自作は同じ結果を使う）
+
+| コーパス | 0.62.0 の正解 | 0.63.0 の正解 | 0.63.1 の正解 |
+| --- | --- | --- | --- |
+| 開発（449 件） | 95.3% / 97.5% | 95.3% / 97.5% | **95.3% / 97.5%** |
+| 最初の held-out（127 件） | 94.0% / 99.3% | 94.0% / 99.3% | **94.0% / 99.3%** |
+| フォルダ単位（578 件） | 90.5% / 99.8% | 90.5% / 99.8% | **90.5% / 99.8%** |
+| 2 つ目の held-out（12 件） | 92.7% / 100% | 92.7% / 100% | **92.7% / 100%** |
+| 3 つ目の held-out（464 件） | — | 88.0% / 97.7% | **88.0% / 97.7%** |
+| 4 つ目の held-out（全 50 件。構文エラーの無いファイルは無い） | — | — | **80.9% / 86.4%** |
+| xpect（0.63.0 のソース、451 件） | — | 95.1% / 97.3% | **95.1% / 97.3%** |
+| xpect の期待エラー（Pilot 自身が同じ箇所に出すもののうち自作も出す） | — | 129 / 134 | **129 / 134** |
+| 正しいモデル・ファイルでの誤検出（開発・held-out・フォルダ・2・3 つ目） | 0・0・0・0・— | 0・0・0・0・2 | **0・0・0・0・2** |
+
+自作のメッセージ・規則は変えていない（警告は比べていないので、消えた警告は数値に影響しない）。結果は `results_0631/`
+（`<コーパス>_062`・`_063`・`_0631`、`version_diff_<コーパス>.json`）。
+
+### ハーネスの変更
+
+- `diff_pilot_versions.py`: 3 つ目・4 つ目の held-out を加え、`--corpora` で比べるコーパスを選べるようにした（ラベルのフォルダ名が
+  コーパスごとに違うため）。古いラベルの無いコーパスは飛ばす（以前は「0 件変化」と表示しえた）。
+- `compare.py`: REPORT の xpect の節が版を「Pilot 0.62.0」と決め打ちしていたので、ラベルに記録された `pilot_version` を出す
+  （`summary.json` の `pilot_version` にも入れる）。
+
+### 再現手順（0.63.1）
+
+```
+:: 正解ラベル（sysml-mcp-server の vendor が 0.63.1。既存の labels を上書きしないよう、出力先を分ける）
+set PY=C:\test\SysMLv2_pilot\sysml-mcp-server\.venv\Scripts\python.exe -I
+%PY% eval\pilot_parity\label_pilot.py --corpus eval\pilot_parity\corpus --out eval\pilot_parity\labels_0631\pilot
+%PY% eval\pilot_parity\label_pilot.py --corpus eval\pilot_parity\heldout\corpus --out eval\pilot_parity\heldout\labels_0631\pilot
+%PY% eval\pilot_parity\label_pilot_folders.py --root folders --out eval\pilot_parity\folders\labels_0631\pilot
+%PY% eval\pilot_parity\label_pilot_folders.py --root heldout2 --out eval\pilot_parity\heldout2\labels_0631\pilot
+%PY% eval\pilot_parity\label_pilot_folders.py --root heldout3 --out eval\pilot_parity\heldout3\labels_0631\pilot
+%PY% eval\pilot_parity\label_pilot_folders.py --root heldout4 --out eval\pilot_parity\heldout4\labels_0631\pilot
+%PY% eval\pilot_parity\label_pilot.py --corpus eval\pilot_parity\corpus_063 --out eval\pilot_parity\labels_x0631\pilot
+:: 自作の結果は各コーパスの labels\local を labels_0631\local にコピー（xpect は run_local.py --corpus corpus_063 で作る）
+.venv\Scripts\python.exe -I eval\pilot_parity\compare.py --corpus eval\pilot_parity\corpus --labels eval\pilot_parity\labels_0631 --out eval\pilot_parity\results_0631\dev_0631
+:: （ほかのコーパスも同じ。heldout3・heldout4 は --old labels）
+.venv\Scripts\python.exe -I eval\pilot_parity\diff_pilot_versions.py --old labels_063 --new labels_0631 --corpora dev,heldout,folders,heldout2
+.venv\Scripts\python.exe -I eval\pilot_parity\diff_pilot_versions.py --old labels --new labels_0631 --corpora heldout3,heldout4
+```
+
 ## 再現手順
 
 ```

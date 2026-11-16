@@ -1,9 +1,13 @@
 """段階 E: Pilot の 2 つの版の正解ラベルを比べ、何が変わったかをメッセージごとに数える。
 
     .venv\\Scripts\\python.exe -I eval/pilot_parity/diff_pilot_versions.py --old labels --new labels_063
+    .venv\\Scripts\\python.exe -I eval/pilot_parity/diff_pilot_versions.py --old labels --new labels_0631 \\
+        --corpora heldout3,heldout4 --out eval/pilot_parity/version_diff_0631_h34.json
 
-各コーパス（開発・held-out・フォルダ・新しい held-out）について、<コーパス>/<old>/pilot と <コーパス>/<new>/pilot の
+各コーパス（開発・held-out・フォルダ・2〜4 つ目の held-out）について、<コーパス>/<old>/pilot と <コーパス>/<new>/pilot の
 同じ unit の指摘（error と warning、(行, メッセージ)）を比べる。メッセージの中の名前は 'X' に置き換えてまとめる。
+--corpora で比べるコーパスを選べる（コーパスごとにラベルのフォルダ名が違うとき。heldout3・heldout4 は 0.63.0 以降の
+ラベルが labels にある）。
 
 出力: version_diff.json（コーパスごとの、増えた・消えた指摘のメッセージ別の件数と例）と標準出力の表。
 """
@@ -18,7 +22,8 @@ from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-CORPORA = {"dev": HERE, "heldout": HERE / "heldout", "folders": HERE / "folders", "heldout2": HERE / "heldout2"}
+CORPORA = {"dev": HERE, "heldout": HERE / "heldout", "folders": HERE / "folders", "heldout2": HERE / "heldout2",
+           "heldout3": HERE / "heldout3", "heldout4": HERE / "heldout4"}
 
 
 def shape(message: str) -> str:
@@ -35,12 +40,19 @@ def main() -> None:
     ap.add_argument("--old", default="labels")
     ap.add_argument("--new", default="labels_063")
     ap.add_argument("--out", type=Path, default=HERE / "version_diff.json")
+    ap.add_argument("--corpora", default="", help="比べるコーパス（カンマ区切り。既定はラベルのあるすべて）")
     args = ap.parse_args()
+    chosen = [c for c in args.corpora.split(",") if c]
+    unknown = [c for c in chosen if c not in CORPORA]
+    if unknown:
+        ap.error(f"unknown corpora: {', '.join(unknown)} (choose from {', '.join(CORPORA)})")
     report: dict = {}
     lines = []
     for name, root in CORPORA.items():
+        if chosen and name not in chosen:
+            continue
         old_dir, new_dir = root / args.old / "pilot", root / args.new / "pilot"
-        if not new_dir.exists():
+        if not new_dir.exists() or not old_dir.exists():
             continue
         added, removed = Counter(), Counter()
         examples: dict = {}

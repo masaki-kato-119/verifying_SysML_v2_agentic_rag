@@ -363,7 +363,7 @@ def markdown(summary: dict, units: list[dict]) -> str:
     if "xpect" in summary:
         x = summary["xpect"]
         out += ["", "## Pilot の xpect テストの期待エラー", "",
-                f"- 期待エラー {x['expected_errors']} 件。オラクル（Pilot 0.62.0）が同じ行・同じメッセージで出した: "
+                f"- 期待エラー {x['expected_errors']} 件。オラクル（{summary.get('pilot_version') or 'Pilot'}）が同じ行・同じメッセージで出した: "
                 f"{x['pilot_same_place']}（メッセージだけ一致: {x['pilot_same_message']}）",
                 f"- 自作が同じ行・同じ種類で出した: {x['local_same_kind_line']}（同じ行に何かのエラー: {x['local_any_error_line']}）",
                 "", "| 期待メッセージ（名前は …） | 件数 | Pilot 同じ箇所 | 自作 同じ行・種類 | 自作 同じ行に何か |",
@@ -385,6 +385,12 @@ def main() -> None:
     args = ap.parse_args()
     result = compare(args.corpus, args.labels)
     summary = summarize(result["units"])
+    # the Pilot version the labels were made with (label_pilot*.py record it in every label)
+    versions = set()
+    for label in sorted((args.labels / "pilot").glob("*.json"))[:50]:
+        versions.add(json.loads(label.read_text(encoding="utf-8")).get("pilot_version"))
+    versions.discard(None)
+    summary["pilot_version"] = ", ".join(sorted(versions)) or None
     xrows = xpect_rows(args.corpus, args.labels)
     if xrows:
         summary["xpect"] = xpect_summary(xrows)
