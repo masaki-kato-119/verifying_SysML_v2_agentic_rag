@@ -120,3 +120,26 @@ def test_tools_use_the_shared_engine_and_do_not_write_to_home(engine_registry, m
 
     assert len(calls) == 4 and all(c is g for c in calls)
     assert not (home / ".graphrag").exists()
+
+
+# ---- M2 で表に出た問題: キャッシュがオブジェクトをそのまま渡していた ----
+
+def test_cached_query_result_is_not_changed_by_callers(tmp_path):
+    """呼び出し側（search_graph の mode、自動展開の expansion_used など）が結果に書き足しても、
+    次にキャッシュに当たったときの結果は変わらない。エンジンを使い回すと、以前はメモリの
+    キャッシュに同じオブジェクトが残り、書き足しが次の応答に付いてきた。
+    """
+    g = small_graph()
+    g.graph["graph_filepath"] = "data/graphs/reuse.pkl"
+    qe = GraphQueryEngine(g, chunk_storage=ChunkStorage(db_path=str(tmp_path / "chunks.db")),
+                          cache_dir=str(tmp_path / "cache"))
+
+    first = qe.query_graph("alpha node")
+    first["mode"] = "query"
+    first["expansion_used"] = True
+    second = qe.query_graph("alpha node")
+
+    assert "mode" not in second and "expansion_used" not in second
+    second["mode"] = "changed"
+    assert "mode" not in qe.query_graph("alpha node")
+

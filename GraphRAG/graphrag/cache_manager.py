@@ -2,6 +2,7 @@
 キャッシュ管理モジュール
 ノード・エッジのメモリキャッシュとクエリ結果のキャッシュを管理
 """
+import copy
 import hashlib
 import json
 import logging
@@ -155,7 +156,9 @@ class CacheManager:
                 self.query_cache_access_order.remove(cache_key)
             self.query_cache_access_order.append(cache_key)
             
-            return result
+            # 写しを返す。呼び出し側は結果に mode などを書き足すので、キャッシュの中身をそのまま渡すと
+            # 次に当たったときにその書き足しが付いてくる（エンジンを使い回すと表に出る。PYTHON_ISSUES.md）
+            return copy.deepcopy(result)
         
         # 永続化キャッシュから取得
         if self.query_cache_persistent and self.cache_dir:
@@ -163,6 +166,7 @@ class CacheManager:
             if result is not None:
                 # メモリキャッシュにも保存（LRU管理）
                 self._add_to_memory_cache(cache_key, result)
+                return copy.deepcopy(result)
             return result
         
         return None
@@ -181,6 +185,8 @@ class CacheManager:
         
         cache_key = self._get_cache_key(query, **kwargs)
         timestamp = time.time()
+        # 写しを持つ。呼び出し側は保存の後に結果へ書き足すので、同じオブジェクトを持つとそれが混ざる
+        result = copy.deepcopy(result)
         
         # メモリキャッシュに保存（LRU管理）
         self._add_to_memory_cache(cache_key, result, timestamp)
