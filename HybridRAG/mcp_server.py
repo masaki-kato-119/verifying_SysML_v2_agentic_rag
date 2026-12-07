@@ -150,6 +150,17 @@ def _validate_index_target(path: str) -> Path:
     return p
 
 
+def _invalidate_search_cache() -> None:
+    """索引を変えうる操作の後に、検索のキャッシュを捨てる。
+
+    キャッシュには有効期限が無いので、捨てないと追加・更新・削除の前の結果を返し続ける。
+    操作が途中で失敗しても索引が変わっていることがある（削除の後の索引の作成の失敗など）ので、
+    成否によらず捨てる。
+    """
+    if searcher.search_cache is not None:
+        searcher.search_cache.invalidate()
+
+
 @mcp.tool()
 def index_path(path: str) -> Dict[str, Any]:
     """指定パスのファイルをインデックス化する。
@@ -236,6 +247,8 @@ def index_path(path: str) -> Dict[str, Any]:
             },
         )
         raise
+    finally:
+        _invalidate_search_cache()
 
 
 @mcp.tool()
@@ -889,6 +902,8 @@ def delete_document(file_path: str) -> Dict[str, Any]:
             },
         )
         raise
+    finally:
+        _invalidate_search_cache()
 
 
 @mcp.tool()
@@ -1053,6 +1068,8 @@ def update_document(path: str) -> Dict[str, Any]:
             },
         )
         raise
+    finally:
+        _invalidate_search_cache()
 
 
 if __name__ == "__main__":

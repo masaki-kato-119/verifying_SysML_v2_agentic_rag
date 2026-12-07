@@ -105,30 +105,18 @@ class SearchCache:
     ) -> str:
         """キャッシュキーを生成する。
 
+        渡された引数をすべてキーに含める。どの引数が結果に効くかは呼び出し側
+        （``RAGSearcher.search_hybrid``）が決める。以前はここで決まった 14 個だけを拾っていたため、
+        それ以外の引数（``dynamic_weight`` など）だけが違う検索に、前の結果が返っていた。
+
         Args:
             query: 検索クエリ。
-            **kwargs: 検索パラメータ（top_k_vector, limit_meta, use_rerankなど）。
+            **kwargs: 検索パラメータ（top_k_vector, limit_meta, use_rerankなど）。JSON にできる値。
 
         Returns:
             str: キャッシュキー（ハッシュ値）。
         """
-        # キャッシュに影響するパラメータのみを含める
-        cache_params = {
-            "query": query,
-            "top_k_vector": kwargs.get("top_k_vector"),
-            "limit_meta": kwargs.get("limit_meta"),
-            "use_rerank": kwargs.get("use_rerank"),
-            "use_mmr": kwargs.get("use_mmr"),
-            "mmr_lambda": kwargs.get("mmr_lambda"),
-            "mmr_top_k": kwargs.get("mmr_top_k"),
-            "use_graph": kwargs.get("use_graph"),
-            "graph_depth": kwargs.get("graph_depth"),
-            "file_name": kwargs.get("file_name"),
-            "file_path": kwargs.get("file_path"),
-            "file_type": kwargs.get("file_type"),
-            "page_number": kwargs.get("page_number"),
-            "scoring": kwargs.get("scoring"),
-        }
+        cache_params = {"query": query, **kwargs}
         # ソートして一貫性を保つ
         cache_str = json.dumps(cache_params, sort_keys=True, ensure_ascii=False)
         return hashlib.md5(cache_str.encode("utf-8")).hexdigest()
@@ -284,6 +272,21 @@ class SearchCache:
                 logger.info("永続化キャッシュをクリアしました")
             except sqlite3.Error as e:
                 logger.warning(f"永続化キャッシュのクリアに失敗: {e}")
+
+    def invalidate(self) -> None:
+        """キャッシュした結果をすべて捨てる（統計の hits・misses は残す）。
+
+        索引を変えたとき（文書の追加・更新・削除）に呼ぶ。キャッシュには有効期限が無いので、
+        捨てないと古い索引の結果を返し続ける。
+        """
+        self._memory_cache.clear()
+        if self._db_conn:
+            try:
+                cursor = self._db_conn.cursor()
+                cursor.execute("DELETE FROM search_cache")
+                self._db_conn.commit()
+            except sqlite3.Error as e:
+                logger.warning(f"永続化キャッシュの破棄に失敗: {e}")
 
     def get_stats(self) -> Dict[str, Any]:
         """キャッシュの統計情報を取得する。

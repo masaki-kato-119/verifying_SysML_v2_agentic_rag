@@ -485,24 +485,41 @@ class RAGSearcher:
         if mmr_top_k is None:
             mmr_top_k = SEARCH_MMR_TOP_K
         
+        # キャッシュのキーにする引数（結果に効くものをすべて、呼び出し時の値で）。
+        # get と set の両方でこの dict を使い、キーが食い違わないようにする。
+        # 結果に効かない parallel と、メトリクスにだけ使う query_type・relevant_chunk_ids は入れない。
+        cache_key_params: Dict[str, Any] = {
+            "top_k_vector": top_k_vector,
+            "limit_meta": limit_meta,
+            "weight_vector": weight_vector,
+            "weight_meta": weight_meta,
+            "scoring": scoring,
+            "dynamic_weight": dynamic_weight,
+            "max_chunks_per_file": max_chunks_per_file,
+            "context_window": context_window,
+            "use_query_expansion": use_query_expansion,
+            "use_rerank": use_rerank,
+            "rerank_top_k": rerank_top_k,
+            "use_mmr": use_mmr,
+            "mmr_lambda": mmr_lambda,
+            "mmr_top_k": mmr_top_k,
+            "use_graph": use_graph,
+            "graph_depth": graph_depth,
+            "graph_seed_k": graph_seed_k,
+            "graph_max_neighbors": graph_max_neighbors,
+            "graph_neighbor_weight": graph_neighbor_weight,
+            "use_local_graph_summary": use_local_graph_summary,
+            "use_evidence_extraction": use_evidence_extraction,
+            "evidence_max_depth": evidence_max_depth,
+            "file_name": file_name,
+            "file_path": file_path,
+            "file_type": file_type,
+            "page_number": page_number,
+        }
+
         # キャッシュから取得を試みる（キャッシュが有効な場合）
         if self.search_cache is not None:
-            cached_results = self.search_cache.get(
-                query,
-                top_k_vector=top_k_vector,
-                limit_meta=limit_meta,
-                use_rerank=use_rerank,
-                use_mmr=use_mmr,
-                mmr_lambda=mmr_lambda,
-                mmr_top_k=mmr_top_k,
-                use_graph=use_graph,
-                graph_depth=graph_depth,
-                file_name=file_name,
-                file_path=file_path,
-                file_type=file_type,
-                page_number=page_number,
-                scoring=scoring,
-            )
+            cached_results = self.search_cache.get(query, **cache_key_params)
             if cached_results is not None:
                 # キャッシュから取得した結果をHybridSearchResultに変換
                 results = [
@@ -1024,23 +1041,7 @@ class RAGSearcher:
                     }
                     for r in results
                 ]
-                self.search_cache.set(
-                    query,
-                    results_dict,
-                    top_k_vector=top_k_vector,
-                    limit_meta=limit_meta,
-                    use_rerank=use_rerank,
-                    use_mmr=use_mmr,
-                    mmr_lambda=mmr_lambda,
-                    mmr_top_k=mmr_top_k,
-                    use_graph=use_graph,
-                    graph_depth=graph_depth,
-                    file_name=file_name,
-                    file_path=file_path,
-                    file_type=file_type,
-                    page_number=page_number,
-                    scoring=scoring,
-                )
+                self.search_cache.set(query, results_dict, **cache_key_params)
                 # キャッシュ保存後の統計を取得
                 cache_stats_after = self.search_cache.get_stats()
                 logger.info(
