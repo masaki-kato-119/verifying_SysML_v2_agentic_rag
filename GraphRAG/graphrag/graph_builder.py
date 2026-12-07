@@ -982,7 +982,9 @@ class GraphBuilder:
         entities: List[Dict[str, Any]] = []
         taken: List[Tuple[int, int]] = []
 
-        for lemma in sorted(entity_lemmas, key=len, reverse=True):
+        # 同じ長さの語は語の順に照合する。set の反復の順（PYTHONHASHSEED で起動ごとに変わる）に
+        # 任せると、重なる同じ長さの語のどちらを採るかが変わり、作るグラフの辺が起動ごとに変わる。
+        for lemma in sorted(entity_lemmas, key=lambda x: (-len(x), x)):
             position = self.find_term_position(sentence, lemma)
             if position < 0:
                 continue

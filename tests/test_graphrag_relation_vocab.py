@@ -214,6 +214,21 @@ def test_longer_term_wins_over_contained_term(builder):
     assert [e["lemma"] for e in got] == ["action definition"]
 
 
+def test_same_length_overlapping_terms_do_not_depend_on_set_order(builder):
+    """同じ長さで重なる語は、set の反復の順ではなく語の順で決まる。
+
+    以前は sorted(key=len) だけで、同じ長さの中は set の順（PYTHONHASHSEED で起動ごとに
+    変わる）だったため、作るグラフの辺が起動ごとに変わっていた（graph_rag/PYTHON_ISSUES.md の H3）。
+    """
+    sentence = "the part usage port is shown"
+
+    got_a = builder._extract_entities_from_sentence(sentence, ["part usage", "usage port"], [], [])
+    got_b = builder._extract_entities_from_sentence(sentence, ["usage port", "part usage"], [], [])
+
+    assert [e["lemma"] for e in got_a] == ["part usage"]
+    assert got_a == got_b
+
+
 def test_entities_are_returned_in_positional_order(builder):
     """関係語彙の前後判定に使うため、位置順である必要がある。"""
     lemmas = {"port", "action"}
