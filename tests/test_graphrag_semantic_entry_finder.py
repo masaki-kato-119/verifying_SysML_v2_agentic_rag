@@ -291,3 +291,66 @@ def test_get_index_status_handles_empty_graph_without_division_error():
 
     assert status["total_nodes"] == 0
     assert status["progress_percent"] == 0
+
+
+# ---- H4: 検索のエンジンは埋め込みのモデルを読み込まず、索引も作らない ----
+# 以前は最初の semantic_search でモデルを同期で読み込み（22〜46 秒）、索引を作るスレッドを
+# 立てていたが、結果はいつも簡易のキーワード検索だった（graph_rag/PYTHON_ISSUES.md の H4）。
+
+
+def test_auto_build_index_false_never_starts_the_index_thread(graph, monkeypatch):
+    class _FailThread:
+        def __init__(self, *args, **kwargs):
+            raise AssertionError("index thread must not start")
+
+    monkeypatch.setattr(threading, "Thread", _FailThread)
+    finder = SemanticEntryFinder(graph, use_high_precision=False, auto_build_index=False)
+
+    first = finder.find_semantic_entry_points("part", max_entries=3)
+    second = finder.find_semantic_entry_points("part", max_entries=3)
+
+    assert first == second == finder._simple_keyword_search("part", 3)
+    assert finder._build_thread is None
+
+
+def test_query_engine_semantic_finder_loads_no_model_and_builds_no_index(graph, tmp_path, monkeypatch):
+    from graphrag.chunk_storage import ChunkStorage
+    from graphrag.query_engine import GraphQueryEngine
+
+    class _FailThread:
+        def __init__(self, *args, **kwargs):
+            raise AssertionError("index thread must not start")
+
+    def _no_model(*args, **kwargs):
+        raise AssertionError("embedding model must not be loaded")
+
+    monkeypatch.setattr(threading, "Thread", _FailThread)
+    monkeypatch.setattr(sef_module, "SENTENCE_TRANSFORMERS_AVAILABLE", True)
+    monkeypatch.setattr(sef_module, "SentenceTransformer", _no_model)
+    qe = GraphQueryEngine(graph, chunk_storage=ChunkStorage(db_path=str(tmp_path / "chunks.db")),
+                          cache_dir=str(tmp_path / "cache"))
+
+    result = qe.smart_search("part")
+
+    finder = qe._semantic_entry_finder
+    assert isinstance(finder.embedding_model, SimpleEmbeddingModel)
+    assert finder._build_thread is None
+    assert result["semantic_entries"] == finder._simple_keyword_search("part", 3)
+
+
+def test_importing_the_module_does_not_import_sentence_transformers():
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    code = (
+        "import sys; sys.path.insert(0, sys.argv[1]); "
+        "import graphrag.semantic_entry_finder; "
+        "print('sentence_transformers' in sys.modules)"
+    )
+    root = Path(__file__).resolve().parent.parent / "GraphRAG"
+    out = subprocess.run([sys.executable, "-c", code, str(root)], capture_output=True, text=True, timeout=300)
+
+    assert out.returncode == 0, out.stderr[-1000:]
+    assert out.stdout.strip() == "False"
+

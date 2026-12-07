@@ -4,6 +4,7 @@
 自然言語クエリの意図を理解し、最も関連性の高いエントリーポイントを発見する
 embedding-based セマンティック検索を実装
 """
+import importlib.util
 import logging
 from typing import Dict, List, Optional, Union
 
@@ -47,13 +48,19 @@ except ImportError:
 
 logger = logging.getLogger(__name__)
 
-# sentence-transformersのインポート（オプション）
-try:
-    from sentence_transformers import SentenceTransformer
-    SENTENCE_TRANSFORMERS_AVAILABLE = True
-except ImportError:
-    SENTENCE_TRANSFORMERS_AVAILABLE = False
-    SentenceTransformer = None
+# sentence-transformers（オプション）。import するだけで torch などを読み込み数秒かかるので、
+# ここでは有無だけを調べ（find_spec は import しない）、実際にモデルを作るときに読み込む。
+SENTENCE_TRANSFORMERS_AVAILABLE = importlib.util.find_spec("sentence_transformers") is not None
+SentenceTransformer = None
+
+
+def _sentence_transformer_class():
+    """SentenceTransformer のクラスを返す（初めて要るときに import する）。"""
+    global SentenceTransformer
+    if SentenceTransformer is None:
+        from sentence_transformers import SentenceTransformer as cls
+        SentenceTransformer = cls
+    return SentenceTransformer
 
 
 class HighPrecisionEmbeddingModel:
@@ -74,7 +81,7 @@ class HighPrecisionEmbeddingModel:
             raise ImportError("sentence-transformersがインストールされていません。pip install sentence-transformers を実行してください。")
         
         logger.info(f"高精度embeddingモデルを初期化中: {model_name}")
-        self.model = SentenceTransformer(model_name)
+        self.model = _sentence_transformer_class()(model_name)
         logger.info("高精度embeddingモデルの初期化が完了しました")
     
     def embed(self, text: str):
@@ -160,7 +167,8 @@ class SemanticEntryFinder:
         graph: nx.DiGraph,
         embedding_model: Optional[Union[SimpleEmbeddingModel, HighPrecisionEmbeddingModel]] = None,
         chunk_storage: Optional[ChunkStorage] = None,
-        use_high_precision: bool = True
+        use_high_precision: bool = True,
+        auto_build_index: bool = True
     ):
         """
         セマンティックエントリーファインダーを初期化
@@ -170,6 +178,8 @@ class SemanticEntryFinder:
             embedding_model: embeddingモデル（Noneの場合は自動選択）
             chunk_storage: チャンクストレージ（ソーステキスト取得用）
             use_high_precision: 高精度embeddingモデルを使用するか（デフォルト: True）
+            auto_build_index: 索引が無いとき、最初の検索で索引を作るスレッドを立てるか
+                （デフォルト: True）。False なら索引は作らず、いつも簡易のキーワード検索を返す
         """
         self.graph = graph
         self.chunk_storage = chunk_storage
@@ -197,6 +207,7 @@ class SemanticEntryFinder:
         self._index_building = False
         self._build_thread = None
         self._stop_building = False
+        self._auto_build_index = auto_build_index
         # 遅延初期化: 最初の使用時にインデックスを構築
         # これにより、MCPサーバーの起動をブロックしない
     
@@ -363,7 +374,7 @@ class SemanticEntryFinder:
         # 大規模グラフではインデックス構築に時間がかかるため、最初は簡易検索を使用
         if not self._index_built:
             # バックグラウンドでインデックス構築を開始（非ブロッキング）
-            if not self._index_building and not self._stop_building:
+            if self._auto_build_index and not self._index_building and not self._stop_building:
                 import threading
                 self._build_thread = threading.Thread(target=self._build_semantic_index_background, daemon=True)
                 self._build_thread.start()

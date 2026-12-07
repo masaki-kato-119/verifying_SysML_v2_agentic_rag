@@ -17,9 +17,15 @@ class SemanticDelegationMixin:
         """セマンティックエントリーファインダーを取得（遅延初期化）"""
         if self._semantic_entry_finder is None:
             from ..semantic_entry_finder import SemanticEntryFinder
+            # 埋め込みのモデルは読み込まず、索引も作らない（結果はノード名の簡易のキーワード検索）。
+            # 以前はここでモデルを同期で読み込み（最初の semantic_search が 22〜46 秒）、索引を作る
+            # スレッドを立てていたが、エンジンはツールの呼び出しごとに作り直されるので索引は一度も
+            # 使われず、結果はいつも簡易のキーワード検索だった（graph_rag/PYTHON_ISSUES.md の H4）。
             self._semantic_entry_finder = SemanticEntryFinder(
                 graph=self.graph,
-                chunk_storage=self.chunk_storage
+                chunk_storage=self.chunk_storage,
+                use_high_precision=False,
+                auto_build_index=False,
             )
         return self._semantic_entry_finder
     def _get_node_summarizer(self):
