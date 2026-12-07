@@ -8,12 +8,25 @@ GraphRAG/mcp_server.py は2,160行あるが、従来はファイル存在チェ�
 
 ``GraphRAG/data`` が存在しないクリーンな環境（CI等）では登録グラフ0件で
 正常応答する。
+
+サーバーは ``GraphRAG/data`` の写し（一時フォルダ）に対して起動する
+（環境変数 ``GRAPHRAG_PROJECT_ROOT``）。前は既存のデータをそのまま使ったので、
+``find_path`` が成功するたびに ``data/cache/learning/exploration_history.json`` が
+1 件ずつ増えた（graph_rag/PYTHON_ISSUES.md の L4）。
 """
 
 from __future__ import annotations
 
+import hashlib
+import os
+import shutil
+import subprocess
+import sys
+
 import pytest
 from mcp_integration_helpers import REPO_ROOT, make_stdio_client
+
+REPO_DATA = REPO_ROOT / "GraphRAG" / "data"
 
 EXPECTED_TOOLS = {
     "load_graph",
@@ -26,9 +39,34 @@ EXPECTED_TOOLS = {
 }
 
 
+def copy_of_project(tmp_path):
+    """``GraphRAG/data`` の写しを持つプロジェクトルートを一時フォルダに作る。"""
+    root = tmp_path / "GraphRAG"
+    if REPO_DATA.exists():
+        shutil.copytree(REPO_DATA, root / "data")
+    else:
+        root.mkdir()
+    return root
+
+
+def snapshot(folder):
+    """フォルダの中のファイルの中身のハッシュ（無ければ空）。"""
+    if not folder.exists():
+        return {}
+    return {
+        str(f.relative_to(folder)): hashlib.sha256(f.read_bytes()).hexdigest()
+        for f in sorted(folder.rglob("*"))
+        if f.is_file()
+    }
+
+
 @pytest.fixture
-async def graph_client():
-    client = make_stdio_client(REPO_ROOT / "GraphRAG" / "mcp_server.py")
+async def graph_client(tmp_path):
+    root = copy_of_project(tmp_path)
+    client = make_stdio_client(
+        REPO_ROOT / "GraphRAG" / "mcp_server.py",
+        extra_env={"GRAPHRAG_PROJECT_ROOT": str(root)},
+    )
     async with client:
         yield client
 
@@ -108,3 +146,34 @@ async def test_validate_sysml_model_does_not_crash_on_lint_issues(graph_client):
     assert any(detail["location"] is not None for detail in all_details)
     located = next(detail for detail in all_details if detail["location"] is not None)
     assert located["location"]["start_line"] == 4
+
+
+async def test_tools_do_not_write_to_the_repository_data(tmp_path):
+    """ツールを呼んでも、リポジトリの ``GraphRAG/data`` は変わらない（L4）。"""
+    before = snapshot(REPO_DATA)
+    root = copy_of_project(tmp_path)
+    client = make_stdio_client(
+        REPO_ROOT / "GraphRAG" / "mcp_server.py",
+        extra_env={"GRAPHRAG_PROJECT_ROOT": str(root)},
+    )
+    async with client:
+        await client.call_tool("list_graphs", {})
+        await client.call_tool("find_path", {"start_node": "requirement", "end_node": "requirement usage"})
+        await client.call_tool("search_graph", {"query": "requirement"})
+
+    assert snapshot(REPO_DATA) == before
+
+
+def test_project_root_can_be_set_by_the_environment(tmp_path):
+    """``GRAPHRAG_PROJECT_ROOT`` でプロジェクトルート（data/ の置き場所）を変えられる。"""
+    code = "from graphrag.config import PROJECT_ROOT, DATA_DIR; print(PROJECT_ROOT); print(DATA_DIR)"
+    out = subprocess.run(
+        [sys.executable, "-c", code],
+        cwd=REPO_ROOT / "GraphRAG",
+        env={**os.environ, "GRAPHRAG_PROJECT_ROOT": str(tmp_path)},
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.splitlines()
+
+    assert out == [str(tmp_path.resolve()), str(tmp_path.resolve() / "data")]

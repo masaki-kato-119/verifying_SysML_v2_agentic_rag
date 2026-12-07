@@ -62,7 +62,14 @@ def domain_term_set() -> frozenset:
 # （cwd）基準にすると、MCP サーバをリポジトリルートから起動した場合に
 # GraphRAG/data/ ではなくルート直下の data/ を見にいってしまい、
 # 登録済みグラフが 0 件になる。HybridRAG/rag/config.py と同じ方式に揃えている。
-PROJECT_ROOT: Path = Path(__file__).resolve().parent.parent
+#
+# 環境変数 GRAPHRAG_PROJECT_ROOT があれば、そのフォルダをプロジェクトルート（data/ の置き場所）にする。
+# テストで data/ の写しを使うとき（既存のデータを書き換えないため）や、データを別の場所に置くときに使う。
+# Rust 版の --project-root と同じ役目。
+_PROJECT_ROOT_ENV = os.environ.get("GRAPHRAG_PROJECT_ROOT")
+PROJECT_ROOT: Path = (
+    Path(_PROJECT_ROOT_ENV).resolve() if _PROJECT_ROOT_ENV else Path(__file__).resolve().parent.parent
+)
 
 # データディレクトリ（GraphRAG/data）
 DATA_DIR: Path = PROJECT_ROOT / "data"
