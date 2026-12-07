@@ -193,7 +193,7 @@ class NodeSignageManager:
             exit_routes.append("action → constraint")
         
         # 重複除去
-        return list(set(exit_routes))
+        return list(dict.fromkeys(exit_routes))  # 入った順を保つ（set の反復の順は PYTHONHASHSEED で起動ごとに変わる）
     
     def _generate_warnings(self, node: str) -> List[str]:
         """

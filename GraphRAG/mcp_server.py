@@ -1880,14 +1880,14 @@ def _analyze_sysml_with_graph(ast: Dict[str, Any], graph: nx.DiGraph) -> Dict[st
     """SysMLモデルとグラフの照合分析"""
     def extract_identifiers(node, identifiers=None):
         if identifiers is None:
-            identifiers = set()
+            identifiers = {}  # 入った順を保つ（set の反復の順は PYTHONHASHSEED で起動ごとに変わる）
         
         if isinstance(node, dict):
             # 識別子を抽出
             if node.get("type") == "simple_id" and "children" in node:
                 for child in node["children"]:
                     if isinstance(child, str):
-                        identifiers.add(child)
+                        identifiers[child] = None
             
             # 再帰的に探索
             if "children" in node:

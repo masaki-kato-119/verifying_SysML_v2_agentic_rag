@@ -31,7 +31,9 @@ class QueryExpander:
         """
         ノードインデックスを構築（高速検索用）
         """
-        self.node_names = set(self.graph.nodes())
+        # グラフのノードの順に回す（set の反復の順は PYTHONHASHSEED で起動ごとに変わり、同点の順が変わる）
+        self.node_names = list(self.graph.nodes())
+        self._node_name_set = set(self.node_names)
         self.node_names_lower = {name.lower(): name for name in self.node_names}
         
         # ノード属性からも検索可能にする
@@ -370,7 +372,7 @@ class QueryExpander:
                 # 完全一致
                 if phrase_lower == alias_lower:
                     for node_name in node_names:
-                        if node_name in self.node_names:
+                        if node_name in self._node_name_set:
                             matches.append({
                                 "node_name": node_name,
                                 "match_type": "alias_exact",
@@ -387,7 +389,7 @@ class QueryExpander:
                     
                     if score > 0.4:  # 40%以上の一致
                         for node_name in node_names:
-                            if node_name in self.node_names:
+                            if node_name in self._node_name_set:
                                 matches.append({
                                     "node_name": node_name,
                                     "match_type": "alias_partial",

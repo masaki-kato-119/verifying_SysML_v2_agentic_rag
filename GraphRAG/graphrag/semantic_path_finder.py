@@ -208,35 +208,38 @@ SysML v2の文脈で、{start}と{end}という2つの概念を繋ぐ中間的�
         bridge_concepts = []
         
         # 1. 共通の隣接ノードを探す（最も直接的な関係）
-        start_neighbors = set(self.graph.neighbors(start))
-        end_neighbors = set(self.graph.neighbors(end))
-        common_neighbors = start_neighbors & end_neighbors
+        # 隣接はグラフの順のまま扱う（set にすると反復の順が PYTHONHASHSEED で起動ごとに変わり、
+        # 先頭から切り出す橋渡しの候補そのものが変わる）
+        start_neighbors = list(self.graph.neighbors(start))
+        end_neighbors = list(self.graph.neighbors(end))
+        end_neighbor_set = set(end_neighbors)
+        common_neighbors = [n for n in start_neighbors if n in end_neighbor_set]
         
         if common_neighbors:
             # 共通ノードを優先的に追加（最大3個）
-            bridge_concepts.extend(list(common_neighbors)[:3])
+            bridge_concepts.extend(common_neighbors[:3])
         
         # 2. 開始ノードから2ホップ以内で終了ノードに到達可能なノードを探す
-        for neighbor in list(start_neighbors)[:10]:  # より多くの隣接ノードをチェック
-            neighbor_neighbors = set(self.graph.neighbors(neighbor))
+        for neighbor in start_neighbors[:10]:  # より多くの隣接ノードをチェック
+            neighbor_neighbors = list(self.graph.neighbors(neighbor))
             # 終了ノードに直接接続しているか、終了ノードの隣接ノードに接続しているか
             if end in neighbor_neighbors:
                 bridge_concepts.append(neighbor)
             else:
                 # 2ホップ先をチェック
-                for second_hop in list(neighbor_neighbors)[:5]:
+                for second_hop in neighbor_neighbors[:5]:
                     if end in set(self.graph.neighbors(second_hop)):
                         bridge_concepts.append(neighbor)
                         break
         
         # 3. 逆方向もチェック（終了ノードから開始ノードへのパス）
-        for neighbor in list(end_neighbors)[:10]:
+        for neighbor in end_neighbors[:10]:
             neighbor_neighbors = set(self.graph.neighbors(neighbor))
             if start in neighbor_neighbors:
                 bridge_concepts.append(neighbor)
         
         # 4. 重複除去して最大5個返す
-        unique_bridges = list(set(bridge_concepts))[:5]
+        unique_bridges = list(dict.fromkeys(bridge_concepts))[:5]  # 入った順を保つ（set の反復の順は PYTHONHASHSEED で起動ごとに変わる）
         
         # 5. ノードの重要度でソート（次数が高いノードを優先）
         if unique_bridges:

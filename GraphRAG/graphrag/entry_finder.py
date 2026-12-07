@@ -37,22 +37,22 @@ class LightweightEntryFinder:
             Dict[str, Set[str]]: キーワード -> ノード名のセット
         """
         index = {}
-        node_names = set(self.graph.nodes())
+        node_names = list(self.graph.nodes())  # 入った順を保つ（set の反復の順は PYTHONHASHSEED で起動ごとに変わる）
         
         for node_name in node_names:
             # ノード名を小文字化してキーワードとして登録
             node_lower = node_name.lower()
             if node_lower not in index:
-                index[node_lower] = set()
-            index[node_lower].add(node_name)
+                index[node_lower] = {}
+            index[node_lower][node_name] = None
             
             # 単語ごとに分割してインデックス
             words = re.findall(r'\w+', node_name.lower())
             for word in words:
                 if len(word) >= 3:  # 3文字以上の単語のみ
                     if word not in index:
-                        index[word] = set()
-                    index[word].add(node_name)
+                        index[word] = {}
+                    index[word][node_name] = None
         
         return index
     
@@ -161,7 +161,7 @@ class LightweightEntryFinder:
         general_terms = self._extract_general_terms(query)
         
         # 重複除去
-        all_terms = list(set(sysml_terms + general_terms))
+        all_terms = list(dict.fromkeys(sysml_terms + general_terms))  # 入った順を保つ（set の反復の順は PYTHONHASHSEED で起動ごとに変わる）
         
         # ストップワードを除外
         filtered_terms = [
@@ -225,7 +225,7 @@ class LightweightEntryFinder:
         Returns:
             List[str]: マッチしたノード名のリスト
         """
-        matches = set()
+        matches = {}  # 入った順を保つ（set の反復の順は PYTHONHASHSEED で起動ごとに変わる）
         
         for keyword in keywords:
             keyword_lower = keyword.lower()
@@ -238,7 +238,7 @@ class LightweightEntryFinder:
             for node_name in self.graph.nodes():
                 node_lower = node_name.lower()
                 if keyword_lower in node_lower:
-                    matches.add(node_name)
+                    matches[node_name] = None
         
         # スコアリングしてソート
         scored_matches = [
@@ -259,7 +259,7 @@ class LightweightEntryFinder:
         Returns:
             List[str]: マッチしたノード名のリスト
         """
-        matches = set()
+        matches = {}  # 入った順を保つ（set の反復の順は PYTHONHASHSEED で起動ごとに変わる）
         
         for keyword in keywords:
             keyword_lower = keyword.lower()
@@ -277,7 +277,7 @@ class LightweightEntryFinder:
                         for node_name in self.graph.nodes():
                             node_lower = node_name.lower()
                             if subconcept_lower in node_lower or node_lower in subconcept_lower:
-                                matches.add(node_name)
+                                matches[node_name] = None
                 
                 # 下位概念に直接マッチ
                 for subconcept in subconcepts:
@@ -287,7 +287,7 @@ class LightweightEntryFinder:
                         for node_name in self.graph.nodes():
                             node_lower = node_name.lower()
                             if subconcept_lower in node_lower or node_lower in subconcept_lower:
-                                matches.add(node_name)
+                                matches[node_name] = None
         
         # スコアリングしてソート
         scored_matches = [

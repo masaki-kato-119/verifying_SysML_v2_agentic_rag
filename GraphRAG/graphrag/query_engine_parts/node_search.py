@@ -199,7 +199,7 @@ class NodeSearchMixin:
                 'error': f"ノード '{node_name}' が見つかりません"
             }
         
-        related_nodes = set()
+        related_nodes = {}  # 入った順を保つ（set の反復の順は PYTHONHASHSEED で起動ごとに変わる）
         edges = []
         
         # 直接接続されたノードを取得
@@ -208,7 +208,7 @@ class NodeSearchMixin:
             relation = edge_data.get('relation', 'unknown')
             
             if relation_type is None or relation == relation_type:
-                related_nodes.add(neighbor)
+                related_nodes[neighbor] = None
                 edges.append({
                     'source': node_name,
                     'target': neighbor,
@@ -222,7 +222,7 @@ class NodeSearchMixin:
             relation = edge_data.get('relation', 'unknown')
             
             if relation_type is None or relation == relation_type:
-                related_nodes.add(predecessor)
+                related_nodes[predecessor] = None
                 edges.append({
                     'source': predecessor,
                     'target': node_name,
@@ -278,7 +278,7 @@ class NodeSearchMixin:
         
         visited = set()
         nodes_to_explore = [(start_node, 0)]
-        subgraph_nodes = set()
+        subgraph_nodes = {}  # 入った順を保つ（set の反復の順は PYTHONHASHSEED で起動ごとに変わる）
         subgraph_edges = []
         
         while nodes_to_explore and len(subgraph_nodes) < max_nodes:
@@ -288,7 +288,7 @@ class NodeSearchMixin:
                 continue
             
             visited.add(current_node)
-            subgraph_nodes.add(current_node)
+            subgraph_nodes[current_node] = None
             
             if current_depth < depth:
                 # 隣接ノードを探索
@@ -431,7 +431,7 @@ class NodeSearchMixin:
             }
         
         # マッチしたノードから探索
-        all_related_nodes = set()
+        all_related_nodes = {}  # 入った順を保つ（set の反復の順は PYTHONHASHSEED で起動ごとに変わる）
         all_edges = []
         
         for matched in matched_nodes:
@@ -439,7 +439,7 @@ class NodeSearchMixin:
             exploration = self.explore_graph(node_name, depth=explore_depth, max_nodes=explore_max_nodes)
             
             if exploration['success']:
-                all_related_nodes.update(exploration['nodes'])
+                all_related_nodes.update(dict.fromkeys(exploration['nodes']))
                 all_edges.extend(exploration['edges'])
         
         # 重複を除去し、ストップワードノードを含むエッジを除外

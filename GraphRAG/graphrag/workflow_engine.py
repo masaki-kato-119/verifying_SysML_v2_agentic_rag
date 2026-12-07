@@ -73,7 +73,7 @@ class WorkflowEngine:
             }
         
         # ステップ2: 関係探索
-        all_explored_nodes = set()
+        all_explored_nodes = {}  # 入った順を保つ（set の反復の順は PYTHONHASHSEED で起動ごとに変わる）
         all_edges = []
         
         for matched in matched_nodes[:max_nodes]:
@@ -85,7 +85,7 @@ class WorkflowEngine:
             )
             
             if exploration['success']:
-                all_explored_nodes.update(exploration['nodes'])
+                all_explored_nodes.update(dict.fromkeys(exploration['nodes']))
                 all_edges.extend(exploration['edges'])
         
         # 重複を除去（エッジ数制限の前に行う。制限を先に適用すると、

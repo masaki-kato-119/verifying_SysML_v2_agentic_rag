@@ -64,7 +64,7 @@ class QueryExpansionMixin:
             expanded.extend(llm_expanded)
         
         # 重複を除去してソート（SysML用語を優先）
-        unique_expanded = list(set(expanded))
+        unique_expanded = list(dict.fromkeys(expanded))  # 入った順を保つ（set の反復の順は PYTHONHASHSEED で起動ごとに変わる）
         
         # SysML用語の優先度でソート
         def get_priority(term):

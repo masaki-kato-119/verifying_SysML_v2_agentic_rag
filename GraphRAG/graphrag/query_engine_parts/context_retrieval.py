@@ -43,8 +43,8 @@ class ContextRetrievalMixin:
             }
         
         # コンテキストを構築
-        context_nodes = set(query_result['matched_nodes'])
-        context_nodes.update(query_result['related_nodes'][:max_context_nodes])
+        context_nodes = dict.fromkeys(query_result['matched_nodes'])  # 入った順を保つ（set の反復の順は PYTHONHASHSEED で起動ごとに変わる）
+        context_nodes.update(dict.fromkeys(query_result['related_nodes'][:max_context_nodes]))
         
         # ノードの詳細情報を取得
         node_details = []
@@ -151,17 +151,17 @@ class ContextRetrievalMixin:
         # チャンクが見つからない場合、ノード名の正規化やエイリアスを試す
         if not chunk_ids:
             # ノード名のバリエーションを生成
-            node_variations = set()
-            node_variations.add(node_name.lower())
-            node_variations.add(node_name.replace(" ", ""))
-            node_variations.add(node_name.replace("_", " "))
-            node_variations.add(node_name.replace("-", " "))
+            node_variations = {}  # 入った順を保つ（set の反復の順は PYTHONHASHSEED で起動ごとに変わる）
+            node_variations[node_name.lower()] = None
+            node_variations[node_name.replace(" ", "")] = None
+            node_variations[node_name.replace("_", " ")] = None
+            node_variations[node_name.replace("-", " ")] = None
             
             # 複数形/単数形の変換を試す（簡易版）
             if node_name.endswith('s') and len(node_name) > 1:
-                node_variations.add(node_name[:-1])  # "actionusages" -> "actionusage"
+                node_variations[node_name[:-1]] = None  # "actionusages" -> "actionusage"
             if not node_name.endswith('s') and len(node_name) > 1:
-                node_variations.add(node_name + 's')  # "actionusage" -> "actionusages"
+                node_variations[node_name + 's'] = None  # "actionusage" -> "actionusages"
             
             # エイリアス辞書から候補を取得（より厳格な条件）
             # 注意: 特定のインスタンス名（例: "action as1", "a.6 action"）の場合は、
@@ -177,20 +177,20 @@ class ContextRetrievalMixin:
                         t_lower = t.lower()
                         # 完全一致
                         if node_lower == t_lower:
-                            node_variations.update([t_lower])
-                            node_variations.update([t_lower.replace(" ", "")])
+                            node_variations[t_lower] = None
+                            node_variations[t_lower.replace(" ", "")] = None
                         # ノード名が用語の主要部分（スペース区切りの最初の単語）と一致
                         elif ' ' in t_lower:
                             first_word = t_lower.split()[0]
                             if node_lower == first_word or node_lower.startswith(first_word + ' '):
-                                node_variations.update([t_lower])
-                                node_variations.update([t_lower.replace(" ", "")])
+                                node_variations[t_lower] = None
+                                node_variations[t_lower.replace(" ", "")] = None
                         # 用語がノード名の主要部分と一致（逆方向）
                         elif ' ' in node_lower:
                             node_first_word = node_lower.split()[0]
                             if t_lower == node_first_word or t_lower.startswith(node_first_word):
-                                node_variations.update([t_lower])
-                                node_variations.update([t_lower.replace(" ", "")])
+                                node_variations[t_lower] = None
+                                node_variations[t_lower.replace(" ", "")] = None
             
             # 各バリエーションでチャンクを検索（元のノード名は既に試したのでスキップ）
             for variation in node_variations:

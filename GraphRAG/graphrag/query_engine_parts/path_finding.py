@@ -285,7 +285,7 @@ class PathFindingMixin:
             Dict: 統合された検索結果
         """
         all_matched_nodes = []
-        all_related_nodes = set()
+        all_related_nodes = {}  # 入った順を保つ（set の反復の順は PYTHONHASHSEED で起動ごとに変わる）
         all_edges = []
         graph_results = []
         
@@ -312,11 +312,11 @@ class PathFindingMixin:
                 })
                 
                 all_matched_nodes.extend(result.get('matched_nodes', []))
-                all_related_nodes.update(result.get('related_nodes', []))
+                all_related_nodes.update(dict.fromkeys(result.get('related_nodes', [])))
                 all_edges.extend(result.get('edges', []))
         
         # 重複を除去
-        unique_matched_nodes = list(set(all_matched_nodes))
+        unique_matched_nodes = list(dict.fromkeys(all_matched_nodes))
         unique_edges = []
         seen_edges = set()
         for edge in all_edges:
