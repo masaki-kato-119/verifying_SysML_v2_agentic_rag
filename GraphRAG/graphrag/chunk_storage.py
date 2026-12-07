@@ -156,7 +156,11 @@ class ChunkStorage:
                     # 絶対パスをそのまま使用
                     relative_path = path
         else:
-            # 既に相対パスの場合はそのまま
+            # 相対パスは、プロジェクトルートからの相対として扱う（MCP やセッションが保存する形）。
+            # プロジェクトルートの下に無く、cwd からの相対としてだけあるときは、絶対パスにしてから
+            # 同じ規則で直す。そうしないと cwd によって graph_id が変わり、根拠の文が取れない
+            if not (PROJECT_ROOT / path).exists() and path.exists():
+                return self._normalize_to_relative_path(str(path.resolve()))
             relative_path = path
         
         # スラッシュに統一（Windowsのバックスラッシュをスラッシュに）

@@ -1019,7 +1019,8 @@ def search_graph(
                     max_source_chunks=max_source_chunks,
                     max_edges=max_edges,
                     explore_max_nodes=explore_max_nodes,
-                    expansion_min_score=expansion_min_score
+                    expansion_min_score=expansion_min_score,
+                    use_cache=use_cache
                 )
             else:
                 # 通常のクエリ検索
@@ -1683,7 +1684,7 @@ def validate_sysml_model(
     Args:
         sysml_model_text: 検証するSysMLモデルのテキスト
         graph_id: グラフID（省略時はアクティブ→デフォルトの順で自動選択）
-        strict_mode: True=仕様準拠モード、False=後方互換モード
+        strict_mode: 互換のために残している引数。検証には使わず、結果にそのまま返す
     
     Returns:
         dict: 詳細な検証結果（AST、リンター結果、グラフとの照合）
@@ -1708,7 +1709,7 @@ def validate_sysml_model(
                 "success": False,
                 "error": "SysML v2構文エラー",
                 "parse_error": ast.get("message"),
-                "recommendation": "SysML v2の構文を確認してください。strict_mode=Falseで後方互換モードを試すこともできます。"
+                "recommendation": "SysML v2の構文を確認してください。"
             }
 
         # 2. 高度なリンターチェック（astはSemantic Modelと同じオブジェクトグラフ）

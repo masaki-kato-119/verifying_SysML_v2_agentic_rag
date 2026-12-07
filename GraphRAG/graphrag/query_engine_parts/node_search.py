@@ -59,8 +59,11 @@ class NodeSearchMixin:
         
         # ノードの重要度（degree）を考慮（重みを下げる）
         degree = self.graph.degree(node)
-        all_degrees = [self.graph.degree(n) for n in self.graph.nodes()]
-        max_degree = max(all_degrees) if all_degrees else 1
+        # 最大の次数はエンジンごとに 1 回だけ数える（前はノード 1 つごとに全ノードを数えていた）。
+        # 索引（クエリ展開・入口の推定）と同じく、エンジンを作った後にグラフの形は変わらない前提
+        max_degree = getattr(self, "_max_degree", None)
+        if max_degree is None:
+            max_degree = self._max_degree = max((d for _, d in self.graph.degree()), default=1)
         if max_degree > 0:
             degree_score = min(degree / max_degree, 1.0) * 0.2  # 0.3から0.2に下げる
         else:

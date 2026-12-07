@@ -10,8 +10,6 @@ import networkx as nx
 
 from .cache_manager import CacheManager
 from .chunk_storage import ChunkStorage
-from .evidence_extractor import EvidenceExtractor
-from .parallel_processor import ParallelProcessor
 from .query_engine_parts.context_retrieval import ContextRetrievalMixin
 from .query_engine_parts.node_search import NodeSearchMixin
 from .query_engine_parts.path_finding import PathFindingMixin
@@ -81,13 +79,7 @@ class GraphQueryEngine(QueryExpansionMixin, NodeSearchMixin, PathFindingMixin, C
         )
         
         # Phase 3 enhancements
-        self.evidence_extractor = EvidenceExtractor(self.chunk_storage)
         self.query_expander = QueryExpander(self.graph)
-        self.parallel_processor = ParallelProcessor(
-            max_workers=4,  # デフォルトで4並列
-            timeout=30.0,
-            enable_early_termination=True
-        )
         
         # Phase 2: エントリーファインダーと標識システム
         from .entry_finder import LightweightEntryFinder
@@ -97,7 +89,6 @@ class GraphQueryEngine(QueryExpansionMixin, NodeSearchMixin, PathFindingMixin, C
         
         # Phase 4: 学習・適応機能
         from .learning_adaptation import (
-            DynamicSignageAdjuster,
             ExplorationHistoryOptimizer,
             QueryPatternLearner,
         )
@@ -112,11 +103,8 @@ class GraphQueryEngine(QueryExpansionMixin, NodeSearchMixin, PathFindingMixin, C
         self.exploration_optimizer = ExplorationHistoryOptimizer(
             history_file=str(learning_cache_dir / 'exploration_history.json')
         )
-        self.signage_adjuster = DynamicSignageAdjuster(
-            self.graph,
-            self.signage_manager,
-            self.exploration_optimizer
-        )
+        # EvidenceExtractor・ParallelProcessor・DynamicSignageAdjuster は使われないので作らない
+        # （モジュールは残す。PYTHON_ISSUES.md の L3）
         
         # Phase 5: セマンティック統合機能
         

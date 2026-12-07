@@ -294,6 +294,9 @@ class NodeSummarizer:
         Returns:
             str: 生成された要約
         """
+        # 未知の要約タイプは overview として扱う（LLM のプロンプトの選び方と揃える）
+        if summary_type not in ("overview", "detailed", "technical"):
+            summary_type = "overview"
         if not source_chunks:
             # ソースチャンクがない場合でも、関連ノード情報から推論
             if related_info['nodes']:

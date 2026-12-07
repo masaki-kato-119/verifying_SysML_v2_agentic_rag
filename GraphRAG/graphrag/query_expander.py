@@ -309,14 +309,6 @@ class QueryExpander:
         if phrase.startswith(node_name) or phrase.endswith(node_name):
             return True
         
-        # 無効なパターン: 部分一致ノード（"aparts", "partsthat"など）
-        invalid_patterns = [
-            r'^.*parts$',  # "aparts"など
-            r'^.*part[a-z]+$',  # "partsthat"など（ただし有効例外は除外）
-            r'^.*item[a-z]+$',  # "itemsthat"など
-            r'^.*usages$',  # "portusages"など（ただし有効例外は除外）
-        ]
-        
         # 有効な例外（SysML v2用語）
         valid_exceptions = {
             'partusage', 'itemusage', 'partdefinition', 'itemdefinition',
@@ -337,11 +329,6 @@ class QueryExpander:
         
         if node_name.lower() in valid_exceptions:
             return True
-        
-        # 無効パターンに一致する場合は除外
-        for pattern in invalid_patterns:
-            if re.match(pattern, node_name.lower()):
-                return False
         
         return False
     

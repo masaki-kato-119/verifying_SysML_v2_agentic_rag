@@ -174,7 +174,8 @@ class SemanticDelegationMixin:
         max_edges: Optional[int] = None,
         explore_max_nodes: int = 20,
         expansion_min_score: float = 0.5,
-        use_fuzzy_matching: bool = True
+        use_fuzzy_matching: bool = True,
+        use_cache: bool = True
     ) -> Dict:
         """
         自動クエリ拡張を使用した検索
@@ -188,6 +189,7 @@ class SemanticDelegationMixin:
             explore_max_nodes: 探索時の最大ノード数
             expansion_min_score: 拡張時の最小スコア
             use_fuzzy_matching: ファジーマッチングを使用するか
+            use_cache: クエリのキャッシュを使うか（search_graph の use_cache をそのまま渡す）
         
         Returns:
             dict: 検索結果（拡張情報を含む）
@@ -209,7 +211,8 @@ class SemanticDelegationMixin:
                     explore_depth=explore_depth,
                     max_source_chunks=max_source_chunks,
                     max_edges=max_edges,
-                    explore_max_nodes=explore_max_nodes
+                    explore_max_nodes=explore_max_nodes,
+                    use_cache=use_cache
                 )
                 search_result["expansion_used"] = False
                 search_result["expansion_error"] = expansion_result.get("error")
@@ -225,7 +228,8 @@ class SemanticDelegationMixin:
                     explore_depth=explore_depth,
                     max_source_chunks=max_source_chunks,
                     max_edges=max_edges,
-                    explore_max_nodes=explore_max_nodes
+                    explore_max_nodes=explore_max_nodes,
+                    use_cache=use_cache
                 )
                 search_result["expansion_used"] = False
                 search_result["expansion_candidates"] = []
@@ -241,7 +245,8 @@ class SemanticDelegationMixin:
                 explore_depth=explore_depth,
                 max_source_chunks=max_source_chunks,
                 max_edges=max_edges,
-                explore_max_nodes=explore_max_nodes
+                explore_max_nodes=explore_max_nodes,
+                use_cache=use_cache
             )
             
             # 拡張情報を追加
