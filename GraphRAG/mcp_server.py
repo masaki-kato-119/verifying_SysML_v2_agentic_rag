@@ -730,8 +730,13 @@ def set_active_graph(graph_id_or_filepath: str) -> Dict:
             "message": f"アクティブグラフを '{graph_id_or_filepath}' に設定しました"
         }
     
-    # ファイルパスとして存在するかチェック
-    if Path(graph_id_or_filepath).exists():
+    # ファイルパスとして存在するかチェック。読み込み（register_graph_internal）と同じく
+    # プロジェクトルートからの相対で解決する（前は cwd からの相対で調べていた）
+    try:
+        resolved = Path(resolve_graph_path(graph_id_or_filepath))
+    except ValueError:
+        resolved = None
+    if resolved is not None and resolved.exists():
         # 自動登録してアクティブに設定
         graph_id = Path(graph_id_or_filepath).stem
         register_result = register_graph_internal(graph_id, graph_id_or_filepath)
@@ -1408,95 +1413,21 @@ def get_source_text(
                 "default_graph": _default_graph_id
             }
         
-        pipeline = get_pipeline()
         query_engine = get_query_engine(graph)
-        
-        # デバッグ情報を取得
-        graph_filepath = graph.graph.get('graph_filepath')
-        graph_id = query_engine.graph_id
-        
-        # デバッグログ
-        logger.info(f"MCP get_source_text: graph_id={graph_id}, graph_filepath={graph_filepath}, node_name={node_name}")
-        
-        # デバッグ: 直接ChunkStorageから取得してみる
-        direct_chunk_ids = None
-        if graph_id:
-            logger.info(f"MCP get_source_text: 直接ChunkStorageから取得開始 graph_id={graph_id}, node_name={node_name}")
-            direct_chunk_ids = pipeline.chunk_storage.get_node_chunks(
-                graph_id, 
-                node_name
-            )
-            logger.info(f"MCP get_source_text: 直接ChunkStorageから取得結果, chunk_ids={len(direct_chunk_ids) if direct_chunk_ids else 0}, chunk_ids={direct_chunk_ids[:5] if direct_chunk_ids else []}")
-        
-        logger.info(f"MCP get_source_text: query_engine.get_source_text()を呼び出し node_name={node_name}, max_chunks={max_chunks}")
         source_texts = query_engine.get_source_text(node_name, max_chunks=max_chunks)
-        logger.info(f"MCP get_source_text: query_engine.get_source_text()の結果, source_texts数={len(source_texts) if source_texts else 0}")
-        
         result = {
             "success": True,
             "node_name": node_name,
             "source_texts": source_texts,
             "count": len(source_texts)
         }
-        
-        # デバッグ情報を追加（source_textsが空の場合）
         if not source_texts:
-            # チャンクIDを直接確認（複数の方法で試す）
-            chunk_ids = None
-            chunk_ids_direct = direct_chunk_ids  # 上で取得したものを使用
-            if graph_id and not chunk_ids_direct:
-                # 直接ChunkStorageから取得
-                chunk_ids_direct = pipeline.chunk_storage.get_node_chunks(
-                    graph_id, 
-                    node_name
-                )
-            
-            # さらに、GraphQueryEngine経由でも取得してみる
-            if graph_id:
-                chunk_ids = query_engine.chunk_storage.get_node_chunks(
-                    graph_id, 
-                    node_name
-                )
-            
-            # チャンクが存在するか確認
-            chunks_exist = False
-            if graph_id and chunk_ids_direct:
-                chunks = pipeline.chunk_storage.get_chunks(graph_id, chunk_ids_direct[:3])
-                chunks_exist = len(chunks) > 0
-            
-            # デバッグ: データベースパスと存在確認
-            db_path = str(pipeline.chunk_storage.db_path)
-            import os
-            db_exists = os.path.exists(db_path)
-            
-            # 追加デバッグ: 直接SQLクエリで確認
-            debug_sql_count = 0
-            try:
-                import sqlite3
-                with sqlite3.connect(db_path) as conn:
-                    cursor = conn.cursor()
-                    cursor.execute('SELECT COUNT(*) FROM node_chunks WHERE graph_id = ? AND node_name = ?', (graph_id, node_name))
-                    debug_sql_count = cursor.fetchone()[0]
-            except sqlite3.Error as sql_e:
-                debug_sql_count = f"SQL Error: {sql_e}"
-            
-            result["debug"] = {
-                "graph_filepath": graph_filepath,
-                "graph_id": graph_id,
-                "has_graph_filepath": graph_filepath is not None,
-                "has_graph_id": graph_id is not None,
-                "chunk_ids_count": len(chunk_ids) if chunk_ids else 0,
-                "chunk_ids_direct_count": len(chunk_ids_direct) if chunk_ids_direct else 0,
-                "chunks_exist": chunks_exist,
-                "query_engine_graph_id": query_engine.graph_id if hasattr(query_engine, 'graph_id') else None,
-                "db_path": db_path,
-                "db_exists": db_exists,
-                "direct_sql_count": debug_sql_count,
-                "pipeline_chunk_storage_db_path": str(pipeline.chunk_storage.db_path),
-                "query_engine_chunk_storage_db_path": str(query_engine.chunk_storage.db_path),
-                "same_chunk_storage": pipeline.chunk_storage is query_engine.chunk_storage
-            }
-        
+            # 調べるための情報はログにだけ出す（前は結果の debug に内部のパスなどを入れて返していた）
+            logger.info(
+                "get_source_text: 根拠の文が見つかりません node_name=%s graph_id=%s graph_filepath=%s",
+                node_name, query_engine.graph_id, graph.graph.get('graph_filepath'),
+            )
+
         return result
     # MCPツール境界: 想定外の例外もクライアントへのエラー応答に変換するため意図的に広く捕捉する
     except Exception as e:  # noqa: BLE001
