@@ -407,7 +407,8 @@ def get_graph_statistics(filepath: str) -> Dict:
     """
     try:
         pipeline = get_pipeline()
-        graph = pipeline.load_graph(filepath)
+        # load_graph と同じく、プロジェクトルート外のpickleは読まない（任意コード実行の防止）
+        graph = pipeline.load_graph(resolve_graph_path(filepath))
         stats = pipeline.get_statistics(graph)
         
         return {
@@ -440,8 +441,9 @@ def compare_graphs(filepath1: str, filepath2: str) -> Dict:
     """
     try:
         pipeline = get_pipeline()
-        graph1 = pipeline.load_graph(filepath1)
-        graph2 = pipeline.load_graph(filepath2)
+        # load_graph と同じく、プロジェクトルート外のpickleは読まない（任意コード実行の防止）
+        graph1 = pipeline.load_graph(resolve_graph_path(filepath1))
+        graph2 = pipeline.load_graph(resolve_graph_path(filepath2))
         
         comparison = pipeline.compare_graphs(graph1, graph2)
         

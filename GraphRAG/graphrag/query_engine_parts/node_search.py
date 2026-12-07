@@ -16,6 +16,19 @@ logger = logging.getLogger(__name__)
 
 
 class NodeSearchMixin:
+    def _query_cache_key_params(self, **params) -> Dict:
+        """query_graph の結果キャッシュのキーに使う引数。
+
+        キャッシュファイルは全グラフで共有されるので、検索の引数に加えて、
+        どのグラフのどの版を検索したか（graph_id と graph_version）を入れる。
+        これが無いと、別のグラフや作り直す前のグラフの結果が返る。
+        """
+        return {
+            **params,
+            'graph_id': getattr(self, 'graph_id', None),
+            'graph_version': getattr(self, 'graph_version', None),
+        }
+
     def _calculate_node_score(self, node: str, keyword: str, match_type: str) -> float:
         """
         ノードの検索スコアを計算（ルールベース）
@@ -356,14 +369,14 @@ class NodeSearchMixin:
         """
         # キャッシュから取得を試みる
         if use_cache:
-            cache_key_params = {
-                'max_nodes': max_nodes,
-                'explore_depth': explore_depth,
-                'use_query_expansion': use_query_expansion,
-                'max_source_chunks': max_source_chunks,
-                'max_edges': max_edges,
-                'explore_max_nodes': explore_max_nodes
-            }
+            cache_key_params = self._query_cache_key_params(
+                max_nodes=max_nodes,
+                explore_depth=explore_depth,
+                use_query_expansion=use_query_expansion,
+                max_source_chunks=max_source_chunks,
+                max_edges=max_edges,
+                explore_max_nodes=explore_max_nodes,
+            )
             cached_result = self.cache.get_query_result(query, **cache_key_params)
             if cached_result is not None:
                 return cached_result
@@ -494,14 +507,14 @@ class NodeSearchMixin:
         
         # キャッシュに保存
         if use_cache:
-            cache_key_params = {
-                'max_nodes': max_nodes,
-                'explore_depth': explore_depth,
-                'use_query_expansion': use_query_expansion,
-                'max_source_chunks': max_source_chunks,
-                'max_edges': max_edges,
-                'explore_max_nodes': explore_max_nodes
-            }
+            cache_key_params = self._query_cache_key_params(
+                max_nodes=max_nodes,
+                explore_depth=explore_depth,
+                use_query_expansion=use_query_expansion,
+                max_source_chunks=max_source_chunks,
+                max_edges=max_edges,
+                explore_max_nodes=explore_max_nodes,
+            )
             self.cache.set_query_result(query, result, **cache_key_params)
         
         # Phase 4: クエリパターンからの学習 - クエリを記録

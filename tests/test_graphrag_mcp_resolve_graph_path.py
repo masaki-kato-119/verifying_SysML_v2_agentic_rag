@@ -40,3 +40,39 @@ def test_resolve_graph_path_rejects_absolute_path_outside_project_root(tmp_path)
 def test_resolve_graph_path_rejects_traversal_out_of_project_root():
     with pytest.raises(ValueError, match="プロジェクトルート外"):
         mcp_server.resolve_graph_path("../../../../etc/passwd")
+
+
+# --- get_graph_statistics / compare_graphs もパスの制限を通ること -------------------------
+# 以前はこの 2 つのツールだけ resolve_graph_path を通さず、プロジェクトルート外の pickle を
+# そのまま読んでいた（Rust 移植の一致確認で見つかった。graph_rag/PYTHON_ISSUES.md の H2）。
+
+
+def _write_graph_pickle(path):
+    import pickle
+
+    import networkx as nx
+
+    g = nx.DiGraph()
+    g.add_edge("a", "b")
+    with open(path, "wb") as f:
+        pickle.dump(g, f)
+
+
+def test_get_graph_statistics_rejects_pickle_outside_project_root(tmp_path):
+    outside = tmp_path / "outside.pkl"
+    _write_graph_pickle(outside)
+
+    result = mcp_server.tool_fn(mcp_server.get_graph_statistics)(filepath=str(outside))
+
+    assert result["success"] is False
+    assert "プロジェクトルート外" in result["error"]
+
+
+def test_compare_graphs_rejects_pickle_outside_project_root(tmp_path):
+    outside = tmp_path / "outside.pkl"
+    _write_graph_pickle(outside)
+
+    result = mcp_server.tool_fn(mcp_server.compare_graphs)(filepath1=str(outside), filepath2=str(outside))
+
+    assert result["success"] is False
+    assert "プロジェクトルート外" in result["error"]

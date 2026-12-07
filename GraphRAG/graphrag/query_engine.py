@@ -66,6 +66,11 @@ class GraphQueryEngine(QueryExpansionMixin, NodeSearchMixin, PathFindingMixin, C
             self.graph_filepath = None
             self.graph_id = None
             logger.warning("グラフにgraph_filepathが設定されていません。チャンク取得ができません。")
+
+        # クエリ結果キャッシュのキーに入れるグラフの版（グラフファイルの更新時刻、ns）。
+        # キャッシュファイル（cache_dir/query_cache.json）は全グラフで共有されるため、
+        # graph_id と版をキーに含めて、別のグラフや作り直す前のグラフの結果を返さないようにする。
+        self.graph_version = self._graph_file_version(self.graph_filepath)
         
         # キャッシュマネージャーを初期化
         self.cache = CacheManager(
@@ -129,3 +134,22 @@ class GraphQueryEngine(QueryExpansionMixin, NodeSearchMixin, PathFindingMixin, C
         self._semantic_entry_finder = None
         self._node_summarizer = None
         self._semantic_path_finder = None
+
+    @staticmethod
+    def _graph_file_version(graph_filepath: Optional[str]) -> Optional[int]:
+        """グラフファイルの更新時刻（ns）。ファイルが無い・パスが無い場合は None。
+
+        graph_filepath は ChunkStorage が正規化した PROJECT_ROOT からの相対パス
+        （プロジェクト外のファイルでは data/graphs/<ファイル名> の形になることがある）。
+        """
+        if not graph_filepath:
+            return None
+        from .config import PROJECT_ROOT
+        path = Path(graph_filepath)
+        if not path.is_absolute():
+            path = PROJECT_ROOT / path
+        try:
+            return path.stat().st_mtime_ns
+        except OSError:
+            return None
+
