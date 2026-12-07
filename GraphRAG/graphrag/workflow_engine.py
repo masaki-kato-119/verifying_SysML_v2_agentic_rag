@@ -17,15 +17,17 @@ class WorkflowEngine:
     返却サイズを制御しながら効率的に情報を取得する
     """
     
-    def __init__(self, graph: nx.DiGraph, chunk_storage=None):
+    def __init__(self, graph: nx.DiGraph, chunk_storage=None, query_engine: Optional[GraphQueryEngine] = None):
         """
         ワークフローエンジンを初期化
         
         Args:
             graph: 検索対象のグラフ
             chunk_storage: チャンクストレージ（オプション）
+            query_engine: 使う検索のエンジン（MCP のサーバーはグラフごとに使い回すエンジンを渡す）。
+                省略時は cache_dir なしで作る
         """
-        self.query_engine = GraphQueryEngine(graph, chunk_storage=chunk_storage)
+        self.query_engine = query_engine or GraphQueryEngine(graph, chunk_storage=chunk_storage)
     
     def keyword_explore(
         self,

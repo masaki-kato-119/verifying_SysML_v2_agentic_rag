@@ -32,6 +32,9 @@ class QueryPatternLearner:
         """
         self.history_file = history_file
         self.query_patterns: Dict[str, Dict[str, Any]] = {}
+        # 前の履歴を読む。以前は _get_pattern の return の後にあって決して呼ばれず、毎回空から始めて
+        # 最初の記録でファイルを上書きしていた（graph_rag/PYTHON_ISSUES.md の M1）
+        self._load_history()
     
     def _get_pattern(self, pattern_key: str) -> Dict[str, Any]:
         """
@@ -52,7 +55,6 @@ class QueryPatternLearner:
                 'common_nodes': defaultdict(int)
             }
         return self.query_patterns[pattern_key]
-        self._load_history()
     
     def record_query(
         self,

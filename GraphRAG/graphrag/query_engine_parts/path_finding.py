@@ -270,7 +270,8 @@ class PathFindingMixin:
         graphs: List[nx.DiGraph],
         query: str,
         max_nodes_per_graph: int = 10,
-        explore_depth: int = 1
+        explore_depth: int = 1,
+        engine_for=None,
     ) -> Dict:
         """
         複数のグラフから横断的に検索
@@ -300,7 +301,8 @@ class PathFindingMixin:
                 chunk_storage = ChunkStorage()
             from ..query_engine import GraphQueryEngine  # 循環import回避のため遅延import
 
-            query_engine = GraphQueryEngine(graph, chunk_storage=chunk_storage)
+            # engine_for があれば、それが返すエンジン（MCP のサーバーはグラフごとに使い回すもの）を使う
+            query_engine = engine_for(graph) if engine_for else GraphQueryEngine(graph, chunk_storage=chunk_storage)
             result = query_engine.query_graph(query, max_nodes=max_nodes_per_graph, explore_depth=explore_depth)
             
             if result['success']:

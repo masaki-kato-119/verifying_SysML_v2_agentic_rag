@@ -37,24 +37,46 @@ _default_graph_id: Optional[str] = None
 _active_graph_id: Optional[str] = None
 
 
+# グラフ（オブジェクト）ごとの検索のエンジン。id(graph) -> (graph, engine)。
+# グラフを持っておくのは、同じ id が別のオブジェクトに使い回されないようにするため。
+_query_engines: Dict[int, Any] = {}
+
+
 def get_query_engine(graph: nx.DiGraph) -> GraphQueryEngine:
     """
     GraphQueryEngineを取得（キャッシュ設定付き）
-    
+
+    グラフごとに 1 つ作って使い回す。以前はツールの呼び出しごとに作り直していたため、
+    標識の書き換え・キャッシュと履歴の読み込み・索引・OpenAI のクライアントの作成が毎回走り、
+    呼び出しをまたぐ状態（学習・要約のキャッシュなど）も残らなかった（graph_rag/PYTHON_ISSUES.md の M2）。
+    グラフを読み直したり登録を消したりしたら、_drop_unused_query_engines で捨てて作り直す。
+
     Args:
         graph: グラフオブジェクト
-    
+
     Returns:
         GraphQueryEngine: 設定済みのクエリエンジン
     """
+    entry = _query_engines.get(id(graph))
+    if entry is not None and entry[0] is graph:
+        return entry[1]
     pipeline = get_pipeline()
-    return GraphQueryEngine(
-        graph, 
+    engine = GraphQueryEngine(
+        graph,
         chunk_storage=pipeline.chunk_storage,
         cache_dir=str(CACHE_DIR),  # キャッシュディレクトリを設定（cwd 非依存）
         enable_query_cache=True,
         query_cache_persistent=True
     )
+    _query_engines[id(graph)] = (graph, engine)
+    return engine
+
+
+def _drop_unused_query_engines() -> None:
+    """読み込んだグラフ（_graphs_cache）に無くなったグラフのエンジンを捨てる。"""
+    live = {id(g) for g in _graphs_cache.values()}
+    for key in [k for k in _query_engines if k not in live]:
+        del _query_engines[key]
 
 
 def get_pipeline() -> OntologyGraphPipeline:
@@ -189,6 +211,7 @@ def load_graph_from_filepath(filepath: str, graph_id: Optional[str] = None) -> O
         # キャッシュに保存
         cache_id = graph_id or filepath
         _graphs_cache[cache_id] = graph
+        _drop_unused_query_engines()  # 読み直す前のグラフのエンジンを捨てる
         
         if graph_id:
             _graph_id_to_filepath[graph_id] = filepath
@@ -827,6 +850,7 @@ def unregister_graph(graph_id: str) -> Dict:
     # キャッシュから削除
     if graph_id in _graphs_cache:
         del _graphs_cache[graph_id]
+        _drop_unused_query_engines()
     
     # マッピングから削除
     del _graph_id_to_filepath[graph_id]
@@ -888,6 +912,7 @@ def clear_all_graphs() -> Dict:
     
     # 全てクリア
     _graphs_cache.clear()
+    _query_engines.clear()
     _graph_id_to_filepath.clear()
     _default_graph_id = None
     _active_graph_id = None
@@ -1145,7 +1170,7 @@ def search_graph_workflow(
             }
         
         pipeline = get_pipeline()
-        workflow_engine = WorkflowEngine(graph, chunk_storage=pipeline.chunk_storage)
+        workflow_engine = WorkflowEngine(graph, chunk_storage=pipeline.chunk_storage, query_engine=get_query_engine(graph))
         
         if workflow_type == "keyword_explore":
             result = workflow_engine.keyword_explore(
@@ -1224,7 +1249,8 @@ def query_multiple_graphs(
         
         # query_multiple_graphsは内部で各グラフのgraph_filepathからchunk_storageを取得する
         result = GraphQueryEngine.query_multiple_graphs(
-            graphs, query, max_nodes_per_graph=max_nodes_per_graph, explore_depth=explore_depth
+            graphs, query, max_nodes_per_graph=max_nodes_per_graph, explore_depth=explore_depth,
+            engine_for=get_query_engine,
         )
         
         return {
@@ -1383,7 +1409,7 @@ def get_source_text(
             }
         
         pipeline = get_pipeline()
-        query_engine = GraphQueryEngine(graph, chunk_storage=pipeline.chunk_storage)
+        query_engine = get_query_engine(graph)
         
         # デバッグ情報を取得
         graph_filepath = graph.graph.get('graph_filepath')
@@ -1515,8 +1541,7 @@ def get_edge_source_text(
                 "default_graph": _default_graph_id
             }
         
-        pipeline = get_pipeline()
-        query_engine = GraphQueryEngine(graph, chunk_storage=pipeline.chunk_storage)
+        query_engine = get_query_engine(graph)
         
         source_texts = query_engine.get_edge_source_text(source, target, max_chunks=max_chunks)
         
