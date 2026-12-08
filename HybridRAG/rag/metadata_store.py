@@ -481,8 +481,11 @@ class MetadataStore:
         """指定したchunk_idのレコードを削除する。
 
         chunksテーブルとchunks_ftsテーブルの両方から削除します。
-        FTS5のcontentlessテーブルの場合、メインテーブルから削除すると
-        自動的にFTSテーブルからも削除されます。
+        chunks_fts は中身を持たない（``content=''``）FTS5 テーブルで、chunks との間に
+        トリガーも無いので、chunks から消しても転置索引は残る。そこで、消す行の本文を
+        先に読み、FTS5 の ``'delete'`` コマンド（登録したときと同じ値が要る）で転置索引からも消す。
+        以前は chunks からだけ消していたため、消した文書の語が FTS に残り、bm25 の統計
+        （文書数・平均の長さ）にも入っていた。
 
         Args:
             chunk_ids: 削除対象のchunk_idのイテラブル。
@@ -491,23 +494,58 @@ class MetadataStore:
         if not ids:
             return
         cur = self._conn.cursor()
-        # rowid を取得してからメインテーブルから削除
-        # contentless FTS5テーブルの場合、メインテーブルから削除すると
-        # 自動的にFTSテーブルからも削除される
         cur.execute(
-            f"SELECT id, chunk_id FROM chunks WHERE chunk_id IN ({','.join('?' for _ in ids)})",
+            f"SELECT id, chunk_id, chunk_text FROM chunks WHERE chunk_id IN ({','.join('?' for _ in ids)})",
             ids,
         )
         rows = cur.fetchall()
         row_ids = [r["id"] for r in rows]
 
-        if row_ids:
-            # メインテーブルから削除（FTSテーブルは自動的に削除される）
-            cur.execute(
-                f"DELETE FROM chunks WHERE id IN ({','.join('?' for _ in row_ids)})",
-                row_ids,
-            )
+        try:
+            for r in rows:
+                cur.execute(
+                    "INSERT INTO chunks_fts (chunks_fts, rowid, chunk_text, chunk_id) VALUES ('delete', ?, ?, ?)",
+                    (r["id"], r["chunk_text"], r["chunk_id"]),
+                )
+            if row_ids:
+                cur.execute(
+                    f"DELETE FROM chunks WHERE id IN ({','.join('?' for _ in row_ids)})",
+                    row_ids,
+                )
+        except Exception:
+            self._conn.rollback()
+            raise
         self._conn.commit()
+
+    def fts_row_count(self) -> int:
+        """FTS5 の転置索引にある行（文書）の数。chunks の行数と同じなら食い違いは無い。"""
+        cur = self._conn.cursor()
+        cur.execute("SELECT COUNT(*) FROM chunks_fts_docsize")
+        return int(cur.fetchone()[0])
+
+    def rebuild_fts(self) -> Dict[str, int]:
+        """FTS5 の転置索引を chunks から作り直す（削除で残った行を掃除する）。
+
+        中身を持たない FTS5 には ``'rebuild'`` が使えないので、``'delete-all'`` で空にしてから
+        chunks の全行を登録し直す。起動時には走らせない（既存のデータに当てるかは利用者が決める）。
+
+        Returns:
+            Dict[str, int]: ``fts_rows_before``・``fts_rows_after``・``chunks``。
+        """
+        before = self.fts_row_count()
+        cur = self._conn.cursor()
+        try:
+            cur.execute("INSERT INTO chunks_fts (chunks_fts) VALUES ('delete-all')")
+            cur.execute(
+                "INSERT INTO chunks_fts (rowid, chunk_text, chunk_id) SELECT id, chunk_text, chunk_id FROM chunks ORDER BY id"
+            )
+        except Exception:
+            self._conn.rollback()
+            raise
+        self._conn.commit()
+        cur.execute("SELECT COUNT(*) FROM chunks")
+        n_chunks = int(cur.fetchone()[0])
+        return {"fts_rows_before": before, "fts_rows_after": self.fts_row_count(), "chunks": n_chunks}
 
     # ------------------------------------------------------------------ #
     # 参照（コンテキスト補完用）
