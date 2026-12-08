@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from time import perf_counter
@@ -374,6 +375,32 @@ def _find_chunk_ids_for_sysml_elements(
     return element_to_chunks
 
 
+def _entity_id(entity: Dict) -> str:
+    """エンティティの ``id`` をグラフのノードの ID（文字列）にする。
+
+    LLM や JSON のファイルが数（``1`` など）で返すと、以前はそのまま数のノードを作っていた。
+    数は ``str()`` で文字列にそろえる。それ以外（``None``・真偽値・リスト・dict）は ID にできないので
+    ``TypeError`` にする（呼び出し元はエンティティの登録をやめてログに残す）。
+    """
+    eid = entity["id"]
+    if isinstance(eid, str):
+        return eid
+    if isinstance(eid, (int, float)) and not isinstance(eid, bool):
+        return str(eid)
+    raise TypeError(f"エンティティの id は文字列か数にしてください: {type(eid).__name__}")
+
+
+_LONE_SURROGATE = re.compile("[\ud800-\udfff]")
+
+
+def _replace_lone_surrogates(text: str) -> str:
+    """対になっていないサロゲート（PDF の ToUnicode の表から出ることがある）を U+FFFD にする。
+
+    そのままだと UTF-8 にできず、SQLite への登録と埋め込みの要求が失敗して、文書を索引にできなかった。
+    """
+    return _LONE_SURROGATE.sub("\ufffd", text)
+
+
 def detect_file_type(path: Path) -> str:
     """拡張子からファイル種別を判定する。
 
@@ -631,6 +658,7 @@ def index_document(
     file_type = detect_file_type(path)
     t0 = perf_counter()
     chunks, page_numbers, chunk_metas = load_and_chunk_with_metadata(path)
+    chunks = [_replace_lone_surrogates(c) for c in chunks]
     load_ms = int((perf_counter() - t0) * 1000)
 
     document_id = str(path)
@@ -917,43 +945,43 @@ def index_document(
                     # 抽出されたエンティティをGraphStoreに追加
                     for constraint in entities_data.get("constraints", []):
                         graph_store.add_constraint_node(
-                            constraint["id"],
+                            _entity_id(constraint),
                             name=constraint.get("name", ""),
                             description=constraint.get("description", ""),
                         )
                         for chunk_id in constraint.get("related_chunks", []):
                             if chunk_id in ids or graph_store.has_node(chunk_id):
-                                graph_store.add_edge(chunk_id, constraint["id"], relation="derived_from")
+                                graph_store.add_edge(chunk_id, _entity_id(constraint), relation="derived_from")
 
                     for rule in entities_data.get("syntax_rules", []):
                         graph_store.add_syntax_rule_node(
-                            rule["id"],
+                            _entity_id(rule),
                             name=rule.get("name", ""),
                             description=rule.get("description", ""),
                         )
                         for chunk_id in rule.get("related_chunks", []):
                             if chunk_id in ids or graph_store.has_node(chunk_id):
-                                graph_store.add_edge(chunk_id, rule["id"], relation="refers_to")
+                                graph_store.add_edge(chunk_id, _entity_id(rule), relation="refers_to")
 
                     for clause in entities_data.get("spec_clauses", []):
                         graph_store.add_spec_clause_node(
-                            clause["id"],
+                            _entity_id(clause),
                             clause_number=clause.get("clause_number", ""),
                             title=clause.get("title", ""),
                         )
                         for chunk_id in clause.get("related_chunks", []):
                             if chunk_id in ids or graph_store.has_node(chunk_id):
-                                graph_store.add_edge(chunk_id, clause["id"], relation="derived_from")
+                                graph_store.add_edge(chunk_id, _entity_id(clause), relation="derived_from")
 
                     for term in entities_data.get("terms", []):
                         graph_store.add_term_node(
-                            term["id"],
+                            _entity_id(term),
                             term=term.get("term", ""),
                             definition=term.get("definition", ""),
                         )
                         for chunk_id in term.get("related_chunks", []):
                             if chunk_id in ids or graph_store.has_node(chunk_id):
-                                graph_store.add_edge(chunk_id, term["id"], relation="contains")
+                                graph_store.add_edge(chunk_id, _entity_id(term), relation="contains")
 
                     logger.info(
                         "index_document.entities_auto_extracted",
@@ -990,7 +1018,7 @@ def index_document(
                     # Constraintを追加
                     for constraint in entities_data.get("constraints", []):
                         graph_store.add_constraint_node(
-                            constraint["id"],
+                            _entity_id(constraint),
                             name=constraint.get("name", ""),
                             description=constraint.get("description", ""),
                         )
@@ -1000,14 +1028,14 @@ def index_document(
                             if chunk_id in ids or graph_store.has_node(chunk_id):
                                 graph_store.add_edge(
                                     chunk_id,
-                                    constraint["id"],
+                                    _entity_id(constraint),
                                     relation="derived_from"
                                 )
                     
                     # SyntaxRuleを追加
                     for rule in entities_data.get("syntax_rules", []):
                         graph_store.add_syntax_rule_node(
-                            rule["id"],
+                            _entity_id(rule),
                             name=rule.get("name", ""),
                             description=rule.get("description", ""),
                         )
@@ -1016,14 +1044,14 @@ def index_document(
                             if chunk_id in ids or graph_store.has_node(chunk_id):
                                 graph_store.add_edge(
                                     chunk_id,
-                                    rule["id"],
+                                    _entity_id(rule),
                                     relation="refers_to"
                                 )
                     
                     # SpecClauseを追加
                     for clause in entities_data.get("spec_clauses", []):
                         graph_store.add_spec_clause_node(
-                            clause["id"],
+                            _entity_id(clause),
                             clause_number=clause.get("clause_number", ""),
                             title=clause.get("title", ""),
                         )
@@ -1032,14 +1060,14 @@ def index_document(
                             if chunk_id in ids or graph_store.has_node(chunk_id):
                                 graph_store.add_edge(
                                     chunk_id,
-                                    clause["id"],
+                                    _entity_id(clause),
                                     relation="derived_from"
                                 )
                     
                     # Termを追加
                     for term in entities_data.get("terms", []):
                         graph_store.add_term_node(
-                            term["id"],
+                            _entity_id(term),
                             term=term.get("term", ""),
                             definition=term.get("definition", ""),
                         )
@@ -1048,7 +1076,7 @@ def index_document(
                             if chunk_id in ids or graph_store.has_node(chunk_id):
                                 graph_store.add_edge(
                                     chunk_id,
-                                    term["id"],
+                                    _entity_id(term),
                                     relation="contains"
                                 )
                     

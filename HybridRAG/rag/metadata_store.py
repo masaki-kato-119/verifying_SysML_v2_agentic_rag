@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import logging
 import sqlite3
 import threading
 from dataclasses import dataclass
@@ -14,6 +15,8 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence
 
 from .config import SQLITE_PATH
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -426,14 +429,10 @@ class MetadataStore:
         if not q:
             return []
 
-        # 以前は「常にフレーズ検索（"..."）」にしていたが、
-        # - 改行/句読点を跨ぐとヒットしにくい
-        # - 記号を含む（例: "python mcp_server.py"）と tokenizer 次第でヒットしない
-        # ため、デフォルトはトークン検索（AND）に寄せる。
-        #
-        # 呼び出し側が高度な FTS クエリ（OR/AND/NEAR, "..." など）を渡した場合はそのまま使う。
-        looks_advanced = any(tok in q for tok in ['"', " OR ", " AND ", " NEAR ", "*", ":", "NOT "])
-        fts_query = q if looks_advanced else q
+        # 利用者の文字列をそのまま FTS5 の MATCH に渡す。空白で区切った語は FTS5 の既定どおり AND になり、
+        # 呼び出し側は FTS5 の構文（OR/AND/NOT/NEAR、"..." のフレーズ、* の前方一致など）も使える。
+        # （以前は「常にフレーズ検索」にしていたが、改行や記号をまたぐとヒットしにくいのでやめた。）
+        fts_query = q
         # FTS結果と実テーブルをJOINしてメタ情報を取得
         # SQLite/FTS5 では MATCH 句にテーブル別名を使えない実装があるため、
         # 元のテーブル名 chunks_fts に対して MATCH を指定する。
@@ -452,20 +451,31 @@ class MetadataStore:
             rows = cur.fetchall()
             if rows:
                 return [self._row_to_metadata(r) for r in rows]
-        except sqlite3.OperationalError:
+        except sqlite3.OperationalError as e:
             # クエリが FTS 構文として解釈できないケース（例: ハイフンを含む語が列指定扱いになる等）
-            # はフォールバックへ回す。
-            pass
+            # はフォールバックへ回す。結果には bm25 の点数が付かないので、切り替えたことをログに残す。
+            logger.info(
+                "semantic_search.fts_syntax_error_fallback_like",
+                extra={"event": "semantic_search.fts_syntax_error_fallback_like", "error": str(e)},
+            )
+        else:
+            logger.info(
+                "semantic_search.fts_no_hits_fallback_like",
+                extra={"event": "semantic_search.fts_no_hits_fallback_like"},
+            )
 
         # フォールバック: tokenizer の都合で FTS がヒットしない場合がある（特に日本語/記号混在）。
         # 回帰テストやデバッグ用途では「何も返らない」より有用なので、
         # 0件の場合は substring 検索で補う（スコアは付かない）。
-        like = f"%{q}%"
+        # % と _ は LIKE の特殊文字なので、文字そのものとして探すようエスケープする
+        # （以前はエスケープせず、"50%" や "a_b" が任意の文字列に一致していた）。
+        escaped = q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        like = f"%{escaped}%"
         cur.execute(
             """
             SELECT *
             FROM chunks
-            WHERE chunk_text LIKE ?
+            WHERE chunk_text LIKE ? ESCAPE '\\'
             ORDER BY updated_at DESC, id ASC
             LIMIT ?
             """,

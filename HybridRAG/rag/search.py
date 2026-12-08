@@ -587,6 +587,7 @@ class RAGSearcher:
                             use_rerank=use_rerank,
                             use_mmr=use_mmr,
                             use_query_expansion=use_query_expansion,
+                            use_evidence_extraction=use_evidence_extraction,
                             duration_ms=duration_ms,
                             num_results=len(results),
                             mrr=None,  # キャッシュヒット時は計算しない
@@ -594,6 +595,10 @@ class RAGSearcher:
                             precision_at_10=None,
                             recall_at_10=None,
                             relevant_chunk_ids=relevant_chunk_ids,
+                            # 時間の内訳に "cache_hit": True が入る。キャッシュに当たった検索を
+                            # 集計から分けられるように残す（以前は記録しておらず、当たらなかった
+                            # 検索と区別できなかった）。
+                            timing_breakdown=cache_timing_info,
                         )
                         self.metrics_collector.record_search(search_metrics)
                     except Exception as e:
