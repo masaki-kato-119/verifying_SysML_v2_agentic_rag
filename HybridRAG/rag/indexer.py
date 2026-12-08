@@ -588,6 +588,8 @@ def index_document(
 
     Raises:
         FileNotFoundError: ファイルが存在しない場合。
+        ValueError: 同じファイルが既に索引にある場合（内容を入れ替えるには、先に消すか
+            MCP の ``update_document`` を使う）。
 
     Example:
         >>> path = Path("document.pdf")
@@ -611,6 +613,15 @@ def index_document(
     path = path.resolve()
     if not path.exists():
         raise FileNotFoundError(f"ファイルが存在しません: {path}")
+
+    # 同じファイルが既に索引にあれば、埋め込みを作る前に断る。
+    # チャンクの ID（document_id::chunk-{i}）は内容によらず決まるので、続けると SQLite の
+    # chunk_id の重複で失敗し、下のロールバックが 1 回目に登録したベクトルを消していた。
+    # この検査を通った後のロールバックで消す ID は、SQLite に無いものだけになる。
+    if metadata_store.meta_search(file_path=str(path), limit=1):
+        raise ValueError(
+            f"既に索引にあるファイルです: {path}（内容を入れ替えるには update_document を使ってください）"
+        )
 
     logger.info(
         "index_document.start",

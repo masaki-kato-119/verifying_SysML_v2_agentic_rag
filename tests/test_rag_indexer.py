@@ -236,6 +236,10 @@ class _FakeMetadataStore:
             raise RuntimeError("db unavailable")
         self.records = records
 
+    def meta_search(self, *, file_path=None, limit=10, **_):
+        # index_document は最初に同じファイルが既に索引にあるかを調べる（H2）。空の索引として答える。
+        return []
+
 
 def test_index_document_happy_path_registers_vector_and_metadata(tmp_path):
     path = tmp_path / "doc.sysml"

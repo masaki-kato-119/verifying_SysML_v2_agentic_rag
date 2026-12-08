@@ -27,6 +27,28 @@ from .config import CHROMA_DIR
 
 logger = logging.getLogger(__name__)
 
+# 壊れた ChromaDB を見つけたとき、永続領域を消して作り直すかどうか（既定は無効）。
+# 作り直すと登録済みの全文書のベクトルが消え、sqlite.db・graph.pkl と食い違う。
+_AUTO_RESET_ENV = "RAG_CHROMA_AUTO_RESET_ON_ERROR"
+
+
+def _auto_reset_enabled() -> bool:
+    """``RAG_CHROMA_AUTO_RESET_ON_ERROR`` が真のときだけ自動で作り直す（既定は "0"）。"""
+    return os.getenv(_AUTO_RESET_ENV, "0") not in {"0", "false", "False", ""}
+
+
+def _looks_corrupted(error: Exception) -> bool:
+    """HNSW の索引の破損とみなすエラーか。
+
+    以前は検索と削除で ``"index"`` も見ていたが、多くのエラーの文面に出る語なので外した。
+    """
+    msg = str(error).lower()
+    return "hnsw" in msg or "compaction" in msg
+
+
+class ChromaStorageResetError(RuntimeError):
+    """ChromaDB の永続領域を作り直したこと（ほかのストアと食い違ったこと）を知らせる例外。"""
+
 
 @dataclass
 class VectorRecord:
@@ -83,8 +105,9 @@ class VectorStoreAPI:
     def _reset_chroma_storage(self) -> None:
         """ChromaDB永続領域を削除して作り直す（最後の手段）。
 
-        Windows/Chroma/RustのHNSW周りで壊れた状態になることがあるため、
-        本プロジェクトでは「確実に動く」ことを優先して自動リセットを許可する。
+        Windows/Chroma/RustのHNSW周りで壊れた状態になることがあるため用意している。
+        登録済みの全文書のベクトルが消えるので、``RAG_CHROMA_AUTO_RESET_ON_ERROR`` で
+        明示的に有効にしたときだけ使う（``_reset_after_error``）。
         """
         try:
             shutil.rmtree(self._persist_path, ignore_errors=True)
@@ -96,6 +119,27 @@ class VectorStoreAPI:
             )
         self._client = chromadb.PersistentClient(path=self._persist_path)
         self._collection = self._client.get_or_create_collection(name=self._collection_name)
+
+    def _reset_after_error(self, op: str, error: Exception) -> None:
+        """壊れたとみなした永続領域を作り直し、そのことを例外で知らせる。
+
+        以前は作り直した後に操作をやり直して黙って続けていたため、ほかの文書のベクトルが
+        消えたことに気づけなかった。
+
+        Raises:
+            ChromaStorageResetError: 必ず送出する。
+        """
+        logger.warning(
+            "chroma.%s_failed_resetting",
+            op,
+            extra={"event": f"chroma.{op}_failed_resetting", "error": str(error), "persist_path": self._persist_path},
+        )
+        self._reset_chroma_storage()
+        raise ChromaStorageResetError(
+            f"ChromaDB が壊れていたため永続領域を作り直しました（{op} の失敗: {error}）。"
+            "登録済みの全文書のベクトルが失われ、sqlite.db・graph.pkl と食い違っています。"
+            "全文書を索引し直してください。"
+        ) from error
 
     # -------- ベクトル登録 --------
     def register_texts(
@@ -158,20 +202,12 @@ class VectorStoreAPI:
                     embeddings=batch_embeddings,
                 )
 
-        auto_reset = os.getenv("RAG_CHROMA_AUTO_RESET_ON_ERROR", "1") not in {"0", "false", "False"}
         try:
             _do_add()
         except InternalError as e:
-            msg = str(e).lower()
-            if auto_reset and ("hnsw" in msg or "compaction" in msg):
-                logger.warning(
-                    "chroma.add_failed_resetting",
-                    extra={"event": "chroma.add_failed_resetting", "error": str(e), "persist_path": self._persist_path},
-                )
-                self._reset_chroma_storage()
-                _do_add()
-            else:
-                raise
+            if _auto_reset_enabled() and _looks_corrupted(e):
+                self._reset_after_error("add", e)
+            raise
 
         return ids
 
@@ -227,24 +263,12 @@ class VectorStoreAPI:
                 )
             return records
 
-        auto_reset = os.getenv("RAG_CHROMA_AUTO_RESET_ON_ERROR", "1") not in {"0", "false", "False"}
         try:
             return _do_query()
         except InternalError as e:
-            msg = str(e).lower()
-            if auto_reset and ("hnsw" in msg or "compaction" in msg or "index" in msg):
-                logger.warning(
-                    "chroma.search_failed_resetting",
-                    extra={
-                        "event": "chroma.search_failed_resetting",
-                        "error": str(e),
-                        "persist_path": self._persist_path,
-                    },
-                )
-                self._reset_chroma_storage()
-                return _do_query()
-            else:
-                raise
+            if _auto_reset_enabled() and _looks_corrupted(e):
+                self._reset_after_error("search", e)
+            raise
 
     # -------- ベクトル更新 --------
     def update_text(
@@ -292,32 +316,12 @@ class VectorStoreAPI:
         def _do_delete() -> None:
             self._collection.delete(ids=ids)
         
-        auto_reset = os.getenv("RAG_CHROMA_AUTO_RESET_ON_ERROR", "1") not in {"0", "false", "False"}
         try:
             _do_delete()
         except InternalError as e:
-            msg = str(e).lower()
-            if auto_reset and ("hnsw" in msg or "compaction" in msg or "index" in msg):
-                logger.warning(
-                    "chroma.delete_failed_resetting",
-                    extra={
-                        "event": "chroma.delete_failed_resetting",
-                        "error": str(e),
-                        "persist_path": self._persist_path,
-                        "num_ids": len(ids),
-                    },
-                )
-                self._reset_chroma_storage()
-                # リセット後は削除をスキップ（既にデータが消えているため）
-                logger.info(
-                    "chroma.delete_skipped_after_reset",
-                    extra={
-                        "event": "chroma.delete_skipped_after_reset",
-                        "num_ids": len(ids),
-                    },
-                )
-            else:
-                raise
+            if _auto_reset_enabled() and _looks_corrupted(e):
+                self._reset_after_error("delete", e)
+            raise
 
 
 
