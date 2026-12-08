@@ -13,6 +13,17 @@ from .search_result import HybridSearchResult
 from .vector_store import VectorRecord
 
 
+def _merged_candidate_ids(vec_ids: Sequence[str], meta_ids: Sequence[str]) -> List[str]:
+    """融合の候補の ID を、ベクトル検索の順位、次に全文検索の順位の順で、重複なく返す。
+
+    融合はこの順に結果を作ってから点数で安定ソートするので、同点はこの順に並ぶ。
+    以前は ``set(vec_ids) | set(meta_ids)`` を回していたため、同点の並びが文字列のハッシュの種
+    （``PYTHONHASHSEED``）で決まり、起動ごとに変わった。その後の切り詰め（rerank_top_k・グラフの起点・
+    MMR）で、返る結果の集合まで変わることがあった。
+    """
+    return list(dict.fromkeys([*vec_ids, *meta_ids]))
+
+
 def _rank_based_scores(ids: Sequence[str]) -> Dict[str, float]:
     """シンプルな順位ベースのスコア付け。
 
@@ -197,7 +208,7 @@ def combine_for_hybrid(
     vec_index: Dict[str, VectorRecord] = {r.id: r for r in vector_results}
     meta_index: Dict[str, ChunkMetadata] = {m.chunk_id: m for m in meta_results}
 
-    all_ids = set(vec_ids) | set(meta_ids)
+    all_ids = _merged_candidate_ids(vec_ids, meta_ids)
     results: List[HybridSearchResult] = []
 
     for cid in all_ids:
@@ -272,7 +283,7 @@ def combine_for_hybrid_rrf(
     vec_index: Dict[str, VectorRecord] = {r.id: r for r in vector_results}
     meta_index: Dict[str, ChunkMetadata] = {m.chunk_id: m for m in meta_results}
 
-    all_ids = set(vec_ids) | set(meta_ids)
+    all_ids = _merged_candidate_ids(vec_ids, meta_ids)
     results: List[HybridSearchResult] = []
     for cid in all_ids:
         sv = vec_rrf.get(cid, 0.0)
@@ -402,7 +413,7 @@ def combine_for_hybrid_with_scores(
     vec_index: Dict[str, VectorRecord] = {r.id: r for r in vec_results}
     meta_index: Dict[str, ChunkMetadata] = {m.chunk_id: m for m in meta_results_list}
 
-    all_ids = set(vec_ids) | set(meta_ids)
+    all_ids = _merged_candidate_ids(vec_ids, meta_ids)
     results: List[HybridSearchResult] = []
     for cid in all_ids:
         sv = vec_score_map.get(cid, 0.0)
