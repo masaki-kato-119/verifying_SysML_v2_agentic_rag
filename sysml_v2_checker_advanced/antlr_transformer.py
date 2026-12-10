@@ -4066,6 +4066,20 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         }
 
 
+def _reset_expected_tokens_cache() -> None:
+    """ATN の状態ごとに覚えている「規則の中で次に来うるトークン」の集合を捨てる。
+
+    Python の ANTLR 実行系（4.13.2）の `ATN.getExpectedTokens` は、この集合そのものを返し、
+    エラー回復（`DefaultErrorStrategy.sync`）がそれをその場で広げる。集合はプロセス内の全パースで
+    共有されるので、前の入力の構文エラーで、後の入力の構文エラーのメッセージ（expecting {...}）が
+    変わっていた（MCP のフォルダの lint や、動き続ける MCP サーバー・viewer）。パースのたびに
+    捨てて、新しいプロセスと同じ状態から始める（C-M1）。予測の DFA は結果に影響しないので残す。
+    状態は 6 千個ほどで、捨てるのは 1 回 0.2 ms 未満。
+    """
+    for state in SysMLMinParser.atn.states:
+        state.nextTokenWithinRule = None
+
+
 def _parse_to_tree(text: str):
     """字句・構文解析のみを行い、(tree, errors) を返す共通処理。
 
@@ -4073,6 +4087,7 @@ def _parse_to_tree(text: str):
     ここを共有することで、両者の構文解析結果（成功/エラー判定）が
     食い違うことがないようにする。
     """
+    _reset_expected_tokens_cache()
     input_stream = InputStream(text)
     error_listener = _CollectingErrorListener()
 
