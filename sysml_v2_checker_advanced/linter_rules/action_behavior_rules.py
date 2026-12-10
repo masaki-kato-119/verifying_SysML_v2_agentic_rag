@@ -557,10 +557,17 @@ class ActionBehaviorRulesMixin:
                     collect_defs(item)
 
         collect_defs(ast)
-        cache: Dict[int, object] = {}
+        cache: Dict[object, object] = {}
 
         def members(node, depth=0):
-            key = id(node)
+            # if の枝の dict（_walk_with_owners が枝ごとに作る一時的なもの）は、使い終わると
+            # 解放され、次に作る dict が同じ番地になる。番地を鍵にすると、後の枝が前の枝の
+            # 表を引いて端点を誤って判定していた（C-H2）。枝は中身のリスト（AST の一部で、
+            # 検査の間ずっとある）で見分ける
+            if node.get("type") in _IF_BRANCH_TYPES:
+                key = ("branch", id(node["children"]))
+            else:
+                key = id(node)
             if key in cache:
                 return cache[key]
             cache[key] = None  # 循環継承への備え（計算中は「不明」）
@@ -753,6 +760,8 @@ _SUCCESSION_OWNER_TYPES = {
 # 解決する。2026-09-24、フェーズ2 t03 のモデルで実測）
 _NAMESPACE_STMT_TYPES = {"loop_stmt", "for_loop_stmt"}
 _BRANCH_KEYS = ("then", "else")
+# _walk_with_owners が if の枝ごとに作る dict の型
+_IF_BRANCH_TYPES = {"if_then_branch", "if_else_branch"}
 
 
 def _walk_with_owners(node, owners: list, visit) -> None:
