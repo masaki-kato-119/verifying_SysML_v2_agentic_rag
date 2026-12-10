@@ -205,8 +205,12 @@ class ActionBehaviorRulesMixin:
                 send_node
             ))
         
-        # payload の型チェック
-        if payload and not self._find_element_in_symbols(payload):
+        # payload の型チェック（名前で書いたときだけ）。
+        # `send new X(...)` の payload は式のノード（dict、type が "new_instance"）で、名前として
+        # 探すと `_find_element_in_symbols` の split で AttributeError になり、lint 全体が落ちていた。
+        # 式の中の名前（X）はスコープの検査（_check_scoped_references）が未解決を error にするので、
+        # ここでは調べない（調べると同じ問題に warning が重なる）。
+        if isinstance(payload, str) and payload and not self._find_element_in_symbols(payload):
             self.issues.append(LintIssue(
                 SEVERITY_WARNING,
                 f"[8.2.2.17] SendAction のペイロード '{payload}' が見つかりません",
