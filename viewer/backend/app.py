@@ -8,13 +8,16 @@
 7.3節の方針通り）。
 """
 
+import math
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from fastapi import FastAPI
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, Request
+from fastapi.encoders import jsonable_encoder
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 from sysml_v2_checker_advanced.parser import lint_sysml
 from sysml_v2_checker_advanced.semantic_model import (
@@ -46,16 +49,55 @@ app = FastAPI(title="SysML v2 Viewer Backend")
 app.mount("/static", StaticFiles(directory=_FRONTEND_DIR), name="static")
 
 
+def _stringify_non_finite(value):
+    """NaN・無限大の float を文字列（`str()`: "nan"・"inf"・"-inf"）に置き換える。"""
+    if isinstance(value, float) and not math.isfinite(value):
+        return str(value)
+    if isinstance(value, list):
+        return [_stringify_non_finite(item) for item in value]
+    if isinstance(value, dict):
+        return {key: _stringify_non_finite(item) for key, item in value.items()}
+    return value
+
+
+@app.exception_handler(RequestValidationError)
+async def _request_validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:
+    """FastAPI の既定の 422 と同じ本文。ただし、エラーの `input` に入った NaN・無限大は文字列にする。
+
+    JSON の `1e400`（float にすると無限大）・`NaN`・`Infinity` は Python の json が受け付けるが、
+    既定の処理はその値を `json.dumps(allow_nan=False)` で書けず、422 のはずが 500 になっていた
+    （座標の検証で `inf` を断るようにしたので、`pinned_positions` で起きやすくなった。V-L1）。
+    """
+    return JSONResponse(
+        status_code=422,
+        content={"detail": _stringify_non_finite(jsonable_encoder(exc.errors()))},
+    )
+
+
 @app.get("/")
 def index() -> FileResponse:
     return FileResponse(_FRONTEND_DIR / "index.html")
+
+
+class PinnedPosition(BaseModel):
+    """手動で置いたノードの座標。`x`・`y` は必須で、有限の数だけを受け付ける。
+
+    以前は `Dict[str, float]` だったので、`y` の無い値は View IR の計算で
+    `KeyError`（HTTP 500）になり、`inf`・`nan` はそのまま座標になっていた
+    （V-M2・V-L1）。今はどちらも 422。ほかのキーは無視する。
+    """
+
+    model_config = ConfigDict(allow_inf_nan=False)
+
+    x: float
+    y: float
 
 
 class ModelRequest(BaseModel):
     text: str
     view_type: str = VIEW_TYPE_STRUCTURE
     collapsed_ids: List[str] = []
-    pinned_positions: Dict[str, Dict[str, float]] = {}
+    pinned_positions: Dict[str, PinnedPosition] = {}
 
 
 class ModelResponse(BaseModel):
@@ -83,6 +125,11 @@ def get_model(request: ModelRequest) -> ModelResponse:
     （実装仕様書8.4節：フロントエンド側が直前成功時の表示を維持する設計の
     ため、ここではエラーメッセージだけを渡せればよい）。
     """
+    # View IR の計算は座標を dict（`pinned["x"]`）で読む
+    pinned_positions = {
+        node_id: {"x": position.x, "y": position.y}
+        for node_id, position in request.pinned_positions.items()
+    }
     ast, semantic_model = build_semantic_model(request.text)
 
     if ast.get("type") == "error":
@@ -120,10 +167,10 @@ def get_model(request: ModelRequest) -> ModelResponse:
     # 相対オフセット（各関数のdocstring参照）。折りたたみは未対応のまま
     # （フラットな層配置では「子を畳む」の意味が構造ビューと同じにならない）。
     if request.view_type in (VIEW_TYPE_STATE_MACHINE, VIEW_TYPE_ACTIVITY):
-        view_ir = build_flow_view_ir(graph_ir, pinned_positions=request.pinned_positions)
+        view_ir = build_flow_view_ir(graph_ir, pinned_positions=pinned_positions)
     else:
         view_ir = build_view_ir(
-            graph_ir, collapsed_ids=set(request.collapsed_ids), pinned_positions=request.pinned_positions
+            graph_ir, collapsed_ids=set(request.collapsed_ids), pinned_positions=pinned_positions
         )
     svg = render_svg(view_ir)
 

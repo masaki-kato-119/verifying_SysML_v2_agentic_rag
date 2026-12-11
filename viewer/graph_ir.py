@@ -133,7 +133,8 @@ def _select_requirement_traceability_view(semantic_model: Dict, finding_element_
     requirement_ids = {
         sid for sid, entry in nodes_in.items() if entry["type"] in _REQUIREMENT_VIEW_NODE_TYPES
     }
-    node_ids = set(requirement_ids)
+    # dict（挿入順）にして、意味モデルに無い id があっても並びが決まるようにする（V-M1）
+    node_ids = dict.fromkeys(sid for sid in nodes_in if sid in requirement_ids)
     selected_edges = []
     for edge in semantic_model["edges"]:
         if edge["kind"] not in _REQUIREMENT_VIEW_EDGE_KINDS:
@@ -141,7 +142,7 @@ def _select_requirement_traceability_view(semantic_model: Dict, finding_element_
         if edge["from_id"] in requirement_ids:
             selected_edges.append(edge)
             if edge["to_id"] is not None:
-                node_ids.add(edge["to_id"])
+                node_ids[edge["to_id"]] = None
     return node_ids, selected_edges
 
 
@@ -297,8 +298,15 @@ def build_graph_ir(
             parent_id = nodes_in[parent_id]["parent_id"]
         return parent_id
 
+    # ノードは意味モデルの nodes の順に並べる（V-M1）。選んだ id は set なので、そのまま
+    # 回すと並びが文字列のハッシュの種で変わり、サーバーを起動するたびに Graph IR の
+    # nodes と impact のキーの並びが変わっていた。意味モデルに無い id（あれば下で
+    # KeyError）は、選んだ順で後ろに置く
+    ordered_ids = [sid for sid in nodes_in if sid in graph_node_ids]
+    ordered_ids += [sid for sid in graph_node_ids if sid not in nodes_in]
+
     nodes_out: List[Dict] = []
-    for stable_id in graph_node_ids:
+    for stable_id in ordered_ids:
         entry = nodes_in[stable_id]
         # 表現力強化: 一部のノード種別は、`_assign_semantic_ids`が使う
         # "name"キーとは別のフィールドに人間可読な名前を持つ。entry["name"]が

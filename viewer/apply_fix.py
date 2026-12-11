@@ -55,6 +55,9 @@ def apply_fix_candidate(text: str, source_range: Dict, edit: Optional[Dict]) -> 
     replace = edit.get("replace")
     if find is None or replace is None:
         raise FixApplicationError("候補の edit に find/replace がありません")
+    if not isinstance(find, str) or not isinstance(replace, str):
+        # 文字列でない値（数・dict など）は、下の検索や連結で TypeError（HTTP 500）になっていた（V-M2）
+        raise FixApplicationError("候補の edit の find/replace が文字列ではありません")
 
     start, stop = _slice_bounds(text, source_range)
     target = text[start:stop]
