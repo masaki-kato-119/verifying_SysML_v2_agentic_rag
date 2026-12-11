@@ -858,7 +858,10 @@ def _flow_members(node: Dict, defs: Dict[str, list], members, depth: int):
             for grand in child.get("children") or []:
                 add_member(grand)
             return
-        names = {child[key] for key in _FLOW_NAME_KEYS if isinstance(child.get(key), str) and child[key]}
+        # _FLOW_NAME_KEYS の順で重複を除く（set だと、表に入れる順がハッシュの種で変わりうる。C-L1）
+        names = list(dict.fromkeys(
+            child[key] for key in _FLOW_NAME_KEYS if isinstance(child.get(key), str) and child[key]
+        ))
         for name in names:
             put(name, child)
         # 名前の無い再定義（`out :>> x;`）は、再定義した名前の feature を持つ

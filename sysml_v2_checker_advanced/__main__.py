@@ -20,7 +20,18 @@ def main():
     # Windowsでの文字エンコーディング問題を回避
     if sys.stdout.encoding != 'utf-8':
         sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
-    
+    # 標準入力と標準エラーも UTF-8 にする。ロケールの文字コード（日本語の Windows では
+    # cp932）のままだと、UTF-8 の SysML を標準入力で渡したときに文字化けし、エラーの
+    # 文面もファイルを読んだときと違うバイト列になる（C-M2）。
+    # 標準入力はファイルの読み込み（read_text(encoding="utf-8")）と同じく strict で読む
+    # （既定の surrogateescape だと、UTF-8 でないバイトが字句エラーとして通ってしまう）。
+    # 改行の扱い（universal newlines）はそのまま。
+    if hasattr(sys.stdin, "reconfigure"):
+        sys.stdin.reconfigure(encoding="utf-8", errors="strict")
+    if hasattr(sys.stderr, "reconfigure") and (sys.stderr.encoding or "").lower() not in ("utf-8", "utf8"):
+        # encoding だけを渡すと errors が strict に戻るので、今の errors（backslashreplace）を渡す
+        sys.stderr.reconfigure(encoding="utf-8", errors=sys.stderr.errors)
+
     parser = argparse.ArgumentParser(
         description="SysML v2 Advanced AST-based Linter",
         formatter_class=argparse.RawDescriptionHelpFormatter,
