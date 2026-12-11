@@ -4072,12 +4072,23 @@ def _reset_expected_tokens_cache() -> None:
     Python の ANTLR 実行系（4.13.2）の `ATN.getExpectedTokens` は、この集合そのものを返し、
     エラー回復（`DefaultErrorStrategy.sync`）がそれをその場で広げる。集合はプロセス内の全パースで
     共有されるので、前の入力の構文エラーで、後の入力の構文エラーのメッセージ（expecting {...}）が
-    変わっていた（MCP のフォルダの lint や、動き続ける MCP サーバー・viewer）。パースのたびに
-    捨てて、新しいプロセスと同じ状態から始める（C-M1）。予測の DFA は結果に影響しないので残す。
-    状態は 6 千個ほどで、捨てるのは 1 回 0.2 ms 未満。
+    変わっていた（MCP のフォルダの lint や、動き続ける MCP サーバー・viewer）。捨てて、新しい
+    プロセスと同じ状態から始める（C-M1）。予測の DFA は結果に影響しないので残す。
+
+    いつ捨てるかは `_parse_to_tree` が決める（構文エラーのあったパースの後だけ）。
     """
     for state in SysMLMinParser.atn.states:
         state.nextTokenWithinRule = None
+
+
+# 前のパースが「次に来うるトークン」の集合を書き換えたかもしれないなら True。
+# 集合を広げるのはエラー回復だけで、エラー回復をしたパースは必ず構文エラーを報告する。
+# コーパスで確かめた（2026-12-12）: 正常な 5,833 件を 1 つのプロセスで続けてパースしても、
+# 覚えている集合はすべて新しく計算したものと同じだった。構文エラーの 359 件では 33 件が書き換えた。
+# 集合は正常な入力のパースでも毎回使うので、毎回捨てると、動き続けるプロセスで正常な入力の
+# パースが中央値で約 5 割遅くなった（PYTHON_ISSUES の C-M1）。
+# 最初は True（読み込む前に誰が何をパースしたか分からない。捨てても結果は変わらない）。
+_expected_tokens_dirty = True
 
 
 def _parse_to_tree(text: str):
@@ -4087,7 +4098,11 @@ def _parse_to_tree(text: str):
     ここを共有することで、両者の構文解析結果（成功/エラー判定）が
     食い違うことがないようにする。
     """
-    _reset_expected_tokens_cache()
+    global _expected_tokens_dirty
+    if _expected_tokens_dirty:
+        _reset_expected_tokens_cache()
+    # 途中で例外になったときも、次のパースで捨てるようにしておく
+    _expected_tokens_dirty = True
     input_stream = InputStream(text)
     error_listener = _CollectingErrorListener()
 
@@ -4101,6 +4116,7 @@ def _parse_to_tree(text: str):
     parser.addErrorListener(error_listener)
 
     tree = parser.model()
+    _expected_tokens_dirty = bool(error_listener.errors)
     return tree, error_listener.errors
 
 

@@ -43,3 +43,42 @@ def test_same_input_gives_same_message_regardless_of_order():
     first = _message(_UNCLOSED)
     _message(_BROKEN)
     assert _message(_UNCLOSED) == first
+
+
+_VALID = "package P { part def A; part a : A; }"
+_VALID2 = "package Q { part def B { attribute m; } part b : B; }"
+
+
+def _cached_sets():
+    from sysml_v2_checker_advanced.antlr_transformer import SysMLMinParser
+
+    return {
+        state.stateNumber: state.nextTokenWithinRule
+        for state in SysMLMinParser.atn.states
+        if state.nextTokenWithinRule is not None
+    }
+
+
+def test_valid_parse_keeps_the_cache():
+    # 正常な入力のパースは集合を書き換えないので、捨てずに使い続ける（毎回捨てると遅い）
+    parse_sysml_antlr(_VALID)
+    before = _cached_sets()
+    assert before
+    parse_sysml_antlr(_VALID2)
+    after = _cached_sets()
+    assert all(after.get(number) is cached for number, cached in before.items())
+
+
+def test_error_then_valid_then_error_gives_fresh_message():
+    _message(_BROKEN)
+    parse_sysml_antlr(_VALID)
+    assert _message(_UNCLOSED).startswith("extraneous input '<EOF>' expecting {")
+
+
+def test_error_parse_is_followed_by_a_reset():
+    _message(_BROKEN)
+    before = _cached_sets()
+    parse_sysml_antlr(_VALID)
+    after = _cached_sets()
+    # 構文エラーのあったパースの後は捨てて作り直す（同じ集合のオブジェクトは残らない）
+    assert not any(after.get(number) is cached for number, cached in before.items())
