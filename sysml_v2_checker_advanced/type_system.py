@@ -492,8 +492,12 @@ class TypeSystemFoundation:
                 except ValueError:
                     pass
 
-        # 再帰的に子ノードを処理
+        # 再帰的に子ノードを処理。packageの`children`は上で新しい名前空間で処理したので、
+        # 外側の名前空間でもう一度は処理しない（PYTHON_ISSUES.mdのC-M3: 以前は段ごとに2回たどり、
+        # n段の入れ子の定義が名前空間の部分列すべて（2^n通り）の完全修飾名で登録されていた）。
         for key in ["children", "params", "attributes"]:
+            if key == "children" and node_type == "package":
+                continue
             if key in node:
                 for child in node[key]:
                     if isinstance(child, dict):
