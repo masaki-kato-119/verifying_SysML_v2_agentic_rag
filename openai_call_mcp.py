@@ -937,9 +937,8 @@ async def main():
                         res = await env_client.call_tool("is_env_set", {"var_name": var})
                         if isinstance(res, dict):
                             present = res.get("present")
-                            masked = res.get("value_masked")
                             if present:
-                                print(f"{var} は設定されています (masked: {masked})")
+                                print(f"{var} は設定されています")
                             else:
                                 print(f"{var} は設定されていません。")
                         else:

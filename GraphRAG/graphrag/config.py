@@ -86,6 +86,13 @@ SESSION_FILE_PATH: Path = DATA_DIR / "mcp_session.json"
 # クエリキャッシュディレクトリ
 CACHE_DIR: Path = DATA_DIR / "cache"
 
+# PDF のツール（process_pdf・process_pdf_and_save・get_pdf_metadata）が読めるフォルダ。
+# この下の .pdf だけを読む（任意のファイルを読めないように。graph_rag の PYTHON_ISSUES.md の P-2）。
+# 環境変数 GRAPHRAG_ALLOWED_PDF_DIR があればそのフォルダ、なければプロジェクトルートの 1 つ上
+# （既定ではリポジトリのルート。README の手順の SysML_Language_Specification_v2.pdf を置く所）。
+_ALLOWED_PDF_DIR_ENV = os.environ.get("GRAPHRAG_ALLOWED_PDF_DIR")
+ALLOWED_PDF_DIR: Path = Path(_ALLOWED_PDF_DIR_ENV).resolve() if _ALLOWED_PDF_DIR_ENV else PROJECT_ROOT.parent
+
 # 抽象名詞辞書（仕様書 5.3）- 日本語
 ABSTRACT_NOUNS_JA: Set[str] = {
     "要求", "仕様", "制約", "設計", "契約", "方針",

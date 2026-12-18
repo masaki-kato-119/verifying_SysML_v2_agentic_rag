@@ -11,7 +11,7 @@ from typing import Any, Dict, List, Optional, Union
 
 import networkx as nx
 from fastmcp import FastMCP
-from graphrag.config import CACHE_DIR, GRAPHS_DIR, PROJECT_ROOT, SESSION_FILE_PATH
+from graphrag.config import ALLOWED_PDF_DIR, CACHE_DIR, GRAPHS_DIR, PROJECT_ROOT, SESSION_FILE_PATH
 from graphrag.pipeline import OntologyGraphPipeline
 from graphrag.query_engine import GraphQueryEngine
 from graphrag.workflow_engine import WorkflowEngine
@@ -142,6 +142,29 @@ def resolve_graph_path(filepath: str) -> str:
             "pickle読み込みは任意コード実行につながるおそれがあります。"
         ) from None
     return str(resolved)
+
+
+def check_pdf_path(filepath: str) -> None:
+    """PDF のツールに渡されたパスを検査する（graph_rag の PYTHON_ISSUES.md の P-2）。
+
+    以前は任意のパスを読んでいた。``ALLOWED_PDF_DIR``（環境変数 ``GRAPHRAG_ALLOWED_PDF_DIR``、
+    既定はプロジェクトルートの 1 つ上）の下の、拡張子が ``.pdf`` のファイルだけを許す。
+    相対パスは、これまでどおり cwd から解決する。検査だけで、パイプラインには元の文字列を渡す。
+
+    Raises:
+        ValueError: 許可したフォルダの外か、拡張子が ``.pdf`` でない場合。
+    """
+    resolved = Path(filepath).resolve()
+    base = ALLOWED_PDF_DIR.resolve()
+    try:
+        resolved.relative_to(base)
+    except ValueError:
+        raise ValueError(
+            f"許可されていないパスです: {resolved} (base={base})。"
+            "PDF は環境変数 GRAPHRAG_ALLOWED_PDF_DIR のフォルダ（既定はプロジェクトルートの 1 つ上）の下に置いてください。"
+        ) from None
+    if resolved.suffix.lower() != ".pdf":
+        raise ValueError(f"PDF ではないファイルは指定できません: {resolved}")
 
 
 def get_graph_by_id(graph_id: Optional[str] = None) -> Optional[nx.DiGraph]:
@@ -493,37 +516,25 @@ def compare_graphs(filepath1: str, filepath2: str) -> Dict:
 # デバッグ用: 環境変数がサーバーに渡っているか確認するツール
 @mcp.tool()
 def is_env_set(var_name: str) -> Dict:
-    """指定した環境変数がサーバープロセスに設定されているかを返す。
+    """指定した環境変数がサーバープロセスに設定されているかを返す。値は返さない。
 
     Returns:
-        {"name": str, "present": bool, "value_masked": Optional[str]}
+        {"name": str, "present": bool, "value_masked": None}
     """
+    # 値は一部も返さない（以前は先頭と末尾の 4 文字を返し、API キーなどの秘密の一部が見えた。
+    # graph_rag の PYTHON_ISSUES.md の P-2）。value_masked は、使う側のために null で残す。
     try:
-        val = os.environ.get(var_name)
-        if val is None:
-            return {"name": var_name, "present": False, "value_masked": None}
-        # マスクして返す（セキュリティ上の配慮）
-        if len(val) > 8:
-            masked = val[:4] + "..." + val[-4:]
-        else:
-            masked = val
-        return {"name": var_name, "present": True, "value_masked": masked}
+        return {"name": var_name, "present": os.environ.get(var_name) is not None, "value_masked": None}
     except (TypeError, ValueError) as e:
         return {"name": var_name, "present": False, "error": str(e)}
 
 
 @mcp.tool()
 def get_env_masked(var_name: str) -> Dict:
-    """環境変数の値をマスクして返す（テスト用途）"""
+    """環境変数が設定されているかを返す（テスト用途）。値は返さない（value は常に null）"""
+    # is_env_set と同じく、値は一部も返さない（P-2）
     try:
-        val = os.environ.get(var_name)
-        if val is None:
-            return {"name": var_name, "value": None}
-        if len(val) > 8:
-            masked = val[:4] + "..." + val[-4:]
-        else:
-            masked = val
-        return {"name": var_name, "value": masked}
+        return {"name": var_name, "present": os.environ.get(var_name) is not None, "value": None}
     except (TypeError, ValueError) as e:
         return {"name": var_name, "error": str(e)}
 
@@ -555,6 +566,7 @@ def process_pdf(pdf_filepath: str, language: Optional[str] = None, pages: Option
                 "message": "Install with: pip install pypdf or pip install pdfplumber"
             }
         
+        check_pdf_path(pdf_filepath)
         graph = pipeline.process_pdf(pdf_filepath, language=language, pages=pages)
         stats = pipeline.get_statistics(graph)
         
@@ -616,6 +628,7 @@ def process_pdf_and_save(pdf_filepath: str, language: Optional[str] = None, page
                 "message": "Install with: pip install pypdf or pip install pdfplumber"
             }
         
+        check_pdf_path(pdf_filepath)
         # process_pdf内で自動的に保存される（常に GraphRAG/data/graphs/{PDFファイル名}.pkl）
         graph = pipeline.process_pdf(pdf_filepath, language=language, pages=pages)
 
@@ -668,6 +681,7 @@ def get_pdf_metadata(pdf_filepath: str) -> Dict:
                 "message": "Install with: pip install pypdf or pip install pdfplumber"
             }
         
+        check_pdf_path(pdf_filepath)
         metadata = pipeline.get_pdf_metadata(pdf_filepath)
         return {
             "success": True,

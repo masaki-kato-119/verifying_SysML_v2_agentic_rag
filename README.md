@@ -242,7 +242,9 @@ HybridRAG・GraphRAGとも、索引データ（`HybridRAG/data/`・`GraphRAG/dat
 - `process_pdf_and_save`（GraphRAG）: デフォルト（`use_llm=False`）ではLLMを一切使わず、
   パターンベースでグラフを構築する（無料）。保存先は常に
   `GraphRAG/data/graphs/{PDFファイル名}.pkl`で、最初に登録したグラフが自動的に
-  デフォルトグラフになる。
+  デフォルトグラフになる。GraphRAGのPDFのツールが読めるのは、リポジトリのルート
+  （`GraphRAG/`の1つ上）の下の`.pdf`だけ。別の場所のPDFを読ませるときは、環境変数
+  `GRAPHRAG_ALLOWED_PDF_DIR`にそのフォルダを指定する。
 
 索引化後は「RAG システムの使用例」（下記）のクエリがヒットするようになります。
 
