@@ -23,3 +23,16 @@ def test_chunk_storage_register_save_get(tmp_path):
 
     cs.delete_graph(gid)
     assert cs.get_chunks(gid) == {}
+
+
+def test_get_chunks_with_an_empty_list_returns_nothing(tmp_path):
+    """空のリストは「無し」。None だけが「全部」（graph_rag の PYTHON_ISSUES.md の P-1。
+    以前は chunk_ids[:0] が全チャンクを返していた）。"""
+    cs = ChunkStorage(str(tmp_path / "chunks.db"))
+    gid = cs.register_graph("data/graphs/sample.pkl", document_name="sample", node_count=1, edge_count=0)
+    cs.save_chunks(gid, {"c0": "zero", "c1": "one"})
+
+    assert cs.get_chunks(gid, []) == {}
+    assert cs.get_chunks(gid, ["c0", "c1"][:0]) == {}
+    assert cs.get_chunks(gid, ["c1"]) == {"c1": "one"}
+    assert len(cs.get_chunks(gid)) == 2

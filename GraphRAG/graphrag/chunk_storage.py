@@ -450,11 +450,16 @@ class ChunkStorage:
         
         Args:
             graph_id: グラフID
-            chunk_ids: 取得するチャンクIDのリスト（Noneの場合は全チャンク）
+            chunk_ids: 取得するチャンクIDのリスト（Noneの場合は全チャンク、空のリストなら空）
             
         Returns:
             Dict[str, str]: chunk_id -> chunk_text のマッピング
         """
+        # 空のリストは「全部」ではなく「無し」。呼び出し元の chunk_ids[:max_chunks] は max_chunks=0 で
+        # 空になり、以前はそれが全チャンク（既存の data/ で 12.1 MB）を返していた（graph_rag の
+        # PYTHON_ISSUES.md の P-1）
+        if chunk_ids is not None and len(chunk_ids) == 0:
+            return {}
         with sqlite3.connect(self.db_path) as conn:
             cursor = conn.cursor()
             
