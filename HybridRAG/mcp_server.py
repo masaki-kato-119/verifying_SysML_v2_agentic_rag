@@ -831,7 +831,9 @@ def delete_document(file_path: str) -> Dict[str, Any]:
         chunk_ids = [chunk.chunk_id for chunk in chunks]
         n_chunks_deleted = len(chunk_ids)
 
-        # 2. ベクトルストアから削除
+        # 2. ベクトルストアから削除。2 つのストアをまとめて消すことはできないので、ベクトルを先に消す。
+        #    途中で失敗しても、メタデータに文書が残るので一覧に出て、もう一度 delete_document で消せる
+        #    （逆の順だと、どのツールからも見えないベクトルが残る。PYTHON_ISSUES.md の P-4）
         t0 = perf_counter()
         searcher.vector_store.delete(chunk_ids)
         ms_vector_delete = int((perf_counter() - t0) * 1000)
@@ -978,7 +980,8 @@ def list_documents() -> List[Dict[str, Any]]:
 def update_document(path: str) -> Dict[str, Any]:
     """指定パスのファイルを更新（再インデックス）する。
 
-    既存のドキュメントを削除してから、新しいファイルをインデックス化します。
+    新しいファイルのチャンクの埋め込みを求めてから、既存のドキュメントを削除して登録します
+    （埋め込みが失敗したら、既存のドキュメントは残る）。
     ファイルが存在しない場合はエラーになります。
 
     Args:
@@ -1011,27 +1014,32 @@ def update_document(path: str) -> Dict[str, Any]:
         extra={"event": "update_document.start", "document_id": document_id, "ms_validate": ms_validate},
     )
     try:
-        # 1. 既存ドキュメントを削除（存在する場合）
-        num_chunks_deleted = 0
-        ms_delete_existing = 0
-        try:
-            t0 = perf_counter()
-            delete_result = delete_document(document_id)
-            num_chunks_deleted = delete_result.get("num_chunks_deleted", 0)
-            ms_delete_existing = int((perf_counter() - t0) * 1000)
-        except ValueError:
-            # 既存ドキュメントが存在しない場合はスキップ
-            pass
+        deleted = {"num_chunks_deleted": 0, "ms_delete_existing": 0}
 
-        # 2. 新しいファイルをインデックス化
+        def _delete_existing() -> None:
+            # 既存ドキュメントを削除（存在する場合）。index_document が、新しいチャンクの埋め込みを
+            # 求めた後、何かを登録する前に呼ぶ。以前は先に消してから索引し直したので、埋め込みが
+            # 失敗すると文書が消えたままになった（Rust の移植の PYTHON_ISSUES.md の P-4）
+            try:
+                t0 = perf_counter()
+                delete_result = delete_document(document_id)
+                deleted["num_chunks_deleted"] = delete_result.get("num_chunks_deleted", 0)
+                deleted["ms_delete_existing"] = int((perf_counter() - t0) * 1000)
+            except ValueError:
+                # 既存ドキュメントが存在しない場合はスキップ
+                pass
+
         t0 = perf_counter()
         result = index_document(
             p,
             vector_store=searcher.vector_store,
             metadata_store=searcher.metadata_store,
             graph_store=searcher.graph_store,
+            replace_existing=_delete_existing,
         )
         ms_index = int((perf_counter() - t0) * 1000)
+        num_chunks_deleted = deleted["num_chunks_deleted"]
+        ms_delete_existing = deleted["ms_delete_existing"]
         result["num_chunks_deleted"] = num_chunks_deleted
         result["validate_ms"] = ms_validate
         result["delete_existing_ms"] = ms_delete_existing

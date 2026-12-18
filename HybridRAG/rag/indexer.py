@@ -11,7 +11,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 from time import perf_counter
-from typing import TYPE_CHECKING, Dict, List, Optional, Tuple
+from typing import TYPE_CHECKING, Callable, Dict, List, Optional, Tuple
 
 from .chunking import (
     chunk_text_semantic,
@@ -583,6 +583,7 @@ def index_document(
     auto_extract_entities: bool = False,
     entity_extraction_method: str = "llm",  # "llm" or "parser"
     entity_extraction_model: Optional[str] = None,  # None なら DEFAULT_ENTITY_EXTRACTION_MODEL
+    replace_existing: Optional[Callable[[], None]] = None,
 ) -> Dict[str, object]:
     """1つのファイルを読み込み、チャンク化し、ベクトルDBとメタDBの両方に登録する。
 
@@ -605,6 +606,11 @@ def index_document(
         entities_json_path: GraphRAG拡張機能用のエンティティ定義JSONファイルのパス（オプション）。
             指定された場合、JSONファイルからConstraint、SyntaxRule、SpecClause、Termを読み込み、
             GraphStoreに追加します。JSONファイルの形式は `data/entities_example.json` を参照してください。
+        replace_existing: 既にある同じ文書を消す関数（MCP の ``update_document`` が渡す）。
+            渡すと「既に索引にある」の検査をせず、すべてのチャンクの埋め込みを求めた後、
+            何かを登録する前に呼ぶ。埋め込みが失敗しても、前の文書は消えない
+            （以前の update_document は消してから索引し直し、埋め込みの失敗で文書が消えていた。
+            Rust の移植の PYTHON_ISSUES.md の P-4）。
 
     Returns:
         Dict[str, object]: インデックス化結果の辞書。以下のキーを含みます:
@@ -645,7 +651,7 @@ def index_document(
     # チャンクの ID（document_id::chunk-{i}）は内容によらず決まるので、続けると SQLite の
     # chunk_id の重複で失敗し、下のロールバックが 1 回目に登録したベクトルを消していた。
     # この検査を通った後のロールバックで消す ID は、SQLite に無いものだけになる。
-    if metadata_store.meta_search(file_path=str(path), limit=1):
+    if replace_existing is None and metadata_store.meta_search(file_path=str(path), limit=1):
         raise ValueError(
             f"既に索引にあるファイルです: {path}（内容を入れ替えるには update_document を使ってください）"
         )
@@ -687,12 +693,24 @@ def index_document(
                 merged["page_number"] = pn
             per_chunk_metadata.append(merged)
 
-        ids = vector_store.register_texts(
-            document_id=document_id,
-            texts=chunks,
-            base_metadata=base_metadata,
-            per_chunk_metadata=per_chunk_metadata,
-        )
+        if replace_existing is None:
+            ids = vector_store.register_texts(
+                document_id=document_id,
+                texts=chunks,
+                base_metadata=base_metadata,
+                per_chunk_metadata=per_chunk_metadata,
+            )
+        else:
+            # 埋め込み（失敗しうる外部の呼び出し）を先に済ませてから、前の文書を消して登録する
+            embeddings = vector_store.embed_chunks(chunks)
+            replace_existing()
+            ids = vector_store.register_texts(
+                document_id=document_id,
+                texts=chunks,
+                base_metadata=base_metadata,
+                per_chunk_metadata=per_chunk_metadata,
+                embeddings=embeddings,
+            )
         vector_ms = int((perf_counter() - t0) * 1000)
 
         records = []

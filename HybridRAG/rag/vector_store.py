@@ -142,6 +142,14 @@ class VectorStoreAPI:
         ) from error
 
     # -------- ベクトル登録 --------
+    def embed_chunks(self, texts: Sequence[str]) -> List[List[float]]:
+        """登録するチャンクの埋め込みを、``EMBEDDING_BATCH_SIZE`` 件ずつ求める（登録はしない）。"""
+        out: List[List[float]] = []
+        batch_size = self.EMBEDDING_BATCH_SIZE
+        for start in range(0, len(texts), batch_size):
+            out.extend(embedding.embed_texts(list(texts[start:start + batch_size])))
+        return out
+
     def register_texts(
         self,
         *,
@@ -149,9 +157,15 @@ class VectorStoreAPI:
         texts: Sequence[str],
         base_metadata: Optional[Dict[str, Any]] = None,
         per_chunk_metadata: Optional[Sequence[Dict[str, Any]]] = None,
+        embeddings: Optional[Sequence[Sequence[float]]] = None,
     ) -> List[str]:
         """
         複数チャンクのテキストをベクトル化し、コレクションに登録する。
+
+        先にすべてのチャンクの埋め込みを求めてから登録するので、埋め込みが途中で失敗しても
+        何も登録しない。登録の途中で失敗したら、登録した分を消してから例外を送出する
+        （以前は束ごとに埋め込んで登録し、k 番目の束で失敗するとそれより前の束が残っていた。
+        Rust の移植の PYTHON_ISSUES.md の P-3）。
 
         Args:
             document_id: 元ファイルを識別するID（パスなど）
@@ -159,6 +173,7 @@ class VectorStoreAPI:
             base_metadata: 全チャンク共通で付与するメタデータ
             per_chunk_metadata: 各チャンクに付与する追加メタデータ。
                 ``texts`` と同じ長さのシーケンスを想定します。
+            embeddings: 求め済みの埋め込み（``embed_chunks`` の結果）。``None`` ならここで求める。
 
         Returns:
             登録されたレコードIDのリスト
@@ -183,23 +198,28 @@ class VectorStoreAPI:
                 md.update(dict(per_chunk_metadata[i]))
             metadatas.append(md)
 
+        # 大きなドキュメントでも OpenAI の max_tokens_per_request を超えないよう、
+        # 複数回に分けて埋め込みリクエストを行う（embed_chunks）。
+        if embeddings is None:
+            embeddings = self.embed_chunks(texts)
+        if len(embeddings) != len(texts):
+            raise ValueError(f"embeddings length mismatch: {len(embeddings)} != {len(texts)}")
+
+        # 同じ ID のベクトルが残っていれば先に消す。Chroma の add は既にある ID を黙って飛ばすので、
+        # 前に途中で落ちたときのベクトルが、ファイルが変わっても残っていた（P-3）。呼び出し元
+        # （index_document）は、その文書が索引に無いことを確かめてから呼ぶので、残っているのは
+        # どのチャンクにも対応しないベクトルだけ。
+        self.delete(ids)
+
         def _do_add() -> None:
-            # 大きなドキュメントでも OpenAI の max_tokens_per_request を超えないよう、
-            # 複数回に分けて埋め込みリクエストを行う。
             batch_size = self.EMBEDDING_BATCH_SIZE
             for start in range(0, len(texts), batch_size):
                 end = start + batch_size
-                batch_ids = ids[start:end]
-                batch_texts = list(texts[start:end])
-                batch_metadatas = metadatas[start:end]
-
-                batch_embeddings = embedding.embed_texts(batch_texts)
-
                 self._collection.add(
-                    ids=batch_ids,
-                    documents=batch_texts,
-                    metadatas=batch_metadatas,
-                    embeddings=batch_embeddings,
+                    ids=ids[start:end],
+                    documents=list(texts[start:end]),
+                    metadatas=metadatas[start:end],
+                    embeddings=[list(e) for e in embeddings[start:end]],
                 )
 
         try:
@@ -207,9 +227,25 @@ class VectorStoreAPI:
         except InternalError as e:
             if _auto_reset_enabled() and _looks_corrupted(e):
                 self._reset_after_error("add", e)
+                raise
+            self._discard_after_failed_add(document_id, ids)
+            raise
+        except Exception:
+            self._discard_after_failed_add(document_id, ids)
             raise
 
         return ids
+
+    def _discard_after_failed_add(self, document_id: str, ids: List[str]) -> None:
+        """登録の途中で失敗したとき、登録した分を消す（消すのに失敗したらログだけ残す）。"""
+        try:
+            self.delete(ids)
+        except Exception:  # noqa: BLE001
+            # 元の例外を送出するのが優先。ここでの失敗は「追加の障害」としてログに残す
+            logger.exception(
+                "vector_store.register_rollback_failed",
+                extra={"event": "vector_store.register_rollback_failed", "document_id": document_id},
+            )
 
     # -------- ベクトル検索 --------
     def search(
