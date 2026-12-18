@@ -11,7 +11,9 @@
 
 from __future__ import annotations
 
+import os
 import pickle
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
@@ -32,6 +34,19 @@ class Neighbor:
     chunk_id: str
     distance: int
     relation: Optional[str] = None
+
+
+def _replace_with_retry(src: Path, dst: Path, attempts: int = 10, wait_s: float = 0.05) -> None:
+    """`os.replace` を、PermissionError のときだけ少し待ってやり直す（Windows で
+    ほかのプロセスが `dst` を一時的に開いている場合）。"""
+    for i in range(attempts):
+        try:
+            os.replace(src, dst)
+            return
+        except PermissionError:
+            if i == attempts - 1:
+                raise
+            time.sleep(wait_s)
 
 
 class GraphStore:
@@ -349,6 +364,11 @@ class GraphStore:
 
         `persist_path` が設定されている場合のみ使用可能です。
         ディレクトリが存在しない場合は自動作成します。
+        同じフォルダの一時ファイルに書いてから名前を変えるので、書く途中で
+        落ちても前のファイルは壊れません（失敗したら一時ファイルを消します）。
+        Windows では、ほかのプロセス（ウイルス対策など）が前のファイルを
+        開いている間は置き換えが PermissionError になるので、少し待って
+        やり直します。
 
         Raises:
             ValueError: `persist_path` が設定されていない場合。
@@ -357,8 +377,17 @@ class GraphStore:
         if self._persist_path is None:
             raise ValueError("persist_path is not set")
         self._persist_path.parent.mkdir(parents=True, exist_ok=True)
-        with open(self._persist_path, "wb") as f:
-            pickle.dump(self._graph, f, protocol=pickle.HIGHEST_PROTOCOL)
+        tmp = self._persist_path.with_name(f"{self._persist_path.name}.tmp{os.getpid()}")
+        try:
+            with open(tmp, "wb") as f:
+                pickle.dump(self._graph, f, protocol=pickle.HIGHEST_PROTOCOL)
+            _replace_with_retry(tmp, self._persist_path)
+        except BaseException:
+            try:
+                tmp.unlink()
+            except OSError:
+                pass
+            raise
 
     def load(self) -> None:
         """永続化されたグラフをロードする。
