@@ -274,14 +274,43 @@ def semantic_errors(asts: list[tuple[str, dict]]) -> dict:
 
 # ---------------------------------------------------------------- チェッカー
 
-def checker(folder: Path) -> dict:
-    """フォルダの各ファイルを MCP の lint（同じフォルダのファイルも読む）にかけた数。"""
+def lint_in_process(path: Path, folder: Path) -> dict:
     from sysml_v2_checker_advanced import mcp_server
 
+    return mcp_server.lint_sysml_file(str(path), str(folder))
+
+
+def lint_over_stdio(command: str, folders: list[Path]) -> dict[str, dict]:
+    """MCP のサーバー（stdio。Rust の sysml_v2_checker_mcp.exe など）の lint_sysml_file を、フォルダの
+    各ファイルに呼ぶ。1 つのセッションで全部を呼ぶ。戻り値は {ファイルのパス: structuredContent}。"""
+    import asyncio
+    import shlex
+
+    from fastmcp import Client
+    from fastmcp.client.transports import StdioTransport
+
+    argv = shlex.split(command, posix=False)
+    out: dict[str, dict] = {}
+
+    async def go() -> None:
+        async with Client(StdioTransport(command=argv[0], args=argv[1:])) as client:
+            for folder in folders:
+                for path in sorted(folder.glob("*.sysml")):
+                    r = await client.call_tool("lint_sysml_file", {"file_path": str(path), "directory": str(folder)},
+                                               raise_on_error=False)
+                    out[str(path)] = r.structured_content
+
+    asyncio.run(go())
+    return out
+
+
+def checker(folder: Path, lint=lint_in_process) -> dict:
+    """フォルダの各ファイルを MCP の lint（同じフォルダのファイルも読む）にかけた数。lint は
+    (ファイル, フォルダ) → lint_sysml_file の結果。既定は同じプロセスの Python のチェッカー。"""
     files = {}
     total = {"errors": 0, "warnings": 0, "syntax_errors": 0, "hints": 0}
     for path in sorted(folder.glob("*.sysml")):
-        r = mcp_server.lint_sysml_file(str(path), str(folder))
+        r = lint(path, folder)
         s = r.get("summary") or {}
         hints = sum(1 for i in r.get("issues", []) if i.get("hint"))
         files[path.name] = {"errors": s.get("errors", 0), "warnings": s.get("warnings", 0),

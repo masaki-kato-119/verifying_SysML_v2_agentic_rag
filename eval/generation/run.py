@@ -4,6 +4,7 @@
     .venv\\Scripts\\python.exe -I eval\\generation\\run.py generate --run <名前> --model gpt-6-luna [--split dev]
     .venv\\Scripts\\python.exe -I eval\\generation\\run.py split --run <名前>         # raw_response.txt をファイルに分ける
     .venv\\Scripts\\python.exe -I eval\\generation\\run.py measure --run <名前>       # Pilot（別の venv）とチェッカーで測る
+    .venv\\Scripts\\python.exe -I eval\\generation\\run.py compare --run <名前> --b measure_rust.json  # 2 つの結果を比べる
     .venv\\Scripts\\python.exe -I eval\\generation\\run.py table --run <名前> [<名前>...]
 
 置き場所: runs/<名前>/<課題>/（raw_response.txt、*.sysml、meta.json、pilot.json、measure.json）、
@@ -126,10 +127,10 @@ def cmd_generate(args) -> None:
 
 # ---------------------------------------------------------------- measure
 
-def measure_folder(task: measure.Task, folder: Path) -> dict:
+def measure_folder(task: measure.Task, folder: Path, lint=measure.lint_in_process) -> dict:
     asts = measure.parse_folder(folder)
     found = measure.all_nodes(asts)
-    return {"task": task.id, "files": len(asts), "checker": measure.checker(folder),
+    return {"task": task.id, "files": len(asts), "checker": measure.checker(folder, lint),
             "coverage": measure.coverage(task, found), "semantic": measure.semantic_errors(asts)}
 
 
@@ -143,9 +144,13 @@ def cmd_measure(args) -> None:
     todo = [str(f) for _, f in pairs if args.force or not (f / "pilot.json").exists()]
     if todo and not args.no_pilot:
         subprocess.run([PILOT_PYTHON, "-I", str(HERE / "pilot_validate.py"), *todo], check=True)
+    lint = measure.lint_in_process
+    if args.checker_mcp:
+        cache = measure.lint_over_stdio(args.checker_mcp, [f for _, f in pairs])
+        lint = lambda path, folder: cache[str(path)]  # noqa: E731
     for task, folder in pairs:
-        result = measure_folder(task, folder)
-        (folder / "measure.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+        result = measure_folder(task, folder, lint)
+        (folder / args.out).write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"{task.id}: coverage {result['coverage']['ok']}/{result['coverage']['total']}, "
               f"checker errors {result['checker']['errors']}, semantic {result['semantic']['total']}", flush=True)
 
@@ -224,6 +229,26 @@ def table(run_name: str) -> str:
     return text
 
 
+def cmd_compare(args) -> int:
+    """同じフォルダの 2 つの結果（例: Python と Rust のチェッカー）が、課題ごとに同じかを数える。"""
+    differ = 0
+    for name in args.run:
+        same = 0
+        for folder in sorted(p for p in (RUNS / name).iterdir() if (p / args.a).exists()):
+            a = json.loads((folder / args.a).read_text(encoding="utf-8"))
+            b_path = folder / args.b
+            b = json.loads(b_path.read_text(encoding="utf-8")) if b_path.exists() else None
+            if a == b:
+                same += 1
+            else:
+                differ += 1
+                keys = [k for k in a if b is None or a.get(k) != b.get(k)]
+                print(f"{name}/{folder.name}: differ in {keys}")
+        print(f"{name}: {same} same")
+    print(f"differ {differ}")
+    return 1 if differ else 0
+
+
 def cmd_table(args) -> None:
     for name in args.run:
         print(table(name))
@@ -253,6 +278,13 @@ def main() -> None:
     p.add_argument("--tasks", nargs="*")
     p.add_argument("--force", action="store_true", help="pilot.json があっても検証し直す")
     p.add_argument("--no-pilot", action="store_true")
+    p.add_argument("--checker-mcp", help="チェッカーを stdio の MCP サーバーで動かす（コマンド。例: Rust の "
+                   "sysml_v2_checker_mcp.exe）。既定は同じプロセスの Python のチェッカー")
+    p.add_argument("--out", default="measure.json", help="書き出すファイルの名前（既定 measure.json）")
+    p = sub.add_parser("compare", help="2 つの measure の結果（チェッカー・網羅・意味の誤り）を比べる")
+    p.add_argument("--run", nargs="+", required=True)
+    p.add_argument("--a", default="measure.json")
+    p.add_argument("--b", required=True)
     p = sub.add_parser("table", help="結果を表にする")
     p.add_argument("--run", nargs="+", required=True)
     args = ap.parse_args()
@@ -266,6 +298,8 @@ def main() -> None:
                 print(folder.name, write_split(folder))
     elif args.cmd == "measure":
         cmd_measure(args)
+    elif args.cmd == "compare":
+        sys.exit(cmd_compare(args))
     else:
         cmd_table(args)
 

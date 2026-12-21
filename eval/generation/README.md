@@ -49,6 +49,19 @@
 - `measure` は Pilot（sysml-mcp-server の venv。`PILOT_PYTHON` で変えられる）を `pilot_validate.py` で動かし、自作チェッカーで数えて `measure.json` を書く。
 - 置き場所: `runs/<名前>/<課題>/`（`prompt.txt`、`raw_response.txt`、`*.sysml`、`meta.json`、`pilot.json`、`measure.json`）と `runs/<名前>/SUMMARY.md`。
 
+## Rust の MCP サーバーで測る
+
+`measure --checker-mcp <コマンド>` は、チェッカーを stdio の MCP サーバー（`lint_sysml_file`）で動かす。Rust 版の
+`sysml_v2_checker_mcp.exe` でも同じ評価が流せ、結果が Python と同じことを `compare` で確かめる。
+
+```
+.venv\Scripts\python.exe -I eval\generation\run.py measure --run <名前> --no-pilot --checker-mcp <sysml_v2_checker_mcp.exe> --out measure_rust.json
+.venv\Scripts\python.exe -I eval\generation\run.py compare --run <名前> --b measure_rust.json
+```
+
+2026-12-22（F2 の Rust 側）: 2 つの基準の run の 60 フォルダ（206 ファイル）で、Rust の MCP サーバーの結果
+（指摘の数・hint の数・エラーと警告の一覧、網羅、意味の誤り）は Python と全部同じだった。
+
 ## 結果
 
 [RESULTS.md](RESULTS.md)。
