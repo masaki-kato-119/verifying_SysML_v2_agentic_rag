@@ -1,0 +1,78 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "LoadLimitRequirement",
+   "qname": "LoadLimitRequirement",
+   "kind": "definition",
+   "doc": "積載量は 1000 kg 以下とする。",
+   "path": "ElevatorRequirements.sysml",
+   "line": 9,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "RatedSpeedRequirement",
+   "qname": "RatedSpeedRequirement",
+   "kind": "definition",
+   "doc": "定格速度は 1.75 m/s 以下とする。",
+   "path": "ElevatorRequirements.sysml",
+   "line": 16,
+   "satisfiedBy": [],
+   "verifiedBy": [
+    {
+     "text": "SpeedVerification: verify ratedSpeedReq",
+     "path": "ElevatorRequirements.sysml",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "name": "LevelingErrorRequirement",
+   "qname": "LevelingErrorRequirement",
+   "kind": "definition",
+   "doc": "着床誤差は 10 mm 以下とする。",
+   "path": "ElevatorRequirements.sysml",
+   "line": 23,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "loadLimitReq",
+   "qname": "loadLimitReq",
+   "kind": "usage",
+   "definition": "LoadLimitRequirement",
+   "path": "ElevatorRequirements.sysml",
+   "line": 30,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "ratedSpeedReq",
+   "qname": "ratedSpeedReq",
+   "kind": "usage",
+   "definition": "RatedSpeedRequirement",
+   "path": "ElevatorRequirements.sysml",
+   "line": 33,
+   "satisfiedBy": [],
+   "verifiedBy": [
+    {
+     "text": "SpeedVerification: verify ratedSpeedReq",
+     "path": "ElevatorRequirements.sysml",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "name": "levelingErrorReq",
+   "qname": "levelingErrorReq",
+   "kind": "usage",
+   "definition": "LevelingErrorRequirement",
+   "path": "ElevatorRequirements.sysml",
+   "line": 36,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

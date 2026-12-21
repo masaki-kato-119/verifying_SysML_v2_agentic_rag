@@ -1,0 +1,33 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "NozzleTemperatureRequirement",
+   "qname": "PrinterRequirementsAndCalculation::NozzleTemperatureRequirement",
+   "kind": "definition",
+   "path": "04_PrinterRequirementsAndCalculation.sysml",
+   "line": 6,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "HeatingTimeRequirement",
+   "qname": "PrinterRequirementsAndCalculation::HeatingTimeRequirement",
+   "kind": "definition",
+   "path": "04_PrinterRequirementsAndCalculation.sysml",
+   "line": 18,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "LayerPitchRequirement",
+   "qname": "PrinterRequirementsAndCalculation::LayerPitchRequirement",
+   "kind": "definition",
+   "path": "04_PrinterRequirementsAndCalculation.sysml",
+   "line": 28,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

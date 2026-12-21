@@ -1,0 +1,22 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "BoilOneLiterInFiveMinutes",
+   "qname": "BoilOneLiterInFiveMinutes",
+   "kind": "definition",
+   "doc": "Requirement ID: KTL-REQ-001",
+   "path": "KettleBehaviorAndRequirements.sysml",
+   "line": 56,
+   "satisfiedBy": [
+    {
+     "text": "satisfy requirement boilRequirement : BoilOneLiterInFiveMinutes",
+     "path": "KettleBehaviorAndRequirements.sysml",
+     "line": 71
+    }
+   ],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

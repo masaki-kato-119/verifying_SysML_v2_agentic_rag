@@ -1,0 +1,39 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "KeepRoomTemperature",
+   "qname": "KeepRoomTemperature",
+   "shortName": "REQ-001",
+   "kind": "definition",
+   "doc": "室温を設定温度 ±1 °C に保つ",
+   "path": "ThermostatBehavior.sysml",
+   "line": 46,
+   "satisfiedBy": [
+    {
+     "text": "satisfy keepRoomTemperature by thermostatUnit",
+     "path": "ThermostatBehavior.sysml",
+     "line": 59
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "keepRoomTemperature",
+   "qname": "keepRoomTemperature",
+   "kind": "usage",
+   "definition": "KeepRoomTemperature",
+   "path": "ThermostatBehavior.sysml",
+   "line": 55,
+   "satisfiedBy": [
+    {
+     "text": "satisfy keepRoomTemperature by thermostatUnit",
+     "path": "ThermostatBehavior.sysml",
+     "line": 59
+    }
+   ],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

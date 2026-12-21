@@ -1,0 +1,117 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "PinchForceRequirement",
+   "qname": "PinchForceRequirement",
+   "kind": "definition",
+   "doc": "挟み込みの検知力は 150 N 以下とする。",
+   "path": "TramDoorRequirements.sysml",
+   "line": 9,
+   "satisfiedBy": [
+    {
+     "text": "satisfy pinchForce by tramDoorContext.doorSystem.pinchSensor",
+     "path": "TramDoorRequirements.sysml",
+     "line": 46
+    }
+   ],
+   "verifiedBy": [
+    {
+     "text": "PinchForceTest: verify pinchForce",
+     "path": "TramDoorRequirements.sysml",
+     "line": 55
+    }
+   ]
+  },
+  {
+   "name": "CloseTimeRequirement",
+   "qname": "CloseTimeRequirement",
+   "kind": "definition",
+   "doc": "閉扉時間は 4 s 以下とする。",
+   "path": "TramDoorRequirements.sysml",
+   "line": 16,
+   "satisfiedBy": [
+    {
+     "text": "satisfy closeTime by tramDoorContext.doorSystem.door",
+     "path": "TramDoorRequirements.sysml",
+     "line": 47
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "NoOpenWhileRunningRequirement",
+   "qname": "NoOpenWhileRunningRequirement",
+   "kind": "definition",
+   "doc": "走行中（速度 > 3 km/h）は開扉しない。",
+   "path": "TramDoorRequirements.sysml",
+   "line": 23,
+   "satisfiedBy": [
+    {
+     "text": "satisfy noOpenWhileRunning by tramDoorStateContext.doorController",
+     "path": "TramDoorRequirements.sysml",
+     "line": 48
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "pinchForce",
+   "qname": "pinchForce",
+   "kind": "usage",
+   "definition": "PinchForceRequirement",
+   "doc": "REQ-DOOR-001",
+   "path": "TramDoorRequirements.sysml",
+   "line": 31,
+   "satisfiedBy": [
+    {
+     "text": "satisfy pinchForce by tramDoorContext.doorSystem.pinchSensor",
+     "path": "TramDoorRequirements.sysml",
+     "line": 46
+    }
+   ],
+   "verifiedBy": [
+    {
+     "text": "PinchForceTest: verify pinchForce",
+     "path": "TramDoorRequirements.sysml",
+     "line": 55
+    }
+   ]
+  },
+  {
+   "name": "closeTime",
+   "qname": "closeTime",
+   "kind": "usage",
+   "definition": "CloseTimeRequirement",
+   "doc": "REQ-DOOR-002",
+   "path": "TramDoorRequirements.sysml",
+   "line": 36,
+   "satisfiedBy": [
+    {
+     "text": "satisfy closeTime by tramDoorContext.doorSystem.door",
+     "path": "TramDoorRequirements.sysml",
+     "line": 47
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "noOpenWhileRunning",
+   "qname": "noOpenWhileRunning",
+   "kind": "usage",
+   "definition": "NoOpenWhileRunningRequirement",
+   "doc": "REQ-DOOR-003",
+   "path": "TramDoorRequirements.sysml",
+   "line": 41,
+   "satisfiedBy": [
+    {
+     "text": "satisfy noOpenWhileRunning by tramDoorStateContext.doorController",
+     "path": "TramDoorRequirements.sysml",
+     "line": 48
+    }
+   ],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

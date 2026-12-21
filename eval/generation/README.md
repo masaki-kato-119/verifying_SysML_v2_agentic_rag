@@ -62,6 +62,16 @@
 2026-12-22（F2 の Rust 側）: 2 つの基準の run の 60 フォルダ（206 ファイル）で、Rust の MCP サーバーの結果
 （指摘の数・hint の数・エラーと警告の一覧、網羅、意味の誤り）は Python と全部同じだった。
 
+## 要求の追跡を Pilot と比べる（F3）
+
+`trace_compare.py` は、自作の要求の追跡（`sysml_v2_checker_advanced/requirement_trace.py`。MCP の
+`trace_requirements_file`）を、Pilot の `trace_sysml` と同じフォルダで比べる。Pilot の側は `pilot_trace.py`
+（Pilot の venv）。構文エラーのあるフォルダは分けて数える（Pilot は構文エラーの後ろを落とす）。
+
+```
+.venv\Scripts\python.exe -I eval\generation\trace_compare.py --run <名前かフォルダ> [--only <文字列>] [--out 結果.json]
+```
+
 ## 結果
 
 [RESULTS.md](RESULTS.md)。

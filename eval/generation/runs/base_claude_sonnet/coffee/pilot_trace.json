@@ -1,0 +1,117 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "ExtractionTemperatureRequirement",
+   "qname": "ExtractionTemperatureRequirement",
+   "shortName": "REQ-001",
+   "kind": "definition",
+   "doc": "The extraction temperature shall be between 90 and 96 degrees Celsius.",
+   "path": "CoffeeRequirements.sysml",
+   "line": 6,
+   "satisfiedBy": [
+    {
+     "text": "satisfy extractionTemperatureReq by coffeeSystem.machine",
+     "path": "CoffeeRequirements.sysml",
+     "line": 42
+    }
+   ],
+   "verifiedBy": [
+    {
+     "text": "ExtractionTemperatureTest: verify extractionTemperatureReq",
+     "path": "CoffeeRequirements.sysml",
+     "line": 49
+    }
+   ]
+  },
+  {
+   "name": "BrewTimeRequirement",
+   "qname": "BrewTimeRequirement",
+   "shortName": "REQ-002",
+   "kind": "definition",
+   "doc": "The extraction time of one cup shall be at most 60 seconds.",
+   "path": "CoffeeRequirements.sysml",
+   "line": 14,
+   "satisfiedBy": [
+    {
+     "text": "satisfy brewTimeReq by coffeeSystem.machine",
+     "path": "CoffeeRequirements.sysml",
+     "line": 43
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "StandbyPowerRequirement",
+   "qname": "StandbyPowerRequirement",
+   "shortName": "REQ-003",
+   "kind": "definition",
+   "doc": "The standby power consumption shall be at most 1 W.",
+   "path": "CoffeeRequirements.sysml",
+   "line": 22,
+   "satisfiedBy": [
+    {
+     "text": "satisfy standbyPowerReq by coffeeSystem.machine",
+     "path": "CoffeeRequirements.sysml",
+     "line": 44
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "extractionTemperatureReq",
+   "qname": "extractionTemperatureReq",
+   "kind": "usage",
+   "definition": "ExtractionTemperatureRequirement",
+   "path": "CoffeeRequirements.sysml",
+   "line": 30,
+   "satisfiedBy": [
+    {
+     "text": "satisfy extractionTemperatureReq by coffeeSystem.machine",
+     "path": "CoffeeRequirements.sysml",
+     "line": 42
+    }
+   ],
+   "verifiedBy": [
+    {
+     "text": "ExtractionTemperatureTest: verify extractionTemperatureReq",
+     "path": "CoffeeRequirements.sysml",
+     "line": 49
+    }
+   ]
+  },
+  {
+   "name": "brewTimeReq",
+   "qname": "brewTimeReq",
+   "kind": "usage",
+   "definition": "BrewTimeRequirement",
+   "path": "CoffeeRequirements.sysml",
+   "line": 34,
+   "satisfiedBy": [
+    {
+     "text": "satisfy brewTimeReq by coffeeSystem.machine",
+     "path": "CoffeeRequirements.sysml",
+     "line": 43
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "standbyPowerReq",
+   "qname": "standbyPowerReq",
+   "kind": "usage",
+   "definition": "StandbyPowerRequirement",
+   "path": "CoffeeRequirements.sysml",
+   "line": 38,
+   "satisfiedBy": [
+    {
+     "text": "satisfy standbyPowerReq by coffeeSystem.machine",
+     "path": "CoffeeRequirements.sysml",
+     "line": 44
+    }
+   ],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

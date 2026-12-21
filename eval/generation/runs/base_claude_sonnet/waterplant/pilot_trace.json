@@ -1,0 +1,96 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "WaterQualityRequirement",
+   "qname": "WaterQualityRequirement",
+   "shortName": "R",
+   "kind": "definition",
+   "doc": "浄水の水質に関する要求",
+   "path": "WaterRequirements.sysml",
+   "line": 6,
+   "satisfiedBy": [
+    {
+     "text": "satisfy turbidityReq by waterSystem.plant.turbidityMeter",
+     "path": "WaterRequirements.sysml",
+     "line": 32
+    },
+    {
+     "text": "satisfy chlorineReq by waterSystem.plant.chlorineInjector",
+     "path": "WaterRequirements.sysml",
+     "line": 33
+    },
+    {
+     "text": "satisfy capacityReq by waterSystem.plant",
+     "path": "WaterRequirements.sysml",
+     "line": 34
+    }
+   ],
+   "verifiedBy": [
+    {
+     "text": "TurbidityVerification: verify turbidityReq",
+     "path": "WaterRequirements.sysml",
+     "line": 42
+    }
+   ]
+  },
+  {
+   "name": "turbidityReq",
+   "qname": "turbidityReq",
+   "kind": "usage",
+   "definition": "WaterQualityRequirement",
+   "doc": "浄水の濁度は 0.1 度以下であること",
+   "path": "WaterRequirements.sysml",
+   "line": 10,
+   "satisfiedBy": [
+    {
+     "text": "satisfy turbidityReq by waterSystem.plant.turbidityMeter",
+     "path": "WaterRequirements.sysml",
+     "line": 32
+    }
+   ],
+   "verifiedBy": [
+    {
+     "text": "TurbidityVerification: verify turbidityReq",
+     "path": "WaterRequirements.sysml",
+     "line": 42
+    }
+   ]
+  },
+  {
+   "name": "chlorineReq",
+   "qname": "chlorineReq",
+   "kind": "usage",
+   "definition": "WaterQualityRequirement",
+   "doc": "浄水の残留塩素は 0.1〜1.0 mg/L であること",
+   "path": "WaterRequirements.sysml",
+   "line": 17,
+   "satisfiedBy": [
+    {
+     "text": "satisfy chlorineReq by waterSystem.plant.chlorineInjector",
+     "path": "WaterRequirements.sysml",
+     "line": 33
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "capacityReq",
+   "qname": "capacityReq",
+   "kind": "usage",
+   "definition": "WaterQualityRequirement",
+   "doc": "処理能力は 5000 m3/日以上であること",
+   "path": "WaterRequirements.sysml",
+   "line": 24,
+   "satisfiedBy": [
+    {
+     "text": "satisfy capacityReq by waterSystem.plant",
+     "path": "WaterRequirements.sysml",
+     "line": 34
+    }
+   ],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

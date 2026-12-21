@@ -1,0 +1,99 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "TotalMassRequirement",
+   "qname": "AGVRequirements::TotalMassRequirement",
+   "kind": "definition",
+   "path": "05_AGVRequirements.sysml",
+   "line": 5,
+   "satisfiedBy": [
+    {
+     "text": "satisfy totalMassRequirement by design.agv",
+     "path": "05_AGVRequirements.sysml",
+     "line": 43
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "MaximumSpeedRequirement",
+   "qname": "AGVRequirements::MaximumSpeedRequirement",
+   "kind": "definition",
+   "path": "05_AGVRequirements.sysml",
+   "line": 13,
+   "satisfiedBy": [
+    {
+     "text": "satisfy maximumSpeedRequirement by design.agv",
+     "path": "05_AGVRequirements.sysml",
+     "line": 44
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "ContinuousOperationRequirement",
+   "qname": "AGVRequirements::ContinuousOperationRequirement",
+   "kind": "definition",
+   "path": "05_AGVRequirements.sysml",
+   "line": 21,
+   "satisfiedBy": [
+    {
+     "text": "satisfy continuousOperationRequirement by design.agv",
+     "path": "05_AGVRequirements.sysml",
+     "line": 45
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "totalMassRequirement",
+   "qname": "AGVRequirements::totalMassRequirement",
+   "kind": "usage",
+   "definition": "AGVRequirements::TotalMassRequirement",
+   "path": "05_AGVRequirements.sysml",
+   "line": 31,
+   "satisfiedBy": [
+    {
+     "text": "satisfy totalMassRequirement by design.agv",
+     "path": "05_AGVRequirements.sysml",
+     "line": 43
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "maximumSpeedRequirement",
+   "qname": "AGVRequirements::maximumSpeedRequirement",
+   "kind": "usage",
+   "definition": "AGVRequirements::MaximumSpeedRequirement",
+   "path": "05_AGVRequirements.sysml",
+   "line": 35,
+   "satisfiedBy": [
+    {
+     "text": "satisfy maximumSpeedRequirement by design.agv",
+     "path": "05_AGVRequirements.sysml",
+     "line": 44
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "continuousOperationRequirement",
+   "qname": "AGVRequirements::continuousOperationRequirement",
+   "kind": "usage",
+   "definition": "AGVRequirements::ContinuousOperationRequirement",
+   "path": "05_AGVRequirements.sysml",
+   "line": 39,
+   "satisfiedBy": [
+    {
+     "text": "satisfy continuousOperationRequirement by design.agv",
+     "path": "05_AGVRequirements.sysml",
+     "line": 45
+    }
+   ],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

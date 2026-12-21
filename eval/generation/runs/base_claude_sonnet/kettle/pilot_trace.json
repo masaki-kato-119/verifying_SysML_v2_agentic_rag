@@ -1,0 +1,40 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "BoilTimeRequirement",
+   "qname": "BoilTimeRequirement",
+   "kind": "definition",
+   "doc": "水を所定時間内に沸かす",
+   "path": "KettleBehavior.sysml",
+   "line": 58,
+   "satisfiedBy": [
+    {
+     "text": "satisfy boilOneLiterInFiveMinutes by kettleUnderTest",
+     "path": "KettleBehavior.sysml",
+     "line": 77
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "boilOneLiterInFiveMinutes",
+   "qname": "boilOneLiterInFiveMinutes",
+   "shortName": "REQ-KETTLE-001",
+   "kind": "usage",
+   "definition": "BoilTimeRequirement",
+   "doc": "1 L の水を 5 分以内に沸かす",
+   "path": "KettleBehavior.sysml",
+   "line": 66,
+   "satisfiedBy": [
+    {
+     "text": "satisfy boilOneLiterInFiveMinutes by kettleUnderTest",
+     "path": "KettleBehavior.sysml",
+     "line": 77
+    }
+   ],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

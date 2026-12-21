@@ -1,0 +1,51 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "ObstacleReversalRequirement",
+   "qname": "ObstacleReversalRequirement",
+   "kind": "definition",
+   "doc": "障害物を検知したら 0.5 s 以内に反転する。",
+   "path": "GarageDoorBehavior.sysml",
+   "line": 52,
+   "satisfiedBy": [
+    {
+     "text": "satisfy obstacleReversal by shutterDevice",
+     "path": "GarageDoorBehavior.sysml",
+     "line": 70
+    }
+   ],
+   "verifiedBy": [
+    {
+     "text": "ObstacleReversalVerification: verify obstacleReversal",
+     "path": "GarageDoorBehavior.sysml",
+     "line": 76
+    }
+   ]
+  },
+  {
+   "name": "obstacleReversal",
+   "qname": "obstacleReversal",
+   "shortName": "REQ-001",
+   "kind": "usage",
+   "definition": "ObstacleReversalRequirement",
+   "path": "GarageDoorBehavior.sysml",
+   "line": 65,
+   "satisfiedBy": [
+    {
+     "text": "satisfy obstacleReversal by shutterDevice",
+     "path": "GarageDoorBehavior.sysml",
+     "line": 70
+    }
+   ],
+   "verifiedBy": [
+    {
+     "text": "ObstacleReversalVerification: verify obstacleReversal",
+     "path": "GarageDoorBehavior.sysml",
+     "line": 76
+    }
+   ]
+  }
+ ],
+ "allocations": []
+}

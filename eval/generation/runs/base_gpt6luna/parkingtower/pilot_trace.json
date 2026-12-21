@@ -1,0 +1,24 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "REQ001_ExitTime",
+   "qname": "ParkingRequirements::REQ001_ExitTime",
+   "kind": "definition",
+   "path": "ParkingRequirements.sysml",
+   "line": 8,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "REQ002_PersonSafety",
+   "qname": "ParkingRequirements::REQ002_PersonSafety",
+   "kind": "definition",
+   "path": "ParkingRequirements.sysml",
+   "line": 16,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

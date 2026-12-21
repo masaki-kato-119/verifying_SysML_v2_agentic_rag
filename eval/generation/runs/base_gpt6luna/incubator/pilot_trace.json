@@ -1,0 +1,26 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "AirTemperatureToleranceRequirement",
+   "qname": "IncubatorRequirements::AirTemperatureToleranceRequirement",
+   "kind": "definition",
+   "doc": "器内温度を設定値の ±0.5 °C 以内に保つ。",
+   "path": "IncubatorRequirements.sysml",
+   "line": 6,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "OverTemperatureAlarmRequirement",
+   "qname": "OverTemperatureAlarmRequirement",
+   "kind": "definition",
+   "doc": "器内温度が 38 °C を超えた場合、10 s 以内に警報する。",
+   "path": "IncubatorRequirements.sysml",
+   "line": 15,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

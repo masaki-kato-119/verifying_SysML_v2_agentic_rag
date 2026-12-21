@@ -1,0 +1,72 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "UnlockTimeRequirement",
+   "qname": "SmartLockBehavior::UnlockTimeRequirement",
+   "shortName": "REQ-1",
+   "kind": "definition",
+   "doc": "認証から解錠まで 2 s 以内であること。",
+   "path": "SmartLockBehavior.sysml",
+   "line": 77,
+   "satisfiedBy": [
+    {
+     "text": "satisfy unlockTimeReq by lockSystem.smartLock",
+     "path": "SmartLockBehavior.sysml",
+     "line": 101
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "BatteryLifeRequirement",
+   "qname": "SmartLockBehavior::BatteryLifeRequirement",
+   "shortName": "REQ-2",
+   "kind": "definition",
+   "doc": "電池で 1 年以上動くこと。",
+   "path": "SmartLockBehavior.sysml",
+   "line": 87,
+   "satisfiedBy": [
+    {
+     "text": "satisfy batteryLifeReq by lockSystem.smartLock.battery",
+     "path": "SmartLockBehavior.sysml",
+     "line": 102
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "unlockTimeReq",
+   "qname": "SmartLockBehavior::unlockTimeReq",
+   "kind": "usage",
+   "definition": "SmartLockBehavior::UnlockTimeRequirement",
+   "path": "SmartLockBehavior.sysml",
+   "line": 97,
+   "satisfiedBy": [
+    {
+     "text": "satisfy unlockTimeReq by lockSystem.smartLock",
+     "path": "SmartLockBehavior.sysml",
+     "line": 101
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "batteryLifeReq",
+   "qname": "SmartLockBehavior::batteryLifeReq",
+   "kind": "usage",
+   "definition": "SmartLockBehavior::BatteryLifeRequirement",
+   "path": "SmartLockBehavior.sysml",
+   "line": 98,
+   "satisfiedBy": [
+    {
+     "text": "satisfy batteryLifeReq by lockSystem.smartLock.battery",
+     "path": "SmartLockBehavior.sysml",
+     "line": 102
+    }
+   ],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

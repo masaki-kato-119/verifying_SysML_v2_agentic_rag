@@ -1,0 +1,111 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "MaxPowerRequirement",
+   "qname": "MaxPowerRequirement",
+   "kind": "definition",
+   "doc": "充電スタンドの最大出力は 90 kW 以上であること。",
+   "path": "Requirements.sysml",
+   "line": 5,
+   "satisfiedBy": [
+    {
+     "text": "satisfy maxPowerReq by scene.station",
+     "path": "Requirements.sysml",
+     "line": 28
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "InsulationFaultRequirement",
+   "qname": "InsulationFaultRequirement",
+   "kind": "definition",
+   "doc": "絶縁不良を 1 s 以内に検知して給電を停止すること。",
+   "path": "Requirements.sysml",
+   "line": 11,
+   "satisfiedBy": [
+    {
+     "text": "satisfy insulationReq by scene.station",
+     "path": "Requirements.sysml",
+     "line": 29
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "EfficiencyRequirement",
+   "qname": "EfficiencyRequirement",
+   "kind": "definition",
+   "doc": "電力変換器の変換効率は 94 % 以上であること。",
+   "path": "Requirements.sysml",
+   "line": 18,
+   "satisfiedBy": [
+    {
+     "text": "satisfy efficiencyReq by scene.station",
+     "path": "Requirements.sysml",
+     "line": 30
+    }
+   ],
+   "verifiedBy": [
+    {
+     "text": "EfficiencyMeasurement: verify requirement efficiencyReq2 : EfficiencyRequirement",
+     "path": "Requirements.sysml",
+     "line": 35
+    }
+   ]
+  },
+  {
+   "name": "maxPowerReq",
+   "qname": "maxPowerReq",
+   "shortName": "REQ-001",
+   "kind": "usage",
+   "definition": "MaxPowerRequirement",
+   "path": "Requirements.sysml",
+   "line": 24,
+   "satisfiedBy": [
+    {
+     "text": "satisfy maxPowerReq by scene.station",
+     "path": "Requirements.sysml",
+     "line": 28
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "insulationReq",
+   "qname": "insulationReq",
+   "shortName": "REQ-002",
+   "kind": "usage",
+   "definition": "InsulationFaultRequirement",
+   "path": "Requirements.sysml",
+   "line": 25,
+   "satisfiedBy": [
+    {
+     "text": "satisfy insulationReq by scene.station",
+     "path": "Requirements.sysml",
+     "line": 29
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "efficiencyReq",
+   "qname": "efficiencyReq",
+   "shortName": "REQ-003",
+   "kind": "usage",
+   "definition": "EfficiencyRequirement",
+   "path": "Requirements.sysml",
+   "line": 26,
+   "satisfiedBy": [
+    {
+     "text": "satisfy efficiencyReq by scene.station",
+     "path": "Requirements.sysml",
+     "line": 30
+    }
+   ],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

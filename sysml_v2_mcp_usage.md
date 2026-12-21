@@ -154,7 +154,24 @@ SysMLテキストを直接指定してSemantic Modelを取得します（`get_se
 - `semantic_model`: `get_semantic_model_file`と同じ形
 - `text_length`: テキスト長（文字数）
 
-### 9. `get_server_info`
+### 9. `trace_requirements_file`
+要求と、それを満たす要素（`satisfy`）・検証（`verify`）の対応表を返します。参照実装（Pilot）の MCP の
+`trace_sysml` と同じ表を、このチェッカーのパーサーで作ります（構文エラーのあるファイルはエラー回復で読めた部分から）。
+
+**パラメータ:**
+- `file_path`: 要求を書いた .sysml ファイル（このファイルの要求と、このファイルが satisfy / verify しているほかのファイルの要求が行になる）。省略すると `directory` の全ファイル
+- `directory`: モデルのフォルダ（satisfy・verify はフォルダ内の全ファイルから探す）。省略すると `file_path` のフォルダ、`""` ならそのファイルだけ
+
+**戻り値:**
+- `requirements`: `[{name, qname, shortName, kind（definition / usage）, definition, doc, file, line, satisfiedBy: [{text, file, line}], verifiedBy: [{text, file, line}]}]`。要求の使用への satisfy・verify は、その型の要求の定義の行にも付く
+- `allocations`: 対象のファイルの allocation（`{text, file, line}`）
+- `summary`: `{requirements, notSatisfied, notVerified}`
+- `loaded`: 読んだファイル
+
+`lint_sysml_file` も、この表から、満たす要素の無い要求・検証の無い要求を `info`（`_check_requirement_trace`）で、
+検証ケースの判定が数を直接比べている（要求の属性を使っていない）ものを `warning`（`_check_verification_verdict_literal`）で返す。
+
+### 10. `get_server_info`
 MCPサーバーの情報を取得します。
 
 **戻り値:**

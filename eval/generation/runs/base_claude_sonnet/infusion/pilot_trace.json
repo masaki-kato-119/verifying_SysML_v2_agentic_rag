@@ -1,0 +1,117 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "FlowAccuracyRequirement",
+   "qname": "FlowAccuracyRequirement",
+   "kind": "definition",
+   "doc": "流量精度は ±5 % 以内とする。",
+   "path": "PumpRequirements.sysml",
+   "line": 7,
+   "satisfiedBy": [
+    {
+     "text": "satisfy flowAccuracyReq by pumpSystem.pump",
+     "path": "PumpRequirements.sysml",
+     "line": 37
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "OcclusionDetectionRequirement",
+   "qname": "OcclusionDetectionRequirement",
+   "kind": "definition",
+   "doc": "閉塞の検知は 30 s 以内に行う。",
+   "path": "PumpRequirements.sysml",
+   "line": 13,
+   "satisfiedBy": [
+    {
+     "text": "satisfy occlusionReq by pumpSystem.pump.occlusionSensor",
+     "path": "PumpRequirements.sysml",
+     "line": 38
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "AlarmVolumeRequirement",
+   "qname": "AlarmVolumeRequirement",
+   "kind": "definition",
+   "doc": "警報音量は 65 dB 以上とする。",
+   "path": "PumpRequirements.sysml",
+   "line": 20,
+   "satisfiedBy": [
+    {
+     "text": "satisfy alarmVolumeReq by pumpSystem.pump.alarm",
+     "path": "PumpRequirements.sysml",
+     "line": 39
+    }
+   ],
+   "verifiedBy": [
+    {
+     "text": "AlarmVolumeTest: verify alarmVolumeReq",
+     "path": "PumpRequirements.sysml",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "name": "flowAccuracyReq",
+   "qname": "flowAccuracyReq",
+   "kind": "usage",
+   "definition": "FlowAccuracyRequirement",
+   "doc": "REQ-001 流量精度 ±5 %",
+   "path": "PumpRequirements.sysml",
+   "line": 26,
+   "satisfiedBy": [
+    {
+     "text": "satisfy flowAccuracyReq by pumpSystem.pump",
+     "path": "PumpRequirements.sysml",
+     "line": 37
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "occlusionReq",
+   "qname": "occlusionReq",
+   "kind": "usage",
+   "definition": "OcclusionDetectionRequirement",
+   "doc": "REQ-002 閉塞の検知 ≤ 30 s",
+   "path": "PumpRequirements.sysml",
+   "line": 29,
+   "satisfiedBy": [
+    {
+     "text": "satisfy occlusionReq by pumpSystem.pump.occlusionSensor",
+     "path": "PumpRequirements.sysml",
+     "line": 38
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "alarmVolumeReq",
+   "qname": "alarmVolumeReq",
+   "kind": "usage",
+   "definition": "AlarmVolumeRequirement",
+   "doc": "REQ-003 警報音量 ≥ 65 dB",
+   "path": "PumpRequirements.sysml",
+   "line": 32,
+   "satisfiedBy": [
+    {
+     "text": "satisfy alarmVolumeReq by pumpSystem.pump.alarm",
+     "path": "PumpRequirements.sysml",
+     "line": 39
+    }
+   ],
+   "verifiedBy": [
+    {
+     "text": "AlarmVolumeTest: verify alarmVolumeReq",
+     "path": "PumpRequirements.sysml",
+     "line": 45
+    }
+   ]
+  }
+ ],
+ "allocations": []
+}

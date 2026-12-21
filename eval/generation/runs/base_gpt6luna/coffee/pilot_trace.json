@@ -1,0 +1,102 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "ExtractionTemperatureRequirement",
+   "qname": "ExtractionTemperatureRequirement",
+   "kind": "definition",
+   "path": "CoffeeRequirements.sysml",
+   "line": 6,
+   "satisfiedBy": [
+    {
+     "text": "satisfy extractionTemperature by system.machine",
+     "path": "CoffeeRequirements.sysml",
+     "line": 39
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "ExtractionTimeRequirement",
+   "qname": "ExtractionTimeRequirement",
+   "kind": "definition",
+   "path": "CoffeeRequirements.sysml",
+   "line": 14,
+   "satisfiedBy": [
+    {
+     "text": "satisfy extractionTime by system.machine",
+     "path": "CoffeeRequirements.sysml",
+     "line": 40
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "StandbyPowerRequirement",
+   "qname": "StandbyPowerRequirement",
+   "kind": "definition",
+   "path": "CoffeeRequirements.sysml",
+   "line": 21,
+   "satisfiedBy": [
+    {
+     "text": "satisfy standbyPower by system.machine",
+     "path": "CoffeeRequirements.sysml",
+     "line": 41
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "extractionTemperature",
+   "qname": "extractionTemperature",
+   "shortName": "REQ-001",
+   "kind": "usage",
+   "definition": "ExtractionTemperatureRequirement",
+   "path": "CoffeeRequirements.sysml",
+   "line": 28,
+   "satisfiedBy": [
+    {
+     "text": "satisfy extractionTemperature by system.machine",
+     "path": "CoffeeRequirements.sysml",
+     "line": 39
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "extractionTime",
+   "qname": "extractionTime",
+   "shortName": "REQ-002",
+   "kind": "usage",
+   "definition": "ExtractionTimeRequirement",
+   "path": "CoffeeRequirements.sysml",
+   "line": 31,
+   "satisfiedBy": [
+    {
+     "text": "satisfy extractionTime by system.machine",
+     "path": "CoffeeRequirements.sysml",
+     "line": 40
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "standbyPower",
+   "qname": "standbyPower",
+   "shortName": "REQ-003",
+   "kind": "usage",
+   "definition": "StandbyPowerRequirement",
+   "path": "CoffeeRequirements.sysml",
+   "line": 34,
+   "satisfiedBy": [
+    {
+     "text": "satisfy standbyPower by system.machine",
+     "path": "CoffeeRequirements.sysml",
+     "line": 41
+    }
+   ],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

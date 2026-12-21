@@ -1,0 +1,99 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "AssistSpeedLimitRequirement",
+   "qname": "BikeRequirements::AssistSpeedLimitRequirement",
+   "kind": "definition",
+   "path": "BikeRequirements.sysml",
+   "line": 5,
+   "satisfiedBy": [
+    {
+     "text": "satisfy assistSpeedLimit by ElectricBicycle",
+     "path": "BikeRequirements.sysml",
+     "line": 30
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "BicycleMassRequirement",
+   "qname": "BikeRequirements::BicycleMassRequirement",
+   "kind": "definition",
+   "path": "BikeRequirements.sysml",
+   "line": 12,
+   "satisfiedBy": [
+    {
+     "text": "satisfy bicycleMassLimit by ElectricBicycle",
+     "path": "BikeRequirements.sysml",
+     "line": 31
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "MinimumRangeRequirement",
+   "qname": "BikeRequirements::MinimumRangeRequirement",
+   "kind": "definition",
+   "path": "BikeRequirements.sysml",
+   "line": 19,
+   "satisfiedBy": [
+    {
+     "text": "satisfy minimumRange by ElectricBicycle",
+     "path": "BikeRequirements.sysml",
+     "line": 32
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "assistSpeedLimit",
+   "qname": "BikeRequirements::assistSpeedLimit",
+   "kind": "usage",
+   "definition": "BikeRequirements::AssistSpeedLimitRequirement",
+   "path": "BikeRequirements.sysml",
+   "line": 26,
+   "satisfiedBy": [
+    {
+     "text": "satisfy assistSpeedLimit by ElectricBicycle",
+     "path": "BikeRequirements.sysml",
+     "line": 30
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "bicycleMassLimit",
+   "qname": "BikeRequirements::bicycleMassLimit",
+   "kind": "usage",
+   "definition": "BikeRequirements::BicycleMassRequirement",
+   "path": "BikeRequirements.sysml",
+   "line": 27,
+   "satisfiedBy": [
+    {
+     "text": "satisfy bicycleMassLimit by ElectricBicycle",
+     "path": "BikeRequirements.sysml",
+     "line": 31
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "minimumRange",
+   "qname": "BikeRequirements::minimumRange",
+   "kind": "usage",
+   "definition": "BikeRequirements::MinimumRangeRequirement",
+   "path": "BikeRequirements.sysml",
+   "line": 28,
+   "satisfiedBy": [
+    {
+     "text": "satisfy minimumRange by ElectricBicycle",
+     "path": "BikeRequirements.sysml",
+     "line": 32
+    }
+   ],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

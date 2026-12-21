@@ -1,0 +1,48 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "OutletTemperatureRequirement",
+   "qname": "OutletTemperatureRequirement",
+   "kind": "definition",
+   "doc": "吹き出し温度は 100 °C 以下であること。",
+   "path": "HairdryerBehavior.sysml",
+   "line": 86,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "PowerConsumptionRequirement",
+   "qname": "PowerConsumptionRequirement",
+   "kind": "definition",
+   "doc": "消費電力は 1200 W 以下であること。",
+   "path": "HairdryerBehavior.sysml",
+   "line": 94,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "outletTemperatureLimit",
+   "qname": "outletTemperatureLimit",
+   "shortName": "REQ-001",
+   "kind": "usage",
+   "definition": "OutletTemperatureRequirement",
+   "path": "HairdryerBehavior.sysml",
+   "line": 104,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "powerConsumptionLimit",
+   "qname": "powerConsumptionLimit",
+   "shortName": "REQ-002",
+   "kind": "usage",
+   "definition": "PowerConsumptionRequirement",
+   "path": "HairdryerBehavior.sysml",
+   "line": 105,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

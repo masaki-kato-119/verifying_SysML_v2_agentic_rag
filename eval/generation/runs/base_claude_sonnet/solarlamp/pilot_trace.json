@@ -1,0 +1,16 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "AutonomyRequirement",
+   "qname": "AutonomyRequirement",
+   "kind": "definition",
+   "doc": "The street light shall operate for at least 3 nights without sunlight.",
+   "path": "SolarLampBehavior.sysml",
+   "line": 55,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

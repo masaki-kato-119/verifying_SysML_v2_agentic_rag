@@ -1,0 +1,16 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "TankCapacityRequirement",
+   "qname": "TankCapacityRequirement",
+   "kind": "definition",
+   "doc": "The food tank shall hold enough food for the feeder to operate for a reasonable number of days.",
+   "path": "PetFeederBehavior.sysml",
+   "line": 77,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

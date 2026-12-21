@@ -1,0 +1,26 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "OutletTemperatureRequirement",
+   "qname": "HairDryerBehaviorRequirements::OutletTemperatureRequirement",
+   "shortName": "REQ-001",
+   "kind": "definition",
+   "path": "HairDryerBehaviorRequirements.sysml",
+   "line": 72,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "PowerConsumptionRequirement",
+   "qname": "PowerConsumptionRequirement",
+   "shortName": "REQ-002",
+   "kind": "definition",
+   "path": "HairDryerBehaviorRequirements.sysml",
+   "line": 81,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

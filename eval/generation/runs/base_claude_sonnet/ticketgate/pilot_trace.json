@@ -1,0 +1,84 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "ResponseTimeRequirement",
+   "qname": "ResponseTimeRequirement",
+   "kind": "definition",
+   "doc": "カードをかざしてから判定まで 0.2 s 以内であること。",
+   "path": "TicketGateBehavior.sysml",
+   "line": 65,
+   "satisfiedBy": [
+    {
+     "text": "satisfy responseTimeReq by ticketGate",
+     "path": "TicketGateBehavior.sysml",
+     "line": 93
+    }
+   ],
+   "verifiedBy": [
+    {
+     "text": "ResponseTimeVerification: verify responseTimeReq",
+     "path": "TicketGateBehavior.sysml",
+     "line": 100
+    }
+   ]
+  },
+  {
+   "name": "ThroughputRequirement",
+   "qname": "ThroughputRequirement",
+   "kind": "definition",
+   "doc": "1 分に 60 人以上通せること（1 人あたりの通過時間が 1 s 以下）。",
+   "path": "TicketGateBehavior.sysml",
+   "line": 75,
+   "satisfiedBy": [
+    {
+     "text": "satisfy throughputReq by ticketGate",
+     "path": "TicketGateBehavior.sysml",
+     "line": 94
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "responseTimeReq",
+   "qname": "responseTimeReq",
+   "shortName": "REQ-001",
+   "kind": "usage",
+   "definition": "ResponseTimeRequirement",
+   "path": "TicketGateBehavior.sysml",
+   "line": 87,
+   "satisfiedBy": [
+    {
+     "text": "satisfy responseTimeReq by ticketGate",
+     "path": "TicketGateBehavior.sysml",
+     "line": 93
+    }
+   ],
+   "verifiedBy": [
+    {
+     "text": "ResponseTimeVerification: verify responseTimeReq",
+     "path": "TicketGateBehavior.sysml",
+     "line": 100
+    }
+   ]
+  },
+  {
+   "name": "throughputReq",
+   "qname": "throughputReq",
+   "shortName": "REQ-002",
+   "kind": "usage",
+   "definition": "ThroughputRequirement",
+   "path": "TicketGateBehavior.sysml",
+   "line": 88,
+   "satisfiedBy": [
+    {
+     "text": "satisfy throughputReq by ticketGate",
+     "path": "TicketGateBehavior.sysml",
+     "line": 94
+    }
+   ],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

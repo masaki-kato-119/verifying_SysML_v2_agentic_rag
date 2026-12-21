@@ -1,0 +1,114 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "AssistSpeedLimitRequirement",
+   "qname": "AssistSpeedLimitRequirement",
+   "kind": "definition",
+   "doc": "最高アシスト速度（24 km/h）を超えたらアシストしない。",
+   "path": "EBikeRequirements.sysml",
+   "line": 6,
+   "satisfiedBy": [
+    {
+     "text": "satisfy assistSpeedLimitReq by ebikeSystem.ebike",
+     "path": "EBikeRequirements.sysml",
+     "line": 43
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "TotalMassRequirement",
+   "qname": "TotalMassRequirement",
+   "kind": "definition",
+   "doc": "総質量は 25 kg 以下とする。",
+   "path": "EBikeRequirements.sysml",
+   "line": 15,
+   "satisfiedBy": [
+    {
+     "text": "satisfy totalMassReq by ebikeSystem.ebike",
+     "path": "EBikeRequirements.sysml",
+     "line": 44
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "RangeRequirement",
+   "qname": "RangeRequirement",
+   "kind": "definition",
+   "doc": "航続距離は 60 km 以上とする。",
+   "path": "EBikeRequirements.sysml",
+   "line": 24,
+   "satisfiedBy": [
+    {
+     "text": "satisfy rangeReq by ebikeSystem.ebike",
+     "path": "EBikeRequirements.sysml",
+     "line": 45
+    }
+   ],
+   "verifiedBy": [
+    {
+     "text": "RangeVerification: verify rangeReq",
+     "path": "EBikeRequirements.sysml",
+     "line": 51
+    }
+   ]
+  },
+  {
+   "name": "assistSpeedLimitReq",
+   "qname": "assistSpeedLimitReq",
+   "kind": "usage",
+   "definition": "AssistSpeedLimitRequirement",
+   "path": "EBikeRequirements.sysml",
+   "line": 33,
+   "satisfiedBy": [
+    {
+     "text": "satisfy assistSpeedLimitReq by ebikeSystem.ebike",
+     "path": "EBikeRequirements.sysml",
+     "line": 43
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "totalMassReq",
+   "qname": "totalMassReq",
+   "kind": "usage",
+   "definition": "TotalMassRequirement",
+   "path": "EBikeRequirements.sysml",
+   "line": 36,
+   "satisfiedBy": [
+    {
+     "text": "satisfy totalMassReq by ebikeSystem.ebike",
+     "path": "EBikeRequirements.sysml",
+     "line": 44
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "rangeReq",
+   "qname": "rangeReq",
+   "kind": "usage",
+   "definition": "RangeRequirement",
+   "path": "EBikeRequirements.sysml",
+   "line": 39,
+   "satisfiedBy": [
+    {
+     "text": "satisfy rangeReq by ebikeSystem.ebike",
+     "path": "EBikeRequirements.sysml",
+     "line": 45
+    }
+   ],
+   "verifiedBy": [
+    {
+     "text": "RangeVerification: verify rangeReq",
+     "path": "EBikeRequirements.sysml",
+     "line": 51
+    }
+   ]
+  }
+ ],
+ "allocations": []
+}

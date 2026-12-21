@@ -1,0 +1,24 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "TreatedWaterTurbidityRequirement",
+   "qname": "Requirements::TreatedWaterTurbidityRequirement",
+   "kind": "definition",
+   "path": "04_Requirements.sysml",
+   "line": 2,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "ResidualChlorineRequirement",
+   "qname": "ResidualChlorineRequirement",
+   "kind": "definition",
+   "path": "04_Requirements.sysml",
+   "line": 9,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

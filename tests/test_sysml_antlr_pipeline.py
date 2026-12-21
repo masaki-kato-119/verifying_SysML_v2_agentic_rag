@@ -334,9 +334,10 @@ def test_antlr_requirement_doc_no_longer_requires_identification():
     廃止しdocumentationStmtへ統一した。以前はrequirement内のdocが常に
     「identification必須」エラー+「bodyが空」警告の2件を出していたが
     （b5のsysml-broken-22、既知の制約として記録）、今はdocumentationStmt側の
-    identification必須チェック自体を撤廃したため0件になる。"""
+    identification必須チェック自体を撤廃したため0件になる（2026-12-22 から、満たす要素・検証の無い要求の
+    案内（info、_check_requirement_trace）は出るので、それは除く）。"""
     ast = parse_sysml_antlr("requirement def R {\n    doc /* some text */\n}\n")
-    assert lint_ast(ast) == []
+    assert [i for i in lint_ast(ast) if i.rule != "_check_requirement_trace"] == []
 
 
 def test_antlr_textual_representation_stmt():

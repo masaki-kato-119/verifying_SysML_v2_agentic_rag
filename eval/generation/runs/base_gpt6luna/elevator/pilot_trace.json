@@ -1,0 +1,66 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "LoadCapacityRequirement",
+   "qname": "ElevatorRequirements::LoadCapacityRequirement",
+   "kind": "definition",
+   "path": "ElevatorDefinitions.sysml",
+   "line": 264,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "RatedSpeedRequirement",
+   "qname": "ElevatorRequirements::RatedSpeedRequirement",
+   "kind": "definition",
+   "path": "ElevatorDefinitions.sysml",
+   "line": 271,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "LandingAccuracyRequirement",
+   "qname": "ElevatorRequirements::LandingAccuracyRequirement",
+   "kind": "definition",
+   "path": "ElevatorDefinitions.sysml",
+   "line": 278,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "loadCapacityRequirement",
+   "qname": "ElevatorRequirements::loadCapacityRequirement",
+   "shortName": "REQ-001",
+   "kind": "usage",
+   "definition": "ElevatorRequirements::LoadCapacityRequirement",
+   "path": "ElevatorDefinitions.sysml",
+   "line": 285,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "ratedSpeedRequirement",
+   "qname": "ElevatorRequirements::ratedSpeedRequirement",
+   "shortName": "REQ-002",
+   "kind": "usage",
+   "definition": "ElevatorRequirements::RatedSpeedRequirement",
+   "path": "ElevatorDefinitions.sysml",
+   "line": 286,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "landingAccuracyRequirement",
+   "qname": "ElevatorRequirements::landingAccuracyRequirement",
+   "shortName": "REQ-003",
+   "kind": "usage",
+   "definition": "ElevatorRequirements::LandingAccuracyRequirement",
+   "path": "ElevatorDefinitions.sysml",
+   "line": 287,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

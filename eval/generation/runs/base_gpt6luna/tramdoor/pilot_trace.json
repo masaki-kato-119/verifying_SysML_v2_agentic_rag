@@ -1,0 +1,81 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "pinchForce",
+   "qname": "DoorSystemContext::pinchForce",
+   "kind": "usage",
+   "definition": "Requirements::RequirementCheck",
+   "path": "DoorConfiguration.sysml",
+   "line": 48,
+   "satisfiedBy": [
+    {
+     "text": "satisfy pinchForce by doorSystem.pinchSensor",
+     "path": "DoorConfiguration.sysml",
+     "line": 52
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "closingTime",
+   "qname": "DoorSystemContext::closingTime",
+   "kind": "usage",
+   "definition": "Requirements::RequirementCheck",
+   "path": "DoorConfiguration.sysml",
+   "line": 49,
+   "satisfiedBy": [
+    {
+     "text": "satisfy closingTime by doorSystem.controller",
+     "path": "DoorConfiguration.sysml",
+     "line": 53
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "movingTrainInterlock",
+   "qname": "DoorSystemContext::movingTrainInterlock",
+   "kind": "usage",
+   "definition": "Requirements::RequirementCheck",
+   "path": "DoorConfiguration.sysml",
+   "line": 50,
+   "satisfiedBy": [
+    {
+     "text": "satisfy movingTrainInterlock by doorSystem.controller",
+     "path": "DoorConfiguration.sysml",
+     "line": 54
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "PinchForceRequirement",
+   "qname": "PinchForceRequirement",
+   "kind": "definition",
+   "path": "DoorRequirements.sysml",
+   "line": 4,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "ClosingTimeRequirement",
+   "qname": "ClosingTimeRequirement",
+   "kind": "definition",
+   "path": "DoorRequirements.sysml",
+   "line": 11,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "MovingTrainInterlockRequirement",
+   "qname": "MovingTrainInterlockRequirement",
+   "kind": "definition",
+   "path": "DoorRequirements.sysml",
+   "line": 18,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

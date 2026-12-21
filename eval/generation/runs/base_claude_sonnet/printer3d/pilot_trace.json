@@ -1,0 +1,78 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "NozzleTemperatureHold",
+   "qname": "NozzleTemperatureHold",
+   "kind": "definition",
+   "doc": "ノズル温度は設定値 ±3 degC に保つ。",
+   "path": "PrinterRequirements.sysml",
+   "line": 7,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "HeatUpTime",
+   "qname": "HeatUpTime",
+   "kind": "definition",
+   "doc": "加熱完了まで 5 分以内。",
+   "path": "PrinterRequirements.sysml",
+   "line": 16,
+   "satisfiedBy": [],
+   "verifiedBy": [
+    {
+     "text": "HeatUpTimeTest: verify heatUpReq",
+     "path": "PrinterRequirements.sysml",
+     "line": 54
+    }
+   ]
+  },
+  {
+   "name": "LayerPitchRange",
+   "qname": "LayerPitchRange",
+   "kind": "definition",
+   "doc": "積層ピッチは 0.1〜0.3 mm。",
+   "path": "PrinterRequirements.sysml",
+   "line": 22,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "nozzleTempReq",
+   "qname": "nozzleTempReq",
+   "kind": "usage",
+   "definition": "NozzleTemperatureHold",
+   "path": "PrinterRequirements.sysml",
+   "line": 28,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "heatUpReq",
+   "qname": "heatUpReq",
+   "kind": "usage",
+   "definition": "HeatUpTime",
+   "path": "PrinterRequirements.sysml",
+   "line": 34,
+   "satisfiedBy": [],
+   "verifiedBy": [
+    {
+     "text": "HeatUpTimeTest: verify heatUpReq",
+     "path": "PrinterRequirements.sysml",
+     "line": 54
+    }
+   ]
+  },
+  {
+   "name": "pitchReq",
+   "qname": "pitchReq",
+   "kind": "usage",
+   "definition": "LayerPitchRange",
+   "path": "PrinterRequirements.sysml",
+   "line": 39,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

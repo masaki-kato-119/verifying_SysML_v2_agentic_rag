@@ -1,0 +1,114 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "ClosureBeforeArrival",
+   "qname": "ClosureBeforeArrival",
+   "kind": "definition",
+   "doc": "列車の踏切到達の 30 s 以上前に遮断を完了する。",
+   "path": "CrossingRequirements.sysml",
+   "line": 25,
+   "satisfiedBy": [
+    {
+     "text": "satisfy closureRequirement by crossingSystem.controller",
+     "path": "CrossingRequirements.sysml",
+     "line": 56
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "AlarmVolume",
+   "qname": "AlarmVolume",
+   "kind": "definition",
+   "doc": "警報音量は 70 dB 以上とする。",
+   "path": "CrossingRequirements.sysml",
+   "line": 32,
+   "satisfiedBy": [
+    {
+     "text": "satisfy volumeRequirement by crossingSystem.alarmSounder",
+     "path": "CrossingRequirements.sysml",
+     "line": 57
+    }
+   ],
+   "verifiedBy": [
+    {
+     "text": "AlarmVolumeTest: verify volumeRequirement",
+     "path": "CrossingRequirements.sysml",
+     "line": 64
+    }
+   ]
+  },
+  {
+   "name": "BackupOperation",
+   "qname": "BackupOperation",
+   "kind": "definition",
+   "doc": "停電時にも 1 時間以上動作を継続する。",
+   "path": "CrossingRequirements.sysml",
+   "line": 38,
+   "satisfiedBy": [
+    {
+     "text": "satisfy backupRequirement by crossingSystem.battery",
+     "path": "CrossingRequirements.sysml",
+     "line": 58
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "closureRequirement",
+   "qname": "closureRequirement",
+   "kind": "usage",
+   "definition": "ClosureBeforeArrival",
+   "path": "CrossingRequirements.sysml",
+   "line": 44,
+   "satisfiedBy": [
+    {
+     "text": "satisfy closureRequirement by crossingSystem.controller",
+     "path": "CrossingRequirements.sysml",
+     "line": 56
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "volumeRequirement",
+   "qname": "volumeRequirement",
+   "kind": "usage",
+   "definition": "AlarmVolume",
+   "path": "CrossingRequirements.sysml",
+   "line": 48,
+   "satisfiedBy": [
+    {
+     "text": "satisfy volumeRequirement by crossingSystem.alarmSounder",
+     "path": "CrossingRequirements.sysml",
+     "line": 57
+    }
+   ],
+   "verifiedBy": [
+    {
+     "text": "AlarmVolumeTest: verify volumeRequirement",
+     "path": "CrossingRequirements.sysml",
+     "line": 64
+    }
+   ]
+  },
+  {
+   "name": "backupRequirement",
+   "qname": "backupRequirement",
+   "kind": "usage",
+   "definition": "BackupOperation",
+   "path": "CrossingRequirements.sysml",
+   "line": 51,
+   "satisfiedBy": [
+    {
+     "text": "satisfy backupRequirement by crossingSystem.battery",
+     "path": "CrossingRequirements.sysml",
+     "line": 58
+    }
+   ],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

@@ -1,0 +1,15 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "TemperatureControlRequirement",
+   "qname": "GreenhouseRequirements::TemperatureControlRequirement",
+   "kind": "definition",
+   "path": "GreenhouseRequirements.sysml",
+   "line": 6,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

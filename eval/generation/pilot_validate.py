@@ -15,6 +15,17 @@ import sys
 from pathlib import Path
 
 
+def folder_args(args: list[str]) -> list[str]:
+    """フォルダの引数。`@ファイル` はファイルの各行（コマンドラインの長さの上限を避ける）。"""
+    out: list[str] = []
+    for arg in args:
+        if arg.startswith("@"):
+            out += [line.strip() for line in Path(arg[1:]).read_text(encoding="utf-8").splitlines() if line.strip()]
+        else:
+            out.append(arg)
+    return out
+
+
 def main() -> None:
     from sysml_mcp.backend import Config, DaemonError, SysMLDaemon, SysMLFile, SysMLService
 
@@ -24,7 +35,7 @@ def main() -> None:
     daemon = SysMLDaemon(config)
     service = SysMLService(daemon)
     try:
-        for arg in sys.argv[1:]:
+        for arg in folder_args(sys.argv[1:]):
             folder = Path(arg)
             paths = sorted(folder.glob("*.sysml"))
             out = folder / "pilot.json"

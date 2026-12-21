@@ -1,0 +1,117 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "DepthOfDischargeLimit",
+   "qname": "DepthOfDischargeLimit",
+   "kind": "definition",
+   "doc": "バッテリーの放電深度は 30 % 以下であること。",
+   "path": "SatPowerRequirements.sysml",
+   "line": 9,
+   "satisfiedBy": [
+    {
+     "text": "satisfy dodReq by satellite.power",
+     "path": "SatPowerRequirements.sysml",
+     "line": 48
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "BusVoltageRange",
+   "qname": "BusVoltageRange",
+   "kind": "definition",
+   "doc": "バス電圧は 28 V ± 2 V の範囲内であること。",
+   "path": "SatPowerRequirements.sysml",
+   "line": 17,
+   "satisfiedBy": [
+    {
+     "text": "satisfy busVoltageReq by satellite.power",
+     "path": "SatPowerRequirements.sysml",
+     "line": 49
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "SunlitGenerationPower",
+   "qname": "SunlitGenerationPower",
+   "kind": "definition",
+   "doc": "日照時の発電電力は 100 W 以上であること。",
+   "path": "SatPowerRequirements.sysml",
+   "line": 26,
+   "satisfiedBy": [
+    {
+     "text": "satisfy generationReq by satellite.power",
+     "path": "SatPowerRequirements.sysml",
+     "line": 50
+    }
+   ],
+   "verifiedBy": [
+    {
+     "text": "GenerationPowerTest: verify generationReq",
+     "path": "SatPowerRequirements.sysml",
+     "line": 56
+    }
+   ]
+  },
+  {
+   "name": "dodReq",
+   "qname": "dodReq",
+   "kind": "usage",
+   "definition": "DepthOfDischargeLimit",
+   "doc": "REQ-PWR-001",
+   "path": "SatPowerRequirements.sysml",
+   "line": 34,
+   "satisfiedBy": [
+    {
+     "text": "satisfy dodReq by satellite.power",
+     "path": "SatPowerRequirements.sysml",
+     "line": 48
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "busVoltageReq",
+   "qname": "busVoltageReq",
+   "kind": "usage",
+   "definition": "BusVoltageRange",
+   "doc": "REQ-PWR-002",
+   "path": "SatPowerRequirements.sysml",
+   "line": 38,
+   "satisfiedBy": [
+    {
+     "text": "satisfy busVoltageReq by satellite.power",
+     "path": "SatPowerRequirements.sysml",
+     "line": 49
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "generationReq",
+   "qname": "generationReq",
+   "kind": "usage",
+   "definition": "SunlitGenerationPower",
+   "doc": "REQ-PWR-003",
+   "path": "SatPowerRequirements.sysml",
+   "line": 42,
+   "satisfiedBy": [
+    {
+     "text": "satisfy generationReq by satellite.power",
+     "path": "SatPowerRequirements.sysml",
+     "line": 50
+    }
+   ],
+   "verifiedBy": [
+    {
+     "text": "GenerationPowerTest: verify generationReq",
+     "path": "SatPowerRequirements.sysml",
+     "line": 56
+    }
+   ]
+  }
+ ],
+ "allocations": []
+}

@@ -1,0 +1,66 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "SuctionForceRequirement",
+   "qname": "VacuumRequirements::SuctionForceRequirement",
+   "kind": "definition",
+   "path": "VacuumRequirements.sysml",
+   "line": 5,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "CleaningDurationRequirement",
+   "qname": "VacuumRequirements::CleaningDurationRequirement",
+   "kind": "definition",
+   "path": "VacuumRequirements.sysml",
+   "line": 12,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "StepDetectionRequirement",
+   "qname": "VacuumRequirements::StepDetectionRequirement",
+   "kind": "definition",
+   "path": "VacuumRequirements.sysml",
+   "line": 19,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "reqSuctionForce",
+   "qname": "VacuumRequirements::reqSuctionForce",
+   "shortName": "REQ-001",
+   "kind": "usage",
+   "definition": "VacuumRequirements::SuctionForceRequirement",
+   "path": "VacuumRequirements.sysml",
+   "line": 27,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "reqCleaningDuration",
+   "qname": "VacuumRequirements::reqCleaningDuration",
+   "shortName": "REQ-002",
+   "kind": "usage",
+   "definition": "VacuumRequirements::CleaningDurationRequirement",
+   "path": "VacuumRequirements.sysml",
+   "line": 28,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "reqStepDetection",
+   "qname": "VacuumRequirements::reqStepDetection",
+   "shortName": "REQ-003",
+   "kind": "usage",
+   "definition": "VacuumRequirements::StepDetectionRequirement",
+   "path": "VacuumRequirements.sysml",
+   "line": 29,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

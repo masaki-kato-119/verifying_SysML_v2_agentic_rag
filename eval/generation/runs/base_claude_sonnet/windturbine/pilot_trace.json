@@ -1,0 +1,66 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "FeatheringRequirement",
+   "qname": "WindTurbineRequirements::FeatheringRequirement",
+   "kind": "definition",
+   "doc": "風速がカットアウト風速 25 m/s を超えたとき、10 s 以内にフェザリングを完了する。",
+   "path": "Requirements.sysml",
+   "line": 6,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "OutputRegulationRequirement",
+   "qname": "WindTurbineRequirements::OutputRegulationRequirement",
+   "kind": "definition",
+   "doc": "出力を定格出力の ±5 % に保つ。",
+   "path": "Requirements.sysml",
+   "line": 15,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "PitchRateRequirement",
+   "qname": "WindTurbineRequirements::PitchRateRequirement",
+   "kind": "definition",
+   "doc": "ピッチ角速度は 10 deg/s 以下とする。",
+   "path": "Requirements.sysml",
+   "line": 24,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "feathering",
+   "qname": "WindTurbineRequirements::feathering",
+   "kind": "usage",
+   "definition": "WindTurbineRequirements::FeatheringRequirement",
+   "path": "Requirements.sysml",
+   "line": 32,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "outputRegulation",
+   "qname": "outputRegulation",
+   "kind": "usage",
+   "definition": "Requirements::RequirementCheck",
+   "path": "Requirements.sysml",
+   "line": 36,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "pitchRate",
+   "qname": "pitchRate",
+   "kind": "usage",
+   "definition": "Requirements::RequirementCheck",
+   "path": "Requirements.sysml",
+   "line": 39,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

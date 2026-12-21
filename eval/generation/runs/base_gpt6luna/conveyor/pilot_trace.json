@@ -1,0 +1,17 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "throughputRequirement",
+   "qname": "throughputRequirement",
+   "shortName": "REQ-CAP-001",
+   "kind": "usage",
+   "definition": "Requirements::RequirementCheck",
+   "path": "SortingBehaviorRequirements.sysml",
+   "line": 38,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

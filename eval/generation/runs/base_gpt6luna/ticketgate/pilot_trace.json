@@ -1,0 +1,70 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "CardDecisionLatencyRequirement",
+   "qname": "GateBehaviorRequirements::CardDecisionLatencyRequirement",
+   "shortName": "REQ-01",
+   "kind": "definition",
+   "path": "gate_behavior_requirements.sysml",
+   "line": 33,
+   "satisfiedBy": [
+    {
+     "text": "satisfy cardDecisionLatency by gateSystem.turnstile",
+     "path": "gate_behavior_requirements.sysml",
+     "line": 56
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "PassengerThroughputRequirement",
+   "qname": "GateBehaviorRequirements::PassengerThroughputRequirement",
+   "shortName": "REQ-02",
+   "kind": "definition",
+   "path": "gate_behavior_requirements.sysml",
+   "line": 42,
+   "satisfiedBy": [
+    {
+     "text": "satisfy passengerThroughput by gateSystem.turnstile",
+     "path": "gate_behavior_requirements.sysml",
+     "line": 57
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "cardDecisionLatency",
+   "qname": "GateBehaviorRequirements::cardDecisionLatency",
+   "kind": "usage",
+   "definition": "GateBehaviorRequirements::CardDecisionLatencyRequirement",
+   "path": "gate_behavior_requirements.sysml",
+   "line": 53,
+   "satisfiedBy": [
+    {
+     "text": "satisfy cardDecisionLatency by gateSystem.turnstile",
+     "path": "gate_behavior_requirements.sysml",
+     "line": 56
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "passengerThroughput",
+   "qname": "GateBehaviorRequirements::passengerThroughput",
+   "kind": "usage",
+   "definition": "GateBehaviorRequirements::PassengerThroughputRequirement",
+   "path": "gate_behavior_requirements.sysml",
+   "line": 54,
+   "satisfiedBy": [
+    {
+     "text": "satisfy passengerThroughput by gateSystem.turnstile",
+     "path": "gate_behavior_requirements.sysml",
+     "line": 57
+    }
+   ],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

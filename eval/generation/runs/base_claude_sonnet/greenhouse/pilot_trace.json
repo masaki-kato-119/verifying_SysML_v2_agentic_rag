@@ -1,0 +1,69 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "TemperatureHoldRequirement",
+   "qname": "TemperatureHoldRequirement",
+   "kind": "definition",
+   "doc": "室温を設定値 ±2 °C に保つ。",
+   "path": "GreenhouseRequirements.sysml",
+   "line": 6,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "Co2LimitRequirement",
+   "qname": "Co2LimitRequirement",
+   "kind": "definition",
+   "doc": "CO2 濃度を 1500 ppm 以下に保つ。",
+   "path": "GreenhouseRequirements.sysml",
+   "line": 16,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "PowerFailAlarmRequirement",
+   "qname": "PowerFailAlarmRequirement",
+   "kind": "definition",
+   "doc": "停電時に 10 分以内に警報を出す。",
+   "path": "GreenhouseRequirements.sysml",
+   "line": 22,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "temperatureHold",
+   "qname": "temperatureHold",
+   "shortName": "REQ-001",
+   "kind": "usage",
+   "definition": "TemperatureHoldRequirement",
+   "path": "GreenhouseRequirements.sysml",
+   "line": 28,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "co2Limit",
+   "qname": "co2Limit",
+   "shortName": "REQ-002",
+   "kind": "usage",
+   "definition": "Co2LimitRequirement",
+   "path": "GreenhouseRequirements.sysml",
+   "line": 29,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "powerFailAlarm",
+   "qname": "powerFailAlarm",
+   "shortName": "REQ-003",
+   "kind": "usage",
+   "definition": "PowerFailAlarmRequirement",
+   "path": "GreenhouseRequirements.sysml",
+   "line": 30,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

@@ -1,0 +1,52 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "ThroughputRequirement",
+   "qname": "ThroughputRequirement",
+   "kind": "definition",
+   "doc": "仕分けラインの処理能力は 1200 個/時以上であること",
+   "path": "ConveyorBehavior.sysml",
+   "line": 45,
+   "satisfiedBy": [
+    {
+     "text": "satisfy minThroughput by sortingSystemDesign { // 設計値を要求の actual に結び付ける attribute :>> actual = line.throughput; }",
+     "path": "ConveyorBehavior.sysml",
+     "line": 60
+    }
+   ],
+   "verifiedBy": [
+    {
+     "text": "ThroughputVerification: verify minThroughput",
+     "path": "ConveyorBehavior.sysml",
+     "line": 70
+    }
+   ]
+  },
+  {
+   "name": "minThroughput",
+   "qname": "minThroughput",
+   "shortName": "REQ-001",
+   "kind": "usage",
+   "definition": "ThroughputRequirement",
+   "doc": "処理能力 1200 個/時以上",
+   "path": "ConveyorBehavior.sysml",
+   "line": 54,
+   "satisfiedBy": [
+    {
+     "text": "satisfy minThroughput by sortingSystemDesign { // 設計値を要求の actual に結び付ける attribute :>> actual = line.throughput; }",
+     "path": "ConveyorBehavior.sysml",
+     "line": 60
+    }
+   ],
+   "verifiedBy": [
+    {
+     "text": "ThroughputVerification: verify minThroughput",
+     "path": "ConveyorBehavior.sysml",
+     "line": 70
+    }
+   ]
+  }
+ ],
+ "allocations": []
+}

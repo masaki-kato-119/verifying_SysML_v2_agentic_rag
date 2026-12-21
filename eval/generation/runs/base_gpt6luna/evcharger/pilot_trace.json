@@ -1,0 +1,102 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "MaximumOutputRequirement",
+   "qname": "MaximumOutputRequirement",
+   "kind": "definition",
+   "path": "ChargingRequirements.sysml",
+   "line": 6,
+   "satisfiedBy": [
+    {
+     "text": "satisfy maximumOutput",
+     "path": "ChargingRequirements.sysml",
+     "line": 39
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "InsulationDetectionRequirement",
+   "qname": "InsulationDetectionRequirement",
+   "kind": "definition",
+   "path": "ChargingRequirements.sysml",
+   "line": 13,
+   "satisfiedBy": [
+    {
+     "text": "satisfy insulationDetection",
+     "path": "ChargingRequirements.sysml",
+     "line": 40
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "ConversionEfficiencyRequirement",
+   "qname": "ConversionEfficiencyRequirement",
+   "kind": "definition",
+   "path": "ChargingRequirements.sysml",
+   "line": 20,
+   "satisfiedBy": [
+    {
+     "text": "satisfy conversionEfficiency",
+     "path": "ChargingRequirements.sysml",
+     "line": 41
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "maximumOutput",
+   "qname": "ChargingAcceptanceModel::maximumOutput",
+   "shortName": "REQ-001",
+   "kind": "usage",
+   "definition": "MaximumOutputRequirement",
+   "path": "ChargingRequirements.sysml",
+   "line": 33,
+   "satisfiedBy": [
+    {
+     "text": "satisfy maximumOutput",
+     "path": "ChargingRequirements.sysml",
+     "line": 39
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "insulationDetection",
+   "qname": "ChargingAcceptanceModel::insulationDetection",
+   "shortName": "REQ-002",
+   "kind": "usage",
+   "definition": "InsulationDetectionRequirement",
+   "path": "ChargingRequirements.sysml",
+   "line": 34,
+   "satisfiedBy": [
+    {
+     "text": "satisfy insulationDetection",
+     "path": "ChargingRequirements.sysml",
+     "line": 40
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "conversionEfficiency",
+   "qname": "ChargingAcceptanceModel::conversionEfficiency",
+   "shortName": "REQ-003",
+   "kind": "usage",
+   "definition": "ConversionEfficiencyRequirement",
+   "path": "ChargingRequirements.sysml",
+   "line": 35,
+   "satisfiedBy": [
+    {
+     "text": "satisfy conversionEfficiency",
+     "path": "ChargingRequirements.sysml",
+     "line": 41
+    }
+   ],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

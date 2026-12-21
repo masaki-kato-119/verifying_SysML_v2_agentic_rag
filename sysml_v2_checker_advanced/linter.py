@@ -13,6 +13,8 @@ from .constants import (
     BUILTIN_TYPES,
     ELEMENT_REFERENCE_ONLY_USAGE_TYPES,
     SEVERITY_ERROR,
+    SEVERITY_INFO,
+    SEVERITY_WARNING,
     STANDARD_LIBRARY_ENUM_NAMES,
     STANDARD_LIBRARY_PACKAGES,
 )
@@ -301,6 +303,10 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
 
         # 第14.515パス: subject を束縛済みの要求への `satisfy ... by`（2026-09-25）
         self._check_satisfy_rebinds_subject(ast)
+
+        # 第14.52パス: 要求の追跡（satisfy・verify の有無）と、検証の判定（2026-12-22、F3）
+        self._check_requirement_trace(ast)
+        self._check_verification_verdict_literal(ast)
 
         # 第14.55パス: `event X;` の参照先（2026-09-24）
         self._check_event_references(ast)
@@ -1159,6 +1165,103 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
                     f"{node['name']};` とするか、要求側の `subject = ...` を外す",
                     node,
                 ))
+
+    def _check_requirement_trace(self, ast: Dict) -> None:
+        """満たす要素（satisfy）・検証（verify）の無い要求を info で返す（F3、2026-12-22）。
+
+        表は requirement_trace（Pilot の trace_sysml と同じ作り方）。このファイルの要求の行だけを見る。
+        satisfy・verify は、このファイルとほかのファイル（other_asts）の全部から探す。要求の使用への
+        satisfy は、その型の要求の定義も満たす。誤りではなく、モデルの抜けの案内（次に書くものの材料）。
+        """
+        from .requirement_trace import Trace, Unit
+
+        units = [Unit(path="", ast=ast)] + [Unit(path=f"other#{i}", ast=a) for i, a in enumerate(self.other_asts)]
+        trace = Trace(units, targets=[""])
+        # 要求の使用の型になっている定義の名前
+        typed = {str(r.node.get("type_name")).split("::")[-1].strip("'")
+                 for rows in trace.usages.values() for r in rows if r.node.get("type_name")}
+        for row in trace.requirement_rows():
+            # frame（関心事の参照）と要求のパラメータは、要求を宣言する場所ではないので案内しない
+            if row.unit.path != "" or row.node.get("type") in ("frame_statement", "param", "calc_parameter"):
+                continue
+            name = row.node["name"]
+            if row.kind == "definition":
+                # 使用のある定義は、使用の行で案内する（同じことを 2 度言わない）
+                if name.strip("'") in typed:
+                    continue
+                if not row.satisfied_by:
+                    self.issues.append(LintIssue(
+                        SEVERITY_INFO,
+                        f"要求の定義 '{name}' を満たす要素が無い（この型の要求の使用も satisfy も無い）。満たす設計が"
+                        f"あるなら、`requirement r : {name};` と使用を書いて `satisfy r by <設計の要素>;` とする",
+                        row.node,
+                    ))
+                if not row.verified_by:
+                    self.issues.append(LintIssue(
+                        SEVERITY_INFO,
+                        f"要求の定義 '{name}' を検証するもの（verify）が無い。検証するなら、この型の要求の使用を書き、"
+                        "検証ケースの objective で `verify <要求の使用>;` とする",
+                        row.node,
+                    ))
+                continue
+            if not row.satisfied_by:
+                self.issues.append(LintIssue(
+                    SEVERITY_INFO,
+                    f"要求 '{name}' を満たす要素が無い（satisfy が無い）。満たす設計があるなら、"
+                    f"`satisfy {name} by <設計の要素>;` を書く",
+                    row.node,
+                ))
+            if not row.verified_by:
+                self.issues.append(LintIssue(
+                    SEVERITY_INFO,
+                    f"要求 '{name}' を検証するもの（verify）が無い。検証するなら、検証ケースの objective に "
+                    f"`verify {name};` を書く",
+                    row.node,
+                ))
+
+    def _check_verification_verdict_literal(self, ast: Dict) -> None:
+        """検証ケースの判定で、比べる片方が数のリテラルの比較を warning で返す（F3、2026-12-22）。
+
+        `return verdict = agv.mass <= 250 [kg];` のように要求の値を書き写すと、要求の値を変えても検証が
+        追従しない。要求の属性（`massReq.massLimit`）か、要求の呼び出し（`massReq(agv)`）で判定する。
+        前の生成の評価（チェックリストなし）で、LLM が毎回書いた誤り（sysml_models/eval/RESULT_sonnet.md の R23）。
+        検証ケース 1 つにつき、最初の比較に 1 件。
+        """
+        comparisons = {"<", "<=", ">", ">=", "==", "!=", "==="}
+
+        def literal(expr) -> bool:
+            if not isinstance(expr, dict):
+                return False
+            if expr.get("type") in ("literal", "quantity_literal"):
+                return expr.get("literal_type") not in ("boolean", "string")
+            if expr.get("type") == "unary_expr":
+                return literal(expr.get("operand") or expr.get("expression"))
+            return False
+
+        def walk(node):
+            if isinstance(node, dict):
+                yield node
+                for value in node.values():
+                    if isinstance(value, (dict, list)):
+                        yield from walk(value)
+            elif isinstance(node, list):
+                for item in node:
+                    yield from walk(item)
+
+        for case in walk(ast):
+            if case.get("type") not in ("verification_case_def", "verification_case_usage"):
+                continue
+            for expr in walk(case.get("children") or []):
+                if expr.get("type") == "binary_expr" and expr.get("op") in comparisons and (
+                        literal(expr.get("left")) or literal(expr.get("right"))):
+                    self.issues.append(LintIssue(
+                        SEVERITY_WARNING,
+                        f"検証ケース '{case.get('name') or ''}' の判定が数を直接比べている。要求の値を書き写すと、"
+                        "要求を変えても検証が追従しない。要求の属性（`<要求>.<属性>`）か要求の呼び出し"
+                        "（`<要求>(<対象>)`）で判定する",
+                        case,
+                    ))
+                    break
 
     def _check_leading_then_in_action_bodies(self, ast: Dict) -> None:
         """action の本体が `then ...` で始まる形を報告する。

@@ -1,0 +1,57 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "TotalMassRequirement",
+   "qname": "TotalMassRequirement",
+   "shortName": "R-001",
+   "kind": "definition",
+   "doc": "AGV の総質量は 250 kg 以下であること。",
+   "path": "AgvRequirements.sysml",
+   "line": 7,
+   "satisfiedBy": [
+    {
+     "text": "satisfy requirement massReq : TotalMassRequirement by agvDesign",
+     "path": "AgvRequirements.sysml",
+     "line": 31
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "MaxSpeedRequirement",
+   "qname": "MaxSpeedRequirement",
+   "shortName": "R-002",
+   "kind": "definition",
+   "doc": "AGV の最高速度は 2 m/s 以下であること。",
+   "path": "AgvRequirements.sysml",
+   "line": 14,
+   "satisfiedBy": [
+    {
+     "text": "satisfy requirement speedReq : MaxSpeedRequirement by agvDesign",
+     "path": "AgvRequirements.sysml",
+     "line": 32
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "OperatingTimeRequirement",
+   "qname": "OperatingTimeRequirement",
+   "shortName": "R-003",
+   "kind": "definition",
+   "doc": "連続稼働時間は 8 時間（28800 s）以上であること。",
+   "path": "AgvRequirements.sysml",
+   "line": 21,
+   "satisfiedBy": [
+    {
+     "text": "satisfy requirement runtimeReq : OperatingTimeRequirement by agvDesign",
+     "path": "AgvRequirements.sysml",
+     "line": 33
+    }
+   ],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

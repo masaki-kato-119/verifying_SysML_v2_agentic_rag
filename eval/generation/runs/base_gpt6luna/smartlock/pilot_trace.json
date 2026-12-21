@@ -1,0 +1,28 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "unlockWithin2Seconds",
+   "qname": "unlockWithin2Seconds",
+   "shortName": "REQ-001",
+   "kind": "usage",
+   "definition": "Requirements::RequirementCheck",
+   "path": "SmartLockBehaviorRequirements.sysml",
+   "line": 34,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "batteryLastsAtLeastOneYear",
+   "qname": "batteryLastsAtLeastOneYear",
+   "shortName": "REQ-002",
+   "kind": "usage",
+   "definition": "Requirements::RequirementCheck",
+   "path": "SmartLockBehaviorRequirements.sysml",
+   "line": 41,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

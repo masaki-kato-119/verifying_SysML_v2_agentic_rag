@@ -1,0 +1,114 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "SuctionRequirement",
+   "qname": "SuctionRequirement",
+   "kind": "definition",
+   "doc": "The suction power shall be at least 2000 Pa.",
+   "path": "VacuumRequirements.sysml",
+   "line": 9,
+   "satisfiedBy": [
+    {
+     "text": "satisfy suctionReq by vacuumSystem.vacuum",
+     "path": "VacuumRequirements.sysml",
+     "line": 37
+    }
+   ],
+   "verifiedBy": [
+    {
+     "text": "SuctionTest: verify suctionReq",
+     "path": "VacuumRequirements.sysml",
+     "line": 43
+    }
+   ]
+  },
+  {
+   "name": "RuntimeRequirement",
+   "qname": "RuntimeRequirement",
+   "kind": "definition",
+   "doc": "One charge shall allow cleaning for at least 90 minutes.",
+   "path": "VacuumRequirements.sysml",
+   "line": 15,
+   "satisfiedBy": [
+    {
+     "text": "satisfy runtimeReq by vacuumSystem.vacuum",
+     "path": "VacuumRequirements.sysml",
+     "line": 38
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "CliffStopRequirement",
+   "qname": "CliffStopRequirement",
+   "kind": "definition",
+   "doc": "The vacuum shall stop when a drop of 50 mm or more is detected.",
+   "path": "VacuumRequirements.sysml",
+   "line": 21,
+   "satisfiedBy": [
+    {
+     "text": "satisfy cliffReq by vacuumSystem.vacuum.cliffSensor",
+     "path": "VacuumRequirements.sysml",
+     "line": 39
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "suctionReq",
+   "qname": "suctionReq",
+   "kind": "usage",
+   "definition": "SuctionRequirement",
+   "path": "VacuumRequirements.sysml",
+   "line": 27,
+   "satisfiedBy": [
+    {
+     "text": "satisfy suctionReq by vacuumSystem.vacuum",
+     "path": "VacuumRequirements.sysml",
+     "line": 37
+    }
+   ],
+   "verifiedBy": [
+    {
+     "text": "SuctionTest: verify suctionReq",
+     "path": "VacuumRequirements.sysml",
+     "line": 43
+    }
+   ]
+  },
+  {
+   "name": "runtimeReq",
+   "qname": "runtimeReq",
+   "kind": "usage",
+   "definition": "RuntimeRequirement",
+   "path": "VacuumRequirements.sysml",
+   "line": 30,
+   "satisfiedBy": [
+    {
+     "text": "satisfy runtimeReq by vacuumSystem.vacuum",
+     "path": "VacuumRequirements.sysml",
+     "line": 38
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "cliffReq",
+   "qname": "cliffReq",
+   "kind": "usage",
+   "definition": "CliffStopRequirement",
+   "path": "VacuumRequirements.sysml",
+   "line": 33,
+   "satisfiedBy": [
+    {
+     "text": "satisfy cliffReq by vacuumSystem.vacuum.cliffSensor",
+     "path": "VacuumRequirements.sysml",
+     "line": 39
+    }
+   ],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

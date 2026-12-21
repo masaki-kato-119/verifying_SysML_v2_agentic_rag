@@ -1,0 +1,81 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "AirTemperatureAccuracyRequirement",
+   "qname": "AirTemperatureAccuracyRequirement",
+   "kind": "definition",
+   "doc": "器内温度を設定値 ±0.5 °C に保つ。",
+   "path": "IncubatorRequirements.sysml",
+   "line": 9,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "OverTemperatureAlarmRequirement",
+   "qname": "OverTemperatureAlarmRequirement",
+   "kind": "definition",
+   "doc": "器内温度が 38 °C を超えたら 10 s 以内に警報する。",
+   "path": "IncubatorRequirements.sysml",
+   "line": 16,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "AlarmVolumeRequirement",
+   "qname": "AlarmVolumeRequirement",
+   "kind": "definition",
+   "doc": "警報音量は 65 dB 以上とする。",
+   "path": "IncubatorRequirements.sysml",
+   "line": 24,
+   "satisfiedBy": [],
+   "verifiedBy": [
+    {
+     "text": "AlarmVolumeVerification: verify alarmVolumeReq",
+     "path": "IncubatorRequirements.sysml",
+     "line": 54
+    }
+   ]
+  },
+  {
+   "name": "airTempAccuracy",
+   "qname": "airTempAccuracy",
+   "kind": "usage",
+   "definition": "AirTemperatureAccuracyRequirement",
+   "doc": "器内温度を設定値 ±0.5 °C に保つ。",
+   "path": "IncubatorRequirements.sysml",
+   "line": 31,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "overTempAlarm",
+   "qname": "overTempAlarm",
+   "kind": "usage",
+   "definition": "OverTemperatureAlarmRequirement",
+   "doc": "器内温度が 38 °C を超えたら 10 s 以内に警報する。",
+   "path": "IncubatorRequirements.sysml",
+   "line": 36,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "alarmVolumeReq",
+   "qname": "alarmVolumeReq",
+   "kind": "usage",
+   "definition": "AlarmVolumeRequirement",
+   "doc": "警報音量 ≥ 65 dB。",
+   "path": "IncubatorRequirements.sysml",
+   "line": 40,
+   "satisfiedBy": [],
+   "verifiedBy": [
+    {
+     "text": "AlarmVolumeVerification: verify alarmVolumeReq",
+     "path": "IncubatorRequirements.sysml",
+     "line": 54
+    }
+   ]
+  }
+ ],
+ "allocations": []
+}

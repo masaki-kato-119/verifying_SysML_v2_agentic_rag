@@ -48,6 +48,7 @@
 - **AST 生成**: JSON 形式での抽象構文木出力
 - **完全解析**: パース + リント + AST を一括実行
 - **Semantic Model 生成**: 要素の安定ID・元テキスト上の位置・参照関係（specialization/feature_typing/connection/satisfy/verify）を取得（`get_semantic_model_file`/`get_semantic_model_text`。詳細は `sysml_v2_mcp_usage.md`）
+- **要求の追跡**: 要求ごとの satisfy・verify の対応表（Pilot の trace_sysml と同じ形。`trace_requirements_file`）。lint は満たされていない・検証されていない要求を info で、要求の属性を使わない検証の判定を warning で返す
 
 ---
 

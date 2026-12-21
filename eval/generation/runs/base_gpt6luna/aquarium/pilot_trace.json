@@ -1,0 +1,37 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "WaterTemperatureRequirement",
+   "qname": "WaterTemperatureRequirement",
+   "kind": "definition",
+   "path": "AquariumBehaviorRequirements.sysml",
+   "line": 52,
+   "satisfiedBy": [
+    {
+     "text": "satisfy temperatureRequirement by controller",
+     "path": "AquariumBehaviorRequirements.sysml",
+     "line": 88
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "temperatureRequirement",
+   "qname": "AquariumManagementSystem::temperatureRequirement",
+   "kind": "usage",
+   "definition": "WaterTemperatureRequirement",
+   "path": "AquariumBehaviorRequirements.sysml",
+   "line": 87,
+   "satisfiedBy": [
+    {
+     "text": "satisfy temperatureRequirement by controller",
+     "path": "AquariumBehaviorRequirements.sysml",
+     "line": 88
+    }
+   ],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

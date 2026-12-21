@@ -1,0 +1,23 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "keepWarmTemperatureRequirement",
+   "qname": "CookerBehaviorRequirements::keepWarmTemperatureRequirement",
+   "shortName": "REQ-TEMP-01",
+   "kind": "usage",
+   "definition": "Requirements::RequirementCheck",
+   "path": "CookerBehaviorRequirements.sysml",
+   "line": 66,
+   "satisfiedBy": [
+    {
+     "text": "satisfy keepWarmTemperatureRequirement by cookerUnderTest",
+     "path": "CookerBehaviorRequirements.sysml",
+     "line": 75
+    }
+   ],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

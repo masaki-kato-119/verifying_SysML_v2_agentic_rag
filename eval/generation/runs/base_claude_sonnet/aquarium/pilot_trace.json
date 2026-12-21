@@ -1,0 +1,39 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "TemperatureKeepingRequirement",
+   "qname": "TemperatureKeepingRequirement",
+   "kind": "definition",
+   "doc": "水温を設定値 ±1 °C に保つ",
+   "path": "AquariumBehavior.sysml",
+   "line": 64,
+   "satisfiedBy": [
+    {
+     "text": "satisfy waterTempReq by aquariumSystem",
+     "path": "AquariumBehavior.sysml",
+     "line": 84
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "waterTempReq",
+   "qname": "waterTempReq",
+   "kind": "usage",
+   "definition": "TemperatureKeepingRequirement",
+   "doc": "REQ-001: 水温を設定値 ±1 °C に保つ",
+   "path": "AquariumBehavior.sysml",
+   "line": 77,
+   "satisfiedBy": [
+    {
+     "text": "satisfy waterTempReq by aquariumSystem",
+     "path": "AquariumBehavior.sysml",
+     "line": 84
+    }
+   ],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

@@ -1,0 +1,102 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "RetrievalTimeRequirement",
+   "qname": "RetrievalTimeRequirement",
+   "kind": "definition",
+   "doc": "出庫の平均時間は 120 s 以下であること。",
+   "path": "ParkingRequirements.sysml",
+   "line": 10,
+   "satisfiedBy": [
+    {
+     "text": "satisfy retrievalTime by tower",
+     "path": "ParkingRequirements.sysml",
+     "line": 50
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "PersonSafetyRequirement",
+   "qname": "PersonSafetyRequirement",
+   "kind": "definition",
+   "doc": "入出庫口に人がいるときは装置を動かさないこと。",
+   "path": "ParkingRequirements.sysml",
+   "line": 17,
+   "satisfiedBy": [
+    {
+     "text": "satisfy personSafety by tower",
+     "path": "ParkingRequirements.sysml",
+     "line": 51
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "MaxMassRequirement",
+   "qname": "MaxMassRequirement",
+   "kind": "definition",
+   "doc": "最大車両質量 2000 kg に耐えること。",
+   "path": "ParkingRequirements.sysml",
+   "line": 24,
+   "satisfiedBy": [
+    {
+     "text": "satisfy maxMass by tower",
+     "path": "ParkingRequirements.sysml",
+     "line": 52
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "retrievalTime",
+   "qname": "retrievalTime",
+   "kind": "usage",
+   "definition": "RetrievalTimeRequirement",
+   "path": "ParkingRequirements.sysml",
+   "line": 31,
+   "satisfiedBy": [
+    {
+     "text": "satisfy retrievalTime by tower",
+     "path": "ParkingRequirements.sysml",
+     "line": 50
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "personSafety",
+   "qname": "personSafety",
+   "kind": "usage",
+   "definition": "PersonSafetyRequirement",
+   "path": "ParkingRequirements.sysml",
+   "line": 35,
+   "satisfiedBy": [
+    {
+     "text": "satisfy personSafety by tower",
+     "path": "ParkingRequirements.sysml",
+     "line": 51
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "maxMass",
+   "qname": "maxMass",
+   "kind": "usage",
+   "definition": "MaxMassRequirement",
+   "path": "ParkingRequirements.sysml",
+   "line": 38,
+   "satisfiedBy": [
+    {
+     "text": "satisfy maxMass by tower",
+     "path": "ParkingRequirements.sysml",
+     "line": 52
+    }
+   ],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

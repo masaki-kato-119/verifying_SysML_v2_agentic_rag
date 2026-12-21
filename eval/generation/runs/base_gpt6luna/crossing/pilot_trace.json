@@ -1,0 +1,66 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "ArrivalClearanceRequirement",
+   "qname": "CrossingRequirements::ArrivalClearanceRequirement",
+   "kind": "definition",
+   "path": "CrossingRequirements.sysml",
+   "line": 5,
+   "satisfiedBy": [
+    {
+     "text": "satisfy arrivalClearance : ArrivalClearanceRequirement",
+     "path": "CrossingRequirements.sysml",
+     "line": 40
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "WarningSoundRequirement",
+   "qname": "CrossingRequirements::WarningSoundRequirement",
+   "kind": "definition",
+   "path": "CrossingRequirements.sysml",
+   "line": 12,
+   "satisfiedBy": [
+    {
+     "text": "satisfy warningSound : WarningSoundRequirement",
+     "path": "CrossingRequirements.sysml",
+     "line": 41
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "BackupPowerRequirement",
+   "qname": "CrossingRequirements::BackupPowerRequirement",
+   "kind": "definition",
+   "path": "CrossingRequirements.sysml",
+   "line": 19,
+   "satisfiedBy": [
+    {
+     "text": "satisfy backupPower : BackupPowerRequirement",
+     "path": "CrossingRequirements.sysml",
+     "line": 42
+    }
+   ],
+   "verifiedBy": []
+  },
+  {
+   "name": "DetectionDistanceRequirement",
+   "qname": "CrossingRequirements::DetectionDistanceRequirement",
+   "kind": "definition",
+   "path": "CrossingRequirements.sysml",
+   "line": 26,
+   "satisfiedBy": [
+    {
+     "text": "satisfy detectionDistance : DetectionDistanceRequirement",
+     "path": "CrossingRequirements.sysml",
+     "line": 43
+    }
+   ],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

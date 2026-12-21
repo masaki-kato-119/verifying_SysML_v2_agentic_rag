@@ -538,6 +538,62 @@ def get_semantic_model_text(sysml_text: str) -> Dict[str, Any]:
         }
 
 @mcp.tool()
+def trace_requirements_file(file_path: Optional[str] = None, directory: Optional[str] = None) -> Dict[str, Any]:
+    """
+    要求と、それを満たす要素（satisfy）・検証（verify）の対応表を返す。満たされていない・検証されていない要求を見つける
+
+    参照実装（Pilot）の MCP の trace_sysml と同じ表（行・関係・行番号）を、このチェッカーのパーサーで作る。
+    構文エラーのあるファイルは、エラー回復で読めた部分から作る。
+
+    Args:
+        file_path: 要求を書いた .sysml ファイルのパス（このファイルの要求と、このファイルが satisfy /
+            verify しているほかのファイルの要求が行になる）。省略すると directory の全ファイルの要求。
+        directory: モデルのフォルダ（満たす要素・検証は、フォルダ内のすべてのファイルから探す）。
+            省略すると file_path のフォルダ。"" なら file_path のファイルだけで探す。
+
+    Returns:
+        requirements: [{name, qname, shortName, kind（definition / usage）, definition, doc, file, line,
+        satisfiedBy: [{text, file, line}], verifiedBy: [{text, file, line}]}]、allocations、
+        summary（要求の数、満たす要素の無い要求 notSatisfied、検証の無い要求 notVerified）、loaded（読んだファイル）
+    """
+    from sysml_v2_checker_advanced.requirement_trace import Trace, unit_from_text
+
+    try:
+        if file_path is None and not directory:
+            return {"success": False, "error": "file_path か directory を指定してください"}
+        target = Path(file_path) if file_path else None
+        if target is not None and not target.exists():
+            return {"success": False, "error": f"ファイル '{file_path}' が見つかりません"}
+        root = Path(directory) if directory else target.parent
+        paths = ([target] if target is not None else []) + model_files(file_path, directory)
+        if target is None:
+            paths = sorted(Path(directory).rglob("*.sysml"))
+
+        def display(path: Path) -> str:
+            try:
+                return path.resolve().relative_to(root.resolve()).as_posix()
+            except ValueError:
+                return path.resolve().as_posix()
+
+        units = [unit_from_text(display(p), p.read_text(encoding="utf-8")) for p in paths]
+        targets = [display(target)] if target is not None else None
+        table = Trace(units, targets).to_dict()
+
+        def fix(x: Dict[str, Any]) -> Dict[str, Any]:
+            return {**{k: v for k, v in x.items() if k != "path"}, "file": x["path"]}
+
+        requirements = [{**fix(q), "satisfiedBy": [fix(r) for r in q["satisfiedBy"]],
+                         "verifiedBy": [fix(r) for r in q["verifiedBy"]]} for q in table["requirements"]]
+        return {"success": True, "error": None, "requirements": requirements,
+                "allocations": [fix(a) for a in table["allocations"]], "summary": table["summary"],
+                "loaded": [u.path for u in units]}
+
+    # MCPツール境界: 想定外の例外もクライアントへのエラー応答に変換するため意図的に広く捕捉する
+    except Exception as e:  # noqa: BLE001
+        return {"success": False, "error": f"予期しないエラー: {str(e)}"}
+
+
+@mcp.tool()
 def get_server_info() -> Dict[str, Any]:
     """
     SysML v2 Advanced Checker MCPサーバーの情報を取得
@@ -555,7 +611,8 @@ def get_server_info() -> Dict[str, Any]:
             "構文チェック（リント。複数ファイルのモデルはフォルダごと名前解決）",
             "AST生成（JSON形式）",
             "完全解析（パース + リント + AST）",
-            "Semantic Model生成（stable ID・source range・参照エッジ）"
+            "Semantic Model生成（stable ID・source range・参照エッジ）",
+            "要求の追跡（satisfy・verify の対応表）"
         ],
         "tools": [
             "parse_sysml_file",
@@ -566,6 +623,7 @@ def get_server_info() -> Dict[str, Any]:
             "analyze_sysml_complete",
             "get_semantic_model_file",
             "get_semantic_model_text",
+            "trace_requirements_file",
             "get_server_info"
         ]
     }

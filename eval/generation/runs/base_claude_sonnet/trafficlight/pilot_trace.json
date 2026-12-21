@@ -1,0 +1,37 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "requirements": [
+  {
+   "name": "MinimumDurationRequirement",
+   "qname": "MinimumDurationRequirement",
+   "kind": "definition",
+   "path": "TrafficLightBehavior.sysml",
+   "line": 41,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "vehicleYellowMin",
+   "qname": "vehicleYellowMin",
+   "kind": "usage",
+   "definition": "MinimumDurationRequirement",
+   "doc": "車両黄は 3 s 以上",
+   "path": "TrafficLightBehavior.sysml",
+   "line": 47,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  },
+  {
+   "name": "pedestrianGreenMin",
+   "qname": "pedestrianGreenMin",
+   "kind": "usage",
+   "definition": "MinimumDurationRequirement",
+   "doc": "歩行者青は 10 s 以上",
+   "path": "TrafficLightBehavior.sysml",
+   "line": 53,
+   "satisfiedBy": [],
+   "verifiedBy": []
+  }
+ ],
+ "allocations": []
+}

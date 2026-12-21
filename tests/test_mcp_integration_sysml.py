@@ -20,6 +20,7 @@ EXPECTED_TOOLS = {
     "analyze_sysml_complete",
     "get_semantic_model_file",
     "get_semantic_model_text",
+    "trace_requirements_file",
     "get_server_info",
 }
 
