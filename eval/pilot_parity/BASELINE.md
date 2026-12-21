@@ -914,6 +914,89 @@ set PY=C:\test\SysMLv2_pilot\sysml-mcp-server\.venv\Scripts\python.exe -I
 .venv\Scripts\python.exe -I eval\pilot_parity\diff_pilot_versions.py --old labels --new labels_0631 --corpora heldout3,heldout4
 ```
 
+## 測り直しと LLM の初稿の構文エラー（2026-12-21、F1）
+
+協働のモデリングの計画（Rust リポジトリの `verifying_SysML_v2_agentic_rag/MODELING_FEATURE_PLAN.md` の F1）の 1 つ目。
+11-16（0.63.1）のあとの修正（C-M1〜C-M3 など）の影響を測り、LLM の初稿の構文エラーを LLM が直しやすい指摘にする。
+
+### 測り直し（F1a）
+
+Pilot は 0.63.1 のまま（版が変わっていない）なので、正解ラベルは各コーパスの `labels_0631/pilot` をそのまま使い、自作の結果だけを
+今のコードで作り直した。`remeasure.py` が 7 つのコーパスを流し、`results_0631/<コーパス>_0631` と比べる（結果は `results_<tag>/SUMMARY.md`）。
+**7 つのコーパスすべてで、自作の結果は 11-16 と 1 件も変わらなかった**（`--tag f1a`、変わった unit 0）。11-16 のあとの修正は、
+参照実装との一致を変えていない。
+
+`remeasure.py` は Pilot の最初の構文エラーより後ろの行の一致（「構文エラーのあと」と同じ数え方。適合率 / 再現率）も出す。
+
+### LLM の初稿の構文エラー（F1b）
+
+2 つ目・4 つ目の held-out で、Pilot が構文エラーにした行（同じ行の重複を除く）を分けた:
+
+| 分類 | 2 つ目（Sonnet / Haiku、41 ファイル・167 行） | 4 つ目（OpenAI、50 ファイル・350 行） |
+| --- | --- | --- |
+| 可視性の無い import | 99 | 133 |
+| 閉じ括弧・ファイル末（前の誤りの連鎖） | 36 | 36 |
+| 予約語を名前に使った（`frame`・`decide`・`message`・`flow`） | 21 | 3 |
+| SysML v2 に無い書き方 | 5 | 146 |
+| 上のどれでもない | 6 | 35 |
+
+SysML v2 に無い書き方の多いもの（4 つ目）: `end x.y;`・`end x::y;`（26）、宣言の名前の `::`・`.`（`attribute a::b::c = 6.0[m];`、16）、
+`end x : in;`（16）、`package a::b {`（15）、`connection a.p to b.q via L;`（8）、遷移の `from`/`to`/`when`/`guard` の行や
+`transition A to B`・`transition A -> B`（7）、`let`・`event def`（各 6）、`reference`・`literal`（各 5）、`verify r by v;`・`flow in`・
+`input`・`doc = "..."`（各 4）、`calculation def`（3）、`state machine def`・`enum definition`・`binding connector`・`initial state` など。
+
+自作のチェッカーは、Pilot が構文エラーにした行の 77%（400 / 517。外れの 71 件は閉じ括弧の行）に同じ行で構文エラーを出していた。
+ただし文面は ANTLR のまま（`no viable alternative at input 'calculationdef'`）で、どう直すかが分からない。可視性の無い import だけは、
+自作の文法が読めたうえで `_check_official_syntax_constraints` が直し方つきで指摘していた。
+
+### 直したこと（F1c）
+
+1. **構文エラーへの案内**（`sysml_v2_checker_advanced/syntax_hints.py`）: 構文エラーの行（とその前の行）のソースを、よくある誤りの
+   表（約 40 項目と予約語）に当て、当たれば正しい書き方を MCP の lint の指摘の `hint` に入れる。当たらなければ付けない（推測しない）。
+   案内に書いた正しい書き方は、すべて Pilot 0.63.1 で構文エラーにならないことを確かめた。2 つ目・4 つ目の held-out の自作の
+   構文エラー 345 件のうち、案内の付かないものは約 16 件（閉じ括弧の行、式の途中の行など）。構文エラーの note にも「hint の付いた
+   構文エラーは、hint の書き方に直す」と足した。判定（エラーの有無・行・種類）は変えないので、下の測り直しの値には影響しない。
+2. **ほかのファイルのエラー回復で最上位に出た要素を除く**（`model_files._drop_recovered_top_level`）: ANTLR は
+   `package P { import X::*; ... }` の途中の構文エラーで P を早く閉じ、後ろの定義を最上位の要素として読み続けることがある。
+   最上位の要素はどのファイルからも名前で引けるので、ほかのファイルの参照（4 つ目の held-out の crossing の
+   `action closeCrossingAction : CloseCrossing`）が解決できてしまい、Pilot の未解決・種類のエラーを見逃していた。Pilot は早く閉じた
+   あとの残りを捨てる（BASELINE の「構文エラーのあるファイル」で見た、壊れたファイルの前半だけが見える振る舞い）。
+   ソースの 1 桁目から始まる宣言より最上位の要素が多く、先頭の要素の名前がその宣言の名前と順に同じときだけ、多い分を捨てる。
+   最初は名前を見ずに捨てたところ、回復でパッケージそのものが消えて中身が最上位に並ぶ形（2 つ目の held-out の coffee。Pilot は中身を
+   読めていた）まで捨て、正しいファイル 2 つに誤検出が出たので、名前が合うときだけにした。
+
+### 結果（`--tag f1`、くらべる前は 0.63.1 の結果）
+
+| コーパス | 行 + 種類（全体） | Pilot に構文エラーの無い unit | 構文エラーのあと（適合率 / 再現率） | 変わった unit |
+| --- | --- | --- | --- | --- |
+| 開発（519） | 83.3% / 83.2%（同じ） | 95.3% / 97.5%（同じ） | 49.2% / 56.9%（同じ） | 0 |
+| xpect（521） | 83.2% / 83.1%（同じ） | 95.1% / 97.3%（同じ） | 同じ | 0（期待エラー 129 / 134 のまま） |
+| 最初の held-out（131） | 93.6% / 78.7%（同じ） | 94.0% / 99.3%（同じ） | 同じ | 0 |
+| フォルダ単位（596） | 89.9% / 92.0%（同じ） | 90.5% / 99.8%（同じ） | 51.7% / 87.1%（同じ） | 0 |
+| 2 つ目の held-out（53） | 89.2% / 95.9%（同じ） | 92.7% / 100%（同じ） | 96.2% / 91.6%（同じ） | 0 |
+| 3 つ目の held-out（483） | 85.8% / 97.3%（同じ） | 88.0% / 97.7%（同じ） | 82.8% / 38.5%（同じ） | 0 |
+| 4 つ目の held-out（50） | 80.9% / 86.4% → **82.4% / 86.4%** | — | 91.9% / 81.1% → **91.8% / 83.0%** | 3 |
+
+変わったのは 4 つ目の held-out の crossing（gpt-5.4-mini）の 3 ファイルだけ。**この修正は 4 つ目の held-out を見ながら行ったので、
+4 つ目の held-out の修正後の値は汎化の証拠にならない。** 正しいファイルの誤検出・見逃しの unit の数はどのコーパスも変わらない。
+
+`rule_confidence.json` を `labels_f1` から作り直した（`build_rule_confidence.py --labels labels_f1`。正解のラベルの版を
+`corpora.pilot_versions` に記録するようにした）。値が変わったのは `_check_accessible_feature_paths`（0.341 → 0.333）だけ。
+
+### ハーネスの変更
+
+- `remeasure.py`（新規）: 自作の結果だけを作り直して 7 つのコーパスを比べる。`--only`・`--base`・`--compare-only`。
+- `run_local_folders.py`: `--out`（出力先）。
+- `build_rule_confidence.py`: `--labels`（ラベルのフォルダ名）。正解のラベルの版を記録する。
+
+### 再現手順（F1）
+
+```
+cd C:\test\verifying_SysML_v2_agentic_rag
+.venv\Scripts\python.exe -I eval\pilot_parity\remeasure.py --tag f1
+.venv\Scripts\python.exe -I eval\pilot_parity\build_rule_confidence.py --labels labels_f1
+```
+
 ## 再現手順
 
 ```

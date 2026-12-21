@@ -32,6 +32,7 @@ from sysml_v2_checker_advanced.semantic_model import (  # noqa: E402
     lint_text_with_locations,
     semantic_model_to_json_dict,
 )
+from sysml_v2_checker_advanced.syntax_hints import hint_for_error  # noqa: E402
 from sysml_v2_checker_advanced.utils import ast_to_json  # noqa: E402
 
 # MCPサーバーインスタンスを作成
@@ -164,18 +165,28 @@ _SYNTAX_POSITION = re.compile(r"\(line (\d+), column (\d+)\)")
 # （LLM の初稿では 96% 一致、要素をまとめて落とす書き方のファイルでは 52%。RESULTS.md の「構文エラーのあと」）
 _SYNTAX_NOTE = ("構文エラーが {n} 件あります。先に構文エラー（syntax_error が true の指摘）を直してください。"
                 "最初の構文エラー（{first} 行目）より後ろの指摘（after_syntax_error が true）は、エラー回復で"
-                "読めた部分にもとづく暫定のもので、構文エラーを直すと変わることがあります。")
+                "読めた部分にもとづく暫定のもので、構文エラーを直すと変わることがあります。"
+                "hint の付いた構文エラーは、hint の書き方に直してください。")
 
 
-def _syntax_issues(message: str) -> list:
-    """パースエラーの文字列（`; ` 区切り）を、行の付いた指摘に分ける。"""
+def _syntax_issues(message: str, text: str = "") -> list:
+    """パースエラーの文字列（`; ` 区切り）を、行の付いた指摘に分ける。
+
+    よくある誤り（SysML v2 に無い書き方・予約語の名前）に当たる行には、正しい書き方の案内 hint を付ける
+    （syntax_hints.py。2026-12-21、MODELING_FEATURE_PLAN.md の F1）。当たらなければ hint は付けない。"""
     out = []
+    lines = text.splitlines()
     for part in (message or "").split("; "):
         if not part.strip():
             continue
         match = _SYNTAX_POSITION.search(part)
-        out.append({"severity": "error", "message": part, "rule": "parse", "element_id": None,
-                    "source_range": None, "line": int(match.group(1)) if match else None, "syntax_error": True})
+        line = int(match.group(1)) if match else None
+        issue = {"severity": "error", "message": part, "rule": "parse", "element_id": None,
+                 "source_range": None, "line": line, "syntax_error": True}
+        hint = hint_for_error(lines, line)
+        if hint:
+            issue["hint"] = hint
+        out.append(issue)
     return out
 
 
@@ -183,7 +194,7 @@ def _lint_result(text: str, others: OtherFiles, file_path: Optional[str], direct
     # パースとリント。指摘に行番号を付けるため、source_range を持つ経路でパースする。構文エラーがあっても
     # エラー回復で読めた部分を検証する（recover）
     ast, issues, issue_dicts = lint_text_with_locations(text, other_asts=others.asts, recover=True)
-    syntax = _syntax_issues(ast.get("message", "")) if ast.get("type") == "error" else []
+    syntax = _syntax_issues(ast.get("message", ""), text) if ast.get("type") == "error" else []
     # 自作の文法は参照実装より寛容で、`import X::*;`（可視性の無い import）などは読めたうえで
     # _check_official_syntax_constraints が指摘する。参照実装では構文エラーなので、構文エラーとして数える
     for data in issue_dicts:
@@ -242,6 +253,7 @@ def lint_sysml_file(file_path: str, directory: Optional[str] = None) -> Dict[str
         unparsable_files は構文エラーで読めなかったファイル。note は結果を読むときの注意。
         構文エラーがあると、行ごとの構文エラー（rule が "parse"、syntax_error が true）と、エラー回復で
         読めた部分の指摘を返す。最初の構文エラーより後ろの指摘は after_syntax_error が true（暫定）。
+        SysML v2 に無い書き方や予約語の名前など、よくある誤りの構文エラーには hint（正しい書き方）が付く。
         summary.syntax_errors は構文エラーの件数
     """
     try:

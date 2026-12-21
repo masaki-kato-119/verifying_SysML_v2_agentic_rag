@@ -168,6 +168,20 @@ Sonnet / Haiku（2 つ目の held-out、77%）より崩れ方が大きい。**Pi
 `_check_pilot_validations` 0.941（0.992）、`_check_accessible_features_scoped` 0.534（0.646）。低いもの（`_check_transition_trigger_type` 0 / 10、
 `_check_event_references` 0 / 6、`_check_verify_requirement_placement` 0.278）は、Pilot と違う種類・違う行に出しているか誤検出で、見直しの候補。
 
+### 測り直しと構文エラーの案内（2026-12-21）
+
+7 つのコーパスを今のコードで測り直した（正解は 0.63.1 のラベルのまま。`remeasure.py`）。11-16 のあとの修正では、自作の結果は 1 件も
+変わらなかった。LLM の初稿（2 つ目・4 つ目の held-out）の構文エラーは、可視性の無い import（232 行）のほか、4 つ目では SysML v2 に
+無い書き方（`end x.y;`・`end x : in;`・`package a::b`・宣言の名前の `::`・`connection ... via`・`let`・`event def`・`literal` など、
+146 行）が多く、2 つ目では予約語を名前に使ったもの（`frame`・`decide`・`message`・`flow`、21 行）が多い。自作は Pilot の構文エラーの
+行の 77% に同じ行で構文エラーを出すが、文面が ANTLR のままで直し方が分からなかった。
+
+そこで、よくある誤りの表（約 40 項目と予約語。正しい書き方は Pilot で確かめた）に当たる構文エラーに、MCP の lint で正しい書き方の
+`hint` を付けた（`syntax_hints.py`。2 つの held-out の自作の構文エラー 345 件のうち約 330 件に付く）。また、ほかのファイルのエラー回復で
+パッケージが早く閉じて最上位に出た要素を、名前で引けないようにした（Pilot は早く閉じたあとの残りを捨てる）。これで 4 つ目の held-out は
+行 + 種類 80.9% → 82.4%、構文エラーのあとの再現率 81.1% → 83.0%（適合率 91.9% → 91.8%）になり、ほかの 6 つのコーパスは変わらなかった。
+4 つ目の held-out を見ながら直したので、修正後の値は汎化の証拠にならない（詳細は `BASELINE.md` の「測り直しと LLM の初稿の構文エラー」）。
+
 ## 7. 残る差
 
 - **知らない書き方への汎化**: 3 つ目の held-out（公開リポジトリ）の誤検出は直したが、直したので汎化の証拠でなくなった。4 つ目の held-out（OpenAI の LLM）は全ファイルに構文エラーがあり、構文エラーの無いモデルでの汎化はまだ確かめられていない。3 つ目の held-out の再現率（88.0%）の残りは、書籍の例のメタデータの本体から別の feature を参照する書き方（`Must be model-level evaluable` 160 件）、アクセス範囲（`_check_accessible_features_scoped` は Pilot に構文エラーの無いファイルでも指摘の一致が 65%）など。
@@ -181,7 +195,7 @@ Sonnet / Haiku（2 つ目の held-out、77%）より崩れ方が大きい。**Pi
 
 - **開発と評価のデータの重なり**: 段階 A〜D の規則は開発コーパスを見ながら作った。最初の held-out は段階 D の後に誤検出の修正に使ったので、修正後の数値は汎化の証拠にならない。フォルダ単位のコーパスの held-out 側も同じリポジトリ。**汎化の証拠になるのは、最初の held-out の段階 D 後の値、新しい held-out（LLM）の値、3 つ目の held-out（公開リポジトリ、`efe0e50` で測った値）、4 つ目の held-out（OpenAI の LLM）の値だけ。** 3 つ目の held-out の修正後の値（88.0% / 97.7%）は、その held-out を見て直したので汎化の証拠ではない。
 - **新しい held-out の規模と偏り**: 構文エラーの無いファイル 12 件、正しいファイル 8 件と小さい。書き手は Opus ではないが同じ Claude の系統で、題材の仕様は私が書いた。
-- **4 つ目の held-out**: 書き手は Claude 以外（OpenAI）だが、題材の仕様は Claude（このセッション）が書いた。全ファイルに構文エラーがあるので、行 + 種類の値は構文エラーの回復の違いを含む。最初に測ったあと、ほかのコーパスの誤検出（`attribute def A { attribute i : Integer; attribute x : A[i]; }`）を直して測り直したが、この held-out の値は変わらなかった（80.9% / 86.4%）。この held-out を見て直したものは無い。
+- **4 つ目の held-out**: 書き手は Claude 以外（OpenAI）だが、題材の仕様は Claude（このセッション）が書いた。2026-12-21 に、この held-out を見てエラー回復の扱い（ほかのファイルで最上位に出た要素）を直したので、直した後の値（82.4%）は汎化の証拠にならない（直す前の 80.9% / 86.4% が規則を変えずに測った値）。全ファイルに構文エラーがあるので、行 + 種類の値は構文エラーの回復の違いを含む。最初に測ったあと、ほかのコーパスの誤検出（`attribute def A { attribute i : Integer; attribute x : A[i]; }`）を直して測り直したが、この held-out の値は変わらなかった（80.9% / 86.4%）。この held-out を見て直したものは無い。
 - **確信度の表はすべてのコーパスで測った**: 規則づくりに使ったコーパスも含むので、値は新しいモデルでの精度より高めに出うる。
 - **オラクルの版**: Pilot 0.62.0 の判定を正解とし、段階 E で 0.63.0 でも測った（数値は同じ）。xpect の期待エラーは 0.62.0 のソースのテストのまま。0.63.0 のラベルは、配布物の `sysml.library/.index.json`（継承した feature の解決を誤らせることがある）を含むライブラリで作った。版の差に未解決の増加は無く、影響は見つかっていない。2026-11-16 に 7 つのコーパスを 0.63.1（`.index.json` の無いライブラリ）でも測り、数値は同じだった。同じ jar で `.index.json` の有無を変えても判定は同じで、0.63.0 のラベルへの影響は無かったと確かめた。なお、各コーパスの主な数値の正解の版はそろっていない（開発・最初の held-out・フォルダ・2 つ目は 0.62.0、3 つ目は 0.63.0、4 つ目は 0.63.1）が、どの版で測っても値は同じ。
 - **基準の読み替え**: xpect の基準は「期待エラー 164 件の 95%」から「Pilot 自身が同じ箇所に出す 132 件の 95%」に読み替えた（Pilot 自身が 164 件を満たさないため）。
@@ -197,7 +211,9 @@ Sonnet / Haiku（2 つ目の held-out、77%）より崩れ方が大きい。**Pi
 | `sysml_v2_checker_advanced/validation_rules.py` | 個別の検証ルール |
 | `sysml_v2_checker_advanced/model_files.py` | 一緒に検証するファイルを集める（validate_sysml と同じ決まり、エラー回復） |
 | `sysml_v2_checker_advanced/mcp_server.py` | `lint_sysml_file` / `lint_sysml_text` のフォルダ対応、構文エラーのあるテキストの返し方（`syntax_error`・`after_syntax_error`） |
+| `sysml_v2_checker_advanced/syntax_hints.py` | 構文エラーの行の正しい書き方の案内（MCP の lint の `hint`、2026-12-21） |
 | `sysml_v2_checker_advanced/rule_confidence.json` | 指摘単位の確信度の表（`eval/pilot_parity/build_rule_confidence.py` が作る） |
+| `eval/pilot_parity/remeasure.py` | 自作の結果だけを作り直して 7 つのコーパスを比べる（2026-12-21） |
 | `eval/pilot_parity/generate_heldout4.py` | 4 つ目の held-out の生成（OpenAI） |
 | 文法（`SysMLMin.g4`）・変換（`antlr_transformer.py`） | 文法の穴、参照の形、端と accept の行、エラー回復の木の読み方 |
 | `scripts/build_library_feature_names.py` | 標準ライブラリの型の本体で宣言される名前の表 |

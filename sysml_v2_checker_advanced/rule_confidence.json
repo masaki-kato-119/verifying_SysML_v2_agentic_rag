@@ -1,26 +1,30 @@
 {
- "generated_at": "2026-11-05",
+ "generated_at": "2026-12-21",
  "generated_from": {
   "script": "eval/pilot_parity/build_rule_confidence.py",
-  "commit": "0b0818d732a541ca804c0c01adf64196273884d8",
+  "commit": "6f3ea851f9e96cb5553eb7340f7bf7cf3ca88500",
   "corpora": {
    "dev": 519,
    "heldout": 131,
    "folders": 596,
    "heldout2": 53,
    "heldout3": 483,
-   "heldout4": 50
+   "heldout4": 50,
+   "pilot_versions": [
+    "jupyter-sysml-kernel-0.63.1-all.jar"
+   ]
   },
-  "reference": "OMG SysML v2 Pilot Implementation 0.63.0（開発・held-out・フォルダは 0.62.0 の正解。BASELINE.md の段階 E で 2 つの版の差はメッセージ 2 つだけ）"
+  "labels": "labels_f1",
+  "reference": "OMG SysML v2 Pilot Implementation（正解のラベルの版は corpora.pilot_versions）"
  },
  "min_samples": 5,
  "basis": "pilot_line_kind_precision",
  "caveat": "このルールの指摘のうち、参照実装（Pilot）が同じ行に同じ種類のエラー（未解決参照・型の種類など）を出した割合。文言まで同じとは限らない。Pilot に構文エラーのあるファイルも含む（エラー回復の違いで下がる）。",
  "rules": {
   "_check_accessible_feature_paths": {
-   "value": 0.341,
+   "value": 0.333,
    "agree": 28,
-   "disagree": 54,
+   "disagree": 56,
    "value_without_syntax_errors": 0.875
   },
   "_check_accessible_features_scoped": {
@@ -71,8 +75,8 @@
   },
   "_check_scoped_references": {
    "value": 0.916,
-   "agree": 15386,
-   "disagree": 1420,
+   "agree": 15402,
+   "disagree": 1421,
    "value_without_syntax_errors": 0.986
   },
   "_check_single_objective": {
@@ -107,7 +111,7 @@
   "_check_usage_kinds_scoped": {
    "value": 0.9,
    "agree": 1787,
-   "disagree": 198,
+   "disagree": 199,
    "value_without_syntax_errors": 0.974
   },
   "_check_variation_variant_ownership": {

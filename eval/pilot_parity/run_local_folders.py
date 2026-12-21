@@ -51,13 +51,14 @@ def main() -> None:
     ap.add_argument("--single", action="store_true", help="ほかのファイルを読まない")
     ap.add_argument("--root", default="folders", help="コーパスの置き場所（folders / heldout2）")
     ap.add_argument("--missing", action="store_true", help="結果の無いファイルだけ検証する（誤りを入れた版を足したあと）")
+    ap.add_argument("--out", type=Path, help="出力先（既定は <root>/labels/local、--single なら <root>/labels_single/local）")
     args = ap.parse_args()
     from sysml_v2_checker_advanced.model_files import parse_other_file
 
     base = HERE / args.root
     corpus = base / "corpus"
     labels = base / ("labels_single" if args.single else "labels")
-    out = labels / "local"
+    out = args.out or labels / "local"
     out.mkdir(parents=True, exist_ok=True)
     if args.single:
         # compare.py は <labels>/pilot と <labels>/local を読む。Pilot のラベルは同じものを使う

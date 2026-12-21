@@ -80,6 +80,7 @@ SysMLファイルをリント（構文チェック）して問題を報告しま
 参照実装では構文エラーになる書き方の `_check_official_syntax_constraints`）と、エラー回復で読めた部分の指摘を
 返す。最初の構文エラーより後ろの行の指摘には `after_syntax_error: true` が付く。これは暫定の指摘で、構文エラーを
 直すと変わることがある（参照実装とはエラー回復の仕方が違う）。**先に構文エラーを直す**のが使い方の基本。
+SysML v2 に無い書き方（`calculation def`・`state machine def`・`let`・`literal`・`reference`・`transition t { from A; to B; }` など）や、予約語（`frame`・`decide`・`message`・`flow` など）を名前に使った構文エラーには、正しい書き方の案内 `hint` が付く（`syntax_hints.py`。案内の書き方は参照実装で構文エラーにならないことを確かめてある）。
 参照実装との一致は、LLM の初稿では構文エラーより後ろでも 92〜96%、要素をまとめて落とす書き方では 53%
 （`eval/pilot_parity/RESULTS.md` の「構文エラーのあと」）。
 

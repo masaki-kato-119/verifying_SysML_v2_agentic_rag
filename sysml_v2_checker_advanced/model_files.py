@@ -11,6 +11,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable, List, Optional, Set, Tuple
@@ -58,11 +59,61 @@ def load_other_files(paths: Iterable[Path], base: Optional[Path] = None) -> Othe
     return out
 
 
+_TOP_NAME = re.compile(r"^(?:(?:public|private|protected|abstract|standard|library|individual|variation)\s+)*"
+                       r"[a-z]+(?:\s+def)?\s+(?:<[^>]*>\s*)?('(?:[^'\\]|\\.)*'|[A-Za-z_][\w]*)")
+
+
+def _top_level_names(text: str) -> List[Optional[str]]:
+    """ソースの最上位（1 桁目から始まる行）の宣言の名前（名前の分からない宣言は None）。
+    空行・コメント・閉じ括弧は数えない。"""
+    names: List[Optional[str]] = []
+    in_comment = False
+    for line in text.splitlines():
+        stripped = line.strip()
+        if in_comment:
+            if "*/" in stripped:
+                in_comment = False
+            continue
+        if not stripped or line[0].isspace() or stripped.startswith(("}", "//")):
+            continue
+        if stripped.startswith("/*"):
+            in_comment = "*/" not in stripped[2:]
+            continue
+        m = _TOP_NAME.match(stripped)
+        names.append(m.group(1).strip("'") if m else None)
+    return names
+
+
+def _drop_recovered_top_level(ast: dict, text: str) -> dict:
+    """エラー回復でパッケージが早く閉じ、中にあった要素が最上位に出てきたら、それを除く。
+
+    ANTLR は `package P { import X::*; ... }` の途中の構文エラーで P を早く閉じ、後ろの定義を最上位の要素として
+    読み続けることがある。最上位の要素はどのファイルからも修飾なしの名前で引けるので、ほかのファイルの参照が
+    解決できてしまう。参照実装（Xtext）は早く閉じたあとの残りを捨てるので、その名前は未解決になる
+    （4 つ目の held-out の crossing: `action closeCrossingAction : CloseCrossing`、2026-12-21）。
+    ソースで 1 桁目から始まる宣言より最上位の要素が多く、先頭の要素の名前がその宣言の名前と順に同じときだけ、
+    多い分（後ろ）を捨てる。回復でパッケージそのものが消え、中身が最上位に並んだ形（名前が合わない）は
+    そのままにする（参照実装はその中身を読めていることがある。2 つ目の held-out の coffee）。"""
+    children = ast.get("children")
+    if not isinstance(children, list):
+        return ast
+    names = _top_level_names(text)
+    if not names or len(names) >= len(children) or None in names:
+        return ast
+    if [c.get("name") if isinstance(c, dict) else None for c in children[:len(names)]] != names:
+        return ast
+    return {**ast, "children": children[:len(names)]}
+
+
 def parse_other_file(text: str) -> Tuple[Optional[dict], List[str]]:
-    """一緒に読むファイルの (AST, 構文エラー)。構文エラーがあれば、AST は回復で読めた部分（読めなければ None）。"""
+    """一緒に読むファイルの (AST, 構文エラー)。構文エラーがあれば、AST は回復で読めた部分（読めなければ None）。
+
+    構文エラーがあるときは、回復で最上位に出てきた要素を除く（_drop_recovered_top_level）。"""
     ast, _model, errors = parse_sysml_with_semantic_model_recovering(text)
     if not isinstance(ast, dict) or ast.get("type") == "error":
         return None, errors
+    if errors:
+        ast = _drop_recovered_top_level(ast, text)
     return ast, errors
 
 

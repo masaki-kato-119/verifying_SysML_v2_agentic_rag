@@ -41,21 +41,23 @@ def corpus_ids(root: Path) -> list[str]:
     return [m["id"] for m in json.loads(manifest.read_text(encoding="utf-8"))]
 
 
-def measure() -> tuple[dict, dict, dict]:
+def measure(labels: str = "labels") -> tuple[dict, dict, dict]:
     stats: dict[str, list[int]] = defaultdict(lambda: [0, 0])
     clean_stats: dict[str, list[int]] = defaultdict(lambda: [0, 0])  # Pilot に構文エラーの無いファイルだけ
     sizes = {}
+    versions: set = set()
     for name, root in CORPORA.items():
         if not (root / "corpus" / "manifest.json").exists():
             continue
         n = 0
         for uid in corpus_ids(root):
-            p_path, l_path = root / "labels" / "pilot" / f"{uid}.json", root / "labels" / "local" / f"{uid}.json"
+            p_path, l_path = root / labels / "pilot" / f"{uid}.json", root / labels / "local" / f"{uid}.json"
             if not p_path.exists() or not l_path.exists():
                 continue
             n += 1
             pilot = json.loads(p_path.read_text(encoding="utf-8"))
             local = json.loads(l_path.read_text(encoding="utf-8"))
+            versions.add(pilot.get("pilot_version") or "?")
             p_keys = {(i.get("line"), category(i, "pilot")) for i in pilot["issues"] if is_error(i)}
             pilot_syntax = any(i.get("syntax_error") for i in pilot["issues"] if is_error(i))
             for issue in local["issues"]:
@@ -71,11 +73,18 @@ def measure() -> tuple[dict, dict, dict]:
                 if not pilot_syntax:
                     clean_stats[issue["rule"]][0 if hit else 1] += 1
         sizes[name] = n
+    sizes["pilot_versions"] = sorted(versions)
     return stats, clean_stats, sizes
 
 
 def main() -> None:
-    stats, clean_stats, sizes = measure()
+    import argparse
+
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--labels", default="labels",
+                    help="各コーパスのラベルのフォルダ名（remeasure.py の labels_<tag>。既定 labels）")
+    args = ap.parse_args()
+    stats, clean_stats, sizes = measure(args.labels)
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO, capture_output=True, text=True).stdout.strip()
     rules = {}
     for rule, (agree, disagree) in sorted(stats.items()):
@@ -92,8 +101,8 @@ def main() -> None:
             "script": "eval/pilot_parity/build_rule_confidence.py",
             "commit": commit,
             "corpora": sizes,
-            "reference": "OMG SysML v2 Pilot Implementation 0.63.0（開発・held-out・フォルダは 0.62.0 の正解。"
-                         "BASELINE.md の段階 E で 2 つの版の差はメッセージ 2 つだけ）",
+            "labels": args.labels,
+            "reference": "OMG SysML v2 Pilot Implementation（正解のラベルの版は corpora.pilot_versions）",
         },
         "min_samples": MIN_SAMPLES,
         "basis": BASIS,
