@@ -1,0 +1,1315 @@
+{
+ "task": "greenhouse",
+ "files": 5,
+ "checker": {
+  "errors": 138,
+  "warnings": 4,
+  "syntax_errors": 47,
+  "hints": 33,
+  "files": {
+   "GreenhouseBehavior.sysml": {
+    "errors": 61,
+    "warnings": 0,
+    "syntax_errors": 35,
+    "hints": 33,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "parse",
+      "message": "no viable alternative at input 'actiondecide' (line 41, column 15)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "parse",
+      "message": "extraneous input ':' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME} (line 41, column 22)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 45,
+      "rule": "parse",
+      "message": "mismatched input 'decide' expecting {'[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME} (line 45, column 13)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 45,
+      "rule": "parse",
+      "message": "extraneous input '.' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME} (line 45, column 19)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 45,
+      "rule": "parse",
+      "message": "mismatched input '=' expecting {'{', ';'} (line 45, column 30)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 54,
+      "rule": "parse",
+      "message": "no viable alternative at input 'flowmeasure.temperaturetodecide' (line 54, column 36)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 54,
+      "rule": "parse",
+      "message": "mismatched input 'to' expecting {'=', ':='} (line 54, column 33)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 54,
+      "rule": "parse",
+      "message": "extraneous input '.' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME} (line 54, column 42)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 55,
+      "rule": "parse",
+      "message": "no viable alternative at input 'flowmeasure.humiditytodecide' (line 55, column 33)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 55,
+      "rule": "parse",
+      "message": "mismatched input 'to' expecting {'=', ':='} (line 55, column 30)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 55,
+      "rule": "parse",
+      "message": "extraneous input '.' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME} (line 55, column 39)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 56,
+      "rule": "parse",
+      "message": "no viable alternative at input 'flowmeasure.co2todecide' (line 56, column 28)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 56,
+      "rule": "parse",
+      "message": "mismatched input 'to' expecting {'=', ':='} (line 56, column 25)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 56,
+      "rule": "parse",
+      "message": "extraneous input '.' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME} (line 56, column 34)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 57,
+      "rule": "parse",
+      "message": "no viable alternative at input 'flowingest.forecasttodecide' (line 57, column 32)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 57,
+      "rule": "parse",
+      "message": "mismatched input 'to' expecting {'=', ':='} (line 57, column 29)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 57,
+      "rule": "parse",
+      "message": "extraneous input '.' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME} (line 57, column 38)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 58,
+      "rule": "parse",
+      "message": "no viable alternative at input 'flowdecide' (line 58, column 13)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 58,
+      "rule": "parse",
+      "message": "extraneous input '.' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME} (line 58, column 19)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 58,
+      "rule": "parse",
+      "message": "mismatched input 'to' expecting {'{', ';'} (line 58, column 32)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 58,
+      "rule": "parse",
+      "message": "mismatched input ';' expecting {'=', ':='} (line 58, column 54)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 59,
+      "rule": "parse",
+      "message": "no viable alternative at input 'flowdecide' (line 59, column 13)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 59,
+      "rule": "parse",
+      "message": "extraneous input '.' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME} (line 59, column 19)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 59,
+      "rule": "parse",
+      "message": "mismatched input 'to' expecting {'{', ';'} (line 59, column 34)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 59,
+      "rule": "parse",
+      "message": "mismatched input ';' expecting {'=', ':='} (line 59, column 58)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 60,
+      "rule": "parse",
+      "message": "no viable alternative at input 'flowdecide' (line 60, column 13)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 60,
+      "rule": "parse",
+      "message": "extraneous input '.' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME} (line 60, column 19)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 60,
+      "rule": "parse",
+      "message": "mismatched input 'to' expecting {'{', ';'} (line 60, column 32)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 60,
+      "rule": "parse",
+      "message": "mismatched input ';' expecting {'=', ':='} (line 60, column 54)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 61,
+      "rule": "parse",
+      "message": "no viable alternative at input 'flowdecide' (line 61, column 13)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 61,
+      "rule": "parse",
+      "message": "extraneous input '.' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME} (line 61, column 19)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 61,
+      "rule": "parse",
+      "message": "mismatched input 'to' expecting {'{', ';'} (line 61, column 35)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 61,
+      "rule": "parse",
+      "message": "mismatched input ';' expecting {'=', ':='} (line 61, column 60)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import GreenhouseDefs::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 6,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TemperatureReading'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'HumidityReading'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Co2Reading'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Forecast'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 13,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Forecast'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 17,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TemperatureReading'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'HumidityReading'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Co2Reading'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Forecast'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Setpoints'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 22,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ActuatorCommand'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ActuatorCommand'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 24,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ActuatorCommand'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 25,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ActuatorCommand'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 29,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ActuatorCommand'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 30,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ActuatorCommand'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ActuatorCommand'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 32,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ActuatorCommand'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 36,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Forecast'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 37,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Setpoints'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 66,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 67,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 68,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 69,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 70,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 44,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "GreenhouseDefs.sysml": {
+    "errors": 12,
+    "warnings": 4,
+    "syntax_errors": 3,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "warning",
+      "line": 77,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'ActuatorCommandPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 81,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'ActuatorCommandPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 85,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'ActuatorCommandPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 89,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'ActuatorCommandPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ISQ::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import SI::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Classifier 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Classifier 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Classifier 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Classifier 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Classifier 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 17,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'String'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::String` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     }
+    ]
+   },
+   "GreenhouseRequirements.sysml": {
+    "errors": 10,
+    "warnings": 0,
+    "syntax_errors": 3,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import GreenhouseDefs::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import GreenhouseStructure::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Celsius'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Celsius'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 17,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Ppm'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 32,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'greenhouse'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'greenhouse'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 34,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'greenhouse'.",
+      "syntax_error": null
+     }
+    ]
+   },
+   "GreenhouseStates.sysml": {
+    "errors": 4,
+    "warnings": 0,
+    "syntax_errors": 2,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import GreenhouseDefs::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 14,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Celsius'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 15,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Celsius'.",
+      "syntax_error": null
+     }
+    ]
+   },
+   "GreenhouseStructure.sysml": {
+    "errors": 51,
+    "warnings": 0,
+    "syntax_errors": 4,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import GreenhouseDefs::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import GreenhouseBehavior::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import GreenhouseStates::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Celsius'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Percent'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Ppm'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'KiloWatt'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'LitersPerMinute'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 14,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type '~TemperatureMeasurementPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 15,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type '~HumidityMeasurementPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type '~Co2MeasurementPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 17,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type '~ForecastPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type '~SettingsPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ActuatorCommandPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ActuatorCommandPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ActuatorCommandPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 22,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ActuatorCommandPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type '~PowerPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 25,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'MaintainGreenhouseEnvironment'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ControlModeMachine'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TemperatureSensor'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 32,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'HumiditySensor'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Co2Sensor'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 34,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'VentActuator'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 35,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Heater'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 36,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'IrrigationPump'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 37,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ShadeCurtain'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 39,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Grower'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 40,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'WeatherService'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerSupply'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 44,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'measurementOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 43,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TemperatureLink'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 47,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'measurementOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 46,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'HumidityLink'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 50,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'measurementOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 49,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Co2Link'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 54,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'commandIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 52,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'CommandLink'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 57,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'commandIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 55,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'CommandLink'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 60,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'commandIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 58,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'CommandLink'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 63,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'commandIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 61,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'CommandLink'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 65,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'forecastOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 64,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ForecastLink'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 68,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'settingsPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 67,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'SettingsLink'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 71,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'powerOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 70,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerLink'.",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 39,
+  "total": 40,
+  "rate": 0.975,
+  "items": [
+   {
+    "group": "parts",
+    "item": "制御ユニット",
+    "ok": true,
+    "by": "ControlUnit"
+   },
+   {
+    "group": "parts",
+    "item": "温度センサー",
+    "ok": true,
+    "by": "TemperatureSensor"
+   },
+   {
+    "group": "parts",
+    "item": "湿度センサー",
+    "ok": true,
+    "by": "HumiditySensor"
+   },
+   {
+    "group": "parts",
+    "item": "CO2 センサー",
+    "ok": true,
+    "by": "Co2Sensor"
+   },
+   {
+    "group": "parts",
+    "item": "換気窓アクチュエータ",
+    "ok": true,
+    "by": "VentActuator"
+   },
+   {
+    "group": "parts",
+    "item": "暖房機",
+    "ok": true,
+    "by": "Heater"
+   },
+   {
+    "group": "parts",
+    "item": "灌水ポンプ",
+    "ok": true,
+    "by": "IrrigationPump"
+   },
+   {
+    "group": "parts",
+    "item": "遮光カーテン",
+    "ok": true,
+    "by": "ShadeCurtain"
+   },
+   {
+    "group": "external",
+    "item": "栽培者",
+    "ok": true,
+    "by": "Grower"
+   },
+   {
+    "group": "external",
+    "item": "気象サービス",
+    "ok": true,
+    "by": "WeatherService"
+   },
+   {
+    "group": "external",
+    "item": "電源",
+    "ok": true,
+    "by": "PowerSupply"
+   },
+   {
+    "group": "attributes",
+    "item": "設定温度",
+    "ok": true,
+    "by": "temperature"
+   },
+   {
+    "group": "attributes",
+    "item": "設定湿度",
+    "ok": true,
+    "by": "humidity"
+   },
+   {
+    "group": "attributes",
+    "item": "CO2 濃度",
+    "ok": true,
+    "by": "co2"
+   },
+   {
+    "group": "attributes",
+    "item": "暖房出力",
+    "ok": true,
+    "by": "heaterCommand"
+   },
+   {
+    "group": "attributes",
+    "item": "灌水量",
+    "ok": true,
+    "by": "flowRate"
+   },
+   {
+    "group": "ports",
+    "item": "計測値",
+    "ok": true,
+    "by": "TemperatureMeasurementPort"
+   },
+   {
+    "group": "ports",
+    "item": "指令",
+    "ok": true,
+    "by": "ActuatorCommandPort"
+   },
+   {
+    "group": "ports",
+    "item": "予報",
+    "ok": true,
+    "by": "ForecastPort"
+   },
+   {
+    "group": "ports",
+    "item": "設定・警報",
+    "ok": true,
+    "by": "SettingsPort"
+   },
+   {
+    "group": "actions",
+    "item": "環境を計測する",
+    "ok": true,
+    "by": "MeasureEnvironment"
+   },
+   {
+    "group": "actions",
+    "item": "予報を取り込む",
+    "ok": true,
+    "by": "IngestForecast"
+   },
+   {
+    "group": "actions",
+    "item": "制御量を決める",
+    "ok": true,
+    "by": "DecideControl"
+   },
+   {
+    "group": "actions",
+    "item": "アクチュエータを動かす",
+    "ok": true,
+    "by": "DriveActuators"
+   },
+   {
+    "group": "states",
+    "item": "昼間制御",
+    "ok": true,
+    "by": "daytimeControl"
+   },
+   {
+    "group": "states",
+    "item": "夜間制御",
+    "ok": true,
+    "by": "nightControl"
+   },
+   {
+    "group": "states",
+    "item": "高温警戒",
+    "ok": true,
+    "by": "highTemperatureAlert"
+   },
+   {
+    "group": "states",
+    "item": "灌水中",
+    "ok": true,
+    "by": "irrigating"
+   },
+   {
+    "group": "states",
+    "item": "保守",
+    "ok": true,
+    "by": "maintenance"
+   },
+   {
+    "group": "calc",
+    "item": "必要暖房出力",
+    "ok": true,
+    "by": "RequiredHeatingPower"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 7
+   },
+   {
+    "group": "counts",
+    "item": "interface_use >= 2",
+    "ok": true,
+    "by": 10
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": false,
+    "by": 0
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 2",
+    "ok": true,
+    "by": 10
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 2,
+   "where": [
+    "controlMode.currentTemperature",
+    "controlMode.upperLimit"
+   ]
+  },
+  "boundary_bypass": {
+   "count": 0,
+   "where": []
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 2
+ }
+}

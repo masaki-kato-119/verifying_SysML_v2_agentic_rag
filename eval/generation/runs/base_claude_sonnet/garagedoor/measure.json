@@ -1,0 +1,314 @@
+{
+ "task": "garagedoor",
+ "files": 2,
+ "checker": {
+  "errors": 15,
+  "warnings": 3,
+  "syntax_errors": 7,
+  "hints": 0,
+  "files": {
+   "GarageDoorBehavior.sysml": {
+    "errors": 10,
+    "warnings": 0,
+    "syntax_errors": 4,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ISQ::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import SI::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import GarageDoorStructure::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 70,
+      "rule": "_check_satisfy_rebinds_subject",
+      "message": "Cannot override a binding feature value: 要求 'obstacleReversal' の subject は すでに値で束縛されている。`satisfy obstacleReversal by shutterDevice;` の by は subject をもう一度束縛するので書けない。by を外して `satisfy obstacleReversal;` とするか、要求側の `subject = ...` を外す",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 53,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ShutterDevice'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 54,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DurationValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::DurationValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 59,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 's'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::s` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 63,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ShutterDevice'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 74,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ShutterDevice'.",
+      "syntax_error": null
+     }
+    ]
+   },
+   "GarageDoorStructure.sysml": {
+    "errors": 5,
+    "warnings": 3,
+    "syntax_errors": 3,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "warning",
+      "line": 37,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'DriveCommandPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 41,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'OperationSignalPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 48,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'OperationSignalPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ISQ::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import SI::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 32,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DurationValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::DurationValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'LengthValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::LengthValue` と書く）。",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 22,
+  "total": 22,
+  "rate": 1.0,
+  "items": [
+   {
+    "group": "parts",
+    "item": "シャッター",
+    "ok": true,
+    "by": "shutterDevice"
+   },
+   {
+    "group": "parts",
+    "item": "モーター",
+    "ok": true,
+    "by": "Motor"
+   },
+   {
+    "group": "parts",
+    "item": "制御器",
+    "ok": true,
+    "by": "Controller"
+   },
+   {
+    "group": "parts",
+    "item": "障害物センサー",
+    "ok": true,
+    "by": "ObstacleSensor"
+   },
+   {
+    "group": "parts",
+    "item": "リモコン受信機",
+    "ok": true,
+    "by": "RemoteReceiver"
+   },
+   {
+    "group": "parts",
+    "item": "上限・下限スイッチ",
+    "ok": true,
+    "by": "UpperLimitSwitch"
+   },
+   {
+    "group": "parts",
+    "item": "リモコン",
+    "ok": true,
+    "by": "RemoteReceiver"
+   },
+   {
+    "group": "attributes",
+    "item": "開閉時間",
+    "ok": true,
+    "by": "reversalTime"
+   },
+   {
+    "group": "attributes",
+    "item": "高さ",
+    "ok": true,
+    "by": "shutterHeight"
+   },
+   {
+    "group": "ports",
+    "item": "操作信号",
+    "ok": true,
+    "by": "OperationSignalPort"
+   },
+   {
+    "group": "ports",
+    "item": "駆動指令",
+    "ok": true,
+    "by": "DriveCommandPort"
+   },
+   {
+    "group": "states",
+    "item": "閉",
+    "ok": true,
+    "by": "closed"
+   },
+   {
+    "group": "states",
+    "item": "上昇中",
+    "ok": true,
+    "by": "opening"
+   },
+   {
+    "group": "states",
+    "item": "開",
+    "ok": true,
+    "by": "opening"
+   },
+   {
+    "group": "states",
+    "item": "下降中",
+    "ok": true,
+    "by": "closing"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 4",
+    "ok": true,
+    "by": 5
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 1,
+   "where": [
+    "remote.signalOut / device.remoteReceiver.signalIn"
+   ]
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 1
+ }
+}

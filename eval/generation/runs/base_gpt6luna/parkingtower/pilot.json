@@ -1,0 +1,546 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 68,
+ "warnings": 4,
+ "syntax_errors": 16,
+ "files": {
+  "ParkingBehavior.sysml": {
+   "errors": 58,
+   "warnings": 4,
+   "syntax_errors": 8,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'first'"
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 21,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 40,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 56,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 30,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 58,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 127,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 60,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'EntryRequest'."
+    },
+    {
+     "severity": "error",
+     "line": 61,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'isFull'."
+    },
+    {
+     "severity": "error",
+     "line": 66,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'EntryRequest'."
+    },
+    {
+     "severity": "error",
+     "line": 67,
+     "column": 16,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'isFull'."
+    },
+    {
+     "severity": "error",
+     "line": 72,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ExitRequest'."
+    },
+    {
+     "severity": "error",
+     "line": 77,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'entryCompleted'."
+    },
+    {
+     "severity": "error",
+     "line": 82,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'exitCompleted'."
+    },
+    {
+     "severity": "error",
+     "line": 87,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'personDetected'."
+    },
+    {
+     "severity": "error",
+     "line": 92,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'personDetected'."
+    },
+    {
+     "severity": "error",
+     "line": 97,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'areaClear'."
+    },
+    {
+     "severity": "error",
+     "line": 98,
+     "column": 16,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'currentOperationIsEntry'."
+    },
+    {
+     "severity": "error",
+     "line": 103,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'areaClear'."
+    },
+    {
+     "severity": "error",
+     "line": 104,
+     "column": 16,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'currentOperationIsExit'."
+    },
+    {
+     "severity": "error",
+     "line": 109,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'faultDetected'."
+    },
+    {
+     "severity": "error",
+     "line": 114,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'faultDetected'."
+    },
+    {
+     "severity": "error",
+     "line": 119,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'faultDetected'."
+    },
+    {
+     "severity": "error",
+     "line": 124,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'retrieveVehicle'."
+    },
+    {
+     "severity": "error",
+     "line": 125,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'stateMachine'."
+    },
+    {
+     "severity": "error",
+     "line": 124,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'RetrieveVehicle'."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 70,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 59,
+     "column": 26,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 60,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 61,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 65,
+     "column": 26,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 66,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 67,
+     "column": 16,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 71,
+     "column": 26,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 72,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 76,
+     "column": 34,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 77,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 81,
+     "column": 33,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 82,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 86,
+     "column": 34,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 87,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 91,
+     "column": 33,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 92,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 96,
+     "column": 36,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 97,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 98,
+     "column": 16,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 102,
+     "column": 36,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 103,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 104,
+     "column": 16,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 108,
+     "column": 26,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 109,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 113,
+     "column": 34,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 114,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 118,
+     "column": 33,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 119,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 124,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An action must be typed by action definitions."
+    },
+    {
+     "severity": "error",
+     "line": 124,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Must reference an action."
+    },
+    {
+     "severity": "error",
+     "line": 125,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Must reference an action."
+    }
+   ]
+  },
+  "ParkingCalculation.sysml": {
+   "errors": 0,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": []
+  },
+  "ParkingDefinitions.sysml": {
+   "errors": 0,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": []
+  },
+  "ParkingRequirements.sysml": {
+   "errors": 10,
+   "warnings": 0,
+   "syntax_errors": 8,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'require'"
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 47,
+     "syntax_error": true,
+     "message": "mismatched input 'then' expecting '?'"
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 17,
+     "syntax_error": true,
+     "message": "missing '}' at 'system'"
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 23,
+     "syntax_error": true,
+     "message": "no viable alternative at input '.'"
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 28,
+     "syntax_error": true,
+     "message": "no viable alternative at input '.'"
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 34,
+     "syntax_error": true,
+     "message": "no viable alternative at input '.'"
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 43,
+     "syntax_error": true,
+     "message": "no viable alternative at input '=='"
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 5,
+     "syntax_error": true,
+     "message": "missing EOF at '}'"
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 23,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'vehicleSensor'."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 37,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'detection'."
+    }
+   ]
+  },
+  "ParkingStructure.sysml": {
+   "errors": 0,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": []
+  }
+ },
+ "hidden": [],
+ "unindexed": []
+}

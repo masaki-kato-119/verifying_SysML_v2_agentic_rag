@@ -1,0 +1,1322 @@
+{
+ "task": "agv",
+ "files": 5,
+ "checker": {
+  "errors": 140,
+  "warnings": 4,
+  "syntax_errors": 17,
+  "hints": 0,
+  "files": {
+   "AgvBehavior.sysml": {
+    "errors": 30,
+    "warnings": 0,
+    "syntax_errors": 2,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import AgvDefs::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 6,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Command'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Command'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Command'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Route'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 14,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Route'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 15,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 22,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'StatusReport'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Command'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 28,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'StatusReport'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 57,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TaskAssigned'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def TaskAssigned;` を定義して `accept TaskAssigned` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 61,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ArrivedAtStation'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def ArrivedAtStation;` を定義して `accept ArrivedAtStation` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 65,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'LoadingDone'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def LoadingDone;` を定義して `accept LoadingDone` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 69,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'BatteryLow'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def BatteryLow;` を定義して `accept BatteryLow` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 73,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'BatteryLow'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def BatteryLow;` を定義して `accept BatteryLow` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 77,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ChargeComplete'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def ChargeComplete;` を定義して `accept ChargeComplete` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 81,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ObstacleDetected'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def ObstacleDetected;` を定義して `accept ObstacleDetected` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 85,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ObstacleDetected'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def ObstacleDetected;` を定義して `accept ObstacleDetected` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 89,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ObstacleDetected'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def ObstacleDetected;` を定義して `accept ObstacleDetected` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 93,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'EmergencyCleared'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def EmergencyCleared;` を定義して `accept EmergencyCleared` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 38,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 39,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 40,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 42,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 43,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "AgvDefs.sysml": {
+    "errors": 19,
+    "warnings": 4,
+    "syntax_errors": 3,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "warning",
+      "line": 76,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'SpeedCmdPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 82,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'ChargePort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 86,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'ScanPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 88,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'WirelessLinkPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ISQ::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import SI::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'String'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::String` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'String'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::String` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'String'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::String` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 13,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Integer'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Integer` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'SpeedValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::SpeedValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 22,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::PowerValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 25,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Integer'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Integer` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 72,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'MassValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::MassValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 75,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'MassValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::MassValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 79,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'MassValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::MassValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 80,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'EnergyValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::EnergyValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 81,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ElectricPotentialDifferenceValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ElectricPotentialDifferenceValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 85,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'MassValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::MassValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 91,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'MassValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::MassValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 95,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'MassValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::MassValue` と書く）。",
+      "syntax_error": null
+     }
+    ]
+   },
+   "AgvRequirements.sysml": {
+    "errors": 18,
+    "warnings": 0,
+    "syntax_errors": 4,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ISQ::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import SI::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import AgvStructure::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Agv'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'MassValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::MassValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'kg'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::kg` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'totalMass'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Agv'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 17,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'SpeedValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::SpeedValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 17,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'm'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::m` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 17,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 's'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::s` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'maxSpeed'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Agv'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 24,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DurationValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::DurationValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 24,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 's'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::s` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 25,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'runtime'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 29,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Agv'.",
+      "syntax_error": null
+     }
+    ]
+   },
+   "AgvStructure.sysml": {
+    "errors": 65,
+    "warnings": 0,
+    "syntax_errors": 5,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ISQ::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import SI::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import AgvDefs::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 6,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import AgvBehavior::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'EnergyValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::EnergyValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::PowerValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DurationValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::DurationValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 15,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'MassValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::MassValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 15,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'kg'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::kg` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'SpeedValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::SpeedValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'm'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::m` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 's'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::s` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 17,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::PowerValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 17,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'W'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::W` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Body'. 標準ライブラリの Objects にあります（`private import Objects::*;` を追加するか、`Objects::Body` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'mass'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'kg'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::kg` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 22,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DriveModule'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'mass'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'kg'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::kg` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 25,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DriveModule'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'mass'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'kg'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::kg` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 28,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Battery'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 29,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'mass'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 29,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'kg'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::kg` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 30,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'capacity'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 30,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'J'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::J` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'ratedVoltage'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'V'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::V` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'NavigationController'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 34,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'mass'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 34,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'kg'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::kg` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 36,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Lidar'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 37,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'mass'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 37,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'kg'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::kg` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 39,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'SafetyScanner'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 40,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'mass'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 40,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'kg'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::kg` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 44,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'MassValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::MassValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 49,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DurationValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::DurationValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 52,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TransportTask'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 53,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'receiveCommand'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 54,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'NavigationController'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 55,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'planRoute'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 57,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DriveModule'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 58,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'drive'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 64,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ControlServer'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 65,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ChargingStation'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 67,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'link'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 67,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'link'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 67,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'WirelessLink'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 68,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'chargeOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 68,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'chargeIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 68,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ChargeLink'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 69,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'scanOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 69,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'scanIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 69,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ScanLink'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 70,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'speedOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 70,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'speedIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 70,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'SpeedLink'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 71,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'speedOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 71,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'speedIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 71,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'SpeedLink'.",
+      "syntax_error": null
+     }
+    ]
+   },
+   "AgvVerification.sysml": {
+    "errors": 8,
+    "warnings": 0,
+    "syntax_errors": 3,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import AgvStructure::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import AgvRequirements::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Agv'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TotalMassRequirement'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'totalMass'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'kg'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::kg` と書く）。",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 38,
+  "total": 38,
+  "rate": 1.0,
+  "items": [
+   {
+    "group": "parts",
+    "item": "車体",
+    "ok": true,
+    "by": "Body"
+   },
+   {
+    "group": "parts",
+    "item": "駆動モジュール",
+    "ok": true,
+    "by": "DriveModule"
+   },
+   {
+    "group": "parts",
+    "item": "バッテリー",
+    "ok": true,
+    "by": "Battery"
+   },
+   {
+    "group": "parts",
+    "item": "ナビゲーションコントローラ",
+    "ok": true,
+    "by": "NavigationController"
+   },
+   {
+    "group": "parts",
+    "item": "LiDAR",
+    "ok": true,
+    "by": "Lidar"
+   },
+   {
+    "group": "parts",
+    "item": "安全スキャナ",
+    "ok": true,
+    "by": "SafetyScanner"
+   },
+   {
+    "group": "external",
+    "item": "管制サーバ",
+    "ok": true,
+    "by": "ControlServer"
+   },
+   {
+    "group": "external",
+    "item": "充電ステーション",
+    "ok": true,
+    "by": "ChargingStation"
+   },
+   {
+    "group": "attributes",
+    "item": "質量",
+    "ok": true,
+    "by": "mass"
+   },
+   {
+    "group": "attributes",
+    "item": "最大積載量",
+    "ok": true,
+    "by": "payloadId"
+   },
+   {
+    "group": "attributes",
+    "item": "最高速度",
+    "ok": true,
+    "by": "targetSpeed"
+   },
+   {
+    "group": "attributes",
+    "item": "バッテリー容量",
+    "ok": true,
+    "by": "capacity"
+   },
+   {
+    "group": "attributes",
+    "item": "定格電圧",
+    "ok": true,
+    "by": "ratedVoltage"
+   },
+   {
+    "group": "ports",
+    "item": "無線指令・状態報告",
+    "ok": true,
+    "by": "WirelessLinkPort"
+   },
+   {
+    "group": "ports",
+    "item": "給電",
+    "ok": true,
+    "by": "ChargePort"
+   },
+   {
+    "group": "ports",
+    "item": "スキャンデータ",
+    "ok": true,
+    "by": "ScanPort"
+   },
+   {
+    "group": "ports",
+    "item": "速度指令",
+    "ok": true,
+    "by": "SpeedCmdPort"
+   },
+   {
+    "group": "actions",
+    "item": "指令受信",
+    "ok": true,
+    "by": "ReceiveCommand"
+   },
+   {
+    "group": "actions",
+    "item": "経路計画",
+    "ok": true,
+    "by": "PlanRoute"
+   },
+   {
+    "group": "actions",
+    "item": "走行",
+    "ok": true,
+    "by": "Drive"
+   },
+   {
+    "group": "actions",
+    "item": "積み下ろし",
+    "ok": true,
+    "by": "LoadUnload"
+   },
+   {
+    "group": "actions",
+    "item": "完了報告",
+    "ok": true,
+    "by": "ReportCompletion"
+   },
+   {
+    "group": "states",
+    "item": "待機",
+    "ok": true,
+    "by": "idle"
+   },
+   {
+    "group": "states",
+    "item": "走行中",
+    "ok": true,
+    "by": "moving"
+   },
+   {
+    "group": "states",
+    "item": "積み下ろし中",
+    "ok": true,
+    "by": "loading"
+   },
+   {
+    "group": "states",
+    "item": "充電中",
+    "ok": true,
+    "by": "charging"
+   },
+   {
+    "group": "states",
+    "item": "非常停止",
+    "ok": true,
+    "by": "emergencyStop"
+   },
+   {
+    "group": "calc",
+    "item": "総質量か走行可能時間",
+    "ok": true,
+    "by": "OperatingTime"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 4
+   },
+   {
+    "group": "counts",
+    "item": "interface_use >= 2",
+    "ok": true,
+    "by": 5
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 8
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 2",
+    "ok": true,
+    "by": 11
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 1,
+   "where": [
+    "TotalMassVerification"
+   ]
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 2,
+   "where": [
+    "server.link / agv.nav.link",
+    "station.chargeOut / agv.battery.chargeIn"
+   ]
+  },
+  "inherited_name": {
+   "count": 2,
+   "where": [
+    "param done",
+    "param done"
+   ]
+  },
+  "total": 5
+ }
+}

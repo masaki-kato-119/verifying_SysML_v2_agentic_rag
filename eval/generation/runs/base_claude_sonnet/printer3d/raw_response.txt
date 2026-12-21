@@ -1,0 +1,414 @@
+=== file: PrinterDefs.sysml ===
+package PrinterDefs {
+    import ScalarValues::*;
+
+    // ---- 流れるデータ ----
+    item def GCodeProgram {
+        attribute lineCount : Integer;
+    }
+    item def DriveCommand {
+        attribute targetPosition : Real;   // mm
+        attribute feedRate : Real;         // mm/s
+    }
+    item def Measurement {
+        attribute value : Real;
+    }
+    item def OperationCommand {
+        attribute commandName : String;
+    }
+    item def DisplayInfo {
+        attribute message : String;
+    }
+    item def PowerSupply;
+    item def Notification;
+    item def Filament;
+
+    // ---- ポート定義 ----
+    port def GCodePort {
+        out item gcode : GCodeProgram;
+    }
+    port def GCodeInPort {
+        in item gcode : GCodeProgram;
+    }
+    port def DrivePort {
+        out item command : DriveCommand;
+    }
+    port def DriveInPort {
+        in item command : DriveCommand;
+    }
+    port def SensorOutPort {
+        out item measurement : Measurement;
+    }
+    port def SensorInPort {
+        in item measurement : Measurement;
+    }
+    port def UiOutPort {
+        out item operation : OperationCommand;
+        in item display : DisplayInfo;
+    }
+    port def UiInPort {
+        in item operation : OperationCommand;
+        out item display : DisplayInfo;
+    }
+    port def PowerOutPort {
+        out item power : PowerSupply;
+    }
+    port def PowerInPort {
+        in item power : PowerSupply;
+    }
+
+    // ---- インタフェース定義 ----
+    interface def GCodeLink {
+        end source : GCodePort;
+        end sink : GCodeInPort;
+    }
+    interface def DriveLink {
+        end controller : DrivePort;
+        end actuator : DriveInPort;
+    }
+    interface def SensorLink {
+        end sensor : SensorOutPort;
+        end controller : SensorInPort;
+    }
+    interface def UiLink {
+        end panel : UiOutPort;
+        end controller : UiInPort;
+    }
+    interface def PowerLink {
+        end supply : PowerOutPort;
+        end load : PowerInPort;
+    }
+
+    // ---- 部品定義 ----
+    part def Frame;
+
+    part def AxisStage {
+        attribute travel : Real;           // mm
+        port drive : DriveInPort;
+    }
+    part def XAxisStage :> AxisStage;
+    part def YAxisStage :> AxisStage;
+    part def ZAxisStage :> AxisStage;
+
+    part def Extruder {
+        port drive : DriveInPort;
+    }
+    part def HotEnd {
+        attribute nozzleDiameter : Real;   // mm
+        attribute nozzleTemperature : Real; // degC
+        port temperature : SensorOutPort;
+        port power : PowerInPort;
+    }
+    part def HeatBed {
+        attribute bedTemperature : Real;   // degC
+        port temperature : SensorOutPort;
+        port power : PowerInPort;
+    }
+    part def FilamentSensor {
+        port reading : SensorOutPort;
+    }
+    part def ControlBoard {
+        port gcodeIn : GCodeInPort;
+        port xDrive : DrivePort;
+        port yDrive : DrivePort;
+        port zDrive : DrivePort;
+        port extruderDrive : DrivePort;
+        port hotEndSense : SensorInPort;
+        port bedSense : SensorInPort;
+        port filamentSense : SensorInPort;
+        port uiPort : UiInPort;
+        port power : PowerInPort;
+    }
+    part def OperationPanel {
+        port ui : UiOutPort;
+    }
+
+    // ---- 外部 ----
+    part def User;
+    part def SlicerSoftware {
+        port gcodeOut : GCodePort;
+    }
+    part def ExternalPower {
+        port powerOut : PowerOutPort;
+    }
+
+    part def Printer3D {
+        attribute buildVolumeX : Real;       // mm
+        attribute buildVolumeY : Real;       // mm
+        attribute buildVolumeZ : Real;       // mm
+        attribute nozzleTemperature : Real;  // degC
+        attribute bedTemperature : Real;     // degC
+        attribute printSpeed : Real;         // mm/s
+        attribute nozzleDiameter : Real;     // mm
+        attribute layerPitch : Real;         // mm
+    }
+
+    // ---- 状態機械で使うイベント ----
+    item def FilamentRunOut;
+    item def HeatingDone;
+    item def StartPrint;
+    item def PauseRequest;
+    item def ResumeRequest;
+    item def PrintDone;
+    item def FaultDetected;
+    item def ResetRequest;
+}
+
+=== file: PrinterStructure.sysml ===
+package PrinterStructure {
+    import PrinterDefs::*;
+
+    part printerContext {
+        part user : User;
+        part slicer : SlicerSoftware;
+        part externalPower : ExternalPower;
+
+        part printer : Printer3D {
+            attribute :>> buildVolumeX = 220;
+            attribute :>> buildVolumeY = 220;
+            attribute :>> buildVolumeZ = 250;
+            attribute :>> nozzleTemperature = 200;
+            attribute :>> bedTemperature = 60;
+            attribute :>> printSpeed = 60;
+            attribute :>> nozzleDiameter = 0.4;
+            attribute :>> layerPitch = 0.2;
+
+            part frame : Frame;
+            part xStage : XAxisStage;
+            part yStage : YAxisStage;
+            part zStage : ZAxisStage;
+            part extruder : Extruder;
+            part hotEnd : HotEnd;
+            part heatBed : HeatBed;
+            part filamentSensor : FilamentSensor;
+            part controlBoard : ControlBoard;
+            part panel : OperationPanel;
+
+            // 制御基板 -> 各軸・押出機の駆動指令
+            interface xLink : DriveLink connect controller ::> controlBoard.xDrive to actuator ::> xStage.drive;
+            interface yLink : DriveLink connect controller ::> controlBoard.yDrive to actuator ::> yStage.drive;
+            interface zLink : DriveLink connect controller ::> controlBoard.zDrive to actuator ::> zStage.drive;
+            interface extLink : DriveLink connect controller ::> controlBoard.extruderDrive to actuator ::> extruder.drive;
+
+            // センサー -> 制御基板の計測値
+            interface hotEndLink : SensorLink connect sensor ::> hotEnd.temperature to controller ::> controlBoard.hotEndSense;
+            interface bedLink : SensorLink connect sensor ::> heatBed.temperature to controller ::> controlBoard.bedSense;
+            interface filamentLink : SensorLink connect sensor ::> filamentSensor.reading to controller ::> controlBoard.filamentSense;
+
+            // 操作画面 <-> 制御基板
+            interface uiLink : UiLink connect panel ::> panel.ui to controller ::> controlBoard.uiPort;
+        }
+
+        // スライサー -> 制御基板の G コード
+        interface gcodeLink : GCodeLink connect source ::> slicer.gcodeOut to sink ::> printer.controlBoard.gcodeIn;
+
+        // 電源
+        interface powerToBoard : PowerLink connect supply ::> externalPower.powerOut to load ::> printer.controlBoard.power;
+    }
+}
+
+=== file: PrinterBehavior.sysml ===
+package PrinterBehavior {
+    import PrinterDefs::*;
+    import PrinterStructure::*;
+    import ScalarValues::*;
+
+    // ---- アクション ----
+    action def LoadGCode {
+        in gcode : GCodeProgram;
+        out program : GCodeProgram;
+    }
+    action def HeatNozzleAndBed {
+        in targetNozzle : Real;
+        in targetBed : Real;
+        out ready : Boolean;
+    }
+    action def PrintLayers {
+        in program : GCodeProgram;
+        in layerPitch : Real;
+        out printedLayers : Integer;
+    }
+    action def CoolAndNotify {
+        in printedLayers : Integer;
+        out notice : Notification;
+    }
+
+    action def PrintPart {
+        in gcode : GCodeProgram;
+        in targetNozzle : Real;
+        in targetBed : Real;
+        in layerPitch : Real;
+        out notice : Notification;
+
+        action load : LoadGCode {
+            in gcode;
+        }
+        action heat : HeatNozzleAndBed {
+            in targetNozzle;
+            in targetBed;
+        }
+        action layers : PrintLayers {
+            in layerPitch;
+        }
+        action finish : CoolAndNotify {
+            out notice;
+        }
+
+        bind load.gcode = gcode;
+        bind heat.targetNozzle = targetNozzle;
+        bind heat.targetBed = targetBed;
+        bind layers.layerPitch = layerPitch;
+        bind finish.notice = notice;
+
+        first start;
+        then load;
+        flow load.program to layers.program;
+        flow layers.printedLayers to finish.printedLayers;
+        then heat;
+        then layers;
+        then finish;
+        then done;
+    }
+
+    // ---- perform による割り当て ----
+    part printerBehavior : Printer3D {
+        perform action printPart : PrintPart;
+    }
+
+    // ---- 状態機械 ----
+    state def PrinterStates {
+        entry action initialize;
+        then state standby;
+
+        state standby;
+        state heating;
+        state printing;
+        state paused;
+        state error;
+
+        transition standby_to_heating
+            first standby
+            accept StartPrint
+            then heating;
+
+        transition heating_to_printing
+            first heating
+            accept HeatingDone
+            then printing;
+
+        transition printing_to_paused
+            first printing
+            accept FilamentRunOut
+            then paused;
+
+        transition printing_to_paused_by_user
+            first printing
+            accept PauseRequest
+            then paused;
+
+        transition paused_to_printing
+            first paused
+            accept ResumeRequest
+            then printing;
+
+        transition printing_to_standby
+            first printing
+            accept PrintDone
+            then standby;
+
+        transition heating_to_error
+            first heating
+            accept FaultDetected
+            then error;
+
+        transition printing_to_error
+            first printing
+            accept FaultDetected
+            then error;
+
+        transition error_to_standby
+            first error
+            accept ResetRequest
+            then standby;
+    }
+
+    part printerStateHolder : Printer3D {
+        exhibit state states : PrinterStates;
+    }
+
+    // ---- 計算 ----
+    // 印刷時間 [s] = 造形体積 [mm^3] / 押出量 [mm^3/s]
+    // 押出量 = ノズル径 x 積層ピッチ x 印刷速度（概算）
+    calc def PrintTimeCalc {
+        in buildVolume : Real;      // mm^3
+        in nozzleDiameter : Real;   // mm
+        in layerPitch : Real;       // mm
+        in printSpeed : Real;       // mm/s
+        calc extrusionRate : Real = nozzleDiameter * layerPitch * printSpeed;
+        return printTime : Real = buildVolume / extrusionRate;
+    }
+}
+
+=== file: PrinterRequirements.sysml ===
+package PrinterRequirements {
+    import PrinterDefs::*;
+    import PrinterStructure::*;
+    import PrinterBehavior::*;
+    import ScalarValues::*;
+
+    requirement def NozzleTemperatureHold {
+        doc /* ノズル温度は設定値 ±3 degC に保つ。 */
+        attribute actualTemp : Real;
+        attribute setTemp : Real;
+        require constraint {
+            actualTemp <= setTemp + 3 and actualTemp >= setTemp - 3
+        }
+    }
+
+    requirement def HeatUpTime {
+        doc /* 加熱完了まで 5 分以内。 */
+        attribute heatUpSeconds : Real;
+        require constraint { heatUpSeconds <= 300 }
+    }
+
+    requirement def LayerPitchRange {
+        doc /* 積層ピッチは 0.1〜0.3 mm。 */
+        attribute pitch : Real;
+        require constraint { pitch >= 0.1 and pitch <= 0.3 }
+    }
+
+    requirement nozzleTempReq : NozzleTemperatureHold {
+        subject printer : Printer3D;
+        attribute :>> actualTemp = printer.nozzleTemperature;
+        attribute :>> setTemp = 200;
+    }
+
+    requirement heatUpReq : HeatUpTime {
+        subject printer : Printer3D;
+        attribute :>> heatUpSeconds = 240;
+    }
+
+    requirement pitchReq : LayerPitchRange {
+        subject printer : Printer3D;
+        attribute :>> pitch = printer.layerPitch;
+    }
+
+    // ---- 充足 ----
+    part satisfactionContext {
+        satisfy requirement nozzleTempReq by PrinterStructure::printerContext.printer;
+        satisfy requirement pitchReq by PrinterStructure::printerContext.printer;
+    }
+
+    // ---- 検証 ----
+    verification def HeatUpTimeTest {
+        subject printer : Printer3D;
+        objective {
+            verify heatUpReq;
+        }
+    }
+
+    part verificationContext {
+        perform action dummyVerify;
+        verify heatUpReq;
+    }
+}

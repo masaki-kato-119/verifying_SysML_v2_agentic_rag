@@ -1,0 +1,361 @@
+=== file: ParkingDefinitions.sysml ===
+package ParkingDefinitions {
+    private import ScalarValues::*;
+    private import ISQ::*;
+
+    item def EntryRequest;
+    item def ExitRequest;
+    item def Vehicle;
+    item def PersonDetection;
+    item def DriveCommand;
+    item def ParkingStatus;
+    item def Alarm;
+
+    port def OperatorCommandPort {
+        out item entryRequest : EntryRequest;
+        out item exitRequest : ExitRequest;
+    }
+
+    port def ControllerCommandPort {
+        in item entryRequest : EntryRequest;
+        in item exitRequest : ExitRequest;
+    }
+
+    port def SensorDetectionPort {
+        out item detection : PersonDetection;
+    }
+
+    port def ControllerDetectionPort {
+        in item detection : PersonDetection;
+    }
+
+    port def DriveCommandOutPort {
+        out item command : DriveCommand;
+    }
+
+    port def DriveCommandInPort {
+        in item command : DriveCommand;
+    }
+
+    port def ControllerOfficePort {
+        out item status : ParkingStatus;
+        in item alarm : Alarm;
+    }
+
+    port def OfficeControllerPort {
+        in item status : ParkingStatus;
+        out item alarm : Alarm;
+    }
+
+    interface def OperatorControllerInterface {
+        end port operator : OperatorCommandPort;
+        end port controller : ControllerCommandPort;
+        flow of EntryRequest from operator.entryRequest to controller.entryRequest;
+        flow of ExitRequest from operator.exitRequest to controller.exitRequest;
+    }
+
+    interface def SensorControllerInterface {
+        end port sensor : SensorDetectionPort;
+        end port controller : ControllerDetectionPort;
+        flow of PersonDetection from sensor.detection to controller.detection;
+    }
+
+    interface def ControllerDriveInterface {
+        end port controller : DriveCommandOutPort;
+        end port equipment : DriveCommandInPort;
+        flow of DriveCommand from controller.command to equipment.command;
+    }
+
+    interface def ControllerOfficeInterface {
+        end port controller : ControllerOfficePort;
+        end port office : OfficeControllerPort;
+        flow of ParkingStatus from controller.status to office.status;
+        flow of Alarm from office.alarm to controller.alarm;
+    }
+}
+=== file: ParkingStructure.sysml ===
+package ParkingStructure {
+    private import ScalarValues::*;
+    private import ISQ::*;
+    private import SI::*;
+    private import ParkingDefinitions::*;
+
+    part def User;
+    part def Vehicle;
+
+    part def LiftDevice {
+        port drive : DriveCommandInPort;
+    }
+
+    part def TurningDevice {
+        port drive : DriveCommandInPort;
+    }
+
+    part def TraversingCart {
+        port drive : DriveCommandInPort;
+    }
+
+    part def Pallet {
+        attribute length : ISQ::LengthValue = 5200 [SI::mm];
+        attribute width : ISQ::LengthValue = 2000 [SI::mm];
+    }
+
+    part def Gate;
+    part def VehicleDetectionSensor {
+        port detection : SensorDetectionPort;
+    }
+
+    part def ControlPanel {
+        port operatorCommands : ControllerCommandPort;
+        port sensorInput : ControllerDetectionPort;
+        port liftDrive : DriveCommandOutPort;
+        port turningDrive : DriveCommandOutPort;
+        port cartDrive : DriveCommandOutPort;
+        port officeLink : ControllerOfficePort;
+    }
+
+    part def OperatorPanel {
+        port commands : OperatorCommandPort;
+    }
+
+    part def ManagementOffice {
+        port systemLink : OfficeControllerPort;
+    }
+
+    part def ParkingSystem {
+        attribute capacityCars : Integer = 120;
+        attribute liftSpeed : ISQ::SpeedValue = 10 [SI::m / SI::min];
+        attribute maximumVehicleMass : ISQ::MassValue = 2000 [SI::kg];
+        attribute averageTransactionTime : ISQ::TimeValue = 90 [SI::s];
+        attribute concurrentExitLines : Integer = 2;
+
+        part lift : LiftDevice;
+        part turningDevice : TurningDevice;
+        part traversingCart : TraversingCart;
+        part pallets : Pallet[120];
+        part entryGate : Gate;
+        part exitGate : Gate;
+        part vehicleSensor : VehicleDetectionSensor;
+        part controlPanel : ControlPanel;
+        part operatorPanel : OperatorPanel;
+        part managementOffice : ManagementOffice;
+
+        part user : User;
+        part vehicle : Vehicle;
+
+        interface operatorController : OperatorControllerInterface
+            connect operatorPanel.commands to controlPanel.operatorCommands;
+
+        interface sensorController : SensorControllerInterface
+            connect vehicleSensor.detection to controlPanel.sensorInput;
+
+        interface liftController : ControllerDriveInterface
+            connect controlPanel.liftDrive to lift.drive;
+
+        interface turningController : ControllerDriveInterface
+            connect controlPanel.turningDrive to turningDevice.drive;
+
+        interface cartController : ControllerDriveInterface
+            connect controlPanel.cartDrive to traversingCart.drive;
+
+        interface officeConnection : ControllerOfficeInterface
+            connect controlPanel.officeLink to managementOffice.systemLink;
+    }
+}
+=== file: ParkingBehavior.sysml ===
+package ParkingBehavior {
+    private import ParkingDefinitions::*;
+    private import ParkingStructure::*;
+
+    action def AcceptExitRequest {
+        in item request : ExitRequest;
+        out item acceptedRequest : ExitRequest;
+    }
+
+    action def FindPallet {
+        in item request : ExitRequest;
+        out item locatedPallet : Pallet;
+    }
+
+    action def TransportPallet {
+        in item pallet : Pallet;
+        out item transportedPallet : Pallet;
+    }
+
+    action def TurnVehicle {
+        in item pallet : Pallet;
+        out item turnedVehicle : Vehicle;
+    }
+
+    action def OpenGateAndConfirmExit {
+        in item vehicle : Vehicle;
+        out item exitedVehicle : Vehicle;
+    }
+
+    action def RetrieveVehicle {
+        in item request : ExitRequest;
+        out item exitedVehicle : Vehicle;
+
+        action acceptRequest : AcceptExitRequest;
+        action findPallet : FindPallet;
+        action transportPallet : TransportPallet;
+        action turnVehicle : TurnVehicle;
+        action openGateAndConfirmExit : OpenGateAndConfirmExit;
+
+        flow of ExitRequest from request to acceptRequest.request;
+        flow of ExitRequest from acceptRequest.acceptedRequest to findPallet.request;
+        flow of Pallet from findPallet.locatedPallet to transportPallet.pallet;
+        flow of Pallet from transportPallet.transportedPallet to turnVehicle.pallet;
+        flow of Vehicle from turnVehicle.turnedVehicle to openGateAndConfirmExit.vehicle;
+        flow of Vehicle from openGateAndConfirmExit.exitedVehicle to exitedVehicle;
+
+        first start then acceptRequest then findPallet then transportPallet
+            then turnVehicle then openGateAndConfirmExit then done;
+    }
+
+    state def ParkingStateMachine {
+        state waiting;
+        state entryInProgress;
+        state exitInProgress;
+        state temporarilyPaused;
+        state fault;
+
+        transition startEntry
+            first waiting
+            accept EntryRequest
+            if not isFull
+            then entryInProgress;
+
+        transition rejectEntryWhenFull
+            first waiting
+            accept EntryRequest
+            if isFull
+            then waiting;
+
+        transition startExit
+            first waiting
+            accept ExitRequest
+            then exitInProgress;
+
+        transition entryComplete
+            first entryInProgress
+            accept entryCompleted
+            then waiting;
+
+        transition exitComplete
+            first exitInProgress
+            accept exitCompleted
+            then waiting;
+
+        transition pauseEntryForPerson
+            first entryInProgress
+            accept personDetected
+            then temporarilyPaused;
+
+        transition pauseExitForPerson
+            first exitInProgress
+            accept personDetected
+            then temporarilyPaused;
+
+        transition resumeEntry
+            first temporarilyPaused
+            accept areaClear
+            if currentOperationIsEntry
+            then entryInProgress;
+
+        transition resumeExit
+            first temporarilyPaused
+            accept areaClear
+            if currentOperationIsExit
+            then exitInProgress;
+
+        transition failFromWaiting
+            first waiting
+            accept faultDetected
+            then fault;
+
+        transition failFromEntry
+            first entryInProgress
+            accept faultDetected
+            then fault;
+
+        transition failFromExit
+            first exitInProgress
+            accept faultDetected
+            then fault;
+    }
+
+    part def ParkingBehaviorOwner {
+        perform retrieveVehicle : RetrieveVehicle;
+        perform stateMachine : ParkingStateMachine;
+    }
+}
+=== file: ParkingRequirements.sysml ===
+package ParkingRequirements {
+    private import ScalarValues::*;
+    private import ISQ::*;
+    private import SI::*;
+    private import ParkingDefinitions::*;
+    private import ParkingStructure::*;
+
+    requirement def REQ001_ExitTime {
+        attribute id : String = "REQ-001";
+        subject system : ParkingSystem;
+        require constraint {
+            system.averageTransactionTime <= 120 [SI::s]
+        }
+    }
+
+    requirement def REQ002_PersonSafety {
+        attribute id : String = "REQ-002";
+        subject system : ParkingSystem;
+        require constraint {
+            if system.vehicleSensor.detection then
+                system.lift.drive.command == null
+        }
+    }
+
+    requirement def REQ003_MaximumVehicleMass {
+        attribute id : String = "REQ-003";
+        subject system : ParkingSystem;
+        require constraint {
+            system.maximumVehicleMass >= 2000 [SI::kg]
+        }
+    }
+
+    part systemUnderTest : ParkingSystem;
+
+    satisfy REQ001_ExitTime by systemUnderTest;
+    satisfy REQ002_PersonSafety by systemUnderTest;
+    satisfy REQ003_MaximumVehicleMass by systemUnderTest;
+
+    verification def VerifyExitTime {
+        subject system : ParkingSystem;
+        objective {
+            system.averageTransactionTime <= 120 [SI::s]
+        }
+    }
+
+    verify REQ001_ExitTime by VerifyExitTime;
+}
+=== file: ParkingCalculation.sysml ===
+package ParkingCalculation {
+    private import ScalarValues::*;
+
+    calc def HourlyExitCapacity {
+        in attribute averageExitTimeSeconds : Real;
+        in attribute concurrentExitLines : Integer;
+        out attribute vehiclesPerHour : Real;
+
+        calc {
+            vehiclesPerHour =
+                3600.0 / averageExitTimeSeconds * concurrentExitLines;
+        }
+    }
+
+    calc hourlyExitCapacity : HourlyExitCapacity {
+        in averageExitTimeSeconds = 90.0;
+        in concurrentExitLines = 2;
+        out vehiclesPerHour = 80.0;
+    }
+}

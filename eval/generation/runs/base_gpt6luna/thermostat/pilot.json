@@ -1,0 +1,93 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 10,
+ "warnings": 0,
+ "syntax_errors": 10,
+ "files": {
+  "ThermostatBehaviorRequirements.sysml": {
+   "errors": 10,
+   "warnings": 0,
+   "syntax_errors": 10,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'transition'"
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 20,
+     "syntax_error": true,
+     "message": "missing '}' at 'initialize'"
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 31,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'first'"
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 9,
+     "syntax_error": true,
+     "message": "mismatched input 'transition' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 37,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'from'"
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 50,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'to'"
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'if'"
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 42,
+     "syntax_error": true,
+     "message": "no viable alternative at input '<'"
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 71,
+     "syntax_error": true,
+     "message": "mismatched input '-' expecting '>'"
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 9,
+     "syntax_error": true,
+     "message": "missing EOF at 'transition'"
+    }
+   ]
+  },
+  "ThermostatStructure.sysml": {
+   "errors": 0,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": []
+  }
+ },
+ "hidden": [],
+ "unindexed": []
+}

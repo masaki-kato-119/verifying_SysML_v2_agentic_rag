@@ -1,0 +1,469 @@
+=== file: IncubatorDefinitions.sysml ===
+package IncubatorDefinitions {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+
+    // ---- 値の型 ----
+    attribute def Percent :> Real;
+    attribute def DecibelLevel :> Real;
+
+    // ---- 計測値・指令・警報などの流れるデータ ----
+    attribute def TemperatureReading {
+        attribute value : ThermodynamicTemperatureValue;
+    }
+    attribute def HumidityReading {
+        attribute value : Percent;
+    }
+    attribute def DriveCommand {
+        attribute level : Real;
+    }
+    attribute def HeaterCommand :> DriveCommand {
+        attribute power : PowerValue;
+    }
+    attribute def SettingData {
+        attribute airTempSetpoint : ThermodynamicTemperatureValue;
+        attribute skinTempSetpoint : ThermodynamicTemperatureValue;
+        attribute humiditySetpoint : Percent;
+    }
+    attribute def DisplayData {
+        attribute airTemp : ThermodynamicTemperatureValue;
+        attribute skinTemp : ThermodynamicTemperatureValue;
+        attribute humidity : Percent;
+        attribute alarmActive : Boolean;
+    }
+    attribute def AlarmSignal {
+        attribute code : String;
+        attribute severity : Integer;
+    }
+    attribute def RecordData {
+        attribute timestamp : String;
+        attribute airTemp : ThermodynamicTemperatureValue;
+        attribute humidity : Percent;
+    }
+
+    enum def ControlMode {
+        enum airControl;
+        enum skinControl;
+    }
+
+    // ---- ポート定義 ----
+    port def TemperatureMeasurementPort {
+        out item reading : TemperatureReading;
+    }
+    port def HumidityMeasurementPort {
+        out item reading : HumidityReading;
+    }
+    port def TemperatureInputPort {
+        in item reading : TemperatureReading;
+    }
+    port def HumidityInputPort {
+        in item reading : HumidityReading;
+    }
+    port def DriveOutPort {
+        out item command : DriveCommand;
+    }
+    port def DriveInPort {
+        in item command : DriveCommand;
+    }
+    port def SettingPort {
+        in item setting : SettingData;
+        out item display : DisplayData;
+    }
+    port def ConsolePort {
+        out item setting : SettingData;
+        in item display : DisplayData;
+    }
+    port def AlarmOutPort {
+        out item alarm : AlarmSignal;
+    }
+    port def AlarmInPort {
+        in item alarm : AlarmSignal;
+    }
+    port def MonitorOutPort {
+        out item record : RecordData;
+        out item alarm : AlarmSignal;
+    }
+    port def MonitorInPort {
+        in item record : RecordData;
+        in item alarm : AlarmSignal;
+    }
+
+    // ---- インタフェース定義 ----
+    interface def TemperatureMeasurementInterface {
+        end source : TemperatureMeasurementPort;
+        end target : TemperatureInputPort;
+    }
+    interface def HumidityMeasurementInterface {
+        end source : HumidityMeasurementPort;
+        end target : HumidityInputPort;
+    }
+    interface def DriveInterface {
+        end source : DriveOutPort;
+        end target : DriveInPort;
+    }
+    interface def SettingDisplayInterface {
+        end console : ConsolePort;
+        end controller : SettingPort;
+    }
+    interface def AlarmInterface {
+        end source : AlarmOutPort;
+        end target : AlarmInPort;
+    }
+    interface def MonitorInterface {
+        end source : MonitorOutPort;
+        end target : MonitorInPort;
+    }
+
+    // ---- 部品定義 ----
+    part def Hood;
+    part def Heater {
+        attribute heaterPower : PowerValue;
+        port drive : DriveInPort;
+    }
+    part def Humidifier {
+        port drive : DriveInPort;
+    }
+    part def Fan {
+        port drive : DriveInPort;
+    }
+    part def SkinTemperatureSensor {
+        port measurement : TemperatureMeasurementPort;
+        attribute attached : Boolean = true;
+    }
+    part def AirTemperatureSensor {
+        port measurement : TemperatureMeasurementPort;
+    }
+    part def HumiditySensor {
+        port measurement : HumidityMeasurementPort;
+    }
+    part def Controller {
+        port skinTempIn : TemperatureInputPort;
+        port airTempIn : TemperatureInputPort;
+        port humidityIn : HumidityInputPort;
+        port heaterOut : DriveOutPort;
+        port humidifierOut : DriveOutPort;
+        port fanOut : DriveOutPort;
+        port console : SettingPort;
+        port alarmOut : AlarmOutPort;
+        port monitorOut : MonitorOutPort;
+    }
+    part def Alarm {
+        attribute alarmVolume : DecibelLevel;
+        port alarmIn : AlarmInPort;
+    }
+    part def DisplayUnit {
+        port console : ConsolePort;
+    }
+    part def Nurse;
+    part def Neonate;
+    part def HospitalMonitoringSystem {
+        port monitorIn : MonitorInPort;
+    }
+    part def Incubator {
+        attribute setAirTemp : ThermodynamicTemperatureValue;
+        attribute setSkinTemp : ThermodynamicTemperatureValue;
+        attribute relativeHumidity : Percent;
+        attribute heaterOutput : PowerValue;
+        attribute alarmVolume : DecibelLevel;
+        attribute airHeatCapacity : HeatCapacityValue;
+    }
+}
+
+=== file: IncubatorStructure.sysml ===
+package IncubatorStructure {
+    import IncubatorDefinitions::*;
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+
+    part incubatorSystem {
+        part nurse : Nurse;
+        part neonate : Neonate;
+        part hospital : HospitalMonitoringSystem;
+
+        part incubator : Incubator {
+            attribute :>> setAirTemp = 36.0 [SI::'°C'];
+            attribute :>> setSkinTemp = 36.5 [SI::'°C'];
+            attribute :>> relativeHumidity : Percent = 60;
+            attribute :>> heaterOutput = 100.0 [W];
+            attribute :>> alarmVolume : DecibelLevel = 70;
+
+            part hood : Hood;
+            part heater : Heater;
+            part humidifier : Humidifier;
+            part fan : Fan;
+            part skinSensor : SkinTemperatureSensor;
+            part airSensor : AirTemperatureSensor;
+            part humiditySensor : HumiditySensor;
+            part controller : Controller;
+            part alarm : Alarm;
+            part displayUnit : DisplayUnit;
+
+            // 計測: 各センサー → 制御器
+            interface skinTempLink : TemperatureMeasurementInterface connect
+                source ::> skinSensor.measurement to target ::> controller.skinTempIn;
+            interface airTempLink : TemperatureMeasurementInterface connect
+                source ::> airSensor.measurement to target ::> controller.airTempIn;
+            interface humidityLink : HumidityMeasurementInterface connect
+                source ::> humiditySensor.measurement to target ::> controller.humidityIn;
+
+            // 駆動指令: 制御器 → ヒーター・加湿器・ファン
+            interface heaterLink : DriveInterface connect
+                source ::> controller.heaterOut to target ::> heater.drive;
+            interface humidifierLink : DriveInterface connect
+                source ::> controller.humidifierOut to target ::> humidifier.drive;
+            interface fanLink : DriveInterface connect
+                source ::> controller.fanOut to target ::> fan.drive;
+
+            // 設定・表示: 表示・操作部 ⇔ 制御器
+            interface consoleLink : SettingDisplayInterface connect
+                console ::> displayUnit.console to controller ::> controller.console;
+
+            // 警報: 制御器 → 警報器
+            interface alarmLink : AlarmInterface connect
+                source ::> controller.alarmOut to target ::> alarm.alarmIn;
+
+            // 記録・警報送信: 制御器 → 病院の監視システム
+            interface monitorLink : MonitorInterface connect
+                source ::> controller.monitorOut to target ::> hospital.monitorIn;
+        }
+    }
+}
+
+=== file: IncubatorBehavior.sysml ===
+package IncubatorBehavior {
+    import IncubatorDefinitions::*;
+    import IncubatorStructure::*;
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+
+    // 計算: 予熱時間 = 熱容量 × 温度差 / ヒーター出力
+    calc def PreheatTime {
+        in heatCapacity : HeatCapacityValue;
+        in tempDifference : TemperatureDifferenceValue;
+        in heaterPower : PowerValue;
+        return preheatTime : DurationValue = heatCapacity * tempDifference / heaterPower;
+    }
+
+    action def MeasureEnvironment {
+        out airTemp : TemperatureReading;
+        out skinTemp : TemperatureReading;
+        out humidity : HumidityReading;
+    }
+    action def DetermineTargets {
+        in mode : ControlMode;
+        in setting : SettingData;
+        in airTemp : TemperatureReading;
+        in skinTemp : TemperatureReading;
+        out targetTemp : ThermodynamicTemperatureValue;
+        out targetHumidity : Percent;
+    }
+    action def ControlActuators {
+        in targetTemp : ThermodynamicTemperatureValue;
+        in targetHumidity : Percent;
+        in airTemp : TemperatureReading;
+        in humidity : HumidityReading;
+        out heaterCmd : HeaterCommand;
+        out humidifierCmd : DriveCommand;
+    }
+    action def JudgeAndAlarm {
+        in airTemp : TemperatureReading;
+        in skinTemp : TemperatureReading;
+        in humidity : HumidityReading;
+        out alarm : AlarmSignal;
+    }
+
+    action def MaintainEnvironment {
+        in mode : ControlMode;
+        in setting : SettingData;
+        out heaterCmd : HeaterCommand;
+        out humidifierCmd : DriveCommand;
+        out alarm : AlarmSignal;
+
+        action measure : MeasureEnvironment;
+        action determine : DetermineTargets;
+        action control : ControlActuators;
+        action judge : JudgeAndAlarm;
+
+        bind determine.mode = mode;
+        bind determine.setting = setting;
+
+        flow measure.airTemp to determine.airTemp;
+        flow measure.skinTemp to determine.skinTemp;
+        flow measure.airTemp to control.airTemp;
+        flow measure.humidity to control.humidity;
+        flow measure.airTemp to judge.airTemp;
+        flow measure.skinTemp to judge.skinTemp;
+        flow measure.humidity to judge.humidity;
+        flow determine.targetTemp to control.targetTemp;
+        flow determine.targetHumidity to control.targetHumidity;
+
+        bind control.heaterCmd = heaterCmd;
+        bind control.humidifierCmd = humidifierCmd;
+        bind judge.alarm = alarm;
+
+        first start;
+        then merge m;
+        then measure;
+        then determine;
+        then control;
+        then judge;
+        then done;
+    }
+
+    // perform による割り当て
+    part incubatorBehavior : Incubator {
+        perform action maintain : MaintainEnvironment;
+    }
+}
+
+=== file: IncubatorStates.sysml ===
+package IncubatorStates {
+    import IncubatorDefinitions::*;
+    import ScalarValues::*;
+
+    attribute def PowerOnEvent;
+    attribute def PreheatDone;
+    attribute def SkinSensorDetached;
+    attribute def SkinSensorAttached;
+    attribute def AlarmCleared;
+    attribute def StopRequest;
+    attribute def StartRequest;
+    attribute def SwitchToSkin;
+    attribute def SwitchToAir;
+
+    state def IncubatorStateMachine {
+        entry action initialize;
+
+        state preparing;       // 準備中（予熱）
+        state airControl;      // 器内温制御
+        state skinControl;     // 皮膚温制御
+        state alarming;        // 警報
+        state stopped;         // 停止
+
+        transition initial
+            first initialize
+            then preparing;
+
+        transition preheatComplete
+            first preparing
+            accept PreheatDone
+            then airControl;
+
+        transition toSkin
+            first airControl
+            accept SwitchToSkin
+            then skinControl;
+
+        transition toAir
+            first skinControl
+            accept SwitchToAir
+            then airControl;
+
+        transition skinDetached
+            first skinControl
+            accept SkinSensorDetached
+            then alarming;
+
+        transition alarmFromAir
+            first airControl
+            accept SkinSensorDetached
+            then alarming;
+
+        transition alarmCleared
+            first alarming
+            accept AlarmCleared
+            then airControl;
+
+        transition stopFromAir
+            first airControl
+            accept StopRequest
+            then stopped;
+
+        transition stopFromSkin
+            first skinControl
+            accept StopRequest
+            then stopped;
+
+        transition stopFromAlarm
+            first alarming
+            accept StopRequest
+            then stopped;
+
+        transition restart
+            first stopped
+            accept StartRequest
+            then preparing;
+    }
+
+    part incubatorStates : Incubator {
+        exhibit state operation : IncubatorStateMachine;
+    }
+}
+
+=== file: IncubatorRequirements.sysml ===
+package IncubatorRequirements {
+    import IncubatorDefinitions::*;
+    import IncubatorStructure::*;
+    import IncubatorBehavior::*;
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+
+    requirement def AirTemperatureAccuracyRequirement {
+        doc /* 器内温度を設定値 ±0.5 °C に保つ。 */
+        attribute tolerance : TemperatureDifferenceValue = 0.5 [SI::K];
+        in attribute measuredAirTemp : ThermodynamicTemperatureValue;
+        in attribute setAirTemp : ThermodynamicTemperatureValue;
+    }
+
+    requirement def OverTemperatureAlarmRequirement {
+        doc /* 器内温度が 38 °C を超えたら 10 s 以内に警報する。 */
+        attribute limitTemp : ThermodynamicTemperatureValue = 38.0 [SI::'°C'];
+        attribute alarmDeadline : DurationValue = 10.0 [s];
+        in attribute alarmDelay : DurationValue;
+        require constraint { alarmDelay <= alarmDeadline }
+    }
+
+    requirement def AlarmVolumeRequirement {
+        doc /* 警報音量は 65 dB 以上とする。 */
+        attribute minVolume : DecibelLevel = 65;
+        in attribute alarmVolume : DecibelLevel;
+        require constraint { alarmVolume >= minVolume }
+    }
+
+    requirement airTempAccuracy : AirTemperatureAccuracyRequirement {
+        doc /* 器内温度を設定値 ±0.5 °C に保つ。 */
+        attribute :>> tolerance = 0.5 [SI::K];
+        subject incubator : Incubator;
+    }
+    requirement overTempAlarm : OverTemperatureAlarmRequirement {
+        doc /* 器内温度が 38 °C を超えたら 10 s 以内に警報する。 */
+        subject incubator : Incubator;
+    }
+    requirement alarmVolumeReq : AlarmVolumeRequirement {
+        doc /* 警報音量 ≥ 65 dB。 */
+        subject incubator : Incubator;
+    }
+
+    // 充足関係
+    satisfy requirement airTempAccuracy by incubatorSystem.incubator.controller;
+    satisfy requirement overTempAlarm by incubatorSystem.incubator.controller;
+    satisfy requirement alarmVolumeReq by incubatorSystem.incubator.alarm;
+
+    // 検証
+    verification def AlarmVolumeVerification {
+        subject incubator : Incubator;
+        objective {
+            verify alarmVolumeReq;
+        }
+        action measureVolume;
+        action compareToLimit;
+        first start;
+        then measureVolume;
+        then compareToLimit;
+        then done;
+    }
+}

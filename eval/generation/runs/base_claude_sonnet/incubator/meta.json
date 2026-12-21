@@ -1,0 +1,8 @@
+{
+ "writer": "claude-subagent",
+ "model": "claude-sonnet-5-5",
+ "seconds": 62.1,
+ "subagent_tokens": 60345,
+ "note": "subagent_tokens は Claude Code のサブエージェントの全トークン（システムプロンプトなどの固定分を含む）",
+ "files": 5
+}

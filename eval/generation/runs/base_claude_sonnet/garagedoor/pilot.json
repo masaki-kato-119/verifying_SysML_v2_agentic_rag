@@ -1,0 +1,258 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 28,
+ "warnings": 5,
+ "syntax_errors": 11,
+ "files": {
+  "GarageDoorBehavior.sysml": {
+   "errors": 19,
+   "warnings": 5,
+   "syntax_errors": 6,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 15,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 14,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 31,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 81,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 53,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ShutterDevice'."
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DurationValue'."
+    },
+    {
+     "severity": "error",
+     "line": 59,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 's'."
+    },
+    {
+     "severity": "error",
+     "line": 63,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ShutterDevice'."
+    },
+    {
+     "severity": "error",
+     "line": 66,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'GarageDoorBehavior::shutterDevice'."
+    },
+    {
+     "severity": "error",
+     "line": 74,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ShutterDevice'."
+    },
+    {
+     "severity": "warning",
+     "line": 17,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 19,
+     "column": 15,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "error",
+     "line": 53,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 59,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 59,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 63,
+     "column": 5,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 66,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 66,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 70,
+     "column": 33,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 70,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Cannot override a binding feature value"
+    },
+    {
+     "severity": "error",
+     "line": 74,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    }
+   ]
+  },
+  "GarageDoorStructure.sysml": {
+   "errors": 9,
+   "warnings": 0,
+   "syntax_errors": 5,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 15,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 14,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 86,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DurationValue'."
+    },
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'LengthValue'."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    }
+   ]
+  }
+ },
+ "hidden": [],
+ "unindexed": [
+  "GarageDoorBehavior.sysml",
+  "GarageDoorStructure.sysml"
+ ]
+}

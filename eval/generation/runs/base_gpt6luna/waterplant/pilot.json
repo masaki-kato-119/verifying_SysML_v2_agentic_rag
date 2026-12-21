@@ -1,0 +1,1308 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 160,
+ "warnings": 19,
+ "syntax_errors": 40,
+ "files": {
+  "01_Definitions.sysml": {
+   "errors": 33,
+   "warnings": 7,
+   "syntax_errors": 8,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 18,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'action'"
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 17,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'action'"
+    },
+    {
+     "severity": "error",
+     "line": 88,
+     "column": 37,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'action'"
+    },
+    {
+     "severity": "error",
+     "line": 88,
+     "column": 43,
+     "syntax_error": true,
+     "message": "mismatched input '.' expecting 'to'"
+    },
+    {
+     "severity": "error",
+     "line": 88,
+     "column": 44,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'action'"
+    },
+    {
+     "severity": "error",
+     "line": 88,
+     "column": 54,
+     "syntax_error": true,
+     "message": "missing '}' at 'sink'"
+    },
+    {
+     "severity": "error",
+     "line": 88,
+     "column": 58,
+     "syntax_error": true,
+     "message": "no viable alternative at input '.'"
+    },
+    {
+     "severity": "error",
+     "line": 102,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 37,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 44,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 92,
+     "column": 22,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'AlarmOutputPort'."
+    },
+    {
+     "severity": "error",
+     "line": 93,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'AlarmInputPort'."
+    },
+    {
+     "severity": "error",
+     "line": 94,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Alarm'."
+    },
+    {
+     "severity": "error",
+     "line": 94,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'alarm'."
+    },
+    {
+     "severity": "error",
+     "line": 94,
+     "column": 49,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'alarm'."
+    },
+    {
+     "severity": "error",
+     "line": 98,
+     "column": 22,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TreatedWaterOutputPort'."
+    },
+    {
+     "severity": "error",
+     "line": 99,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TreatedWaterInputPort'."
+    },
+    {
+     "severity": "error",
+     "line": 100,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Water'."
+    },
+    {
+     "severity": "error",
+     "line": 100,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'water'."
+    },
+    {
+     "severity": "error",
+     "line": 100,
+     "column": 49,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'water'."
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 18,
+     "syntax_error": false,
+     "message": "Owned usages of a port definition (other than ports) must be referential."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 18,
+     "syntax_error": false,
+     "message": "An action must be typed by action definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 44,
+     "column": 18,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'done' from Action, Item"
+    },
+    {
+     "severity": "warning",
+     "line": 44,
+     "column": 18,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'start' from Action, Item"
+    },
+    {
+     "severity": "warning",
+     "line": 44,
+     "column": 18,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from Action, Item"
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Owned usages of a port definition (other than ports) must be referential."
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 17,
+     "syntax_error": false,
+     "message": "An action must be typed by action definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 48,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'done' from Action, Item"
+    },
+    {
+     "severity": "warning",
+     "line": 48,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'start' from Action, Item"
+    },
+    {
+     "severity": "warning",
+     "line": 48,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from Action, Item"
+    },
+    {
+     "severity": "error",
+     "line": 88,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "warning",
+     "line": 88,
+     "column": 37,
+     "syntax_error": false,
+     "message": "Flow ends should use dot notation"
+    },
+    {
+     "severity": "error",
+     "line": 92,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 93,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 98,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 99,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    }
+   ]
+  },
+  "02_Behavior.sysml": {
+   "errors": 57,
+   "warnings": 4,
+   "syntax_errors": 12,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'action'"
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 23,
+     "syntax_error": true,
+     "message": "no viable alternative at input ':'"
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 49,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'filter'"
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'filter'"
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 20,
+     "syntax_error": true,
+     "message": "For input string: \".\""
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 21,
+     "syntax_error": true,
+     "message": "missing ';' at 'filteredWater'"
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 35,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'to'"
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 47,
+     "syntax_error": true,
+     "message": "no viable alternative at input '.'"
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 21,
+     "syntax_error": true,
+     "message": "extraneous input ';' expecting 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 9,
+     "syntax_error": true,
+     "message": "mismatched input 'then' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 9,
+     "syntax_error": true,
+     "message": "mismatched input 'then' expecting ';'"
+    },
+    {
+     "severity": "error",
+     "line": 50,
+     "column": 9,
+     "syntax_error": true,
+     "message": "missing EOF at 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Water'."
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Water'."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Water'."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Water'."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Water'."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Water'."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Water'."
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 37,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Water'."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Water'."
+    },
+    {
+     "severity": "error",
+     "line": 26,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Water'."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Water'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Water'."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'rawWater'."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'intake'."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'rawWater'."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'intake'."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 21,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'intakenWater'."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 37,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'coagulateAndSettle'."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 56,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'intakenWater'."
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'coagulateAndSettle'."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'treatedWater'."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 15,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'intake'."
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'coagulateAndSettle'."
+    },
+    {
+     "severity": "warning",
+     "line": 36,
+     "column": 16,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 42,
+     "column": 21,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 42,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 42,
+     "column": 48,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 26,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Must have a Boolean result"
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 24,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 57,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 27,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Must have a Boolean result"
+    }
+   ]
+  },
+  "03_States.sysml": {
+   "errors": 18,
+   "warnings": 1,
+   "syntax_errors": 10,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'transition'"
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 20,
+     "syntax_error": true,
+     "message": "missing '}' at 'headlossReached'"
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 36,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'first'"
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 58,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'if'"
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 31,
+     "syntax_error": true,
+     "message": "no viable alternative at input '>='"
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 9,
+     "syntax_error": true,
+     "message": "mismatched input 'transition' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 37,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'first'"
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 55,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 9,
+     "syntax_error": true,
+     "message": "missing EOF at 'transition'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 45,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 48,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 1,
+     "column": 9,
+     "syntax_error": false,
+     "message": "'States' is also a name of the SysML standard library. To keep the library's 'States' usable, this file is not visible to the other files; rename it (e.g. 'StatesModel') to use it from other files."
+    }
+   ]
+  },
+  "04_Requirements.sysml": {
+   "errors": 11,
+   "warnings": 4,
+   "syntax_errors": 4,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'require'"
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 47,
+     "syntax_error": true,
+     "message": "extraneous input ';' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'require'"
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 76,
+     "syntax_error": true,
+     "message": "extraneous input ';' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 49,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'treatedWaterTurbidityDegree'."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 44,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'residualChlorineMgPerL'."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 47,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'residualChlorineMgPerL'."
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 5,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 12,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "warning",
+     "line": 12,
+     "column": 47,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "warning",
+     "line": 1,
+     "column": 9,
+     "syntax_error": false,
+     "message": "'Requirements' is also a name of the SysML standard library. To keep the library's 'Requirements' usable, this file is not visible to the other files; rename it (e.g. 'RequirementsModel') to use it from other files."
+    }
+   ]
+  },
+  "05_Structure.sysml": {
+   "errors": 29,
+   "warnings": 0,
+   "syntax_errors": 3,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 97,
+     "column": 9,
+     "syntax_error": true,
+     "message": "mismatched input 'verify' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 97,
+     "column": 49,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'by'"
+    },
+    {
+     "severity": "error",
+     "line": 99,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 66,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'purification'."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 47,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 44,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 67,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PlantOperatingStates'."
+    },
+    {
+     "severity": "error",
+     "line": 94,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'ResidualChlorineRequirement'."
+    },
+    {
+     "severity": "error",
+     "line": 95,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'TreatmentCapacityRequirement'."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 66,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Must reference an action."
+    },
+    {
+     "severity": "error",
+     "line": 67,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A state must be typed by state definitions."
+    },
+    {
+     "severity": "error",
+     "line": 85,
+     "column": 21,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 85,
+     "column": 51,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 91,
+     "column": 21,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 91,
+     "column": 59,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 93,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Must reference a requirement."
+    },
+    {
+     "severity": "error",
+     "line": 93,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Must reference a constraint."
+    },
+    {
+     "severity": "error",
+     "line": 94,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Must reference a requirement."
+    },
+    {
+     "severity": "error",
+     "line": 94,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Must reference a constraint."
+    },
+    {
+     "severity": "error",
+     "line": 95,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Must reference a requirement."
+    },
+    {
+     "severity": "error",
+     "line": 95,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Must reference a constraint."
+    }
+   ]
+  },
+  "06_Calculation.sysml": {
+   "errors": 12,
+   "warnings": 3,
+   "syntax_errors": 3,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'constraint'"
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 66,
+     "syntax_error": true,
+     "message": "extraneous input ';' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 50,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 46,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 46,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'requiredFilterAreaM2'."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'treatmentCapacityM3PerDay'."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 45,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'filtrationRateMPerDay'."
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 8,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "warning",
+     "line": 9,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "warning",
+     "line": 9,
+     "column": 45,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    }
+   ]
+  }
+ },
+ "hidden": [
+  "03_States.sysml",
+  "04_Requirements.sysml"
+ ],
+ "unindexed": []
+}

@@ -1,0 +1,951 @@
+{
+ "task": "infusion",
+ "files": 4,
+ "checker": {
+  "errors": 93,
+  "warnings": 0,
+  "syntax_errors": 15,
+  "hints": 1,
+  "files": {
+   "PumpBehavior.sysml": {
+    "errors": 21,
+    "warnings": 0,
+    "syntax_errors": 3,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import PumpDefinitions::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import PumpStructure::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 15,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'InfusionSetting'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'InfusionSetting'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'InfusionSetting'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'SpeedCommand'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'SpeedCommand'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 24,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DoseRecord'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DoseRecord'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 28,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DoseRecord'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'InfusionSetting'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 34,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DoseRecord'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 48,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 49,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 50,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 51,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 52,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "PumpDefinitions.sysml": {
+    "errors": 19,
+    "warnings": 0,
+    "syntax_errors": 4,
+    "hints": 1,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "parse",
+      "message": "no viable alternative at input 'attributemessage' (line 18, column 18)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ISQ::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import SI::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 14,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 15,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'String'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::String` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 22,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 25,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 28,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 29,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'String'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::String` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 100,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 109,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 110,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 111,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'MassValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::MassValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 112,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     }
+    ]
+   },
+   "PumpRequirements.sysml": {
+    "errors": 14,
+    "warnings": 0,
+    "syntax_errors": 4,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import PumpDefinitions::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import PumpStructure::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import PumpBehavior::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'pumpSystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 15,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 22,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'pumpSystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 37,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'pumpSystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 38,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'pumpSystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 39,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'pumpSystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 43,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'InfusionPump'.",
+      "syntax_error": null
+     }
+    ]
+   },
+   "PumpStructure.sysml": {
+    "errors": 39,
+    "warnings": 0,
+    "syntax_errors": 4,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ISQ::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import SI::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import PumpDefinitions::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'InfusionPump'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'FlowRateRange'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'flowRange'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'minFlow'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'maxFlow'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 13,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'flowAccuracy'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 14,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'batteryLife'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 15,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'mass'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 15,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'kg'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::kg` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'alarmVolume'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PumpMechanism'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Motor'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'BubbleSensor'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'OcclusionSensor'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 22,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Controller'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'OperatorPanel'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 24,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Alarm'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 25,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'volume'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 29,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'settingPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 29,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'uiPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 28,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'SettingInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'motorCmd'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'speedIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 30,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'SpeedCommandInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'detectOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'bubbleIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 32,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DetectionInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 35,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'detectOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 35,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'occlusionIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 34,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DetectionInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 38,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Nurse'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 39,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'HospitalNetwork'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 42,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'recordOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 42,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'recordIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'RecordInterface'.",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 37,
+  "total": 38,
+  "rate": 0.9736842105263158,
+  "items": [
+   {
+    "group": "parts",
+    "item": "ポンプ機構",
+    "ok": true,
+    "by": "pumpBehaviorOwner"
+   },
+   {
+    "group": "parts",
+    "item": "モーター",
+    "ok": true,
+    "by": "Motor"
+   },
+   {
+    "group": "parts",
+    "item": "気泡センサー",
+    "ok": true,
+    "by": "BubbleSensor"
+   },
+   {
+    "group": "parts",
+    "item": "閉塞センサー",
+    "ok": true,
+    "by": "OcclusionSensor"
+   },
+   {
+    "group": "parts",
+    "item": "制御器",
+    "ok": true,
+    "by": "Controller"
+   },
+   {
+    "group": "parts",
+    "item": "表示・操作部",
+    "ok": true,
+    "by": "OperatorPanel"
+   },
+   {
+    "group": "parts",
+    "item": "警報器",
+    "ok": true,
+    "by": "Alarm"
+   },
+   {
+    "group": "external",
+    "item": "看護師",
+    "ok": true,
+    "by": "OperatorPanel"
+   },
+   {
+    "group": "external",
+    "item": "病院のネットワーク",
+    "ok": true,
+    "by": "HospitalNetwork"
+   },
+   {
+    "group": "attributes",
+    "item": "流量範囲",
+    "ok": true,
+    "by": "FlowRateRange"
+   },
+   {
+    "group": "attributes",
+    "item": "流量精度",
+    "ok": true,
+    "by": "flowAccuracy"
+   },
+   {
+    "group": "attributes",
+    "item": "バッテリー駆動時間",
+    "ok": true,
+    "by": "timestamp"
+   },
+   {
+    "group": "attributes",
+    "item": "質量",
+    "ok": true,
+    "by": "mass"
+   },
+   {
+    "group": "attributes",
+    "item": "警報音量",
+    "ok": true,
+    "by": "totalVolume"
+   },
+   {
+    "group": "ports",
+    "item": "設定・表示",
+    "ok": true,
+    "by": "SettingPort"
+   },
+   {
+    "group": "ports",
+    "item": "速度指令",
+    "ok": true,
+    "by": "SpeedCommandOutPort"
+   },
+   {
+    "group": "ports",
+    "item": "検知",
+    "ok": true,
+    "by": "SensorOutPort"
+   },
+   {
+    "group": "ports",
+    "item": "記録送信",
+    "ok": true,
+    "by": "RecordOutPort"
+   },
+   {
+    "group": "actions",
+    "item": "設定を受け取る",
+    "ok": true,
+    "by": "ReceiveSetting"
+   },
+   {
+    "group": "actions",
+    "item": "流量を計算する",
+    "ok": true,
+    "by": "ComputeFlow"
+   },
+   {
+    "group": "actions",
+    "item": "ポンプを駆動する",
+    "ok": true,
+    "by": "DrivePump"
+   },
+   {
+    "group": "actions",
+    "item": "投与量を記録する",
+    "ok": true,
+    "by": "RecordDose"
+   },
+   {
+    "group": "states",
+    "item": "停止",
+    "ok": true,
+    "by": "stopped"
+   },
+   {
+    "group": "states",
+    "item": "設定中",
+    "ok": true,
+    "by": "configuring"
+   },
+   {
+    "group": "states",
+    "item": "投与中",
+    "ok": true,
+    "by": "infusing"
+   },
+   {
+    "group": "states",
+    "item": "一時停止",
+    "ok": true,
+    "by": "paused"
+   },
+   {
+    "group": "states",
+    "item": "警報",
+    "ok": true,
+    "by": "alarming"
+   },
+   {
+    "group": "calc",
+    "item": "投与完了までの時間",
+    "ok": true,
+    "by": "InfusionTime"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 4
+   },
+   {
+    "group": "counts",
+    "item": "interface_use >= 2",
+    "ok": true,
+    "by": 5
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 6
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 2",
+    "ok": true,
+    "by": 9
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 3",
+    "ok": false,
+    "by": 0
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 1,
+   "where": [
+    "pump.controller.recordOut / hospitalNetwork.recordIn"
+   ]
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 1
+ }
+}

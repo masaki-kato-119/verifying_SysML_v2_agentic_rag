@@ -1,0 +1,237 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 29,
+ "warnings": 1,
+ "syntax_errors": 12,
+ "files": {
+  "ParkingBehavior.sysml": {
+   "errors": 18,
+   "warnings": 1,
+   "syntax_errors": 9,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 28,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'return'"
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 16,
+     "syntax_error": true,
+     "message": "missing '}' at 'fee'"
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 19,
+     "syntax_error": true,
+     "message": "no viable alternative at input ':'"
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 17,
+     "syntax_error": true,
+     "message": "no viable alternative at input ':'"
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 35,
+     "syntax_error": true,
+     "message": "no viable alternative at input '+'"
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 5,
+     "syntax_error": true,
+     "message": "missing EOF at '}'"
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Integer'."
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Integer'."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 21,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Integer'."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 22,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Integer'."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 61,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'maxFee'."
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 16,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 10,
+     "column": 61,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    }
+   ]
+  },
+  "ParkingStructure.sysml": {
+   "errors": 11,
+   "warnings": 0,
+   "syntax_errors": 3,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 80,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Integer'."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Integer'."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Integer'."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Integer'."
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    }
+   ]
+  }
+ },
+ "hidden": [],
+ "unindexed": [
+  "ParkingBehavior.sysml",
+  "ParkingStructure.sysml"
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 22,
+ "warnings": 0,
+ "syntax_errors": 12,
+ "files": {
+  "StreetLightBehaviorAndCalculation.sysml": {
+   "errors": 12,
+   "warnings": 0,
+   "syntax_errors": 12,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'transition'"
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 20,
+     "syntax_error": true,
+     "message": "missing '}' at 'dusk'"
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'first'"
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'if'"
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 39,
+     "syntax_error": true,
+     "message": "no viable alternative at input '<'"
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 62,
+     "syntax_error": true,
+     "message": "missing '>' at ';'"
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 9,
+     "syntax_error": true,
+     "message": "mismatched input 'transition' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'first'"
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'if'"
+    },
+    {
+     "severity": "error",
+     "line": 26,
+     "column": 9,
+     "syntax_error": true,
+     "message": "missing EOF at 'transition'"
+    }
+   ]
+  },
+  "StreetLightStructure.sysml": {
+   "errors": 10,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Subsetting/redefining feature must be constant if subsetted/redefined feature is constant"
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 46,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 46,
+     "syntax_error": false,
+     "message": "Subsetting/redefining feature must be constant if subsetted/redefined feature is constant"
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Subsetting/redefining feature must be constant if subsetted/redefined feature is constant"
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 48,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 48,
+     "syntax_error": false,
+     "message": "Subsetting/redefining feature must be constant if subsetted/redefined feature is constant"
+    }
+   ]
+  }
+ },
+ "hidden": [],
+ "unindexed": []
+}

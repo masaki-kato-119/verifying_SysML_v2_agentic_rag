@@ -1,0 +1,744 @@
+{
+ "task": "waterplant",
+ "files": 6,
+ "checker": {
+  "errors": 55,
+  "warnings": 3,
+  "syntax_errors": 24,
+  "hints": 12,
+  "files": {
+   "01_Definitions.sysml": {
+    "errors": 6,
+    "warnings": 0,
+    "syntax_errors": 3,
+    "hints": 3,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 44,
+      "rule": "parse",
+      "message": "extraneous input 'action' expecting {'<', '{', ';', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'type', 'ordered', 'nonunique', ID, QUOTED_NAME} (line 44, column 17)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 48,
+      "rule": "parse",
+      "message": "extraneous input 'action' expecting {'<', '{', ';', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'type', 'ordered', 'nonunique', ID, QUOTED_NAME} (line 48, column 16)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 88,
+      "rule": "parse",
+      "message": "no viable alternative at input 'flowofOperatorActionfromsource.action' (line 88, column 43)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     }
+    ]
+   },
+   "02_Behavior.sysml": {
+    "errors": 14,
+    "warnings": 0,
+    "syntax_errors": 11,
+    "hints": 9,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 35,
+      "rule": "parse",
+      "message": "no viable alternative at input 'actionfilter' (line 35, column 15)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 35,
+      "rule": "parse",
+      "message": "extraneous input ':' expecting {'interaction', 'participant', '@', 'not', '(', '~', 'type', 'new', 'if', '-', 'istype', 'hastype', 'all', 'true', 'false', '$', ID, QUOTED_NAME, REAL_LITERAL, INT_LITERAL, STRING_LITERAL} (line 35, column 22)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "parse",
+      "message": "no viable alternative at input 'flowcoagulateAndSettle.settledWatertofilter' (line 41, column 48)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "parse",
+      "message": "mismatched input 'to' expecting {'=', ':='} (line 41, column 45)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "parse",
+      "message": "extraneous input '.' expecting {'interaction', 'participant', '@', 'not', '(', '~', 'type', 'new', 'if', '-', 'istype', 'hastype', 'all', 'true', 'false', '$', ID, QUOTED_NAME, REAL_LITERAL, INT_LITERAL, STRING_LITERAL} (line 41, column 54)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 42,
+      "rule": "parse",
+      "message": "no viable alternative at input 'flowfilter' (line 42, column 13)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 42,
+      "rule": "parse",
+      "message": "extraneous input '.' expecting {'interaction', 'participant', '@', 'not', '(', '~', 'type', 'new', 'if', '-', 'istype', 'hastype', 'all', 'true', 'false', '$', ID, QUOTED_NAME, REAL_LITERAL, INT_LITERAL, STRING_LITERAL} (line 42, column 19)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 42,
+      "rule": "parse",
+      "message": "no viable alternative at input 'filteredWaterto' (line 42, column 34)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 42,
+      "rule": "parse",
+      "message": "mismatched input ';' expecting {'=', ':='} (line 42, column 60)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 48,
+      "rule": "parse",
+      "message": "no viable alternative at input 'thenfilter' (line 48, column 13)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 48,
+      "rule": "parse",
+      "message": "mismatched input ';' expecting {'interaction', 'participant', '@', 'not', '(', '~', 'type', 'new', 'if', '-', 'istype', 'hastype', 'all', 'true', 'false', '$', ID, QUOTED_NAME, REAL_LITERAL, INT_LITERAL, STRING_LITERAL} (line 48, column 19)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 39,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'rawWater' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 44,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'treatedWater' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'settledWater'.",
+      "syntax_error": null
+     }
+    ]
+   },
+   "03_States.sysml": {
+    "errors": 13,
+    "warnings": 0,
+    "syntax_errors": 6,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 16, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "parse",
+      "message": "no viable alternative at input 'maxFilterHeadloss;' (line 16, column 50)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 19, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "parse",
+      "message": "no viable alternative at input 'maxRawWaterTurbidityDegree;' (line 19, column 67)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 21, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "parse",
+      "message": "no viable alternative at input 'maxRawWaterTurbidityDegree;' (line 21, column 68)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_transition",
+      "message": "Transition のターゲットステート 'maxFilterHeadloss' が存在しません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_transition",
+      "message": "Transition のターゲットステート 'maxRawWaterTurbidityDegree' が存在しません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "_check_transition",
+      "message": "Transition のターゲットステート 'maxRawWaterTurbidityDegree' が存在しません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 6,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     }
+    ]
+   },
+   "04_Requirements.sysml": {
+    "errors": 6,
+    "warnings": 3,
+    "syntax_errors": 3,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "warning",
+      "line": 2,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'TreatedWaterTurbidityRequirement' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 9,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'ResidualChlorineRequirement' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 16,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'TreatmentCapacityRequirement' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_official_syntax_constraints",
+      "message": "結果の式の末尾に ';' は書けません。calc/constraint の本体の最後の式は `;` を付けずに書く（例: `speed <= limit`。公式文法では構文エラー）。式を最後以外に置くこともできない",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_official_syntax_constraints",
+      "message": "結果の式の末尾に ';' は書けません。calc/constraint の本体の最後の式は `;` を付けずに書く（例: `speed <= limit`。公式文法では構文エラー）。式を最後以外に置くこともできない",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_official_syntax_constraints",
+      "message": "結果の式の末尾に ';' は書けません。calc/constraint の本体の最後の式は `;` を付けずに書く（例: `speed <= limit`。公式文法では構文エラー）。式を最後以外に置くこともできない",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 17,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     }
+    ]
+   },
+   "05_Structure.sysml": {
+    "errors": 12,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 97,
+      "rule": "_check_verify_requirement_placement",
+      "message": "[8.2.2.25] verify 'TreatedWaterTurbidityRequirement' は verification case の objective の直下に置かなければなりません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 42,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 43,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 44,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 45,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 46,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 66,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'purification'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 94,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'ResidualChlorineRequirement'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 95,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'TreatmentCapacityRequirement'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 93,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "Must reference a requirement. 参照先が、その種類の usage ではない（または解決できない）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 94,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "Must reference a requirement. 参照先が、その種類の usage ではない（または解決できない）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 95,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "Must reference a requirement. 参照先が、その種類の usage ではない（または解決できない）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "06_Calculation.sysml": {
+    "errors": 4,
+    "warnings": 0,
+    "syntax_errors": 1,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_official_syntax_constraints",
+      "message": "結果の式の末尾に ';' は書けません。calc/constraint の本体の最後の式は `;` を付けずに書く（例: `speed <= limit`。公式文法では構文エラー）。式を最後以外に置くこともできない",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 41,
+  "total": 42,
+  "rate": 0.9761904761904762,
+  "items": [
+   {
+    "group": "parts",
+    "item": "取水ポンプ",
+    "ok": true,
+    "by": "IntakePump"
+   },
+   {
+    "group": "parts",
+    "item": "凝集沈殿槽",
+    "ok": true,
+    "by": "CoagulationSedimentationTank"
+   },
+   {
+    "group": "parts",
+    "item": "急速ろ過池",
+    "ok": true,
+    "by": "RapidFilterBasin"
+   },
+   {
+    "group": "parts",
+    "item": "塩素注入装置",
+    "ok": true,
+    "by": "ChlorineDosingUnit"
+   },
+   {
+    "group": "parts",
+    "item": "浄水池",
+    "ok": true,
+    "by": "CoagulationSedimentationTank"
+   },
+   {
+    "group": "parts",
+    "item": "濁度計",
+    "ok": true,
+    "by": "TurbidityMeter"
+   },
+   {
+    "group": "parts",
+    "item": "残留塩素計",
+    "ok": true,
+    "by": "ResidualChlorineMeter"
+   },
+   {
+    "group": "parts",
+    "item": "中央監視盤",
+    "ok": true,
+    "by": "CentralMonitoringPanel"
+   },
+   {
+    "group": "external",
+    "item": "河川",
+    "ok": true,
+    "by": "River"
+   },
+   {
+    "group": "external",
+    "item": "配水網",
+    "ok": true,
+    "by": "DistributionNetwork"
+   },
+   {
+    "group": "external",
+    "item": "運転員",
+    "ok": true,
+    "by": "Operator"
+   },
+   {
+    "group": "attributes",
+    "item": "処理能力",
+    "ok": true,
+    "by": "treatmentCapacityM3PerDay"
+   },
+   {
+    "group": "attributes",
+    "item": "ろ過速度",
+    "ok": true,
+    "by": "filtrationRateMPerDay"
+   },
+   {
+    "group": "attributes",
+    "item": "塩素注入率",
+    "ok": true,
+    "by": "residualChlorineMgPerL"
+   },
+   {
+    "group": "attributes",
+    "item": "浄水池の容量",
+    "ok": true,
+    "by": "treatmentCapacityM3PerDay"
+   },
+   {
+    "group": "attributes",
+    "item": "濁度の上限",
+    "ok": true,
+    "by": "turbidityDegree"
+   },
+   {
+    "group": "ports",
+    "item": "原水",
+    "ok": true,
+    "by": "RiverWaterPort"
+   },
+   {
+    "group": "ports",
+    "item": "計測値",
+    "ok": true,
+    "by": "MeasurementOutputPort"
+   },
+   {
+    "group": "ports",
+    "item": "運転指令",
+    "ok": true,
+    "by": "CommandOutputPort"
+   },
+   {
+    "group": "ports",
+    "item": "送水",
+    "ok": true,
+    "by": "RiverWaterPort"
+   },
+   {
+    "group": "ports",
+    "item": "操作・警報",
+    "ok": true,
+    "by": "OperatorActionOutputPort"
+   },
+   {
+    "group": "actions",
+    "item": "取水する",
+    "ok": true,
+    "by": "IntakeRawWater"
+   },
+   {
+    "group": "actions",
+    "item": "凝集・沈殿させる",
+    "ok": true,
+    "by": "CoagulateAndSettle"
+   },
+   {
+    "group": "actions",
+    "item": "ろ過する",
+    "ok": true,
+    "by": "RapidFilter"
+   },
+   {
+    "group": "actions",
+    "item": "消毒する",
+    "ok": true,
+    "by": "Disinfect"
+   },
+   {
+    "group": "actions",
+    "item": "水質を確認して送水する",
+    "ok": true,
+    "by": "CheckQualityAndSend"
+   },
+   {
+    "group": "states",
+    "item": "通常運転",
+    "ok": true,
+    "by": "NormalOperation"
+   },
+   {
+    "group": "states",
+    "item": "逆洗中",
+    "ok": true,
+    "by": "Backwashing"
+   },
+   {
+    "group": "states",
+    "item": "高濁度運転",
+    "ok": true,
+    "by": "HighTurbidityOperation"
+   },
+   {
+    "group": "states",
+    "item": "停止",
+    "ok": true,
+    "by": "Stopped"
+   },
+   {
+    "group": "states",
+    "item": "異常",
+    "ok": true,
+    "by": "Fault"
+   },
+   {
+    "group": "calc",
+    "item": "必要なろ過面積",
+    "ok": true,
+    "by": "RequiredFilterArea"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 6
+   },
+   {
+    "group": "counts",
+    "item": "interface_use >= 2",
+    "ok": true,
+    "by": 8
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 15
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 2",
+    "ok": true,
+    "by": 15
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 3",
+    "ok": false,
+    "by": 0
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 0,
+   "where": []
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 0
+ }
+}

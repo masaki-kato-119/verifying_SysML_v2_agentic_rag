@@ -1,0 +1,398 @@
+=== file: CoffeeDefinitions.sysml ===
+package CoffeeDefinitions {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+
+    // ---- items flowing through ports / actions ----
+    item def Beans;
+    item def GroundBeans;
+    item def Water;
+    item def HotWater;
+    item def Coffee;
+    item def Notification;
+    item def BrewCommand;
+    item def DisplayInfo;
+    item def DriveCommand;
+    item def ElectricPower;
+
+    // ---- events for the state machine ----
+    item def StartRequest;
+    item def PreheatDone;
+    item def BrewDone;
+    item def CleanRequest;
+    item def CleanDone;
+    item def WaterEmpty;
+    item def ResetRequest;
+
+    // ---- ports ----
+    port def PanelPort {
+        out item command : BrewCommand;
+        in item display : DisplayInfo;
+    }
+
+    port def DriveOutPort {
+        out item drive : DriveCommand;
+    }
+
+    port def DriveInPort {
+        in item drive : DriveCommand;
+    }
+
+    port def PowerOutPort {
+        out item power : ElectricPower;
+    }
+
+    port def PowerInPort {
+        in item power : ElectricPower;
+    }
+
+    port def WaterOutPort {
+        out item water : Water;
+    }
+
+    port def WaterInPort {
+        in item water : Water;
+    }
+
+    // ---- interfaces ----
+    interface def PanelLink {
+        end panelSide : PanelPort;
+        end boardSide : ~PanelPort;
+    }
+
+    interface def DriveLink {
+        end source : DriveOutPort;
+        end target : DriveInPort;
+    }
+
+    interface def PowerLink {
+        end source : PowerOutPort;
+        end target : PowerInPort;
+    }
+
+    interface def WaterLink {
+        end source : WaterOutPort;
+        end target : WaterInPort;
+    }
+
+    // ---- part definitions ----
+    part def WaterTank {
+        attribute mass :> ISQ::mass;
+        attribute tankCapacityL : Real;
+        port waterOut : WaterOutPort;
+    }
+
+    part def Pump {
+        attribute mass :> ISQ::mass;
+        port waterIn : WaterInPort;
+        port driveIn : DriveInPort;
+    }
+
+    part def Heater {
+        attribute mass :> ISQ::mass;
+        attribute heaterPower :> ISQ::power;
+        port driveIn : DriveInPort;
+    }
+
+    part def Grinder {
+        attribute mass :> ISQ::mass;
+        port driveIn : DriveInPort;
+    }
+
+    part def ExtractionUnit {
+        attribute mass :> ISQ::mass;
+        attribute extractionPressureBar : Real;
+        attribute extractionTemperatureC : Real;
+    }
+
+    part def ControlBoard {
+        attribute mass :> ISQ::mass;
+        port fromPanel : ~PanelPort;
+        port pumpDrive : DriveOutPort;
+        port heaterDrive : DriveOutPort;
+        port grinderDrive : DriveOutPort;
+    }
+
+    part def OperationPanel {
+        attribute mass :> ISQ::mass;
+        port toBoard : PanelPort;
+    }
+
+    part def CoffeeMachine {
+        attribute mass :> ISQ::mass;
+        port powerIn : PowerInPort;
+    }
+
+    part def User;
+
+    part def PowerOutlet {
+        port powerOut : PowerOutPort;
+    }
+}
+
+=== file: CoffeeStructure.sysml ===
+package CoffeeStructure {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+    import CoffeeDefinitions::*;
+    import CoffeeBehavior::*;
+
+    part coffeeSystem {
+        part user : User;
+        part outlet : PowerOutlet;
+
+        part machine : CoffeeMachine {
+            attribute :>> mass = 6.5 [kg];
+
+            part tank : WaterTank {
+                attribute :>> mass = 0.6 [kg];
+                attribute :>> tankCapacityL = 1.5;
+            }
+
+            part pump : Pump {
+                attribute :>> mass = 0.4 [kg];
+            }
+
+            part heater : Heater {
+                attribute :>> mass = 0.3 [kg];
+                attribute :>> heaterPower = 1400 [W];
+                perform action heatWater : HeatWater;
+            }
+
+            part grinder : Grinder {
+                attribute :>> mass = 0.8 [kg];
+                perform action grindBeans : GrindBeans;
+            }
+
+            part extraction : ExtractionUnit {
+                attribute :>> mass = 1.2 [kg];
+                attribute :>> extractionPressureBar = 9.0;
+                attribute :>> extractionTemperatureC = 93.0;
+                perform action extractCoffee : Extract;
+            }
+
+            part board : ControlBoard {
+                attribute :>> mass = 0.2 [kg];
+                perform action notifyDone : NotifyDone;
+            }
+
+            part panel : OperationPanel {
+                attribute :>> mass = 0.3 [kg];
+            }
+
+            perform action brew : BrewCoffee;
+
+            // operation panel <-> control board
+            interface panelLink : PanelLink connect panel.toBoard to board.fromPanel;
+
+            // control board -> actuators
+            interface pumpLink : DriveLink connect board.pumpDrive to pump.driveIn;
+            interface heaterLink : DriveLink connect board.heaterDrive to heater.driveIn;
+            interface grinderLink : DriveLink connect board.grinderDrive to grinder.driveIn;
+
+            // tank -> pump
+            interface waterLink : WaterLink connect tank.waterOut to pump.waterIn;
+        }
+
+        // outlet -> machine
+        interface powerLink : PowerLink connect outlet.powerOut to machine.powerIn;
+    }
+}
+
+=== file: CoffeeBehavior.sysml ===
+package CoffeeBehavior {
+    import ScalarValues::*;
+    import CoffeeDefinitions::*;
+
+    action def GrindBeans {
+        in item beans : Beans;
+        out item grounds : GroundBeans;
+    }
+
+    action def HeatWater {
+        in item water : Water;
+        in attribute targetTemperatureC : Real;
+        out item hotWater : HotWater;
+    }
+
+    action def Extract {
+        in item grounds : GroundBeans;
+        in item hotWater : HotWater;
+        out item coffee : Coffee;
+    }
+
+    action def NotifyDone {
+        in item coffee : Coffee;
+        out item notice : Notification;
+    }
+
+    action def BrewCoffee {
+        in item beans : Beans;
+        in item water : Water;
+        in attribute targetTemperatureC : Real;
+        out item coffee : Coffee;
+        out item notice : Notification;
+
+        action grind : GrindBeans;
+        action heat : HeatWater;
+        action extract : Extract;
+        action notify : NotifyDone;
+
+        bind grind.beans = beans;
+        bind heat.water = water;
+        bind heat.targetTemperatureC = targetTemperatureC;
+        bind coffee = extract.coffee;
+        bind notice = notify.notice;
+
+        flow of GroundBeans from grind.grounds to extract.grounds;
+        flow of HotWater from heat.hotWater to extract.hotWater;
+        flow of Coffee from extract.coffee to notify.coffee;
+
+        first start;
+        then grind;
+        then heat;
+        then extract;
+        then notify;
+        then done;
+    }
+
+    state def MachineStates {
+        entry action initialize;
+        then standby;
+
+        state standby;
+        state preheating;
+        state brewing;
+        state cleaning;
+        state error;
+
+        transition toPreheat
+            first standby
+            accept StartRequest
+            then preheating;
+
+        transition toBrewing
+            first preheating
+            accept PreheatDone
+            then brewing;
+
+        transition brewingFinished
+            first brewing
+            accept BrewDone
+            then standby;
+
+        transition toCleaning
+            first standby
+            accept CleanRequest
+            then cleaning;
+
+        transition cleaningFinished
+            first cleaning
+            accept CleanDone
+            then standby;
+
+        transition preheatNoWater
+            first preheating
+            accept WaterEmpty
+            then error;
+
+        transition brewNoWater
+            first brewing
+            accept WaterEmpty
+            then error;
+
+        transition standbyNoWater
+            first standby
+            accept WaterEmpty
+            then error;
+
+        transition errorReset
+            first error
+            accept ResetRequest
+            then standby;
+    }
+}
+
+=== file: CoffeeCalculations.sysml ===
+package CoffeeCalculations {
+    import ScalarValues::*;
+
+    // Preheat time [s] = m * c * (Ttarget - Tstart) / P
+    // m = waterVolumeL * density (1 kg/L), c = 4186 J/(kg K)
+    calc def PreheatTime {
+        in heaterPowerW : Real;
+        in waterVolumeL : Real;
+        in startTempC : Real;
+        in targetTempC : Real;
+        return preheatSeconds : Real =
+            waterVolumeL * 1.0 * 4186.0 * (targetTempC - startTempC) / heaterPowerW;
+    }
+
+    // Example: 0.25 L from 20 C to 93 C with a 1400 W heater
+    calc examplePreheat : PreheatTime {
+        in :>> heaterPowerW = 1400.0;
+        in :>> waterVolumeL = 0.25;
+        in :>> startTempC = 20.0;
+        in :>> targetTempC = 93.0;
+    }
+}
+
+=== file: CoffeeRequirements.sysml ===
+package CoffeeRequirements {
+    import ScalarValues::*;
+    import CoffeeDefinitions::*;
+    import CoffeeStructure::*;
+
+    requirement def <'REQ-001'> ExtractionTemperatureRequirement {
+        doc /* The extraction temperature shall be between 90 and 96 degrees Celsius. */
+        attribute actualTemperatureC : Real;
+        require constraint tempRange {
+            actualTemperatureC >= 90.0 and actualTemperatureC <= 96.0
+        }
+    }
+
+    requirement def <'REQ-002'> BrewTimeRequirement {
+        doc /* The extraction time of one cup shall be at most 60 seconds. */
+        attribute actualBrewTimeS : Real;
+        require constraint timeLimit {
+            actualBrewTimeS <= 60.0
+        }
+    }
+
+    requirement def <'REQ-003'> StandbyPowerRequirement {
+        doc /* The standby power consumption shall be at most 1 W. */
+        attribute actualStandbyPowerW : Real;
+        require constraint powerLimit {
+            actualStandbyPowerW <= 1.0
+        }
+    }
+
+    requirement extractionTemperatureReq : ExtractionTemperatureRequirement {
+        attribute :>> actualTemperatureC = 93.0;
+    }
+
+    requirement brewTimeReq : BrewTimeRequirement {
+        attribute :>> actualBrewTimeS = 45.0;
+    }
+
+    requirement standbyPowerReq : StandbyPowerRequirement {
+        attribute :>> actualStandbyPowerW = 0.5;
+    }
+
+    satisfy extractionTemperatureReq by coffeeSystem.machine;
+    satisfy brewTimeReq by coffeeSystem.machine;
+    satisfy standbyPowerReq by coffeeSystem.machine;
+
+    verification def ExtractionTemperatureTest {
+        subject testTarget : CoffeeMachine;
+        objective {
+            verify extractionTemperatureReq;
+        }
+    }
+
+    verification extractionTemperatureTest : ExtractionTemperatureTest {
+        subject :>> testTarget = coffeeSystem.machine;
+    }
+}

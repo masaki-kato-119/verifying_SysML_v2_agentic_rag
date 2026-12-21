@@ -1,0 +1,268 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 30,
+ "warnings": 5,
+ "syntax_errors": 7,
+ "files": {
+  "HairDryerBehaviorRequirements.sysml": {
+   "errors": 30,
+   "warnings": 5,
+   "syntax_errors": 7,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 11,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'def'"
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 11,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'def'"
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 11,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'def'"
+    },
+    {
+     "severity": "error",
+     "line": 76,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'require'"
+    },
+    {
+     "severity": "error",
+     "line": 77,
+     "column": 74,
+     "syntax_error": true,
+     "message": "extraneous input ';' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 85,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'require'"
+    },
+    {
+     "severity": "error",
+     "line": 86,
+     "column": 51,
+     "syntax_error": true,
+     "message": "extraneous input ';' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'initial'."
+    },
+    {
+     "severity": "error",
+     "line": 77,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'dryer'."
+    },
+    {
+     "severity": "error",
+     "line": 77,
+     "column": 19,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'outletTemperature_degC'."
+    },
+    {
+     "severity": "error",
+     "line": 77,
+     "column": 45,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'maximumOutletTemperature_degC'."
+    },
+    {
+     "severity": "error",
+     "line": 82,
+     "column": 25,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'HairDryer'."
+    },
+    {
+     "severity": "error",
+     "line": 83,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 86,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'dryer'."
+    },
+    {
+     "severity": "error",
+     "line": 86,
+     "column": 19,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'heaterOutput_W'."
+    },
+    {
+     "severity": "error",
+     "line": 86,
+     "column": 37,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'maximumPower_W'."
+    },
+    {
+     "severity": "warning",
+     "line": 17,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 22,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 22,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 26,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 22,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 22,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 23,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 23,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 77,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "warning",
+     "line": 77,
+     "column": 45,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 82,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 83,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 86,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "warning",
+     "line": 86,
+     "column": 37,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    }
+   ]
+  },
+  "HairDryerStructure.sysml": {
+   "errors": 0,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": []
+  }
+ },
+ "hidden": [],
+ "unindexed": []
+}

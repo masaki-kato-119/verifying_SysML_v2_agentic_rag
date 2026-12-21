@@ -1,0 +1,462 @@
+=== file: IncubatorDefinitions.sysml ===
+package IncubatorDefinitions {
+    private import ScalarValues::*;
+
+    attribute def TemperatureCelsius :> Real;
+    attribute def RelativeHumidityPercent :> Real;
+    attribute def PowerWatt :> Real;
+    attribute def SoundLevelDecibel :> Real;
+    attribute def FanSpeedCommand :> Real;
+    attribute def AlarmCode :> Real;
+
+    port def AirTemperatureSensorPort {
+        out item value : TemperatureCelsius;
+    }
+
+    port def SkinTemperatureSensorPort {
+        out item value : TemperatureCelsius;
+    }
+
+    port def HumiditySensorPort {
+        out item value : RelativeHumidityPercent;
+    }
+
+    port def AirTemperatureControllerInputPort {
+        in item value : TemperatureCelsius;
+    }
+
+    port def SkinTemperatureControllerInputPort {
+        in item value : TemperatureCelsius;
+    }
+
+    port def HumidityControllerInputPort {
+        in item value : RelativeHumidityPercent;
+    }
+
+    port def HeaterCommandPort {
+        out item output : PowerWatt;
+    }
+
+    port def HeaterInputPort {
+        in item output : PowerWatt;
+    }
+
+    port def HumidifierCommandPort {
+        out item targetHumidity : RelativeHumidityPercent;
+    }
+
+    port def HumidifierInputPort {
+        in item targetHumidity : RelativeHumidityPercent;
+    }
+
+    port def FanCommandPort {
+        out item speed : FanSpeedCommand;
+    }
+
+    port def FanInputPort {
+        in item speed : FanSpeedCommand;
+    }
+
+    port def AlarmCommandPort {
+        out item active : Boolean;
+        out item code : AlarmCode;
+    }
+
+    port def AlarmInputPort {
+        in item active : Boolean;
+        in item code : AlarmCode;
+    }
+
+    port def UserPanelPort {
+        in item setAirTemperature : TemperatureCelsius;
+        in item setSkinTemperature : TemperatureCelsius;
+        out item displayedAirTemperature : TemperatureCelsius;
+        out item displayedSkinTemperature : TemperatureCelsius;
+        out item displayedHumidity : RelativeHumidityPercent;
+        out item displayedAlarm : Boolean;
+    }
+
+    port def ControllerUserPanelPort {
+        out item setAirTemperature : TemperatureCelsius;
+        out item setSkinTemperature : TemperatureCelsius;
+        in item displayedAirTemperature : TemperatureCelsius;
+        in item displayedSkinTemperature : TemperatureCelsius;
+        in item displayedHumidity : RelativeHumidityPercent;
+        in item displayedAlarm : Boolean;
+    }
+
+    port def HospitalMonitorInputPort {
+        in item recordedAirTemperature : TemperatureCelsius;
+        in item recordedSkinTemperature : TemperatureCelsius;
+        in item recordedHumidity : RelativeHumidityPercent;
+        in item alarmActive : Boolean;
+        in item alarmCode : AlarmCode;
+    }
+
+    port def ControllerHospitalMonitorPort {
+        out item recordedAirTemperature : TemperatureCelsius;
+        out item recordedSkinTemperature : TemperatureCelsius;
+        out item recordedHumidity : RelativeHumidityPercent;
+        out item alarmActive : Boolean;
+        out item alarmCode : AlarmCode;
+    }
+
+    interface def AirTemperatureSensorLink {
+        end sensor : AirTemperatureSensorPort;
+        end controller : AirTemperatureControllerInputPort;
+        flow of TemperatureCelsius from sensor.value to controller.value;
+    }
+
+    interface def SkinTemperatureSensorLink {
+        end sensor : SkinTemperatureSensorPort;
+        end controller : SkinTemperatureControllerInputPort;
+        flow of TemperatureCelsius from sensor.value to controller.value;
+    }
+
+    interface def HumiditySensorLink {
+        end sensor : HumiditySensorPort;
+        end controller : HumidityControllerInputPort;
+        flow of RelativeHumidityPercent from sensor.value to controller.value;
+    }
+
+    interface def HeaterCommandLink {
+        end controller : HeaterCommandPort;
+        end heater : HeaterInputPort;
+        flow of PowerWatt from controller.output to heater.output;
+    }
+
+    interface def HumidifierCommandLink {
+        end controller : HumidifierCommandPort;
+        end humidifier : HumidifierInputPort;
+        flow of RelativeHumidityPercent from controller.targetHumidity to humidifier.targetHumidity;
+    }
+
+    interface def FanCommandLink {
+        end controller : FanCommandPort;
+        end fan : FanInputPort;
+        flow of FanSpeedCommand from controller.speed to fan.speed;
+    }
+
+    interface def AlarmLink {
+        end controller : AlarmCommandPort;
+        end alarm : AlarmInputPort;
+        flow of Boolean from controller.active to alarm.active;
+        flow of AlarmCode from controller.code to alarm.code;
+    }
+
+    interface def UserPanelLink {
+        end panel : UserPanelPort;
+        end controller : ControllerUserPanelPort;
+        flow of TemperatureCelsius from panel.setAirTemperature to controller.setAirTemperature;
+        flow of TemperatureCelsius from panel.setSkinTemperature to controller.setSkinTemperature;
+        flow of TemperatureCelsius from controller.displayedAirTemperature to panel.displayedAirTemperature;
+        flow of TemperatureCelsius from controller.displayedSkinTemperature to panel.displayedSkinTemperature;
+        flow of RelativeHumidityPercent from controller.displayedHumidity to panel.displayedHumidity;
+        flow of Boolean from controller.displayedAlarm to panel.displayedAlarm;
+    }
+
+    interface def HospitalMonitorLink {
+        end controller : ControllerHospitalMonitorPort;
+        end hospital : HospitalMonitorInputPort;
+        flow of TemperatureCelsius from controller.recordedAirTemperature to hospital.recordedAirTemperature;
+        flow of TemperatureCelsius from controller.recordedSkinTemperature to hospital.recordedSkinTemperature;
+        flow of RelativeHumidityPercent from controller.recordedHumidity to hospital.recordedHumidity;
+        flow of Boolean from controller.alarmActive to hospital.alarmActive;
+        flow of AlarmCode from controller.alarmCode to hospital.alarmCode;
+    }
+}
+=== file: IncubatorStructure.sysml ===
+package IncubatorStructure {
+    private import ScalarValues::*;
+    private import IncubatorDefinitions::*;
+    private import IncubatorBehavior::*;
+
+    part def Hood;
+    part def Heater {
+        port command : HeaterInputPort;
+        attribute outputPower : PowerWatt; // W
+    }
+    part def Humidifier {
+        port command : HumidifierInputPort;
+    }
+    part def Fan {
+        port command : FanInputPort;
+    }
+
+    part def SkinTemperatureSensor {
+        port measurement : SkinTemperatureSensorPort;
+    }
+    part def AirTemperatureSensor {
+        port measurement : AirTemperatureSensorPort;
+    }
+    part def HumiditySensor {
+        port measurement : HumiditySensorPort;
+        attribute relativeHumidity : RelativeHumidityPercent; // %
+    }
+
+    part def Controller {
+        port skinTemperatureInput : SkinTemperatureControllerInputPort;
+        port airTemperatureInput : AirTemperatureControllerInputPort;
+        port humidityInput : HumidityControllerInputPort;
+        port heaterCommand : HeaterCommandPort;
+        port humidifierCommand : HumidifierCommandPort;
+        port fanCommand : FanCommandPort;
+        port alarmCommand : AlarmCommandPort;
+        port userPanel : ControllerUserPanelPort;
+        port hospitalMonitor : ControllerHospitalMonitorPort;
+
+        attribute setAirTemperature : TemperatureCelsius; // °C
+        attribute setSkinTemperature : TemperatureCelsius; // °C
+    }
+
+    part def AlarmUnit {
+        port command : AlarmInputPort;
+        attribute soundLevel : SoundLevelDecibel; // dB
+    }
+
+    part def UserPanel {
+        port connection : UserPanelPort;
+    }
+
+    part def Nurse;
+    part def Newborn;
+
+    part def HospitalMonitoringSystem {
+        port connection : HospitalMonitorInputPort;
+    }
+
+    part def Incubator {
+        part hood : Hood;
+        part heater : Heater;
+        part humidifier : Humidifier;
+        part fan : Fan;
+        part skinTemperatureSensor : SkinTemperatureSensor;
+        part airTemperatureSensor : AirTemperatureSensor;
+        part humiditySensor : HumiditySensor;
+        part controller : Controller;
+        part alarm : AlarmUnit;
+        part userPanel : UserPanel;
+
+        attribute setAirTemperature : TemperatureCelsius; // °C
+        attribute setSkinTemperature : TemperatureCelsius; // °C
+        attribute relativeHumidity : RelativeHumidityPercent; // %
+        attribute heaterOutputPower : PowerWatt; // W
+        attribute alarmSoundLevel : SoundLevelDecibel; // dB
+
+        interface skinTemperatureLink : SkinTemperatureSensorLink
+            connect skinTemperatureSensor.measurement to controller.skinTemperatureInput;
+        interface airTemperatureLink : AirTemperatureSensorLink
+            connect airTemperatureSensor.measurement to controller.airTemperatureInput;
+        interface humidityLink : HumiditySensorLink
+            connect humiditySensor.measurement to controller.humidityInput;
+        interface heaterLink : HeaterCommandLink
+            connect controller.heaterCommand to heater.command;
+        interface humidifierLink : HumidifierCommandLink
+            connect controller.humidifierCommand to humidifier.command;
+        interface fanLink : FanCommandLink
+            connect controller.fanCommand to fan.command;
+        interface alarmLink : AlarmLink
+            connect controller.alarmCommand to alarm.command;
+        interface userPanelLink : UserPanelLink
+            connect userPanel.connection to controller.userPanel;
+
+        perform action maintainEnvironment : MaintainIncubatorEnvironment;
+        state lifecycle : IncubatorLifecycle;
+    }
+
+    part def IncubatorCareEnvironment {
+        part incubator : Incubator;
+        part nurse : Nurse;
+        part newborn : Newborn;
+        part hospital : HospitalMonitoringSystem;
+
+        interface hospitalMonitoringLink : HospitalMonitorLink
+            connect incubator.controller.hospitalMonitor to hospital.connection;
+    }
+}
+=== file: IncubatorBehavior.sysml ===
+package IncubatorBehavior {
+    private import ScalarValues::*;
+    private import IncubatorDefinitions::*;
+
+    enum def TemperatureControlMode {
+        AirTemperature;
+        SkinTemperature;
+    }
+
+    action def MeasureEnvironment {
+        out attribute measuredAirTemperature : TemperatureCelsius;
+        out attribute measuredSkinTemperature : TemperatureCelsius;
+        out attribute measuredHumidity : RelativeHumidityPercent;
+    }
+
+    action def SelectEnvironmentTargets {
+        in attribute measuredAirTemperature : TemperatureCelsius;
+        in attribute measuredSkinTemperature : TemperatureCelsius;
+        in attribute controlMode : TemperatureControlMode;
+        in attribute setAirTemperature : TemperatureCelsius;
+        in attribute setSkinTemperature : TemperatureCelsius;
+        out attribute targetTemperature : TemperatureCelsius;
+        out attribute targetHumidity : RelativeHumidityPercent;
+    }
+
+    action def ControlHeaterAndHumidifier {
+        in attribute targetTemperature : TemperatureCelsius;
+        in attribute targetHumidity : RelativeHumidityPercent;
+        in attribute measuredAirTemperature : TemperatureCelsius;
+        out attribute heaterCommand : PowerWatt;
+        out attribute humidifierCommand : RelativeHumidityPercent;
+        out attribute fanCommand : FanSpeedCommand;
+    }
+
+    action def DetectAbnormalityAndAlarm {
+        in attribute measuredAirTemperature : TemperatureCelsius;
+        in attribute measuredSkinTemperature : TemperatureCelsius;
+        in attribute measuredHumidity : RelativeHumidityPercent;
+        out attribute alarmActive : Boolean;
+        out attribute alarmCode : AlarmCode;
+    }
+
+    action def MaintainIncubatorEnvironment {
+        in attribute airTemperature : TemperatureCelsius;
+        in attribute skinTemperature : TemperatureCelsius;
+        in attribute humidity : RelativeHumidityPercent;
+        in attribute controlMode : TemperatureControlMode;
+        in attribute setAirTemperature : TemperatureCelsius;
+        in attribute setSkinTemperature : TemperatureCelsius;
+        out attribute heaterOutput : PowerWatt;
+        out attribute humidifierTarget : RelativeHumidityPercent;
+        out attribute fanSpeed : FanSpeedCommand;
+        out attribute alarmActive : Boolean;
+        out attribute alarmCode : AlarmCode;
+
+        action measure : MeasureEnvironment;
+        action selectTargets : SelectEnvironmentTargets;
+        action controlActuators : ControlHeaterAndHumidifier;
+        action checkAbnormality : DetectAbnormalityAndAlarm;
+
+        first measure then selectTargets then controlActuators then checkAbnormality;
+    }
+
+    event def PreheatComplete;
+    event def SkinTemperatureSensorDetached;
+    event def StopRequested;
+    event def AbnormalConditionDetected;
+
+    state def IncubatorLifecycle {
+        state Preparing;
+        state AirTemperatureControl;
+        state SkinTemperatureControl;
+        state Alarm;
+        state Stopped;
+
+        transition preheatFinished
+            first Preparing
+            accept PreheatComplete
+            then AirTemperatureControl;
+
+        transition selectSkinTemperatureControl
+            first AirTemperatureControl
+            accept TemperatureControlMode::SkinTemperature
+            then SkinTemperatureControl;
+
+        transition selectAirTemperatureControl
+            first SkinTemperatureControl
+            accept TemperatureControlMode::AirTemperature
+            then AirTemperatureControl;
+
+        transition detachedSensorAlarm
+            first SkinTemperatureControl
+            accept SkinTemperatureSensorDetached
+            then Alarm;
+
+        transition abnormalityAlarm
+            first AirTemperatureControl
+            accept AbnormalConditionDetected
+            then Alarm;
+
+        transition stopFromPreparing
+            first Preparing
+            accept StopRequested
+            then Stopped;
+
+        transition stopFromAirControl
+            first AirTemperatureControl
+            accept StopRequested
+            then Stopped;
+
+        transition stopFromSkinControl
+            first SkinTemperatureControl
+            accept StopRequested
+            then Stopped;
+
+        transition stopFromAlarm
+            first Alarm
+            accept StopRequested
+            then Stopped;
+    }
+}
+=== file: IncubatorRequirements.sysml ===
+package IncubatorRequirements {
+    private import ScalarValues::*;
+    private import IncubatorDefinitions::*;
+    private import IncubatorStructure::*;
+
+    requirement def AirTemperatureToleranceRequirement {
+        attribute id : String = "INC-REQ-001";
+        subject incubator : Incubator;
+        doc /* 器内温度を設定値の ±0.5 °C 以内に保つ。 */
+        require constraint temperatureTolerance {
+            abs(incubator.setAirTemperature - incubator.setAirTemperature) <= 0.5;
+        }
+    }
+
+    requirement def OverTemperatureAlarmRequirement {
+        attribute id : String = "INC-REQ-002";
+        subject incubator : Incubator;
+        doc /* 器内温度が 38 °C を超えた場合、10 s 以内に警報する。 */
+        require constraint overTemperatureLimit {
+            incubator.setAirTemperature <= 38.0;
+        }
+    }
+
+    requirement def AlarmSoundLevelRequirement {
+        attribute id : String = "INC-REQ-003";
+        subject incubator : Incubator;
+        doc /* 警報音量は 65 dB 以上とする。 */
+        require constraint minimumAlarmSoundLevel {
+            incubator.alarmSoundLevel >= 65.0;
+        }
+    }
+
+    part incubatorUnderTest : Incubator;
+
+    satisfy AirTemperatureToleranceRequirement by incubatorUnderTest;
+    satisfy OverTemperatureAlarmRequirement by incubatorUnderTest;
+    satisfy AlarmSoundLevelRequirement by incubatorUnderTest;
+
+    verification def OverTemperatureAlarmVerification {
+        subject incubator : Incubator;
+        doc /* 38 °C 超過を入力し、10 s 以内の警報出力を確認する。 */
+    }
+
+    verify OverTemperatureAlarmRequirement by OverTemperatureAlarmVerification;
+}
+=== file: IncubatorAnalysis.sysml ===
+package IncubatorAnalysis {
+    private import ScalarValues::*;
+
+    attribute def ThermalCapacityJoulePerCelsius :> Real;
+    attribute def TemperatureDifferenceCelsius :> Real;
+    attribute def HeaterPowerWatt :> Real;
+    attribute def TimeSeconds :> Real;
+
+    calc def PreheatTimeCalculation {
+        in attribute thermalCapacity : ThermalCapacityJoulePerCelsius;
+        in attribute temperatureDifference : TemperatureDifferenceCelsius;
+        in attribute heaterPower : HeaterPowerWatt;
+
+        return preheatTime : TimeSeconds =
+            (thermalCapacity * temperatureDifference) / heaterPower;
+    }
+}

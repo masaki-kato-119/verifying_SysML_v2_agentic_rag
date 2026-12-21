@@ -1,0 +1,430 @@
+{
+ "task": "elevator",
+ "files": 1,
+ "checker": {
+  "errors": 18,
+  "warnings": 4,
+  "syntax_errors": 4,
+  "hints": 0,
+  "files": {
+   "ElevatorDefinitions.sysml": {
+    "errors": 18,
+    "warnings": 4,
+    "syntax_errors": 4,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 45,
+      "rule": "parse",
+      "message": "extraneous input 'interaction' expecting {'<', '{', ';', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'type', 'ordered', 'nonunique', ID, QUOTED_NAME} (line 45, column 16)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 46,
+      "rule": "parse",
+      "message": "extraneous input 'interaction' expecting {'<', '{', ';', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'type', 'ordered', 'nonunique', ID, QUOTED_NAME} (line 46, column 17)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 173,
+      "rule": "parse",
+      "message": "no viable alternative at input 'portinteraction' (line 173, column 13)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 173,
+      "rule": "parse",
+      "message": "mismatched input ':' expecting 'def' (line 173, column 25)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 302,
+      "rule": "_check_verify_requirement_placement",
+      "message": "[8.2.2.25] verify 'landingAccuracyRequirement' は verification case の objective の直下に置かなければなりません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 147,
+      "rule": "_check_action_body_structure",
+      "message": "[8.2.2.17] アクション 'ElevatorBehavior::RespondToCall' に初期ノードがありません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 264,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'LoadCapacityRequirement' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 271,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'RatedSpeedRequirement' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 278,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'LandingAccuracyRequirement' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 158,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'call' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 160,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'currentFloor' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 162,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'destinationFloor' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 164,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'completed' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 133,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 134,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 138,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 139,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 143,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 144,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 149,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 150,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 151,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 38,
+  "total": 38,
+  "rate": 1.0,
+  "items": [
+   {
+    "group": "parts",
+    "item": "かご",
+    "ok": true,
+    "by": "CabinControlPanel"
+   },
+   {
+    "group": "parts",
+    "item": "巻上機",
+    "ok": true,
+    "by": "HoistingMachine"
+   },
+   {
+    "group": "parts",
+    "item": "制御盤",
+    "ok": true,
+    "by": "CabinControlPanel"
+   },
+   {
+    "group": "parts",
+    "item": "ドア装置",
+    "ok": true,
+    "by": "DoorDevice"
+   },
+   {
+    "group": "parts",
+    "item": "かご内操作盤",
+    "ok": true,
+    "by": "CabinControlPanel"
+   },
+   {
+    "group": "parts",
+    "item": "呼び出しボタン",
+    "ok": true,
+    "by": "FloorCallButton"
+   },
+   {
+    "group": "parts",
+    "item": "非常止め装置",
+    "ok": true,
+    "by": "EmergencyStopDevice"
+   },
+   {
+    "group": "external",
+    "item": "利用者",
+    "ok": true,
+    "by": "ElevatorUser"
+   },
+   {
+    "group": "external",
+    "item": "監視センター",
+    "ok": true,
+    "by": "BuildingMonitoringCenter"
+   },
+   {
+    "group": "attributes",
+    "item": "定員",
+    "ok": true,
+    "by": "ratedCapacityPersons"
+   },
+   {
+    "group": "attributes",
+    "item": "積載量",
+    "ok": true,
+    "by": "loadCapacityKg"
+   },
+   {
+    "group": "attributes",
+    "item": "定格速度",
+    "ok": true,
+    "by": "speedMps"
+   },
+   {
+    "group": "attributes",
+    "item": "モーター出力",
+    "ok": true,
+    "by": "motorPowerKW"
+   },
+   {
+    "group": "attributes",
+    "item": "階数",
+    "ok": true,
+    "by": "floorNumber"
+   },
+   {
+    "group": "ports",
+    "item": "呼び出し",
+    "ok": true,
+    "by": "CallRequestPort"
+   },
+   {
+    "group": "ports",
+    "item": "速度指令",
+    "ok": true,
+    "by": "SpeedCommandPort"
+   },
+   {
+    "group": "ports",
+    "item": "開閉指令",
+    "ok": true,
+    "by": "DoorCommandPort"
+   },
+   {
+    "group": "ports",
+    "item": "状態通報",
+    "ok": true,
+    "by": "StatusPort"
+   },
+   {
+    "group": "actions",
+    "item": "呼び出しを受ける",
+    "ok": true,
+    "by": "ReceiveCall"
+   },
+   {
+    "group": "actions",
+    "item": "行き先を決める",
+    "ok": true,
+    "by": "DetermineDestination"
+   },
+   {
+    "group": "actions",
+    "item": "移動する",
+    "ok": true,
+    "by": "MoveCar"
+   },
+   {
+    "group": "actions",
+    "item": "ドアを開閉する",
+    "ok": true,
+    "by": "OperateDoor"
+   },
+   {
+    "group": "states",
+    "item": "停止中",
+    "ok": true,
+    "by": "stopped"
+   },
+   {
+    "group": "states",
+    "item": "上昇中",
+    "ok": true,
+    "by": "movingUp"
+   },
+   {
+    "group": "states",
+    "item": "下降中",
+    "ok": true,
+    "by": "movingDown"
+   },
+   {
+    "group": "states",
+    "item": "ドア開",
+    "ok": true,
+    "by": "doorOpen"
+   },
+   {
+    "group": "states",
+    "item": "非常停止",
+    "ok": true,
+    "by": "emergencyStop"
+   },
+   {
+    "group": "calc",
+    "item": "移動時間",
+    "ok": true,
+    "by": "InterFloorTravelTime"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 5
+   },
+   {
+    "group": "counts",
+    "item": "interface_use >= 2",
+    "ok": true,
+    "by": 8
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 14
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 2",
+    "ok": true,
+    "by": 7
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 1,
+   "where": [
+    "VerifyLandingAccuracy"
+   ]
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 0,
+   "where": []
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 1
+ }
+}

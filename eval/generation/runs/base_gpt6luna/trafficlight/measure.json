@@ -1,0 +1,301 @@
+{
+ "task": "trafficlight",
+ "files": 2,
+ "checker": {
+  "errors": 18,
+  "warnings": 2,
+  "syntax_errors": 13,
+  "hints": 5,
+  "files": {
+   "TrafficSignalBehaviorAndRequirements.sysml": {
+    "errors": 18,
+    "warnings": 2,
+    "syntax_errors": 13,
+    "hints": 5,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 6,
+      "rule": "parse",
+      "message": "extraneous input 'def' expecting {'{', ';', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME} (line 6, column 10)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "parse",
+      "message": "extraneous input 'def' expecting {'{', ';', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME} (line 7, column 10)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "parse",
+      "message": "extraneous input 'def' expecting {'{', ';', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME} (line 8, column 10)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "parse",
+      "message": "extraneous input 'def' expecting {'{', ';', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME} (line 9, column 10)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "parse",
+      "message": "extraneous input 'def' expecting {'{', ';', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME} (line 10, column 10)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "parse",
+      "message": "mismatched input 'entry' expecting {'interaction', 'participant', 'type', '$', ID, QUOTED_NAME} (line 21, column 18)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "parse",
+      "message": "extraneous input 'event' expecting {'interaction', 'participant', 'when', 'type', 'after', 'at', '$', ID, QUOTED_NAME} (line 26, column 19)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "parse",
+      "message": "extraneous input 'event' expecting {'interaction', 'participant', 'when', 'type', 'after', 'at', '$', ID, QUOTED_NAME} (line 31, column 19)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 36,
+      "rule": "parse",
+      "message": "extraneous input 'event' expecting {'interaction', 'participant', 'when', 'type', 'after', 'at', '$', ID, QUOTED_NAME} (line 36, column 19)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "parse",
+      "message": "extraneous input 'event' expecting {'interaction', 'participant', 'when', 'type', 'after', 'at', '$', ID, QUOTED_NAME} (line 41, column 19)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 46,
+      "rule": "parse",
+      "message": "extraneous input 'event' expecting {'interaction', 'participant', 'when', 'type', 'after', 'at', '$', ID, QUOTED_NAME} (line 46, column 19)",
+      "syntax_error": true
+     },
+     {
+      "severity": "warning",
+      "line": 50,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'VehicleYellowAtLeast3s' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 57,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'PedestrianGreenAtLeast10s' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 53,
+      "rule": "_check_official_syntax_constraints",
+      "message": "結果の式の末尾に ';' は書けません。calc/constraint の本体の最後の式は `;` を付けずに書く（例: `speed <= limit`。公式文法では構文エラー）。式を最後以外に置くこともできない",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 60,
+      "rule": "_check_official_syntax_constraints",
+      "message": "結果の式の末尾に ';' は書けません。calc/constraint の本体の最後の式は `;` を付けずに書く（例: `speed <= limit`。公式文法では構文エラー）。式を最後以外に置くこともできない",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PedestrianButtonPressed'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def PedestrianButtonPressed;` を定義して `accept PedestrianButtonPressed` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'VehicleBlueTimeElapsed'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def VehicleBlueTimeElapsed;` を定義して `accept VehicleBlueTimeElapsed` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 36,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'VehicleYellowTimeElapsed'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def VehicleYellowTimeElapsed;` を定義して `accept VehicleYellowTimeElapsed` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PedestrianWalkTimeElapsed'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def PedestrianWalkTimeElapsed;` を定義して `accept PedestrianWalkTimeElapsed` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 46,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PedestrianFlashingComplete'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def PedestrianFlashingComplete;` を定義して `accept PedestrianFlashingComplete` とする）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "TrafficSignalStructure.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   }
+  }
+ },
+ "coverage": {
+  "ok": 16,
+  "total": 18,
+  "rate": 0.8888888888888888,
+  "items": [
+   {
+    "group": "parts",
+    "item": "制御器",
+    "ok": true,
+    "by": "TrafficController"
+   },
+   {
+    "group": "parts",
+    "item": "車両用信号灯",
+    "ok": true,
+    "by": "trafficSystemUnderVerification"
+   },
+   {
+    "group": "parts",
+    "item": "歩行者用信号灯",
+    "ok": true,
+    "by": "PedestrianSignalLamp"
+   },
+   {
+    "group": "parts",
+    "item": "押しボタン",
+    "ok": true,
+    "by": "PushButton"
+   },
+   {
+    "group": "attributes",
+    "item": "青の時間",
+    "ok": false,
+    "by": null
+   },
+   {
+    "group": "attributes",
+    "item": "黄の時間",
+    "ok": true,
+    "by": "vehicleYellowDuration"
+   },
+   {
+    "group": "ports",
+    "item": "要求",
+    "ok": true,
+    "by": "ButtonRequestPort"
+   },
+   {
+    "group": "ports",
+    "item": "点灯指令",
+    "ok": true,
+    "by": "ControllerVehicleLampPort"
+   },
+   {
+    "group": "states",
+    "item": "車両青",
+    "ok": true,
+    "by": "VehicleGreen"
+   },
+   {
+    "group": "states",
+    "item": "車両黄",
+    "ok": true,
+    "by": "VehicleYellow"
+   },
+   {
+    "group": "states",
+    "item": "歩行者青",
+    "ok": true,
+    "by": "VehicleRedPedestrianGreen"
+   },
+   {
+    "group": "states",
+    "item": "歩行者青点滅",
+    "ok": true,
+    "by": "PedestrianGreenFlashing"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 4",
+    "ok": true,
+    "by": 6
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 2",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 2",
+    "ok": false,
+    "by": 0
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 2",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 2",
+    "ok": true,
+    "by": 2
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 0,
+   "where": []
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 0
+ }
+}

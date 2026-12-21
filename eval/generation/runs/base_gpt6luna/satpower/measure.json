@@ -1,0 +1,976 @@
+{
+ "task": "satpower",
+ "files": 4,
+ "checker": {
+  "errors": 95,
+  "warnings": 4,
+  "syntax_errors": 22,
+  "hints": 5,
+  "files": {
+   "PowerBehavior.sysml": {
+    "errors": 35,
+    "warnings": 1,
+    "syntax_errors": 13,
+    "hints": 5,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "parse",
+      "message": "no viable alternative at input 'actiondecide' (line 33, column 15)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "parse",
+      "message": "extraneous input ':' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME} (line 33, column 22)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 37,
+      "rule": "parse",
+      "message": "mismatched input 'decide' expecting {'[', 'ordered', 'nonunique', ID, QUOTED_NAME} (line 37, column 27)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "parse",
+      "message": "no viable alternative at input 'flowgeneratedPowerfrommeasure.measuredPowertodecide' (line 41, column 58)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "parse",
+      "message": "mismatched input 'to' expecting {'=', ':='} (line 41, column 55)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "parse",
+      "message": "extraneous input '.' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME} (line 41, column 64)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 61,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 61, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 61,
+      "rule": "parse",
+      "message": "no viable alternative at input 'sunlightAvailable;' (line 61, column 32)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 63,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 63, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 63,
+      "rule": "parse",
+      "message": "no viable alternative at input 'minimumVoltage;' (line 63, column 46)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 65,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 65, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 65,
+      "rule": "parse",
+      "message": "no viable alternative at input 'sunlightAvailable;' (line 65, column 32)",
+      "syntax_error": true
+     },
+     {
+      "severity": "warning",
+      "line": 26,
+      "rule": "_check_action_body_structure",
+      "message": "[8.2.2.17] アクション 'PowerBehavior::ManagePower' に初期ノードがありません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import PowerDefinitions::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::PowerValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::PowerValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::PowerValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::PowerValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 15,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::PowerValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::PowerValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::PowerValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'VoltageValue'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 22,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TelemetryPacket'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'VoltageValue'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 28,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 29,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::PowerValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 30,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TelemetryPacket'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 50,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'VoltageValue'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 51,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'VoltageValue'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 52,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 42,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 43,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 44,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 45,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 46,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "PowerDefinitions.sysml": {
+    "errors": 6,
+    "warnings": 0,
+    "syntax_errors": 1,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Classifier 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Classifier 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Classifier 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Classifier 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     }
+    ]
+   },
+   "PowerRequirements.sysml": {
+    "errors": 22,
+    "warnings": 3,
+    "syntax_errors": 7,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 36,
+      "rule": "_check_verify_requirement_placement",
+      "message": "[8.2.2.25] verify 'busVoltageRequirement' は verification case の objective の直下に置かなければなりません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 6,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'MaximumDepthOfDischarge' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 14,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'BusVoltageRange' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 25,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'MinimumSolarGeneration' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import PowerDefinitions::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import PowerStructure::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import PowerBehavior::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_official_syntax_constraints",
+      "message": "結果の式の末尾に ';' は書けません。calc/constraint の本体の最後の式は `;` を付けずに書く（例: `speed <= limit`。公式文法では構文エラー）。式を最後以外に置くこともできない",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "_check_official_syntax_constraints",
+      "message": "結果の式の末尾に ';' は書けません。calc/constraint の本体の最後の式は `;` を付けずに書く（例: `speed <= limit`。公式文法では構文エラー）。式を最後以外に置くこともできない",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "_check_official_syntax_constraints",
+      "message": "結果の式の末尾に ';' は書けません。calc/constraint の本体の最後の式は `;` を付けずに書く（例: `speed <= limit`。公式文法では構文エラー）。式を最後以外に置くこともできない",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 29,
+      "rule": "_check_official_syntax_constraints",
+      "message": "結果の式の末尾に ';' は書けません。calc/constraint の本体の最後の式は `;` を付けずに書く（例: `speed <= limit`。公式文法では構文エラー）。式を最後以外に置くこともできない",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'SpacecraftPowerSystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'powerSubsystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'SpacecraftPowerSystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'powerSubsystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'powerSubsystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'SpacecraftPowerSystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 29,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'powerSubsystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 30,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'powerSubsystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 35,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'SpacecraftPowerSystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 39,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'SpacecraftPowerSystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 49,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::PowerValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 50,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 51,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 52,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'EnergyValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::EnergyValue` と書く）。",
+      "syntax_error": null
+     }
+    ]
+   },
+   "PowerStructure.sysml": {
+    "errors": 32,
+    "warnings": 0,
+    "syntax_errors": 1,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import PowerDefinitions::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::PowerValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 6,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'MassValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::MassValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerOutPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'EnergyValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::EnergyValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 13,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'MassValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::MassValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 14,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'BatteryPcuPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'MassValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::MassValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerInPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PcuBatteryPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 24,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'MassValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::MassValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 25,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerInPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerOutPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 30,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'MassValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::MassValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TelemetryOutPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 35,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerInPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 39,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TelemetryInPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 43,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'VoltageValue'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 44,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'MassValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::MassValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 45,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 56,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'MassValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::MassValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 62,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'GenerationLink'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 64,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'GenerationLink'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 66,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'BatteryChargeLink'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 68,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'LoadPowerLink'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 70,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TelemetryLink'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 62,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 64,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 66,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 68,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 70,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 33,
+  "total": 35,
+  "rate": 0.9428571428571428,
+  "items": [
+   {
+    "group": "parts",
+    "item": "太陽電池パドル",
+    "ok": true,
+    "by": "SolarArray"
+   },
+   {
+    "group": "parts",
+    "item": "バッテリー",
+    "ok": true,
+    "by": "Battery"
+   },
+   {
+    "group": "parts",
+    "item": "PCU",
+    "ok": true,
+    "by": "PowerControlUnit"
+   },
+   {
+    "group": "parts",
+    "item": "PDU",
+    "ok": true,
+    "by": "PowerDistributionUnit"
+   },
+   {
+    "group": "parts",
+    "item": "電源監視装置",
+    "ok": true,
+    "by": "PowerMonitor"
+   },
+   {
+    "group": "external",
+    "item": "搭載機器",
+    "ok": true,
+    "by": "HostedPayload"
+   },
+   {
+    "group": "external",
+    "item": "地上局",
+    "ok": true,
+    "by": "GroundStation"
+   },
+   {
+    "group": "attributes",
+    "item": "発電電力",
+    "ok": true,
+    "by": "measuredPower"
+   },
+   {
+    "group": "attributes",
+    "item": "バッテリー容量",
+    "ok": true,
+    "by": "EnergyValue"
+   },
+   {
+    "group": "attributes",
+    "item": "バス電圧",
+    "ok": true,
+    "by": "batteryVoltage"
+   },
+   {
+    "group": "attributes",
+    "item": "質量",
+    "ok": true,
+    "by": "MassValue"
+   },
+   {
+    "group": "attributes",
+    "item": "放電深度",
+    "ok": true,
+    "by": "dischargeCommand"
+   },
+   {
+    "group": "ports",
+    "item": "発電電力",
+    "ok": true,
+    "by": "PowerOutPort"
+   },
+   {
+    "group": "ports",
+    "item": "充放電",
+    "ok": true,
+    "by": "PowerOutPort"
+   },
+   {
+    "group": "ports",
+    "item": "給電",
+    "ok": true,
+    "by": "PowerOutPort"
+   },
+   {
+    "group": "ports",
+    "item": "テレメトリ",
+    "ok": true,
+    "by": "TelemetryOutPort"
+   },
+   {
+    "group": "actions",
+    "item": "発電量を計測",
+    "ok": true,
+    "by": "MeasureGeneratedPower"
+   },
+   {
+    "group": "actions",
+    "item": "充放電を決める",
+    "ok": true,
+    "by": "DecideBatteryOperation"
+   },
+   {
+    "group": "actions",
+    "item": "負荷へ配電",
+    "ok": true,
+    "by": "DistributePowerToLoads"
+   },
+   {
+    "group": "actions",
+    "item": "テレメトリを送る",
+    "ok": true,
+    "by": "SendPowerTelemetry"
+   },
+   {
+    "group": "states",
+    "item": "日照・充電中",
+    "ok": true,
+    "by": "DaylightCharging"
+   },
+   {
+    "group": "states",
+    "item": "日陰・放電中",
+    "ok": true,
+    "by": "EclipseDischarging"
+   },
+   {
+    "group": "states",
+    "item": "省電力モード",
+    "ok": true,
+    "by": "LowPowerMode"
+   },
+   {
+    "group": "states",
+    "item": "異常",
+    "ok": true,
+    "by": "Fault"
+   },
+   {
+    "group": "calc",
+    "item": "必要バッテリー容量",
+    "ok": true,
+    "by": "EclipseBatteryCapacityCalculation"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 4
+   },
+   {
+    "group": "counts",
+    "item": "interface_use >= 2",
+    "ok": true,
+    "by": 5
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 12
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": false,
+    "by": 0
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 2",
+    "ok": true,
+    "by": 9
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 3",
+    "ok": false,
+    "by": 0
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 2,
+   "where": [
+    "powerSubsystem.pdu.payloadPowerOut / payload.powerIn",
+    "powerSubsystem.powerMonitor.telemetryOut / groundStation.telemetryIn"
+   ]
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 2
+ }
+}

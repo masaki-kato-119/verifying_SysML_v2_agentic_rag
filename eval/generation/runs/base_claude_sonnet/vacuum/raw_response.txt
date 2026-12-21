@@ -1,0 +1,392 @@
+=== file: VacuumDefinitions.sysml ===
+package VacuumDefinitions {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+
+    // ---- value types ----
+    attribute def SuctionValue :> ScalarValues::Real;
+    attribute def CapacityMah :> ScalarValues::Real;
+    attribute def VolumeLiter :> ScalarValues::Real;
+
+    // ---- items flowing through ports ----
+    item def MeasurementData {
+        attribute distance : ScalarValues::Real;
+        attribute heightDelta : ScalarValues::Real;
+    }
+    item def DriveCommand {
+        attribute targetSpeed : ScalarValues::Real;
+        attribute turnRate : ScalarValues::Real;
+    }
+    item def FanCommand {
+        attribute power : ScalarValues::Real;
+    }
+    item def PowerFlow {
+        attribute current : ScalarValues::Real;
+    }
+    item def AppCommand {
+        attribute command : ScalarValues::String;
+    }
+    item def StatusNotice {
+        attribute status : ScalarValues::String;
+    }
+    item def RoomMap;
+    item def RoutePlan;
+    item def CleaningRequest;
+    item def CleaningReport;
+
+    // ---- signals / events ----
+    item def LowBatteryEvent;
+    item def DockReachedEvent;
+    item def BrushJamEvent;
+    item def ResolvedEvent;
+    item def StartEvent;
+    item def FullChargeEvent;
+
+    // ---- ports ----
+    port def MeasurementOutPort {
+        out item measurement : MeasurementData;
+    }
+    port def DriveCommandOutPort {
+        out item drive : DriveCommand;
+    }
+    port def FanCommandOutPort {
+        out item fan : FanCommand;
+    }
+    port def PowerOutPort {
+        out item power : PowerFlow;
+    }
+    port def AppLinkPort {
+        out item notice : StatusNotice;
+        in item request : AppCommand;
+    }
+
+    // ---- interfaces ----
+    interface def MeasurementInterface {
+        end source : MeasurementOutPort;
+        end sink : ~MeasurementOutPort;
+    }
+    interface def DriveInterface {
+        end source : DriveCommandOutPort;
+        end sink : ~DriveCommandOutPort;
+    }
+    interface def FanInterface {
+        end source : FanCommandOutPort;
+        end sink : ~FanCommandOutPort;
+    }
+    interface def PowerSupplyInterface {
+        end source : PowerOutPort;
+        end sink : ~PowerOutPort;
+    }
+    interface def AppInterface {
+        end vacuumSide : AppLinkPort;
+        end appSide : ~AppLinkPort;
+    }
+
+    // ---- part definitions ----
+    part def DriveWheelModule {
+        attribute mass : MassValue;
+        attribute maxSpeed : SpeedValue;
+        port driveIn : ~DriveCommandOutPort;
+    }
+    part def SuctionFan {
+        attribute mass : MassValue;
+        attribute suction : PressureValue;
+        port fanIn : ~FanCommandOutPort;
+    }
+    part def MainBrush {
+        attribute mass : MassValue;
+    }
+    part def DustBox {
+        attribute mass : MassValue;
+        attribute capacity : VolumeLiter;
+    }
+    part def Battery {
+        attribute mass : MassValue;
+        attribute capacityMah : CapacityMah;
+        port chargeIn : ~PowerOutPort;
+    }
+    part def LidarSensor {
+        attribute mass : MassValue;
+        port measureOut : MeasurementOutPort;
+    }
+    part def CliffSensor {
+        attribute mass : MassValue;
+        port measureOut : MeasurementOutPort;
+    }
+    part def ControlBoard {
+        attribute mass : MassValue;
+        port lidarIn : ~MeasurementOutPort;
+        port cliffIn : ~MeasurementOutPort;
+        port driveOut : DriveCommandOutPort;
+        port fanOut : FanCommandOutPort;
+        port appPort : AppLinkPort;
+    }
+    part def VacuumBody {
+        attribute mass : MassValue;
+    }
+    part def User;
+    part def ChargingDock {
+        port powerOut : PowerOutPort;
+    }
+    part def SmartphoneApp {
+        port appPort : ~AppLinkPort;
+    }
+    part def RobotVacuum {
+        attribute totalMass : MassValue;
+        attribute suctionPower : PressureValue;
+        attribute batteryCapacityMah : CapacityMah;
+        attribute travelSpeed : SpeedValue;
+        attribute dustBoxCapacity : VolumeLiter;
+    }
+}
+
+=== file: VacuumStructure.sysml ===
+package VacuumStructure {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+    import VacuumDefinitions::*;
+    import VacuumBehavior::*;
+    import VacuumStates::*;
+
+    part vacuumSystem {
+        part user : User;
+        part dock : ChargingDock;
+        part app : SmartphoneApp;
+
+        part vacuum : RobotVacuum {
+            attribute :>> totalMass : MassValue = 3.5 [kg];
+            attribute :>> suctionPower : PressureValue = 2500 [Pa];
+            attribute :>> batteryCapacityMah : CapacityMah = 5200;
+            attribute :>> travelSpeed : SpeedValue = 0.3 [m/s];
+            attribute :>> dustBoxCapacity : VolumeLiter = 0.6;
+            attribute averageCurrentMa : ScalarValues::Real = 3000;
+
+            part body : VacuumBody {
+                attribute :>> mass = 1.2 [kg];
+            }
+            part wheels : DriveWheelModule {
+                attribute :>> mass = 0.6 [kg];
+                attribute :>> maxSpeed = 0.3 [m/s];
+            }
+            part fan : SuctionFan {
+                attribute :>> mass = 0.4 [kg];
+                attribute :>> suction = 2500 [Pa];
+            }
+            part brush : MainBrush {
+                attribute :>> mass = 0.2 [kg];
+            }
+            part dustBox : DustBox {
+                attribute :>> mass = 0.3 [kg];
+                attribute :>> capacity = 0.6;
+            }
+            part battery : Battery {
+                attribute :>> mass = 0.5 [kg];
+                attribute :>> capacityMah = 5200;
+            }
+            part lidar : LidarSensor {
+                attribute :>> mass = 0.15 [kg];
+            }
+            part cliffSensor : CliffSensor {
+                attribute :>> mass = 0.05 [kg];
+            }
+            part controller : ControlBoard {
+                attribute :>> mass = 0.1 [kg];
+            }
+
+            // internal connections through interfaces
+            interface lidarLink : MeasurementInterface connect source ::> lidar.measureOut to sink ::> controller.lidarIn;
+            interface cliffLink : MeasurementInterface connect source ::> cliffSensor.measureOut to sink ::> controller.cliffIn;
+            interface driveLink : DriveInterface connect source ::> controller.driveOut to sink ::> wheels.driveIn;
+            interface fanLink : FanInterface connect source ::> controller.fanOut to sink ::> fan.fanIn;
+
+            // function allocation (perform)
+            perform action cleanRoom : CleanRoom;
+            perform cleanRoom.buildMap;
+            perform cleanRoom.planRoute;
+            perform cleanRoom.cleanWhileDriving;
+            perform cleanRoom.returnToDock;
+
+            // state machine
+            exhibit state vacuumStates : VacuumStateMachine;
+        }
+
+        interface dockLink : PowerSupplyInterface connect source ::> dock.powerOut to sink ::> vacuum.battery.chargeIn;
+        interface appLink : AppInterface connect vacuumSide ::> vacuum.controller.appPort to appSide ::> app.appPort;
+    }
+}
+
+=== file: VacuumBehavior.sysml ===
+package VacuumBehavior {
+    import ScalarValues::*;
+    import VacuumDefinitions::*;
+
+    action def BuildMap {
+        in item request : CleaningRequest;
+        out item roomMap : RoomMap;
+    }
+    action def PlanRoute {
+        in item roomMap : RoomMap;
+        out item routePlan : RoutePlan;
+    }
+    action def CleanWhileDriving {
+        in item routePlan : RoutePlan;
+        out item report : CleaningReport;
+    }
+    action def ReturnToDock {
+        in item report : CleaningReport;
+        out item finalStatus : StatusNotice;
+    }
+
+    action def CleanRoom {
+        in item request : CleaningRequest;
+        out item result : StatusNotice;
+
+        action buildMap : BuildMap {
+            in item request;
+            out item roomMap;
+        }
+        action planRoute : PlanRoute {
+            in item roomMap;
+            out item routePlan;
+        }
+        action cleanWhileDriving : CleanWhileDriving {
+            in item routePlan;
+            out item report;
+        }
+        action returnToDock : ReturnToDock {
+            in item report;
+            out item finalStatus;
+        }
+
+        bind request = buildMap.request;
+        flow buildMap.roomMap to planRoute.roomMap;
+        flow planRoute.routePlan to cleanWhileDriving.routePlan;
+        flow cleanWhileDriving.report to returnToDock.report;
+        bind result = returnToDock.finalStatus;
+
+        first start;
+        then action buildMapStep : BuildMap;
+    }
+}
+
+=== file: VacuumStates.sysml ===
+package VacuumStates {
+    import VacuumDefinitions::*;
+
+    state def VacuumStateMachine {
+        entry action initial;
+
+        state idle;
+        state cleaning;
+        state returning;
+        state charging;
+        state error;
+
+        transition initial_to_idle
+            first initial
+            then idle;
+
+        transition idle_to_cleaning
+            first idle
+            accept StartEvent
+            then cleaning;
+
+        transition cleaning_to_returning
+            first cleaning
+            accept LowBatteryEvent
+            then returning;
+
+        transition returning_to_charging
+            first returning
+            accept DockReachedEvent
+            then charging;
+
+        transition charging_to_idle
+            first charging
+            accept FullChargeEvent
+            then idle;
+
+        transition cleaning_to_error
+            first cleaning
+            accept BrushJamEvent
+            then error;
+
+        transition error_to_idle
+            first error
+            accept ResolvedEvent
+            then idle;
+    }
+}
+
+=== file: VacuumRequirements.sysml ===
+package VacuumRequirements {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+    import VacuumDefinitions::*;
+    import VacuumStructure::*;
+    import VacuumAnalysis::*;
+
+    requirement def SuctionRequirement {
+        doc /* The suction power shall be at least 2000 Pa. */
+        attribute suctionPower : PressureValue;
+        require constraint { suctionPower >= 2000 [Pa] }
+    }
+
+    requirement def RuntimeRequirement {
+        doc /* One charge shall allow cleaning for at least 90 minutes. */
+        attribute runtimeMinutes : ScalarValues::Real;
+        require constraint { runtimeMinutes >= 90.0 }
+    }
+
+    requirement def CliffStopRequirement {
+        doc /* The vacuum shall stop when a drop of 50 mm or more is detected. */
+        attribute stopHeightMm : ScalarValues::Real;
+        require constraint { stopHeightMm <= 50.0 }
+    }
+
+    requirement suctionReq : SuctionRequirement {
+        attribute :>> suctionPower = vacuumSystem.vacuum.suctionPower;
+    }
+    requirement runtimeReq : RuntimeRequirement {
+        attribute :>> runtimeMinutes = 100.0;
+    }
+    requirement cliffReq : CliffStopRequirement {
+        attribute :>> stopHeightMm = 50.0;
+    }
+
+    satisfy suctionReq by vacuumSystem.vacuum;
+    satisfy runtimeReq by vacuumSystem.vacuum;
+    satisfy cliffReq by vacuumSystem.vacuum.cliffSensor;
+
+    verification def SuctionTest {
+        objective {
+            verify suctionReq;
+        }
+    }
+
+    part suctionTestRig {
+        perform action runTest;
+    }
+
+    verification suctionVerification : SuctionTest;
+}
+
+=== file: VacuumAnalysis.sysml ===
+package VacuumAnalysis {
+    import ScalarValues::*;
+    import VacuumDefinitions::*;
+
+    calc def CleaningTimeCalc {
+        in capacityMah : ScalarValues::Real;
+        in currentMa : ScalarValues::Real;
+        return runtimeMinutes : ScalarValues::Real = capacityMah / currentMa * 60.0;
+    }
+
+    calc cleaningTime : CleaningTimeCalc {
+        in capacityMah = 5200.0;
+        in currentMa = 3000.0;
+    }
+}

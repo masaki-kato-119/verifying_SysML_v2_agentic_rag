@@ -1,0 +1,343 @@
+=== file: WindTurbineInterfaces.sysml ===
+package WindTurbineInterfaces {
+    private import ScalarValues::*;
+
+    port def AnemometerOutputPort {
+        out attribute windSpeed_mps : Real;
+    }
+
+    port def ControllerWindInputPort {
+        in attribute windSpeed_mps : Real;
+    }
+
+    port def ControllerPitchOutputPort {
+        out attribute pitchAngle_deg : Real;
+    }
+
+    port def ActuatorPitchInputPort {
+        in attribute pitchAngle_deg : Real;
+    }
+
+    port def GeneratorPowerOutputPort {
+        out attribute electricalPower_MW : Real;
+    }
+
+    port def GridPowerInputPort {
+        in attribute electricalPower_MW : Real;
+    }
+
+    port def ControllerStatusPort {
+        out attribute operatingState : String;
+        out attribute measuredWindSpeed_mps : Real;
+    }
+
+    port def RemoteStatusInputPort {
+        in attribute operatingState : String;
+        in attribute measuredWindSpeed_mps : Real;
+    }
+
+    port def RemoteCommandOutputPort {
+        out attribute startCommand : Boolean;
+        out attribute stopCommand : Boolean;
+        out attribute powerLimit_MW : Real;
+    }
+
+    port def ControllerCommandInputPort {
+        in attribute startCommand : Boolean;
+        in attribute stopCommand : Boolean;
+        in attribute powerLimit_MW : Real;
+    }
+
+    interface def WindMeasurementInterface {
+        end port sensor : AnemometerOutputPort;
+        end port controller : ControllerWindInputPort;
+    }
+
+    interface def PitchCommandInterface {
+        end port controller : ControllerPitchOutputPort;
+        end port actuator : ActuatorPitchInputPort;
+    }
+
+    interface def GridPowerInterface {
+        end port generator : GeneratorPowerOutputPort;
+        end port grid : GridPowerInputPort;
+    }
+
+    interface def RemoteStatusInterface {
+        end port controller : ControllerStatusPort;
+        end port remoteCenter : RemoteStatusInputPort;
+    }
+
+    interface def RemoteCommandInterface {
+        end port remoteCenter : RemoteCommandOutputPort;
+        end port controller : ControllerCommandInputPort;
+    }
+}
+
+=== file: WindTurbineBehavior.sysml ===
+package WindTurbineBehavior {
+    private import ScalarValues::*;
+
+    action def MeasureWind {
+        in attribute windSpeedInput_mps : Real;
+        out attribute measuredWindSpeed_mps : Real;
+    }
+
+    action def DetermineTargetPower {
+        in attribute windSpeed_mps : Real;
+        in attribute ratedPower_MW : Real;
+        in attribute powerLimit_MW : Real;
+        out attribute targetPower_MW : Real;
+    }
+
+    action def CalculatePitchAngle {
+        in attribute windSpeed_mps : Real;
+        in attribute targetPower_MW : Real;
+        in attribute minimumPitchAngle_deg : Real;
+        in attribute maximumPitchAngle_deg : Real;
+        out attribute pitchAngle_deg : Real;
+    }
+
+    action def DriveBlades {
+        in attribute pitchAngle_deg : Real;
+        out attribute commandedPitchAngle_deg : Real;
+    }
+
+    action def AdjustOutput {
+        in attribute windSpeed_mps : Real;
+        in attribute ratedPower_MW : Real;
+        in attribute powerLimit_MW : Real;
+        in attribute minimumPitchAngle_deg : Real;
+        in attribute maximumPitchAngle_deg : Real;
+        out attribute commandedPitchAngle_deg : Real;
+
+        action measureWind : MeasureWind;
+        action determineTarget : DetermineTargetPower;
+        action calculatePitch : CalculatePitchAngle;
+        action driveBlades : DriveBlades;
+
+        flow windSpeed_mps to measureWind.windSpeedInput_mps;
+        flow measureWind.measuredWindSpeed_mps to determineTarget.windSpeed_mps;
+        flow ratedPower_MW to determineTarget.ratedPower_MW;
+        flow powerLimit_MW to determineTarget.powerLimit_MW;
+        flow determineTarget.targetPower_MW to calculatePitch.targetPower_MW;
+        flow measureWind.measuredWindSpeed_mps to calculatePitch.windSpeed_mps;
+        flow minimumPitchAngle_deg to calculatePitch.minimumPitchAngle_deg;
+        flow maximumPitchAngle_deg to calculatePitch.maximumPitchAngle_deg;
+        flow calculatePitch.pitchAngle_deg to driveBlades.pitchAngle_deg;
+        flow driveBlades.commandedPitchAngle_deg to commandedPitchAngle_deg;
+    }
+}
+
+=== file: WindTurbineCalculations.sysml ===
+package WindTurbineCalculations {
+    private import ScalarValues::*;
+
+    calc def CalculateAerodynamicPower {
+        in attribute airDensity_kg_per_m3 : Real;
+        in attribute sweptArea_m2 : Real;
+        in attribute windSpeed_mps : Real;
+        in attribute powerCoefficient : Real;
+
+        return aerodynamicPower_W : Real =
+            0.5 * airDensity_kg_per_m3 * sweptArea_m2 *
+            windSpeed_mps * windSpeed_mps * windSpeed_mps *
+            powerCoefficient;
+    }
+}
+
+=== file: WindTurbineStates.sysml ===
+package WindTurbineStates {
+    private import ScalarValues::*;
+
+    state def TurbineOperation {
+        attribute windSpeed_mps : Real;
+        attribute ratedWindSpeed_mps : Real;
+        attribute cutOutWindSpeed_mps : Real;
+
+        state stopped;
+        state starting;
+        state partialLoad;
+        state ratedOperation;
+        state highWindStop;
+
+        transition beginStartup first stopped then starting;
+        transition startupComplete first starting then partialLoad;
+
+        transition partialLoadToRated first partialLoad then ratedOperation
+            if windSpeed_mps >= ratedWindSpeed_mps;
+
+        transition ratedToPartialLoad first ratedOperation then partialLoad
+            if windSpeed_mps < ratedWindSpeed_mps;
+
+        transition partialLoadToHighWindStop first partialLoad then highWindStop
+            if windSpeed_mps > cutOutWindSpeed_mps;
+
+        transition ratedToHighWindStop first ratedOperation then highWindStop
+            if windSpeed_mps > cutOutWindSpeed_mps;
+
+        transition startingToHighWindStop first starting then highWindStop
+            if windSpeed_mps > cutOutWindSpeed_mps;
+
+        transition stopFromPartialLoad first partialLoad then stopped;
+        transition stopFromRated first ratedOperation then stopped;
+        transition restartFromHighWind first highWindStop then starting
+            if windSpeed_mps <= cutOutWindSpeed_mps;
+    }
+}
+
+=== file: WindTurbineStructure.sysml ===
+package WindTurbineStructure {
+    private import ScalarValues::*;
+    private import WindTurbineInterfaces::*;
+    private import WindTurbineBehavior::*;
+    private import WindTurbineCalculations::*;
+    private import WindTurbineStates::*;
+
+    part def Blade {
+        attribute bladeLength_m : Real;
+    }
+
+    part def Rotor {
+        part blades : Blade[3];
+    }
+
+    part def PitchDrive {
+        port pitchCommand : ActuatorPitchInputPort;
+    }
+
+    part def Nacelle;
+
+    part def Generator {
+        port powerOutput : GeneratorPowerOutputPort;
+    }
+
+    part def Anemometer {
+        port measurement : AnemometerOutputPort;
+    }
+
+    part def PitchController {
+        port windInput : ControllerWindInputPort;
+        port pitchOutput : ControllerPitchOutputPort;
+        port statusOutput : ControllerStatusPort;
+        port remoteCommandInput : ControllerCommandInputPort;
+    }
+
+    part def Brake;
+
+    part def PowerGrid {
+        port powerInput : GridPowerInputPort;
+    }
+
+    part def RemoteMonitoringCenter {
+        port statusInput : RemoteStatusInputPort;
+        port commandOutput : RemoteCommandOutputPort;
+    }
+
+    part def WindTurbine {
+        doc /* Rated power is expressed in MW; lengths in m; wind speeds in m/s; angles in degrees. */
+
+        attribute ratedPower_MW : Real = 5.0;
+        attribute rotorDiameter_m : Real = 126.0;
+        attribute ratedWindSpeed_mps : Real = 12.0;
+        attribute cutOutWindSpeed_mps : Real = 25.0;
+        attribute minimumPitchAngle_deg : Real = 0.0;
+        attribute maximumPitchAngle_deg : Real = 90.0;
+
+        part rotor : Rotor;
+        part pitchDrive : PitchDrive;
+        part nacelle : Nacelle;
+        part generator : Generator;
+        part anemometer : Anemometer;
+        part pitchController : PitchController;
+        part brake : Brake;
+
+        part grid : PowerGrid;
+        part remoteMonitoringCenter : RemoteMonitoringCenter;
+
+        perform outputAdjustment : AdjustOutput;
+        state operation : TurbineOperation;
+        calc estimatedAerodynamicPower : CalculateAerodynamicPower;
+
+        interface windMeasurement :
+            WindMeasurementInterface connect
+                anemometer.measurement to pitchController.windInput;
+
+        interface pitchCommandLink :
+            PitchCommandInterface connect
+                pitchController.pitchOutput to pitchDrive.pitchCommand;
+
+        interface generatorToGrid :
+            GridPowerInterface connect
+                generator.powerOutput to grid.powerInput;
+
+        interface statusToRemote :
+            RemoteStatusInterface connect
+                pitchController.statusOutput to remoteMonitoringCenter.statusInput;
+
+        interface commandFromRemote :
+            RemoteCommandInterface connect
+                remoteMonitoringCenter.commandOutput to pitchController.remoteCommandInput;
+    }
+}
+
+=== file: WindTurbineRequirements.sysml ===
+package WindTurbineRequirements {
+    private import ScalarValues::*;
+    private import WindTurbineStructure::*;
+
+    requirement def FeatheringAtCutOut {
+        attribute id : String = "WT-REQ-001";
+        subject turbine : WindTurbine;
+
+        require constraint featherWithinTenSeconds {
+            turbine.cutOutWindSpeed_mps == 25.0;
+            featheringTime_s <= 10.0;
+        }
+
+        attribute featheringTime_s : Real;
+    }
+
+    requirement def RatedPowerTolerance {
+        attribute id : String = "WT-REQ-002";
+        subject turbine : WindTurbine;
+
+        require constraint maintainRatedPowerWithinFivePercent {
+            absolutePowerError_MW <= 0.05 * turbine.ratedPower_MW;
+        }
+
+        attribute absolutePowerError_MW : Real;
+    }
+
+    requirement def PitchRateLimit {
+        attribute id : String = "WT-REQ-003";
+        subject turbine : WindTurbine;
+
+        require constraint limitPitchAngularVelocity {
+            pitchAngularVelocity_deg_per_s <= 10.0;
+        }
+
+        attribute pitchAngularVelocity_deg_per_s : Real;
+    }
+
+    requirement featheringRequirement : FeatheringAtCutOut;
+    requirement ratedPowerRequirement : RatedPowerTolerance;
+    requirement pitchRateRequirement : PitchRateLimit;
+
+    part turbineUnderRequirements : WindTurbine {
+        satisfy featheringRequirement;
+        satisfy ratedPowerRequirement;
+        satisfy pitchRateRequirement;
+    }
+
+    verification def FeatheringVerification {
+        subject turbine : WindTurbine;
+        attribute measuredFeatheringTime_s : Real;
+
+        objective {
+            measuredFeatheringTime_s <= 10.0;
+        }
+    }
+
+    verify requirement featheringRequirement by featheringVerification;
+}

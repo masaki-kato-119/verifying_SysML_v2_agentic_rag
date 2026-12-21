@@ -1,0 +1,1470 @@
+{
+ "task": "incubator",
+ "files": 5,
+ "checker": {
+  "errors": 162,
+  "warnings": 0,
+  "syntax_errors": 20,
+  "hints": 0,
+  "files": {
+   "IncubatorBehavior.sysml": {
+    "errors": 39,
+    "warnings": 0,
+    "syntax_errors": 5,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import IncubatorDefinitions::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import IncubatorStructure::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ISQ::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 6,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import SI::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'HeatCapacityValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::HeatCapacityValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TemperatureDifferenceValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::TemperatureDifferenceValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::PowerValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 13,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DurationValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::DurationValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 17,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TemperatureReading'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TemperatureReading'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'HumidityReading'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 22,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ControlMode'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'SettingData'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 24,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TemperatureReading'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 25,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TemperatureReading'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ThermodynamicTemperatureValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ThermodynamicTemperatureValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Percent'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 30,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ThermodynamicTemperatureValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ThermodynamicTemperatureValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Percent'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 32,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TemperatureReading'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'HumidityReading'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 34,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'HeaterCommand'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 35,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DriveCommand'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 38,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TemperatureReading'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 39,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TemperatureReading'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 40,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'HumidityReading'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'AlarmSignal'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 45,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ControlMode'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 46,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'SettingData'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 47,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'HeaterCommand'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 48,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DriveCommand'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 49,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'AlarmSignal'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 83,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Incubator'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 56,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 57,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 69,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 70,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 71,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "IncubatorDefinitions.sysml": {
+    "errors": 39,
+    "warnings": 0,
+    "syntax_errors": 3,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ISQ::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import SI::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Classifier 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Classifier 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ThermodynamicTemperatureValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ThermodynamicTemperatureValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::PowerValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 24,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ThermodynamicTemperatureValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ThermodynamicTemperatureValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 25,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ThermodynamicTemperatureValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ThermodynamicTemperatureValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 29,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ThermodynamicTemperatureValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ThermodynamicTemperatureValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 30,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ThermodynamicTemperatureValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ThermodynamicTemperatureValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 32,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 35,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'String'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::String` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 36,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Integer'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Integer` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 39,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'String'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::String` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 40,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ThermodynamicTemperatureValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ThermodynamicTemperatureValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 120,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::PowerValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 131,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 163,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ThermodynamicTemperatureValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ThermodynamicTemperatureValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 164,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ThermodynamicTemperatureValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ThermodynamicTemperatureValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 166,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::PowerValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 168,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'HeatCapacityValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::HeatCapacityValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 51,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 54,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 57,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 60,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 63,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 66,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 69,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 70,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 73,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 74,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 77,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 80,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 83,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 84,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 87,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 88,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "IncubatorRequirements.sysml": {
+    "errors": 27,
+    "warnings": 0,
+    "syntax_errors": 6,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "_check_requirement_subject",
+      "message": "[8.2.2.21] 'AirTemperatureAccuracyRequirement' のsubjectは最初のパラメータでなければなりません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_requirement_subject",
+      "message": "[8.2.2.21] 'OverTemperatureAlarmRequirement' のsubjectは最初のパラメータでなければなりません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 24,
+      "rule": "_check_requirement_subject",
+      "message": "[8.2.2.21] 'AlarmVolumeRequirement' のsubjectは最初のパラメータでなければなりません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import IncubatorDefinitions::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import IncubatorStructure::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import IncubatorBehavior::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 6,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ISQ::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import SI::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TemperatureDifferenceValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::TemperatureDifferenceValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ThermodynamicTemperatureValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ThermodynamicTemperatureValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 13,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ThermodynamicTemperatureValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ThermodynamicTemperatureValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ThermodynamicTemperatureValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ThermodynamicTemperatureValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DurationValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::DurationValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 's'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::s` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DurationValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::DurationValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DecibelLevel'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DecibelLevel'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 34,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Incubator'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 38,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Incubator'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 42,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Incubator'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 46,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'incubatorSystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 47,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'incubatorSystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 48,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'incubatorSystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 52,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Incubator'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An attribute must be typed by attribute definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "_check_pilot_validations",
+      "message": "Cannot override a binding feature value",
+      "syntax_error": null
+     }
+    ]
+   },
+   "IncubatorStates.sysml": {
+    "errors": 3,
+    "warnings": 0,
+    "syntax_errors": 2,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import IncubatorDefinitions::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 79,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Incubator'.",
+      "syntax_error": null
+     }
+    ]
+   },
+   "IncubatorStructure.sysml": {
+    "errors": 54,
+    "warnings": 0,
+    "syntax_errors": 4,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import IncubatorDefinitions::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ISQ::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import SI::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Nurse'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Neonate'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'HospitalMonitoringSystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Incubator'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 13,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'setAirTemp'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 14,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'setSkinTemp'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 15,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Percent'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 15,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'relativeHumidity'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'heaterOutput'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'W'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::W` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 17,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DecibelLevel'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 17,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'alarmVolume'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Hood'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Heater'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Humidifier'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 22,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Fan'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'SkinTemperatureSensor'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 24,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'AirTemperatureSensor'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 25,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'HumiditySensor'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Controller'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Alarm'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 28,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DisplayUnit'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 32,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'measurement'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 32,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'skinTempIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TemperatureMeasurementInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 34,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'measurement'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 34,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'airTempIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TemperatureMeasurementInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 36,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'measurement'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 36,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'humidityIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 35,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'HumidityMeasurementInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 40,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'heaterOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 40,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'drive'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 39,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DriveInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 42,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'humidifierOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 42,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'drive'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DriveInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 44,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'fanOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 44,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'drive'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 43,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DriveInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 48,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'console'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 48,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'console'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 47,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'SettingDisplayInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 52,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'alarmOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 52,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'alarmIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 51,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'AlarmInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 56,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'monitorOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 56,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'monitorIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 55,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'MonitorInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 55,
+      "rule": "_check_accessible_features_scoped",
+      "message": "Must be an accessible feature (use dot notation for nesting): 'hospital.monitorIn'。part や action の中の要素は `.` でたどる（`a.b.c`）。`::` はパッケージと定義のメンバーにだけ使う。外側の要素の feature は、それを持つ要素の中に移すか、自分の feature からたどる",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 42,
+  "total": 43,
+  "rate": 0.9767441860465116,
+  "items": [
+   {
+    "group": "parts",
+    "item": "フード",
+    "ok": true,
+    "by": "Hood"
+   },
+   {
+    "group": "parts",
+    "item": "ヒーター",
+    "ok": true,
+    "by": "Heater"
+   },
+   {
+    "group": "parts",
+    "item": "加湿器",
+    "ok": true,
+    "by": "Humidifier"
+   },
+   {
+    "group": "parts",
+    "item": "ファン",
+    "ok": true,
+    "by": "Fan"
+   },
+   {
+    "group": "parts",
+    "item": "皮膚温センサー",
+    "ok": true,
+    "by": "SkinTemperatureSensor"
+   },
+   {
+    "group": "parts",
+    "item": "器内温度センサー",
+    "ok": true,
+    "by": "SkinTemperatureSensor"
+   },
+   {
+    "group": "parts",
+    "item": "湿度センサー",
+    "ok": true,
+    "by": "Humidifier"
+   },
+   {
+    "group": "parts",
+    "item": "制御器",
+    "ok": true,
+    "by": "Controller"
+   },
+   {
+    "group": "parts",
+    "item": "警報器",
+    "ok": true,
+    "by": "Alarm"
+   },
+   {
+    "group": "parts",
+    "item": "表示・操作部",
+    "ok": true,
+    "by": "DisplayUnit"
+   },
+   {
+    "group": "external",
+    "item": "看護師",
+    "ok": true,
+    "by": "Nurse"
+   },
+   {
+    "group": "external",
+    "item": "新生児",
+    "ok": true,
+    "by": "Neonate"
+   },
+   {
+    "group": "external",
+    "item": "病院の監視システム",
+    "ok": true,
+    "by": "HospitalMonitoringSystem"
+   },
+   {
+    "group": "attributes",
+    "item": "設定器内温度",
+    "ok": true,
+    "by": "airTemp"
+   },
+   {
+    "group": "attributes",
+    "item": "設定皮膚温",
+    "ok": true,
+    "by": "skinTemp"
+   },
+   {
+    "group": "attributes",
+    "item": "相対湿度",
+    "ok": true,
+    "by": "humidity"
+   },
+   {
+    "group": "attributes",
+    "item": "ヒーター出力",
+    "ok": true,
+    "by": "power"
+   },
+   {
+    "group": "attributes",
+    "item": "警報音量",
+    "ok": true,
+    "by": "DecibelLevel"
+   },
+   {
+    "group": "ports",
+    "item": "計測値",
+    "ok": true,
+    "by": "TemperatureMeasurementPort"
+   },
+   {
+    "group": "ports",
+    "item": "駆動指令",
+    "ok": true,
+    "by": "DriveOutPort"
+   },
+   {
+    "group": "ports",
+    "item": "設定・表示",
+    "ok": true,
+    "by": "SettingPort"
+   },
+   {
+    "group": "ports",
+    "item": "警報",
+    "ok": true,
+    "by": "AlarmOutPort"
+   },
+   {
+    "group": "ports",
+    "item": "記録・警報の送信",
+    "ok": true,
+    "by": "MonitorOutPort"
+   },
+   {
+    "group": "actions",
+    "item": "計測する",
+    "ok": true,
+    "by": "MeasureEnvironment"
+   },
+   {
+    "group": "actions",
+    "item": "目標を決める",
+    "ok": true,
+    "by": "DetermineTargets"
+   },
+   {
+    "group": "actions",
+    "item": "制御する",
+    "ok": true,
+    "by": "ControlActuators"
+   },
+   {
+    "group": "actions",
+    "item": "警報する",
+    "ok": true,
+    "by": "JudgeAndAlarm"
+   },
+   {
+    "group": "states",
+    "item": "準備中（予熱）",
+    "ok": true,
+    "by": "preparing"
+   },
+   {
+    "group": "states",
+    "item": "器内温制御",
+    "ok": true,
+    "by": "airControl"
+   },
+   {
+    "group": "states",
+    "item": "皮膚温制御",
+    "ok": true,
+    "by": "skinControl"
+   },
+   {
+    "group": "states",
+    "item": "警報",
+    "ok": true,
+    "by": "alarming"
+   },
+   {
+    "group": "states",
+    "item": "停止",
+    "ok": true,
+    "by": "stopped"
+   },
+   {
+    "group": "calc",
+    "item": "予熱時間",
+    "ok": true,
+    "by": "PreheatTime"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 6
+   },
+   {
+    "group": "counts",
+    "item": "interface_use >= 2",
+    "ok": true,
+    "by": 9
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 18
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 2",
+    "ok": true,
+    "by": 11
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 3",
+    "ok": false,
+    "by": 0
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 0,
+   "where": []
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 0
+ }
+}

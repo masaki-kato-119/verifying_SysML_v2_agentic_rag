@@ -1,0 +1,318 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 36,
+ "warnings": 4,
+ "syntax_errors": 16,
+ "files": {
+  "Behavior.sysml": {
+   "errors": 17,
+   "warnings": 0,
+   "syntax_errors": 8,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'action'"
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 40,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'decide'"
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 47,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'windSpeed'"
+    },
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 19,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'decide'"
+    },
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 26,
+     "syntax_error": true,
+     "message": "extraneous input 'targetPower' expecting 'to'"
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 20,
+     "syntax_error": true,
+     "message": "extraneous input ';' expecting 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 9,
+     "syntax_error": true,
+     "message": "mismatched input 'then' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 9,
+     "syntax_error": true,
+     "message": "missing EOF at 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 19,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'measure'."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 19,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'measure'."
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'commandedAngle'."
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 15,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'start'."
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'measure'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    }
+   ]
+  },
+  "Definitions.sysml": {
+   "errors": 2,
+   "warnings": 1,
+   "syntax_errors": 1,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'state'"
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 19,
+     "syntax_error": false,
+     "message": "A state must be typed by state definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 23,
+     "column": 19,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, StateAction"
+    }
+   ]
+  },
+  "Requirements.sysml": {
+   "errors": 15,
+   "warnings": 3,
+   "syntax_errors": 7,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input '<'"
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'attribute'"
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input '<'"
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 5,
+     "syntax_error": true,
+     "message": "no viable alternative at input '}'"
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input '<'"
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'attribute'"
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 5,
+     "syntax_error": true,
+     "message": "missing EOF at '}'"
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 23,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'featheringTime'."
+    },
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'OutputRegulationRequirement'."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PitchRateRequirement'."
+    },
+    {
+     "severity": "warning",
+     "line": 39,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 41,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 23,
+     "syntax_error": false,
+     "message": "A package-level feature cannot be redefined"
+    },
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 5,
+     "syntax_error": false,
+     "message": "A requirement must be typed by one requirement definition."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 5,
+     "syntax_error": false,
+     "message": "A requirement must be typed by one requirement definition."
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 41,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, RequirementCheck"
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 23,
+     "syntax_error": false,
+     "message": "A package-level feature cannot be redefined"
+    }
+   ]
+  },
+  "Structure.sysml": {
+   "errors": 2,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'OperatingStates'."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A state must be typed by state definitions."
+    }
+   ]
+  }
+ },
+ "hidden": [],
+ "unindexed": []
+}

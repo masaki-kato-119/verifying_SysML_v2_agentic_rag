@@ -1,0 +1,1863 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 232,
+ "warnings": 28,
+ "syntax_errors": 31,
+ "files": {
+  "SatPowerBehavior.sysml": {
+   "errors": 43,
+   "warnings": 1,
+   "syntax_errors": 11,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 15,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 14,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 29,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'action'"
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 20,
+     "syntax_error": true,
+     "message": "extraneous input ';' expecting 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 14,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'merge'"
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 20,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'm'"
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 9,
+     "syntax_error": true,
+     "message": "missing EOF at 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ElectricPower'."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ISQ::PowerValue'."
+    },
+    {
+     "severity": "error",
+     "line": 14,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ISQ::PowerValue'."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ISQ::PowerValue'."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ChargeDischargeFlow'."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ChargeDischargeFlow'."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ElectricPower'."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ISQ::PowerValue'."
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ElectricPower'."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 23,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TelemetryPacket'."
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ElectricPower'."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ISQ::PowerValue'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ElectricPower'."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 23,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TelemetryPacket'."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 15,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'start'."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 14,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 38,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'loadPowerW' from DecideChargeDischarge"
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Must be an accessible feature (use dot notation for nesting)"
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    }
+   ]
+  },
+  "SatPowerDefs.sysml": {
+   "errors": 33,
+   "warnings": 3,
+   "syntax_errors": 6,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 15,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 14,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 20,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'flow'"
+    },
+    {
+     "severity": "error",
+     "line": 109,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Classifier 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Classifier 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Classifier 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ISQ::PowerValue'."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ISQ::PowerValue'."
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Boolean'."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ISQ::PowerValue'."
+    },
+    {
+     "severity": "error",
+     "line": 74,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ISQ::PowerValue'."
+    },
+    {
+     "severity": "error",
+     "line": 75,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ISQ::MassValue'."
+    },
+    {
+     "severity": "error",
+     "line": 81,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ISQ::MassValue'."
+    },
+    {
+     "severity": "error",
+     "line": 86,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ISQ::MassValue'."
+    },
+    {
+     "severity": "error",
+     "line": 94,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ISQ::MassValue'."
+    },
+    {
+     "severity": "error",
+     "line": 99,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ISQ::MassValue'."
+    },
+    {
+     "severity": "error",
+     "line": 103,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ISQ::PowerValue'."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Owned usages of a port definition (other than ports) must be referential."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A flow usage must be typed by flow definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 39,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from Action, Item"
+    },
+    {
+     "severity": "warning",
+     "line": 39,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'done' from Action, Item"
+    },
+    {
+     "severity": "warning",
+     "line": 39,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'start' from Action, Item"
+    },
+    {
+     "severity": "error",
+     "line": 74,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 75,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 81,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 86,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 94,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 99,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 103,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    }
+   ]
+  },
+  "SatPowerRequirements.sysml": {
+   "errors": 55,
+   "warnings": 6,
+   "syntax_errors": 8,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 15,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 14,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 29,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 28,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 66,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 25,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DepthOfDischargePct'."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 25,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerSubsystem'."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'BusVoltageV'."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 25,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerSubsystem'."
+    },
+    {
+     "severity": "error",
+     "line": 28,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ISQ::PowerValue'."
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ISQ::PowerValue'."
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 55,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'W'."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 25,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerSubsystem'."
+    },
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'satellite'."
+    },
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 45,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'power'."
+    },
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 51,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'depthOfDischarge'."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'satellite'."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 46,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'power'."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 52,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'busVoltage'."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'satellite'."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 51,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'power'."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 57,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'totalGeneratedPower'."
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 23,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'satellite'."
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'power'."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'satellite'."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'power'."
+    },
+    {
+     "severity": "error",
+     "line": 50,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'satellite'."
+    },
+    {
+     "severity": "error",
+     "line": 50,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'power'."
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerSubsystem'."
+    },
+    {
+     "severity": "error",
+     "line": 63,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'satellite'."
+    },
+    {
+     "severity": "error",
+     "line": 63,
+     "column": 46,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'power'."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 28,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 29,
+     "column": 55,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 29,
+     "column": 55,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 36,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 40,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 44,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 23,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 30,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 50,
+     "column": 30,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 63,
+     "column": 13,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 63,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    }
+   ]
+  },
+  "SatPowerStructure.sysml": {
+   "errors": 101,
+   "warnings": 18,
+   "syntax_errors": 6,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 15,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 14,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 79,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 23,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'totalGeneratedPower'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 23,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'totalMass'."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 23,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'busVoltage'."
+    },
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 23,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'depthOfDischarge'."
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 23,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'batteryCapacity'."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ISQ::MassValue'."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ISQ::PowerValue'."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'BusVoltageV'."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DepthOfDischargePct'."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 37,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'BatteryCapacityWh'."
+    },
+    {
+     "severity": "error",
+     "line": 14,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'SolarPaddle'."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'SolarPaddle'."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Battery'."
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerControlUnit'."
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerDistributionUnit'."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerMonitor'."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'GenerationInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 81,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'gen'."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 101,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'genIn1'."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'GenerationInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 81,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'gen'."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 101,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'genIn2'."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ChargeInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 74,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'batteryLink'."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 113,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'charge'."
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerSupplyInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 74,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'busOut'."
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 97,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'busIn'."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 53,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'generatedPower'."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 78,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'generatedPower'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'mass'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 58,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'mass'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 73,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'mass'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 84,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'mass'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 95,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'mass'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 110,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'mass'."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'busVoltage'."
+    },
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 50,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'depthOfDischarge'."
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 49,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'capacityWh'."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PayloadEquipment'."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'GroundStation'."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerSupplyInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 84,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'loadOut'."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 112,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'powerIn'."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 37,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TelemetryInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 89,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'tmOut'."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 121,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'tmIn'."
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'mass'."
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'generatedPower'."
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'kg'."
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 54,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'W'."
+    },
+    {
+     "severity": "error",
+     "line": 55,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'mass'."
+    },
+    {
+     "severity": "error",
+     "line": 56,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'generatedPower'."
+    },
+    {
+     "severity": "error",
+     "line": 55,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'kg'."
+    },
+    {
+     "severity": "error",
+     "line": 56,
+     "column": 54,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'W'."
+    },
+    {
+     "severity": "error",
+     "line": 59,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'capacityWh'."
+    },
+    {
+     "severity": "error",
+     "line": 61,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'mass'."
+    },
+    {
+     "severity": "error",
+     "line": 61,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'kg'."
+    },
+    {
+     "severity": "error",
+     "line": 65,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'mass'."
+    },
+    {
+     "severity": "error",
+     "line": 65,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'kg'."
+    },
+    {
+     "severity": "error",
+     "line": 69,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'mass'."
+    },
+    {
+     "severity": "error",
+     "line": 69,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'kg'."
+    },
+    {
+     "severity": "error",
+     "line": 72,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'mass'."
+    },
+    {
+     "severity": "error",
+     "line": 72,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'kg'."
+    },
+    {
+     "severity": "error",
+     "line": 76,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'consumedPower'."
+    },
+    {
+     "severity": "error",
+     "line": 76,
+     "column": 49,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'W'."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 14,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 50,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 51,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 51,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "warning",
+     "line": 52,
+     "column": 54,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 52,
+     "column": 54,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 55,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 55,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "warning",
+     "line": 56,
+     "column": 54,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 56,
+     "column": 54,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 58,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 60,
+     "column": 17,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 61,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 61,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 63,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 64,
+     "column": 17,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 65,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 65,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 67,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 68,
+     "column": 17,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 69,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 69,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 71,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 72,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 72,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 75,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 76,
+     "column": 49,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 76,
+     "column": 49,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    }
+   ]
+  }
+ },
+ "hidden": [],
+ "unindexed": [
+  "SatPowerBehavior.sysml",
+  "SatPowerDefs.sysml",
+  "SatPowerRequirements.sysml",
+  "SatPowerStructure.sysml"
+ ]
+}

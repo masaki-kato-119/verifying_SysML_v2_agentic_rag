@@ -1,0 +1,171 @@
+=== file: ParkingPaymentStructure.sysml ===
+package ParkingPaymentStructure {
+    private import ScalarValues::*;
+
+    item def UnlockCommand {
+        attribute spaceNumber : Integer;
+    }
+
+    item def SalesRecord {
+        attribute amountYen : Real;
+    }
+
+    item def Receipt {
+        attribute amountYen : Real;
+    }
+
+    port def UnlockCommandPort {
+        out item unlockCommand : UnlockCommand;
+    }
+
+    port def LockPlateCommandPort {
+        in item unlockCommand : UnlockCommand;
+    }
+
+    port def SalesTransmitPort {
+        out item salesRecord : SalesRecord;
+    }
+
+    port def SalesReceivePort {
+        in item salesRecord : SalesRecord;
+    }
+
+    interface def BarrierUnlockInterface {
+        end port machineEnd : UnlockCommandPort;
+        end port lockPlateEnd : LockPlateCommandPort;
+    }
+
+    interface def SalesReportingInterface {
+        end port machineEnd : SalesTransmitPort;
+        end port serverEnd : SalesReceivePort;
+    }
+
+    part def Controller;
+    part def CoinInput;
+    part def BanknoteInput;
+    part def Display;
+    part def ReceiptPrinter;
+
+    part def ParkingUser;
+
+    part def LockPlate {
+        port commandPort : LockPlateCommandPort;
+    }
+
+    part def ManagementServer {
+        port salesPort : SalesReceivePort;
+    }
+
+    part def PaymentMachine {
+        part controller : Controller;
+        part coinInput : CoinInput;
+        part banknoteInput : BanknoteInput;
+        part display : Display;
+        part receiptPrinter : ReceiptPrinter;
+
+        port unlockCommandPort : UnlockCommandPort;
+        port salesTransmitPort : SalesTransmitPort;
+
+        attribute rateYenPer30Min : Real;
+        attribute maxFeeYen : Real;
+    }
+
+    part def ParkingPaymentSystem {
+        part paymentMachine : PaymentMachine;
+        part user : ParkingUser;
+        part lockPlate : LockPlate;
+        part managementServer : ManagementServer;
+
+        interface unlockConnection : BarrierUnlockInterface
+            connect paymentMachine.unlockCommandPort to lockPlate.commandPort;
+
+        interface salesConnection : SalesReportingInterface
+            connect paymentMachine.salesTransmitPort to managementServer.salesPort;
+    }
+}
+
+=== file: ParkingPaymentBehavior.sysml ===
+package ParkingPaymentBehavior {
+    private import ScalarValues::*;
+    private import ParkingPaymentStructure::*;
+
+    action def AcceptSpaceNumber {
+        out spaceNumber : Integer;
+    }
+
+    action def CalculateParkingFee {
+        in parkingDurationMinutes : Real;
+        in rateYenPer30Min : Real;
+        in maxFeeYen : Real;
+        out feeYen : Real;
+    }
+
+    action def ReceivePayment {
+        in feeYen : Real;
+        out paidAmountYen : Real;
+    }
+
+    action def LowerLockPlate {
+        in spaceNumber : Integer;
+    }
+
+    action def PrintReceipt {
+        in feeYen : Real;
+    }
+
+    action def SettleParkingFee {
+        in parkingDurationMinutes : Real;
+        in rateYenPer30Min : Real;
+        in maxFeeYen : Real;
+        out feeYen : Real;
+
+        action acceptSpaceNumber : AcceptSpaceNumber;
+        action calculateFee : CalculateParkingFee;
+        action receivePayment : ReceivePayment;
+        action lowerLockPlate : LowerLockPlate;
+        action printReceipt : PrintReceipt;
+
+        flow of parkingDurationMinutes
+            from parkingDurationMinutes
+            to calculateFee.parkingDurationMinutes;
+        flow of rateYenPer30Min
+            from rateYenPer30Min
+            to calculateFee.rateYenPer30Min;
+        flow of maxFeeYen
+            from maxFeeYen
+            to calculateFee.maxFeeYen;
+
+        flow of spaceNumber
+            from acceptSpaceNumber.spaceNumber
+            to lowerLockPlate.spaceNumber;
+
+        flow of feeYen
+            from calculateFee.feeYen
+            to receivePayment.feeYen;
+        flow of feeYen
+            from calculateFee.feeYen
+            to printReceipt.feeYen;
+        flow of feeYen
+            from calculateFee.feeYen
+            to feeYen;
+
+        then acceptSpaceNumber
+            then calculateFee
+            then receivePayment
+            then lowerLockPlate
+            then printReceipt;
+    }
+
+    calc def ParkingFeeCalculation {
+        in parkingDurationMinutes : Real;
+        in rateYenPer30Min : Real;
+        in maxFeeYen : Real;
+
+        return feeYen : Real =
+            min(ceil(parkingDurationMinutes / 30.0) * rateYenPer30Min, maxFeeYen);
+    }
+
+    part paymentMachine : PaymentMachine {
+        perform action settleParking : SettleParkingFee;
+    }
+}

@@ -1,0 +1,331 @@
+=== file: Definitions.sysml ===
+package WindTurbineDefinitions {
+    private import ScalarValues::*;
+    private import ISQ::*;
+    private import SI::*;
+
+    // ---- 属性の型 ----
+    attribute def PowerMW :> Real;
+    attribute def LengthM :> Real;
+    attribute def SpeedMS :> Real;
+    attribute def AngleDeg :> Real;
+
+    // ---- ポートで流す項目 ----
+    item def WindSpeedData {
+        attribute speed : SpeedMS;
+    }
+    item def PitchCommand {
+        attribute angle : AngleDeg;
+    }
+    item def ElectricPower {
+        attribute power : PowerMW;
+    }
+    item def StatusReport {
+        attribute state : String;
+        attribute outputPower : PowerMW;
+        attribute pitchAngle : AngleDeg;
+    }
+    item def RemoteCommand {
+        attribute command : String;
+    }
+
+    // ---- ポート定義 ----
+    port def WindSpeedOutPort {
+        out item windSpeed : WindSpeedData;
+    }
+    port def PitchCommandOutPort {
+        out item pitchCommand : PitchCommand;
+    }
+    port def PowerOutPort {
+        out item electricPower : ElectricPower;
+    }
+    port def MonitoringPort {
+        out item status : StatusReport;
+        in item command : RemoteCommand;
+    }
+
+    // ---- インタフェース定義 ----
+    interface def WindSpeedInterface {
+        end port source : WindSpeedOutPort;
+        end port target : ~WindSpeedOutPort;
+    }
+    interface def PitchCommandInterface {
+        end port source : PitchCommandOutPort;
+        end port target : ~PitchCommandOutPort;
+    }
+    interface def PowerInterface {
+        end port source : PowerOutPort;
+        end port target : ~PowerOutPort;
+    }
+    interface def MonitoringInterface {
+        end port controllerSide : MonitoringPort;
+        end port centerSide : ~MonitoringPort;
+    }
+
+    // ---- 部品定義 ----
+    part def Blade {
+        attribute length : LengthM;
+        attribute pitchAngle : AngleDeg;
+    }
+    part def Rotor {
+        attribute diameter : LengthM;
+        part blades : Blade[3];
+    }
+    part def PitchDrive {
+        attribute maxRate : Real;  // deg/s
+        port commandIn : ~PitchCommandOutPort;
+    }
+    part def Generator {
+        attribute ratedPower : PowerMW;
+        port powerOut : PowerOutPort;
+    }
+    part def Anemometer {
+        port windOut : WindSpeedOutPort;
+    }
+    part def Brake;
+    part def PitchController {
+        port windIn : ~WindSpeedOutPort;
+        port pitchOut : PitchCommandOutPort;
+        port monitoring : MonitoringPort;
+    }
+    part def Nacelle {
+        part generator : Generator;
+        part anemometer : Anemometer;
+        part brake : Brake;
+    }
+    part def PowerGrid {
+        port powerIn : ~PowerOutPort;
+    }
+    part def RemoteMonitoringCenter {
+        port monitoring : ~MonitoringPort;
+    }
+    part def WindTurbine {
+        attribute ratedPower : PowerMW;
+        attribute rotorDiameter : LengthM;
+        attribute ratedWindSpeed : SpeedMS;
+        attribute cutOutWindSpeed : SpeedMS;
+        attribute pitchAngleMin : AngleDeg;
+        attribute pitchAngleMax : AngleDeg;
+    }
+
+    // ---- 計算: 風車の出力 P = 1/2 * rho * A * v^3 * Cp ----
+    calc def WindPower {
+        in airDensity : Real;     // kg/m^3
+        in sweptArea : Real;      // m^2
+        in windSpeed : Real;      // m/s
+        in powerCoefficient : Real;
+        return power : Real = 0.5 * airDensity * sweptArea * windSpeed ** 3 * powerCoefficient;
+    }
+}
+
+=== file: Behavior.sysml ===
+package WindTurbineBehavior {
+    private import ScalarValues::*;
+    private import WindTurbineDefinitions::*;
+
+    action def MeasureWindSpeed {
+        out windSpeed : Real;
+    }
+    action def DetermineTargetPower {
+        in windSpeed : Real;
+        out targetPower : Real;
+    }
+    action def ComputePitchAngle {
+        in windSpeed : Real;
+        in targetPower : Real;
+        out pitchAngle : Real;
+    }
+    action def DrivePitch {
+        in pitchAngle : Real;
+    }
+
+    // 出力を調整する
+    action def AdjustPower {
+        in ratedWindSpeed : Real;
+        out commandedAngle : Real;
+
+        action measure : MeasureWindSpeed;
+        action decide : DetermineTargetPower;
+        action compute : ComputePitchAngle;
+        action drive : DrivePitch;
+
+        flow from measure.windSpeed to decide.windSpeed;
+        flow from measure.windSpeed to compute.windSpeed;
+        flow from decide.targetPower to compute.targetPower;
+        flow from compute.pitchAngle to drive.pitchAngle;
+        flow from compute.pitchAngle to commandedAngle;
+
+        first start;
+        then measure;
+        then decide;
+        then compute;
+        then drive;
+        then done;
+    }
+
+    // 運転の状態機械
+    state def OperatingStates {
+        attribute windSpeed : Real;
+        attribute ratedWindSpeed : Real;
+        attribute cutOutWindSpeed : Real;
+        attribute startWindSpeed : Real;
+
+        entry; then stopped;
+
+        state stopped;
+        state starting;
+        state partLoad;
+        state rated;
+        state highWindShutdown;
+
+        transition stoppedToStarting
+            first stopped
+            if windSpeed >= startWindSpeed and windSpeed < cutOutWindSpeed
+            then starting;
+        transition startingToPartLoad
+            first starting
+            if windSpeed < ratedWindSpeed
+            then partLoad;
+        transition partLoadToRated
+            first partLoad
+            if windSpeed >= ratedWindSpeed and windSpeed <= cutOutWindSpeed
+            then rated;
+        transition ratedToPartLoad
+            first rated
+            if windSpeed < ratedWindSpeed
+            then partLoad;
+        transition startingToShutdown
+            first starting
+            if windSpeed > cutOutWindSpeed
+            then highWindShutdown;
+        transition partLoadToShutdown
+            first partLoad
+            if windSpeed > cutOutWindSpeed
+            then highWindShutdown;
+        transition ratedToShutdown
+            first rated
+            if windSpeed > cutOutWindSpeed
+            then highWindShutdown;
+        transition shutdownToStopped
+            first highWindShutdown
+            if windSpeed < startWindSpeed
+            then stopped;
+    }
+}
+
+=== file: Structure.sysml ===
+package WindTurbineStructure {
+    private import ScalarValues::*;
+    private import WindTurbineDefinitions::*;
+    private import WindTurbineBehavior::*;
+
+    part def WindFarmSystem {
+        part turbine : WindTurbineAssembly;
+        part grid : PowerGrid;
+        part monitoringCenter : RemoteMonitoringCenter;
+
+        // 発電機 → 送電網
+        interface powerLink : PowerInterface
+            connect source ::> turbine.nacelle.generator.powerOut
+            to target ::> grid.powerIn;
+
+        // 制御器 ⇔ 遠隔監視センター
+        interface monitoringLink : MonitoringInterface
+            connect controllerSide ::> turbine.pitchController.monitoring
+            to centerSide ::> monitoringCenter.monitoring;
+    }
+
+    part def WindTurbineAssembly :> WindTurbine {
+        attribute :>> ratedPower = 3.0;
+        attribute :>> rotorDiameter = 100.0;
+        attribute :>> ratedWindSpeed = 12.0;
+        attribute :>> cutOutWindSpeed = 25.0;
+        attribute :>> pitchAngleMin = 0.0;
+        attribute :>> pitchAngleMax = 90.0;
+
+        part rotor : Rotor;
+        part pitchDrive : PitchDrive;
+        part nacelle : Nacelle;
+        part pitchController : PitchController;
+
+        // 風速計 → ピッチ制御器
+        interface windLink : WindSpeedInterface
+            connect source ::> nacelle.anemometer.windOut
+            to target ::> pitchController.windIn;
+
+        // ピッチ制御器 → ピッチ駆動装置
+        interface pitchLink : PitchCommandInterface
+            connect source ::> pitchController.pitchOut
+            to target ::> pitchDrive.commandIn;
+
+        // 出力調整の割り当て
+        perform action adjustPower : AdjustPower;
+
+        // 運転状態
+        exhibit state operating : OperatingStates;
+    }
+
+    part windFarm : WindFarmSystem;
+}
+
+=== file: Requirements.sysml ===
+package WindTurbineRequirements {
+    private import ScalarValues::*;
+    private import WindTurbineDefinitions::*;
+    private import WindTurbineStructure::*;
+
+    requirement def FeatheringRequirement {
+        doc /* 風速がカットアウト風速 25 m/s を超えたとき、10 s 以内にフェザリングを完了する。 */
+        attribute cutOutWindSpeed : Real;
+        attribute featheringTime : Real;
+        require constraint {
+            featheringTime <= 10.0
+        }
+    }
+
+    requirement def OutputRegulationRequirement {
+        doc /* 出力を定格出力の ±5 % に保つ。 */
+        attribute ratedPower : Real;
+        attribute actualPower : Real;
+        require constraint {
+            actualPower >= 0.95 * ratedPower and actualPower <= 1.05 * ratedPower
+        }
+    }
+
+    requirement def PitchRateRequirement {
+        doc /* ピッチ角速度は 10 deg/s 以下とする。 */
+        attribute pitchRate : Real;
+        require constraint {
+            pitchRate <= 10.0
+        }
+    }
+
+    requirement feathering : FeatheringRequirement {
+        <'REQ-WT-001'>
+        attribute :>> featheringTime = 8.0;
+    }
+    requirement outputRegulation : OutputRegulationRequirement {
+        <'REQ-WT-002'>
+    }
+    requirement pitchRate : PitchRateRequirement {
+        <'REQ-WT-003'>
+        attribute :>> pitchRate = 8.0;
+    }
+
+    satisfy feathering by windFarm.turbine;
+    satisfy outputRegulation by windFarm.turbine;
+    satisfy pitchRate by windFarm.turbine.pitchDrive;
+
+    // 検証
+    verification def PitchRateTest {
+        doc /* ピッチ駆動装置の最大角速度を試験で確認する。 */
+        subject testTarget : PitchDrive;
+        objective {
+            verify pitchRate;
+        }
+    }
+
+    part pitchRateTestRun {
+        verification pitchRateVerification : PitchRateTest;
+    }
+}

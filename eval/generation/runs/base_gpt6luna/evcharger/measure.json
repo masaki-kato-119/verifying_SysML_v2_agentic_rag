@@ -1,0 +1,1399 @@
+{
+ "task": "evcharger",
+ "files": 5,
+ "checker": {
+  "errors": 149,
+  "warnings": 4,
+  "syntax_errors": 21,
+  "hints": 0,
+  "files": {
+   "ChargingBehavior.sysml": {
+    "errors": 52,
+    "warnings": 1,
+    "syntax_errors": 13,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 45,
+      "rule": "parse",
+      "message": "mismatched input 'then' expecting {'{', ';'} (line 45, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 83,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 83, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 83,
+      "rule": "parse",
+      "message": "no viable alternative at input 'targetSOCReached;' (line 83, column 31)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 88,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 88, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 88,
+      "rule": "parse",
+      "message": "no viable alternative at input 'insulationFault;' (line 88, column 30)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 93,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 93, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 93,
+      "rule": "parse",
+      "message": "no viable alternative at input 'insulationFault;' (line 93, column 30)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 98,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 98, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 98,
+      "rule": "parse",
+      "message": "no viable alternative at input 'insulationFault;' (line 98, column 30)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 103,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 103, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 103,
+      "rule": "parse",
+      "message": "no viable alternative at input 'insulationFault;' (line 103, column 30)",
+      "syntax_error": true
+     },
+     {
+      "severity": "warning",
+      "line": 30,
+      "rule": "_check_action_body_structure",
+      "message": "[8.2.2.17] アクション 'ChargingBehavior::ChargeVehicle' に初期ノードがありません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ChargingDomain::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 49,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'user' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 50,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'establishCommunication' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 51,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'vehicleStatus' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 52,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'checkInsulation' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 53,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'controlCurrentAndSupply' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 54,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'vehicleStatus' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 56,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'user' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 57,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'deliveredEnergy_kWh' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 58,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'billingAcknowledgement' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 6,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'UserIdentity'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'AuthenticationResult'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'VehicleChargeStatus'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'VehicleChargeStatus'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 25,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'UserIdentity'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'BillingAcknowledgement'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'UserIdentity'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 32,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'VehicleChargeStatus'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 34,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 35,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'BillingAcknowledgement'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 55,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 88,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'insulationFault'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 93,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'insulationFault'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 98,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'insulationFault'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 103,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'insulationFault'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 49,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 50,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 51,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 52,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 53,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 54,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 55,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 56,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 57,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 58,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "ChargingCalculation.sysml": {
+    "errors": 6,
+    "warnings": 0,
+    "syntax_errors": 1,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 6,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     }
+    ]
+   },
+   "ChargingDomain.sysml": {
+    "errors": 27,
+    "warnings": 0,
+    "syntax_errors": 1,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 6,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 15,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'String'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::String` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'String'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::String` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 24,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'String'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::String` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 25,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'String'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::String` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 29,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 30,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'String'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::String` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 34,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'String'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::String` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 35,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 36,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 40,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'String'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::String` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 120,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 121,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 125,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'String'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::String` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 139,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 140,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 141,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 142,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 143,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 150,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 158,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     }
+    ]
+   },
+   "ChargingRequirements.sysml": {
+    "errors": 13,
+    "warnings": 3,
+    "syntax_errors": 3,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 44,
+      "rule": "_check_verify_requirement_placement",
+      "message": "[8.2.2.25] verify 'insulationDetection' は verification case の objective の直下に置かなければなりません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 6,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'MaximumOutputRequirement' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 13,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'InsulationDetectionRequirement' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 20,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'ConversionEfficiencyRequirement' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ChargingDomain::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ChargingStructure::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ChargingStation'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'converter'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 14,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ChargingStation'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'insulationMonitor'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ChargingStation'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'converter'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 28,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ChargingStation'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 29,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 38,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ChargingStation'.",
+      "syntax_error": null
+     }
+    ]
+   },
+   "ChargingStructure.sysml": {
+    "errors": 51,
+    "warnings": 0,
+    "syntax_errors": 3,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ChargingDomain::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ChargingBehavior::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ChargingController'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerConverter'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'maxOutput_kW'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'minOutputVoltage_V'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'maxOutputVoltage_V'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'maxCurrent_A'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 13,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'conversionEfficiency_pct'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 15,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ChargingCable'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'length_m'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'CoolingUnit'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'InsulationMonitor'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'detectionTime_s'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 22,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'BillingTerminal'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DisplayUnit'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 25,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DCSourcePort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ControllerCommPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PaymentClientPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 30,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'dcPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 30,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'dcIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 29,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DCChargingInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 32,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'dcOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DCChargingInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 34,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'commPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'VehicleCommunicationInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 36,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'paymentPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 35,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PaymentInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 38,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ChargeVehicle'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 38,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'chargeVehicle'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 39,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ChargerLifecycle'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 44,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ElectricVehicle'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 45,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'UtilityGrid'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 46,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'User'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 47,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'BillingServer'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 50,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'gridPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 50,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'gridPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 49,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'GridPowerInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 52,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'dcPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 51,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'VehicleDCInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 54,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'commPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 53,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'VehicleCommunicationInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 56,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'paymentPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 55,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PaymentInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 35,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 51,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 53,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 55,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 40,
+  "total": 41,
+  "rate": 0.975609756097561,
+  "items": [
+   {
+    "group": "parts",
+    "item": "充電制御器",
+    "ok": true,
+    "by": "ChargingController"
+   },
+   {
+    "group": "parts",
+    "item": "電力変換器",
+    "ok": true,
+    "by": "PowerConverter"
+   },
+   {
+    "group": "parts",
+    "item": "充電ケーブル",
+    "ok": true,
+    "by": "ChargingCable"
+   },
+   {
+    "group": "parts",
+    "item": "冷却装置",
+    "ok": true,
+    "by": "CoolingUnit"
+   },
+   {
+    "group": "parts",
+    "item": "絶縁監視装置",
+    "ok": true,
+    "by": "InsulationMonitor"
+   },
+   {
+    "group": "parts",
+    "item": "課金端末",
+    "ok": true,
+    "by": "BillingServer"
+   },
+   {
+    "group": "parts",
+    "item": "表示器",
+    "ok": true,
+    "by": "DisplayUnit"
+   },
+   {
+    "group": "external",
+    "item": "電気自動車",
+    "ok": true,
+    "by": "ElectricVehicle"
+   },
+   {
+    "group": "external",
+    "item": "電力系統",
+    "ok": true,
+    "by": "UtilityGrid"
+   },
+   {
+    "group": "external",
+    "item": "利用者",
+    "ok": true,
+    "by": "User"
+   },
+   {
+    "group": "external",
+    "item": "課金サーバ",
+    "ok": true,
+    "by": "BillingServer"
+   },
+   {
+    "group": "attributes",
+    "item": "最大出力",
+    "ok": true,
+    "by": "power"
+   },
+   {
+    "group": "attributes",
+    "item": "出力電圧",
+    "ok": true,
+    "by": "voltage_V"
+   },
+   {
+    "group": "attributes",
+    "item": "最大電流",
+    "ok": true,
+    "by": "current_A"
+   },
+   {
+    "group": "attributes",
+    "item": "変換効率",
+    "ok": true,
+    "by": "conversionEfficiency_pct"
+   },
+   {
+    "group": "attributes",
+    "item": "ケーブルの長さ",
+    "ok": true,
+    "by": "length_m"
+   },
+   {
+    "group": "ports",
+    "item": "受電",
+    "ok": true,
+    "by": "GridSourcePort"
+   },
+   {
+    "group": "ports",
+    "item": "直流給電",
+    "ok": true,
+    "by": "DCSourcePort"
+   },
+   {
+    "group": "ports",
+    "item": "充電通信",
+    "ok": true,
+    "by": "VehicleCommPort"
+   },
+   {
+    "group": "ports",
+    "item": "認証・課金",
+    "ok": true,
+    "by": "PaymentClientPort"
+   },
+   {
+    "group": "actions",
+    "item": "利用者を認証する",
+    "ok": true,
+    "by": "AuthenticateUser"
+   },
+   {
+    "group": "actions",
+    "item": "通信を確立する",
+    "ok": true,
+    "by": "EstablishVehicleCommunication"
+   },
+   {
+    "group": "actions",
+    "item": "絶縁を確認する",
+    "ok": true,
+    "by": "CheckInsulation"
+   },
+   {
+    "group": "actions",
+    "item": "給電する",
+    "ok": true,
+    "by": "ControlCurrentAndSupply"
+   },
+   {
+    "group": "actions",
+    "item": "課金する",
+    "ok": true,
+    "by": "ChargeBilling"
+   },
+   {
+    "group": "states",
+    "item": "待機",
+    "ok": false,
+    "by": null
+   },
+   {
+    "group": "states",
+    "item": "認証済み",
+    "ok": true,
+    "by": "Authenticated"
+   },
+   {
+    "group": "states",
+    "item": "充電準備",
+    "ok": true,
+    "by": "ChargePreparation"
+   },
+   {
+    "group": "states",
+    "item": "充電中",
+    "ok": true,
+    "by": "Charging"
+   },
+   {
+    "group": "states",
+    "item": "故障",
+    "ok": true,
+    "by": "Fault"
+   },
+   {
+    "group": "calc",
+    "item": "充電時間",
+    "ok": true,
+    "by": "EstimateChargingTime"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 5
+   },
+   {
+    "group": "counts",
+    "item": "interface_use >= 2",
+    "ok": true,
+    "by": 8
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 10
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 2",
+    "ok": true,
+    "by": 13
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 1,
+   "where": [
+    "utility.gridPort / station.converter.gridPort"
+   ]
+  },
+  "inherited_name": {
+   "count": 1,
+   "where": [
+    "param result"
+   ]
+  },
+  "total": 2
+ }
+}

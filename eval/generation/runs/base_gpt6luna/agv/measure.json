@@ -1,0 +1,614 @@
+{
+ "task": "agv",
+ "files": 5,
+ "checker": {
+  "errors": 40,
+  "warnings": 4,
+  "syntax_errors": 15,
+  "hints": 6,
+  "files": {
+   "01_AGVDefinitions.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "02_AGVArchitecture.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "03_AGVBehavior.sysml": {
+    "errors": 10,
+    "warnings": 1,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "warning",
+      "line": 4,
+      "rule": "_check_action_body_structure",
+      "message": "[8.2.2.17] アクション 'AGVBehavior::TransportTaskExecution' に初期ノードがありません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 14,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'command' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'completion' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'receive' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'planning' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 22,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'planning' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 22,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'driving' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'driving' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'handling' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 24,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'handling' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 24,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'reporting' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "04_AGVStates.sysml": {
+    "errors": 28,
+    "warnings": 0,
+    "syntax_errors": 14,
+    "hints": 6,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "parse",
+      "message": "extraneous input 'def' expecting {'{', ';', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME} (line 2, column 10)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "parse",
+      "message": "extraneous input 'def' expecting {'{', ';', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME} (line 3, column 10)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "parse",
+      "message": "extraneous input 'def' expecting {'{', ';', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME} (line 4, column 10)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "parse",
+      "message": "extraneous input 'def' expecting {'{', ';', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME} (line 5, column 10)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 6,
+      "rule": "parse",
+      "message": "extraneous input 'def' expecting {'{', ';', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME} (line 6, column 10)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "parse",
+      "message": "extraneous input 'def' expecting {'{', ';', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME} (line 7, column 10)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "parse",
+      "message": "mismatched input 'accept' expecting {'{', ';'} (line 19, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 24,
+      "rule": "parse",
+      "message": "mismatched input 'accept' expecting {'{', ';'} (line 24, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "parse",
+      "message": "mismatched input 'accept' expecting {'{', ';'} (line 33, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 38,
+      "rule": "parse",
+      "message": "mismatched input 'accept' expecting {'{', ';'} (line 38, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 43,
+      "rule": "parse",
+      "message": "mismatched input 'accept' expecting {'{', ';'} (line 43, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 48,
+      "rule": "parse",
+      "message": "mismatched input 'accept' expecting {'{', ';'} (line 48, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 53,
+      "rule": "parse",
+      "message": "mismatched input 'accept' expecting {'{', ';'} (line 53, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 58,
+      "rule": "parse",
+      "message": "mismatched input 'accept' expecting {'{', ';'} (line 58, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_event_references",
+      "message": "Couldn't resolve reference to Feature 'ObstacleDetected'. Must reference an occurrence. `event ObstacleDetected;` は既存の occurrence 'ObstacleDetected' を参照する書き方で、宣言ではない。イベントを宣言するなら `event occurrence ObstacleDetected;`、accept のトリガーの型にするなら `item def ObstacleDetected;` と書く",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_event_references",
+      "message": "Couldn't resolve reference to Feature 'BatteryLow'. Must reference an occurrence. `event BatteryLow;` は既存の occurrence 'BatteryLow' を参照する書き方で、宣言ではない。イベントを宣言するなら `event occurrence BatteryLow;`、accept のトリガーの型にするなら `item def BatteryLow;` と書く",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_event_references",
+      "message": "Couldn't resolve reference to Feature 'TaskReceived'. Must reference an occurrence. `event TaskReceived;` は既存の occurrence 'TaskReceived' を参照する書き方で、宣言ではない。イベントを宣言するなら `event occurrence TaskReceived;`、accept のトリガーの型にするなら `item def TaskReceived;` と書く",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_event_references",
+      "message": "Couldn't resolve reference to Feature 'TaskCompleted'. Must reference an occurrence. `event TaskCompleted;` は既存の occurrence 'TaskCompleted' を参照する書き方で、宣言ではない。イベントを宣言するなら `event occurrence TaskCompleted;`、accept のトリガーの型にするなら `item def TaskCompleted;` と書く",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 6,
+      "rule": "_check_event_references",
+      "message": "Couldn't resolve reference to Feature 'ChargingCompleted'. Must reference an occurrence. `event ChargingCompleted;` は既存の occurrence 'ChargingCompleted' を参照する書き方で、宣言ではない。イベントを宣言するなら `event occurrence ChargingCompleted;`、accept のトリガーの型にするなら `item def ChargingCompleted;` と書く",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "_check_event_references",
+      "message": "Couldn't resolve reference to Feature 'EmergencyCleared'. Must reference an occurrence. `event EmergencyCleared;` は既存の occurrence 'EmergencyCleared' を参照する書き方で、宣言ではない。イベントを宣言するなら `event occurrence EmergencyCleared;`、accept のトリガーの型にするなら `item def EmergencyCleared;` と書く",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TaskReceived'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 24,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TaskCompleted'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'BatteryLow'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 38,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'BatteryLow'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 43,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ChargingCompleted'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 48,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ObstacleDetected'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 53,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ObstacleDetected'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 58,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'EmergencyCleared'.",
+      "syntax_error": null
+     }
+    ]
+   },
+   "05_AGVRequirements.sysml": {
+    "errors": 2,
+    "warnings": 3,
+    "syntax_errors": 1,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 50,
+      "rule": "parse",
+      "message": "no viable alternative at input 'agv.' (line 50, column 15)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 56,
+      "rule": "_check_verify_requirement_placement",
+      "message": "[8.2.2.25] verify 'totalMassRequirement' は verification case の objective の直下に置かなければなりません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 5,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'TotalMassRequirement' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 13,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'MaximumSpeedRequirement' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 21,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'ContinuousOperationRequirement' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 37,
+  "total": 38,
+  "rate": 0.9736842105263158,
+  "items": [
+   {
+    "group": "parts",
+    "item": "車体",
+    "ok": true,
+    "by": "Chassis"
+   },
+   {
+    "group": "parts",
+    "item": "駆動モジュール",
+    "ok": true,
+    "by": "DriveModule"
+   },
+   {
+    "group": "parts",
+    "item": "バッテリー",
+    "ok": true,
+    "by": "Battery"
+   },
+   {
+    "group": "parts",
+    "item": "ナビゲーションコントローラ",
+    "ok": true,
+    "by": "NavigationController"
+   },
+   {
+    "group": "parts",
+    "item": "LiDAR",
+    "ok": true,
+    "by": "LiDAR"
+   },
+   {
+    "group": "parts",
+    "item": "安全スキャナ",
+    "ok": true,
+    "by": "SafetyScanner"
+   },
+   {
+    "group": "external",
+    "item": "管制サーバ",
+    "ok": true,
+    "by": "FleetControlServer"
+   },
+   {
+    "group": "external",
+    "item": "充電ステーション",
+    "ok": true,
+    "by": "ChargingStation"
+   },
+   {
+    "group": "attributes",
+    "item": "質量",
+    "ok": true,
+    "by": "mass_kg"
+   },
+   {
+    "group": "attributes",
+    "item": "最大積載量",
+    "ok": true,
+    "by": "maxPayload_kg"
+   },
+   {
+    "group": "attributes",
+    "item": "最高速度",
+    "ok": true,
+    "by": "speedCommand"
+   },
+   {
+    "group": "attributes",
+    "item": "バッテリー容量",
+    "ok": true,
+    "by": "capacity_kWh"
+   },
+   {
+    "group": "attributes",
+    "item": "定格電圧",
+    "ok": true,
+    "by": "ratedVoltage_V"
+   },
+   {
+    "group": "ports",
+    "item": "無線指令・状態報告",
+    "ok": true,
+    "by": "ServerRadioPort"
+   },
+   {
+    "group": "ports",
+    "item": "給電",
+    "ok": true,
+    "by": "ChargingStationPort"
+   },
+   {
+    "group": "ports",
+    "item": "スキャンデータ",
+    "ok": true,
+    "by": "LiDARScanPort"
+   },
+   {
+    "group": "ports",
+    "item": "速度指令",
+    "ok": true,
+    "by": "ControllerDrivePort"
+   },
+   {
+    "group": "actions",
+    "item": "指令受信",
+    "ok": true,
+    "by": "ReceiveCommand"
+   },
+   {
+    "group": "actions",
+    "item": "経路計画",
+    "ok": true,
+    "by": "PlanRoute"
+   },
+   {
+    "group": "actions",
+    "item": "走行",
+    "ok": true,
+    "by": "DriveRoute"
+   },
+   {
+    "group": "actions",
+    "item": "積み下ろし",
+    "ok": true,
+    "by": "LoadUnload"
+   },
+   {
+    "group": "actions",
+    "item": "完了報告",
+    "ok": true,
+    "by": "ReportCompletion"
+   },
+   {
+    "group": "states",
+    "item": "待機",
+    "ok": true,
+    "by": "Idle"
+   },
+   {
+    "group": "states",
+    "item": "走行中",
+    "ok": true,
+    "by": "Driving"
+   },
+   {
+    "group": "states",
+    "item": "積み下ろし中",
+    "ok": true,
+    "by": "Unloading"
+   },
+   {
+    "group": "states",
+    "item": "充電中",
+    "ok": true,
+    "by": "Charging"
+   },
+   {
+    "group": "states",
+    "item": "非常停止",
+    "ok": true,
+    "by": "EmergencyStop"
+   },
+   {
+    "group": "calc",
+    "item": "総質量か走行可能時間",
+    "ok": true,
+    "by": "totalMass_kg"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 4
+   },
+   {
+    "group": "counts",
+    "item": "interface_use >= 2",
+    "ok": true,
+    "by": 5
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 12
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 6
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 2",
+    "ok": true,
+    "by": 9
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 3",
+    "ok": false,
+    "by": 0
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 1,
+   "where": [
+    "chargingStation.chargingPower / agv.battery.chargingPower"
+   ]
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 1
+ }
+}

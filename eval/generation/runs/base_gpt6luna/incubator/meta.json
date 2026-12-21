@@ -1,0 +1,10 @@
+{
+ "writer": "openai",
+ "model": "gpt-6-luna",
+ "response_model": "gpt-6-luna",
+ "seconds": 41.2,
+ "input_tokens": 744,
+ "output_tokens": 6999,
+ "reasoning_tokens": 3783,
+ "files": 5
+}

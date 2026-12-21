@@ -1,0 +1,1221 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 164,
+ "warnings": 2,
+ "syntax_errors": 39,
+ "files": {
+  "DoorBehavior.sysml": {
+   "errors": 14,
+   "warnings": 0,
+   "syntax_errors": 4,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 55,
+     "column": 9,
+     "syntax_error": true,
+     "message": "missing EOF at 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 37,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Boolean'."
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 44,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 45,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    }
+   ]
+  },
+  "DoorConfiguration.sysml": {
+   "errors": 81,
+   "warnings": 0,
+   "syntax_errors": 9,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 27,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 22,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 28,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 56,
+     "column": 9,
+     "syntax_error": true,
+     "message": "mismatched input 'verify' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 56,
+     "column": 27,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'by'"
+    },
+    {
+     "severity": "error",
+     "line": 57,
+     "column": 5,
+     "syntax_error": true,
+     "message": "missing EOF at '}'"
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 23,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Driver'."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Passenger'."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'VehicleMotionController'."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DoorSystem'."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 21,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'boardingService'."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'StopForBoardingAction'."
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DoorLifecycle'."
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DriverPermitInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'permit'."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 49,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'controller'."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 60,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'driverPermit'."
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ButtonRequestInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 28,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'buttons'."
+    },
+    {
+     "severity": "error",
+     "line": 28,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'request'."
+    },
+    {
+     "severity": "error",
+     "line": 28,
+     "column": 62,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'controller'."
+    },
+    {
+     "severity": "error",
+     "line": 28,
+     "column": 73,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'buttonRequest'."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PinchDetectionInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'pinchSensor'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 44,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'detection'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 68,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'controller'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 79,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'pinchDetection'."
+    },
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'MotorDriveInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'controller'."
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'motorDrive'."
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 68,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'motor'."
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 74,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'command'."
+    },
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 45,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'VehicleConfirmationInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'controller'."
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'vehicleConfirmation'."
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 90,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'doorStatus'."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'StepLightInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'controller'."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'stepLight'."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 67,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'stepLight'."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 77,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'command'."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'AnnouncementInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'controller'."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'announcement'."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 70,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'announcementDevice'."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 89,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'announcement'."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DoorStatusInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'statusSwitch'."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 45,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'status'."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 66,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'controller'."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 77,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'doorStatus'."
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PinchForceRequirement'."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ClosingTimeRequirement'."
+    },
+    {
+     "severity": "error",
+     "line": 50,
+     "column": 44,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'MovingTrainInterlockRequirement'."
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'pinchSensor'."
+    },
+    {
+     "severity": "error",
+     "line": 53,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'controller'."
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 52,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'controller'."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An action must be typed by action definitions."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 21,
+     "syntax_error": false,
+     "message": "Must reference an action."
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 13,
+     "syntax_error": false,
+     "message": "A state must be typed by state definitions."
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A requirement must be typed by one requirement definition."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A requirement must be typed by one requirement definition."
+    },
+    {
+     "severity": "error",
+     "line": 50,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A requirement must be typed by one requirement definition."
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A requirement must be typed by one requirement definition."
+    },
+    {
+     "severity": "error",
+     "line": 53,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A requirement must be typed by one requirement definition."
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A requirement must be typed by one requirement definition."
+    }
+   ]
+  },
+  "DoorDefinitions.sysml": {
+   "errors": 19,
+   "warnings": 0,
+   "syntax_errors": 3,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 186,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 130,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 146,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 151,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 172,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 173,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 174,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 175,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 176,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Integer'."
+    },
+    {
+     "severity": "error",
+     "line": 130,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 146,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 151,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 172,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 173,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 174,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 175,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 176,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    }
+   ]
+  },
+  "DoorRequirements.sysml": {
+   "errors": 15,
+   "warnings": 0,
+   "syntax_errors": 4,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 28,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'objective'"
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 29,
+     "syntax_error": true,
+     "message": "no viable alternative at input '<='"
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Boolean'."
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 26,
+     "column": 5,
+     "syntax_error": false,
+     "message": "Subject must be first parameter."
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    }
+   ]
+  },
+  "DoorStates.sysml": {
+   "errors": 20,
+   "warnings": 2,
+   "syntax_errors": 12,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'transition'"
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 20,
+     "syntax_error": true,
+     "message": "missing '}' at 'openRequest'"
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 32,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'first'"
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 51,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'if'"
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 30,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'and'"
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 44,
+     "syntax_error": true,
+     "message": "no viable alternative at input '<='"
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 36,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'first'"
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 50,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 9,
+     "syntax_error": true,
+     "message": "missing EOF at 'transition'"
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Boolean'."
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Boolean'."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Boolean'."
+    },
+    {
+     "severity": "warning",
+     "line": 17,
+     "column": 56,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 20,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    }
+   ]
+  },
+  "StopDurationCalculation.sysml": {
+   "errors": 15,
+   "warnings": 0,
+   "syntax_errors": 7,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'return'"
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 17,
+     "syntax_error": true,
+     "message": "missing '}' at 'passengerCount'"
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 32,
+     "syntax_error": true,
+     "message": "no viable alternative at input '*'"
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 53,
+     "syntax_error": true,
+     "message": "no viable alternative at input ')'"
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 5,
+     "syntax_error": true,
+     "message": "missing EOF at '}'"
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 44,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    }
+   ]
+  }
+ },
+ "hidden": [],
+ "unindexed": [
+  "DoorBehavior.sysml",
+  "DoorConfiguration.sysml",
+  "DoorDefinitions.sysml",
+  "DoorRequirements.sysml",
+  "DoorStates.sysml",
+  "StopDurationCalculation.sysml"
+ ]
+}

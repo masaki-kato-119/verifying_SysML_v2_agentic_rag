@@ -1,0 +1,256 @@
+{
+ "task": "parkingmeter",
+ "files": 2,
+ "checker": {
+  "errors": 10,
+  "warnings": 1,
+  "syntax_errors": 1,
+  "hints": 0,
+  "files": {
+   "ParkingPaymentBehavior.sysml": {
+    "errors": 10,
+    "warnings": 1,
+    "syntax_errors": 1,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 66,
+      "rule": "parse",
+      "message": "no viable alternative at input 'thenacceptSpaceNumberthen' (line 66, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "warning",
+      "line": 29,
+      "rule": "_check_action_body_structure",
+      "message": "[8.2.2.17] アクション 'ParkingPaymentBehavior::SettleParkingFee' に初期ノードがありません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'parkingDurationMinutes' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 44,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'rateYenPer30Min' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 47,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'maxFeeYen' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 61,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'feeYen' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 51,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'spaceNumber'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 78,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'min'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 78,
+      "rule": "_check_scoped_references",
+      "message": "Must invoke a behavior or a behavioral feature",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 78,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'ceil'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 78,
+      "rule": "_check_scoped_references",
+      "message": "Must invoke a behavior or a behavioral feature",
+      "syntax_error": null
+     }
+    ]
+   },
+   "ParkingPaymentStructure.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   }
+  }
+ },
+ "coverage": {
+  "ok": 21,
+  "total": 21,
+  "rate": 1.0,
+  "items": [
+   {
+    "group": "parts",
+    "item": "制御器",
+    "ok": true,
+    "by": "Controller"
+   },
+   {
+    "group": "parts",
+    "item": "硬貨投入口",
+    "ok": true,
+    "by": "CoinInput"
+   },
+   {
+    "group": "parts",
+    "item": "紙幣投入口",
+    "ok": true,
+    "by": "BanknoteInput"
+   },
+   {
+    "group": "parts",
+    "item": "表示部",
+    "ok": true,
+    "by": "Display"
+   },
+   {
+    "group": "parts",
+    "item": "領収書プリンター",
+    "ok": true,
+    "by": "ReceiptPrinter"
+   },
+   {
+    "group": "parts",
+    "item": "利用者",
+    "ok": true,
+    "by": "ParkingUser"
+   },
+   {
+    "group": "parts",
+    "item": "ロック板",
+    "ok": true,
+    "by": "LockPlate"
+   },
+   {
+    "group": "parts",
+    "item": "管理サーバ",
+    "ok": true,
+    "by": "ManagementServer"
+   },
+   {
+    "group": "attributes",
+    "item": "料金単価",
+    "ok": true,
+    "by": "rateYenPer30Min"
+   },
+   {
+    "group": "attributes",
+    "item": "最大料金",
+    "ok": true,
+    "by": "maxFeeYen"
+   },
+   {
+    "group": "ports",
+    "item": "解除指令",
+    "ok": true,
+    "by": "UnlockCommandPort"
+   },
+   {
+    "group": "ports",
+    "item": "売上の送信",
+    "ok": true,
+    "by": "SalesTransmitPort"
+   },
+   {
+    "group": "actions",
+    "item": "車室番号を受け付ける",
+    "ok": true,
+    "by": "AcceptSpaceNumber"
+   },
+   {
+    "group": "actions",
+    "item": "料金を計算する",
+    "ok": true,
+    "by": "CalculateParkingFee"
+   },
+   {
+    "group": "actions",
+    "item": "支払いを受け取る",
+    "ok": true,
+    "by": "AcceptSpaceNumber"
+   },
+   {
+    "group": "actions",
+    "item": "ロック板を下げる",
+    "ok": true,
+    "by": "LowerLockPlate"
+   },
+   {
+    "group": "actions",
+    "item": "領収書を出す",
+    "ok": true,
+    "by": "PrintReceipt"
+   },
+   {
+    "group": "calc",
+    "item": "駐車料金",
+    "ok": true,
+    "by": "ParkingFeeCalculation"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 7
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 0,
+   "where": []
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 0
+ }
+}

@@ -1,0 +1,217 @@
+=== file: AquariumStructure.sysml ===
+package AquariumStructure {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+
+    // 計測値・指令の型
+    attribute def TemperatureReading :> ISQ::TemperatureValue;
+
+    item def TemperatureData {
+        attribute value : ISQ::TemperatureValue;
+    }
+
+    item def HeaterCommand {
+        attribute on : Boolean;
+    }
+
+    item def LightCommand {
+        attribute on : Boolean;
+    }
+
+    item def FeedCommand {
+        attribute amount : MassValue;
+    }
+
+    // ポート定義
+    port def TemperatureOutPort {
+        out item reading : TemperatureData;
+    }
+    port def TemperatureInPort {
+        in item reading : TemperatureData;
+    }
+    port def HeaterCmdOutPort {
+        out item cmd : HeaterCommand;
+    }
+    port def HeaterCmdInPort {
+        in item cmd : HeaterCommand;
+    }
+    port def LightCmdOutPort {
+        out item cmd : LightCommand;
+    }
+    port def LightCmdInPort {
+        in item cmd : LightCommand;
+    }
+    port def FeedCmdOutPort {
+        out item cmd : FeedCommand;
+    }
+    port def FeedCmdInPort {
+        in item cmd : FeedCommand;
+    }
+
+    // インタフェース定義
+    interface def TemperatureInterface {
+        end source : TemperatureOutPort;
+        end target : TemperatureInPort;
+    }
+    interface def HeaterInterface {
+        end source : HeaterCmdOutPort;
+        end target : HeaterCmdInPort;
+    }
+    interface def LightInterface {
+        end source : LightCmdOutPort;
+        end target : LightCmdInPort;
+    }
+    interface def FeederInterface {
+        end source : FeedCmdOutPort;
+        end target : FeedCmdInPort;
+    }
+
+    // 部品定義
+    part def Controller {
+        attribute targetTemperature : TemperatureValue = 25 [SI::degC];
+        attribute lightingDuration : DurationValue = 8 [SI::h];
+        attribute feedAmount : MassValue = 2 [SI::g];
+
+        port temperatureIn : TemperatureInPort;
+        port heaterCmdOut : HeaterCmdOutPort;
+        port lightCmdOut : LightCmdOutPort;
+        port feedCmdOut : FeedCmdOutPort;
+    }
+
+    part def WaterTemperatureSensor {
+        attribute measuredTemperature : TemperatureValue;
+        port temperatureOut : TemperatureOutPort;
+    }
+
+    part def Heater {
+        port cmdIn : HeaterCmdInPort;
+    }
+
+    part def Light {
+        port cmdIn : LightCmdInPort;
+    }
+
+    part def AutoFeeder {
+        port cmdIn : FeedCmdInPort;
+    }
+
+    part def FiltrationPump;
+
+    part def Keeper;
+
+    part def AquariumManagementDevice {
+        part controller : Controller;
+        part waterTemperatureSensor : WaterTemperatureSensor;
+        part heater : Heater;
+        part light : Light;
+        part autoFeeder : AutoFeeder;
+        part filtrationPump : FiltrationPump;
+
+        interface sensorToController : TemperatureInterface
+            connect source ::> waterTemperatureSensor.temperatureOut
+                to target ::> controller.temperatureIn;
+        interface controllerToHeater : HeaterInterface
+            connect source ::> controller.heaterCmdOut
+                to target ::> heater.cmdIn;
+        interface controllerToLight : LightInterface
+            connect source ::> controller.lightCmdOut
+                to target ::> light.cmdIn;
+        interface controllerToFeeder : FeederInterface
+            connect source ::> controller.feedCmdOut
+                to target ::> autoFeeder.cmdIn;
+    }
+
+    part aquarium {
+        part device : AquariumManagementDevice;
+        part keeper : Keeper;
+    }
+}
+
+=== file: AquariumBehavior.sysml ===
+package AquariumBehavior {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+    import AquariumStructure::*;
+
+    action def MeasureWaterTemperature {
+        in item setpoint : TemperatureValue;
+        out item measured : TemperatureValue;
+    }
+
+    action def ControlHeater {
+        in item measured : TemperatureValue;
+        in item setpoint : TemperatureValue;
+        out item heaterOn : Boolean;
+    }
+
+    action def TurnLightOn {
+        in item duration : DurationValue;
+    }
+
+    action def Feed {
+        in item amount : MassValue;
+    }
+
+    action def TurnLightOff;
+
+    action def DailyCare {
+        in item targetTemperature : TemperatureValue;
+        in item lightingDuration : DurationValue;
+        in item feedAmount : MassValue;
+        out item heaterOn : Boolean;
+
+        first start;
+        then action measure : MeasureWaterTemperature {
+            in setpoint = DailyCare::targetTemperature;
+        }
+        then action controlHeater : ControlHeater {
+            in setpoint = DailyCare::targetTemperature;
+        }
+        then action lightOn : TurnLightOn {
+            in duration = DailyCare::lightingDuration;
+        }
+        then action feedFish : Feed {
+            in amount = DailyCare::feedAmount;
+        }
+        then action lightOff : TurnLightOff;
+        then done;
+
+        bind controlHeater.measured = measure.measured;
+        bind heaterOn = controlHeater.heaterOn;
+    }
+
+    // 制御器への割り当て
+    part def AssignedController :> Controller {
+        perform action dailyCare : DailyCare {
+            in targetTemperature = AssignedController::targetTemperature;
+            in lightingDuration = AssignedController::lightingDuration;
+            in feedAmount = AssignedController::feedAmount;
+        }
+    }
+
+    // 要求
+    requirement def TemperatureKeepingRequirement {
+        doc /* 水温を設定値 ±1 °C に保つ */
+        attribute setTemperature : TemperatureValue;
+        attribute actualTemperature : TemperatureValue;
+        attribute tolerance : TemperatureValue = 1 [SI::degC];
+
+        require constraint temperatureWithinTolerance {
+            doc /* 実水温と設定水温の差の絶対値が許容差以内 */
+            (actualTemperature - setTemperature <= tolerance) and
+            (setTemperature - actualTemperature <= tolerance)
+        }
+    }
+
+    requirement waterTempReq : TemperatureKeepingRequirement {
+        doc /* REQ-001: 水温を設定値 ±1 °C に保つ */
+        attribute redefines setTemperature;
+        attribute redefines actualTemperature;
+    }
+
+    part aquariumSystem : AssignedController {
+        satisfy waterTempReq by aquariumSystem;
+    }
+}

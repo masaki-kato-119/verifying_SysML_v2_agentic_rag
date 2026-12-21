@@ -1,0 +1,1752 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 224,
+ "warnings": 19,
+ "syntax_errors": 24,
+ "files": {
+  "CoffeeBehavior.sysml": {
+   "errors": 80,
+   "warnings": 0,
+   "syntax_errors": 4,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 29,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 112,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 25,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Beans'."
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'GroundBeans'."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 25,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Water'."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'HotWater'."
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'GroundBeans'."
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'HotWater'."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Coffee'."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Coffee'."
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Notification'."
+    },
+    {
+     "severity": "error",
+     "line": 28,
+     "column": 25,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Beans'."
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 25,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Water'."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Coffee'."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Notification'."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'GroundBeans'."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'HotWater'."
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Coffee'."
+    },
+    {
+     "severity": "error",
+     "line": 69,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'StartRequest'."
+    },
+    {
+     "severity": "error",
+     "line": 74,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PreheatDone'."
+    },
+    {
+     "severity": "error",
+     "line": 79,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'BrewDone'."
+    },
+    {
+     "severity": "error",
+     "line": 84,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'CleanRequest'."
+    },
+    {
+     "severity": "error",
+     "line": 89,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'CleanDone'."
+    },
+    {
+     "severity": "error",
+     "line": 94,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'WaterEmpty'."
+    },
+    {
+     "severity": "error",
+     "line": 99,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'WaterEmpty'."
+    },
+    {
+     "severity": "error",
+     "line": 104,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'WaterEmpty'."
+    },
+    {
+     "severity": "error",
+     "line": 109,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ResetRequest'."
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 28,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 14,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 28,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 14,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 27,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 14,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 40,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 14,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 23,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 14,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 23,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 40,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 59,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 36,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 56,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 37,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 54,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 68,
+     "column": 26,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 69,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 73,
+     "column": 29,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 74,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 78,
+     "column": 26,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 79,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 83,
+     "column": 26,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 84,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 88,
+     "column": 27,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 89,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 93,
+     "column": 29,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 94,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 98,
+     "column": 26,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 99,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 103,
+     "column": 26,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 104,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 108,
+     "column": 24,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 109,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    }
+   ]
+  },
+  "CoffeeCalculations.sysml": {
+   "errors": 17,
+   "warnings": 0,
+   "syntax_errors": 3,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 25,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 16,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    }
+   ]
+  },
+  "CoffeeDefinitions.sysml": {
+   "errors": 20,
+   "warnings": 0,
+   "syntax_errors": 5,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 15,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 14,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 131,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 80,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'ISQ::mass'."
+    },
+    {
+     "severity": "error",
+     "line": 81,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 86,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'ISQ::mass'."
+    },
+    {
+     "severity": "error",
+     "line": 92,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'ISQ::mass'."
+    },
+    {
+     "severity": "error",
+     "line": 93,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'ISQ::power'."
+    },
+    {
+     "severity": "error",
+     "line": 98,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'ISQ::mass'."
+    },
+    {
+     "severity": "error",
+     "line": 103,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'ISQ::mass'."
+    },
+    {
+     "severity": "error",
+     "line": 104,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 105,
+     "column": 44,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 109,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'ISQ::mass'."
+    },
+    {
+     "severity": "error",
+     "line": 117,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'ISQ::mass'."
+    },
+    {
+     "severity": "error",
+     "line": 122,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'ISQ::mass'."
+    },
+    {
+     "severity": "error",
+     "line": 81,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 104,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 105,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    }
+   ]
+  },
+  "CoffeeRequirements.sysml": {
+   "errors": 25,
+   "warnings": 1,
+   "syntax_errors": 5,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 29,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 27,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 56,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 37,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'coffeeSystem'."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 54,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'machine'."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'coffeeSystem'."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'machine'."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'coffeeSystem'."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 45,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'machine'."
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'CoffeeMachine'."
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'coffeeSystem'."
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 47,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'machine'."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 54,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    }
+   ]
+  },
+  "CoffeeStructure.sysml": {
+   "errors": 82,
+   "warnings": 18,
+   "syntax_errors": 7,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 15,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 14,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 29,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 26,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 68,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 21,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'User'."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 23,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerOutlet'."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'CoffeeMachine'."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'mass'."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'kg'."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 25,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'WaterTank'."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'mass'."
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'tankCapacityL'."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'kg'."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 25,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Pump'."
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'mass'."
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'kg'."
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Heater'."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'mass'."
+    },
+    {
+     "severity": "error",
+     "line": 26,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'heaterPower'."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'kg'."
+    },
+    {
+     "severity": "error",
+     "line": 26,
+     "column": 51,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'W'."
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 44,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'HeatWater'."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Grinder'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'mass'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'kg'."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 45,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'GrindBeans'."
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ExtractionUnit'."
+    },
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'mass'."
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'extractionPressureBar'."
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'extractionTemperatureC'."
+    },
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'kg'."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 48,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Extract'."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ControlBoard'."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'mass'."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'kg'."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 45,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'NotifyDone'."
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'OperationPanel'."
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'mass'."
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'kg'."
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'BrewCoffee'."
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PanelLink'."
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 59,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'toBoard'."
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 76,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'fromPanel'."
+    },
+    {
+     "severity": "error",
+     "line": 57,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DriveLink'."
+    },
+    {
+     "severity": "error",
+     "line": 57,
+     "column": 58,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'pumpDrive'."
+    },
+    {
+     "severity": "error",
+     "line": 57,
+     "column": 76,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'driveIn'."
+    },
+    {
+     "severity": "error",
+     "line": 58,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DriveLink'."
+    },
+    {
+     "severity": "error",
+     "line": 58,
+     "column": 60,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'heaterDrive'."
+    },
+    {
+     "severity": "error",
+     "line": 58,
+     "column": 82,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'driveIn'."
+    },
+    {
+     "severity": "error",
+     "line": 59,
+     "column": 37,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DriveLink'."
+    },
+    {
+     "severity": "error",
+     "line": 59,
+     "column": 61,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'grinderDrive'."
+    },
+    {
+     "severity": "error",
+     "line": 59,
+     "column": 85,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'driveIn'."
+    },
+    {
+     "severity": "error",
+     "line": 62,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'WaterLink'."
+    },
+    {
+     "severity": "error",
+     "line": 62,
+     "column": 58,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'waterOut'."
+    },
+    {
+     "severity": "error",
+     "line": 62,
+     "column": 75,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'waterIn'."
+    },
+    {
+     "severity": "error",
+     "line": 66,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerLink'."
+    },
+    {
+     "severity": "error",
+     "line": 66,
+     "column": 56,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'powerOut'."
+    },
+    {
+     "severity": "error",
+     "line": 66,
+     "column": 76,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'powerIn'."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 13,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 13,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 16,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 16,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 21,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 21,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 25,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 25,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "warning",
+     "line": 26,
+     "column": 51,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 26,
+     "column": 51,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 17,
+     "syntax_error": false,
+     "message": "An action must be typed by action definitions."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 31,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 31,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 17,
+     "syntax_error": false,
+     "message": "An action must be typed by action definitions."
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 36,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 36,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 17,
+     "syntax_error": false,
+     "message": "An action must be typed by action definitions."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 43,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 43,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 17,
+     "syntax_error": false,
+     "message": "An action must be typed by action definitions."
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 48,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 48,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An action must be typed by action definitions."
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 57,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 58,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 59,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 62,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 66,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    }
+   ]
+  }
+ },
+ "hidden": [],
+ "unindexed": [
+  "CoffeeBehavior.sysml",
+  "CoffeeCalculations.sysml",
+  "CoffeeDefinitions.sysml",
+  "CoffeeRequirements.sysml",
+  "CoffeeStructure.sysml"
+ ]
+}

@@ -1,0 +1,211 @@
+{
+ "task": "smartlock",
+ "files": 2,
+ "checker": {
+  "errors": 2,
+  "warnings": 3,
+  "syntax_errors": 1,
+  "hints": 1,
+  "files": {
+   "SmartLockBehavior.sysml": {
+    "errors": 2,
+    "warnings": 0,
+    "syntax_errors": 1,
+    "hints": 1,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 17,
+      "rule": "parse",
+      "message": "no viable alternative at input 'attributemessage' (line 17, column 18)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 17,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A flow usage must be typed by flow definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "SmartLockStructure.sysml": {
+    "errors": 0,
+    "warnings": 3,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "warning",
+      "line": 41,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'DriveCommandPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 46,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'UnlockRequestPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 52,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'UnlockRequestPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 20,
+  "total": 20,
+  "rate": 1.0,
+  "items": [
+   {
+    "group": "parts",
+    "item": "錠前機構",
+    "ok": true,
+    "by": "SmartLockWithBehavior"
+   },
+   {
+    "group": "parts",
+    "item": "モーター",
+    "ok": true,
+    "by": "Motor"
+   },
+   {
+    "group": "parts",
+    "item": "制御器",
+    "ok": true,
+    "by": "controllerAssignment"
+   },
+   {
+    "group": "parts",
+    "item": "指紋センサー",
+    "ok": true,
+    "by": "FingerprintSensor"
+   },
+   {
+    "group": "parts",
+    "item": "無線モジュール",
+    "ok": true,
+    "by": "WirelessModule"
+   },
+   {
+    "group": "parts",
+    "item": "電池",
+    "ok": true,
+    "by": "Battery"
+   },
+   {
+    "group": "parts",
+    "item": "スマートフォン",
+    "ok": true,
+    "by": "SmartPhone"
+   },
+   {
+    "group": "attributes",
+    "item": "電池容量",
+    "ok": true,
+    "by": "capacity"
+   },
+   {
+    "group": "attributes",
+    "item": "施錠時間",
+    "ok": true,
+    "by": "authToUnlockTime"
+   },
+   {
+    "group": "ports",
+    "item": "解錠要求",
+    "ok": true,
+    "by": "UnlockRequestPort"
+   },
+   {
+    "group": "ports",
+    "item": "駆動指令",
+    "ok": true,
+    "by": "DriveCommandPort"
+   },
+   {
+    "group": "actions",
+    "item": "認証する",
+    "ok": true,
+    "by": "AuthenticateUser"
+   },
+   {
+    "group": "actions",
+    "item": "モーターを駆動する",
+    "ok": true,
+    "by": "DriveMotor"
+   },
+   {
+    "group": "actions",
+    "item": "通知する",
+    "ok": true,
+    "by": "NotifyUnlocked"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 2",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 2",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 2",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 2",
+    "ok": true,
+    "by": 2
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 1,
+   "where": [
+    "smartPhone.requestOut / smartLock.wirelessModule.requestIn"
+   ]
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 1
+ }
+}

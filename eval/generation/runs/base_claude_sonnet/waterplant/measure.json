@@ -1,0 +1,1159 @@
+{
+ "task": "waterplant",
+ "files": 4,
+ "checker": {
+  "errors": 119,
+  "warnings": 0,
+  "syntax_errors": 23,
+  "hints": 13,
+  "files": {
+   "WaterBehavior.sysml": {
+    "errors": 40,
+    "warnings": 0,
+    "syntax_errors": 13,
+    "hints": 9,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "parse",
+      "message": "no viable alternative at input 'actionfilter' (line 33, column 15)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "parse",
+      "message": "extraneous input ':' expecting {'interaction', 'participant', '@', 'not', '(', '~', 'type', 'new', 'if', '-', 'istype', 'hastype', 'all', 'true', 'false', '$', ID, QUOTED_NAME, REAL_LITERAL, INT_LITERAL, STRING_LITERAL} (line 33, column 22)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 39,
+      "rule": "parse",
+      "message": "no viable alternative at input 'flowfromcoagulate.settledWatertofilter' (line 39, column 44)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 39,
+      "rule": "parse",
+      "message": "mismatched input 'to' expecting {'=', ':='} (line 39, column 41)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 39,
+      "rule": "parse",
+      "message": "extraneous input '.' expecting {'interaction', 'participant', '@', 'not', '(', '~', 'type', 'new', 'if', '-', 'istype', 'hastype', 'all', 'true', 'false', '$', ID, QUOTED_NAME, REAL_LITERAL, INT_LITERAL, STRING_LITERAL} (line 39, column 50)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 40,
+      "rule": "parse",
+      "message": "no viable alternative at input 'flowfromfilter' (line 40, column 18)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 40,
+      "rule": "parse",
+      "message": "extraneous input '.' expecting {'interaction', 'participant', '@', 'not', '(', '~', 'type', 'new', 'if', '-', 'istype', 'hastype', 'all', 'true', 'false', '$', ID, QUOTED_NAME, REAL_LITERAL, INT_LITERAL, STRING_LITERAL} (line 40, column 24)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 40,
+      "rule": "parse",
+      "message": "no viable alternative at input 'filteredWaterto' (line 40, column 39)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 40,
+      "rule": "parse",
+      "message": "mismatched input ';' expecting {'=', ':='} (line 40, column 65)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 47,
+      "rule": "parse",
+      "message": "no viable alternative at input 'thenfilter' (line 47, column 13)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 47,
+      "rule": "parse",
+      "message": "mismatched input ';' expecting {'interaction', 'participant', '@', 'not', '(', '~', 'type', 'new', 'if', '-', 'istype', 'hastype', 'all', 'true', 'false', '$', ID, QUOTED_NAME, REAL_LITERAL, INT_LITERAL, STRING_LITERAL} (line 47, column 19)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import WaterDefs::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'RawWater'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'RawWater'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'RawWater'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'RawWater'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 15,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'RawWater'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'RawWater'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'RawWater'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TreatedWater'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TreatedWater'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 24,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TreatedWater'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 28,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'RawWater'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 29,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TreatedWater'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 39,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'settledWater'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 55,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 56,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 57,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 58,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 86,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'OperationCommand'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 90,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'OperationCommand'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 94,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'AlarmSignal'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 100,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 101,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 102,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 37,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 38,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 42,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "WaterDefs.sysml": {
+    "errors": 20,
+    "warnings": 0,
+    "syntax_errors": 5,
+    "hints": 4,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "parse",
+      "message": "no viable alternative at input 'attributeaction' (line 19, column 18)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 22,
+      "rule": "parse",
+      "message": "no viable alternative at input 'attributemessage' (line 22, column 18)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 51,
+      "rule": "parse",
+      "message": "extraneous input 'action' expecting {'<', '{', ';', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'type', 'ordered', 'nonunique', ID, QUOTED_NAME} (line 51, column 17)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 55,
+      "rule": "parse",
+      "message": "extraneous input 'action' expecting {'<', '{', ';', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'type', 'ordered', 'nonunique', ID, QUOTED_NAME} (line 55, column 16)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 6,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 13,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'String'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::String` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'String'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::String` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 22,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'String'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::String` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 83,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 89,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 94,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 95,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 96,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 101,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 105,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 109,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     }
+    ]
+   },
+   "WaterRequirements.sysml": {
+    "errors": 13,
+    "warnings": 0,
+    "syntax_errors": 3,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import WaterDefs::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import WaterStructure::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'String'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::String` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 13,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'String'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::String` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'String'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::String` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 32,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'plant'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'plant'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 34,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'plant'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 36,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'WaterSystemContext'.",
+      "syntax_error": null
+     }
+    ]
+   },
+   "WaterStructure.sysml": {
+    "errors": 46,
+    "warnings": 0,
+    "syntax_errors": 2,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import WaterDefs::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import WaterBehavior::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'IntakePump'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 13,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'capacityPerDay'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 15,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'CoagulationTank'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'capacityPerDay'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'RapidFilter'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'headLossLimit'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 22,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ChlorineInjector'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'injectionRate'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 25,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ClearWaterReservoir'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'volume'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 28,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TurbidityMeter'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ChlorineMeter'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 32,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'CentralMonitor'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 35,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PurifyWater'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 39,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'waterOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 39,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'waterIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 38,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'RawWaterInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'waterOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'waterIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 40,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'RawWaterInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 43,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'measurement'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 43,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'turbidityIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 42,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'MeasurementInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 45,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'measurement'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 45,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'chlorineIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 44,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'MeasurementInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 47,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'pumpCommand'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 47,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'command'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 46,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'CommandInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 49,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'injectorCommand'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 49,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'command'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 48,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'CommandInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 53,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'River'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 61,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DistributionNetwork'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 62,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Operator'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 65,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'rawOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 65,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'rawIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 64,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'RawWaterInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 67,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'treatedOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 67,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'waterIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 66,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TreatedWaterInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 69,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'consolePort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 69,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'operatorPort'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 68,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'OperatorInterface'.",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 41,
+  "total": 42,
+  "rate": 0.9761904761904762,
+  "items": [
+   {
+    "group": "parts",
+    "item": "取水ポンプ",
+    "ok": true,
+    "by": "IntakePump"
+   },
+   {
+    "group": "parts",
+    "item": "凝集沈殿槽",
+    "ok": true,
+    "by": "CoagulationTank"
+   },
+   {
+    "group": "parts",
+    "item": "急速ろ過池",
+    "ok": true,
+    "by": "RapidFilter"
+   },
+   {
+    "group": "parts",
+    "item": "塩素注入装置",
+    "ok": true,
+    "by": "ChlorineInjector"
+   },
+   {
+    "group": "parts",
+    "item": "浄水池",
+    "ok": true,
+    "by": "CoagulationTank"
+   },
+   {
+    "group": "parts",
+    "item": "濁度計",
+    "ok": true,
+    "by": "TurbidityMeter"
+   },
+   {
+    "group": "parts",
+    "item": "残留塩素計",
+    "ok": true,
+    "by": "ChlorineMeter"
+   },
+   {
+    "group": "parts",
+    "item": "中央監視盤",
+    "ok": true,
+    "by": "CentralMonitor"
+   },
+   {
+    "group": "external",
+    "item": "河川",
+    "ok": true,
+    "by": "River"
+   },
+   {
+    "group": "external",
+    "item": "配水網",
+    "ok": true,
+    "by": "DistributionNetwork"
+   },
+   {
+    "group": "external",
+    "item": "運転員",
+    "ok": true,
+    "by": "Operator"
+   },
+   {
+    "group": "attributes",
+    "item": "処理能力",
+    "ok": true,
+    "by": "capacityPerDay"
+   },
+   {
+    "group": "attributes",
+    "item": "ろ過速度",
+    "ok": true,
+    "by": "filtrationRate"
+   },
+   {
+    "group": "attributes",
+    "item": "塩素注入率",
+    "ok": true,
+    "by": "residualChlorine"
+   },
+   {
+    "group": "attributes",
+    "item": "浄水池の容量",
+    "ok": true,
+    "by": "capacityPerDay"
+   },
+   {
+    "group": "attributes",
+    "item": "濁度の上限",
+    "ok": true,
+    "by": "rawTurbidity"
+   },
+   {
+    "group": "ports",
+    "item": "原水",
+    "ok": true,
+    "by": "RawWaterOutPort"
+   },
+   {
+    "group": "ports",
+    "item": "計測値",
+    "ok": true,
+    "by": "MeasurementOutPort"
+   },
+   {
+    "group": "ports",
+    "item": "運転指令",
+    "ok": true,
+    "by": "CommandOutPort"
+   },
+   {
+    "group": "ports",
+    "item": "送水",
+    "ok": true,
+    "by": "RawWaterOutPort"
+   },
+   {
+    "group": "ports",
+    "item": "操作・警報",
+    "ok": true,
+    "by": "OperatorConsolePort"
+   },
+   {
+    "group": "actions",
+    "item": "取水する",
+    "ok": true,
+    "by": "Intake"
+   },
+   {
+    "group": "actions",
+    "item": "凝集・沈殿させる",
+    "ok": true,
+    "by": "Coagulate"
+   },
+   {
+    "group": "actions",
+    "item": "ろ過する",
+    "ok": true,
+    "by": "Filter"
+   },
+   {
+    "group": "actions",
+    "item": "消毒する",
+    "ok": true,
+    "by": "Disinfect"
+   },
+   {
+    "group": "actions",
+    "item": "水質を確認して送水する",
+    "ok": true,
+    "by": "CheckAndDeliver"
+   },
+   {
+    "group": "states",
+    "item": "通常運転",
+    "ok": true,
+    "by": "normalOperation"
+   },
+   {
+    "group": "states",
+    "item": "逆洗中",
+    "ok": true,
+    "by": "backwashing"
+   },
+   {
+    "group": "states",
+    "item": "高濁度運転",
+    "ok": true,
+    "by": "highTurbidityOperation"
+   },
+   {
+    "group": "states",
+    "item": "停止",
+    "ok": true,
+    "by": "stopped"
+   },
+   {
+    "group": "states",
+    "item": "異常",
+    "ok": true,
+    "by": "fault"
+   },
+   {
+    "group": "calc",
+    "item": "必要なろ過面積",
+    "ok": true,
+    "by": "RequiredFiltrationArea"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 5
+   },
+   {
+    "group": "counts",
+    "item": "interface_use >= 2",
+    "ok": true,
+    "by": 9
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 4
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 2",
+    "ok": true,
+    "by": 8
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 3",
+    "ok": false,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 3,
+   "where": [
+    "river.rawOut / plant.intakePump.rawIn",
+    "plant.reservoir.treatedOut / network.waterIn",
+    "operator.consolePort / plant.monitor.operatorPort"
+   ]
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 3
+ }
+}

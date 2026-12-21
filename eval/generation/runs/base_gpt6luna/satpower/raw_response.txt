@@ -1,0 +1,284 @@
+=== file: PowerDefinitions.sysml ===
+package PowerDefinitions {
+    import ScalarValues::*;
+
+    attribute def PowerValue :> Real {
+        doc /* Power in watts (W). */
+    }
+
+    attribute def EnergyValue :> Real {
+        doc /* Energy or capacity in watt-hours (Wh). */
+    }
+
+    attribute def VoltageValue :> Real {
+        doc /* Voltage in volts (V). */
+    }
+
+    attribute def MassValue :> Real {
+        doc /* Mass in kilograms (kg). */
+    }
+
+    item def ElectricalPower {
+        attribute value : PowerValue;
+    }
+
+    item def TelemetryPacket {
+        attribute batteryVoltage : VoltageValue;
+        attribute batteryDepthOfDischarge : Real;
+        attribute generatedPower : PowerValue;
+    }
+
+    port def PowerOutPort {
+        out item power : ElectricalPower;
+    }
+
+    port def PowerInPort {
+        in item power : ElectricalPower;
+    }
+
+    port def PcuBatteryPort {
+        out item chargePower : ElectricalPower;
+        in item dischargePower : ElectricalPower;
+    }
+
+    port def BatteryPcuPort {
+        in item chargePower : ElectricalPower;
+        out item dischargePower : ElectricalPower;
+    }
+
+    port def TelemetryOutPort {
+        out item telemetry : TelemetryPacket;
+    }
+
+    port def TelemetryInPort {
+        in item telemetry : TelemetryPacket;
+    }
+
+    interface def GenerationLink {
+        end source : PowerOutPort;
+        end target : PowerInPort;
+        flow of ElectricalPower from source.power to target.power;
+    }
+
+    interface def BatteryChargeLink {
+        end pcu : PcuBatteryPort;
+        end battery : BatteryPcuPort;
+        flow of ElectricalPower from pcu.chargePower to battery.chargePower;
+        flow of ElectricalPower from battery.dischargePower to pcu.dischargePower;
+    }
+
+    interface def LoadPowerLink {
+        end source : PowerOutPort;
+        end target : PowerInPort;
+        flow of ElectricalPower from source.power to target.power;
+    }
+
+    interface def TelemetryLink {
+        end source : TelemetryOutPort;
+        end target : TelemetryInPort;
+        flow of TelemetryPacket from source.telemetry to target.telemetry;
+    }
+}
+
+=== file: PowerStructure.sysml ===
+package PowerStructure {
+    import PowerDefinitions::*;
+
+    part def SolarArray {
+        attribute ratedPower : PowerValue;
+        attribute mass : MassValue;
+        port powerOut : PowerOutPort;
+    }
+
+    part def Battery {
+        attribute capacity : EnergyValue;
+        attribute maximumDepthOfDischarge : Real;
+        attribute mass : MassValue;
+        port pcuConnection : BatteryPcuPort;
+    }
+
+    part def PowerControlUnit {
+        attribute mass : MassValue;
+        port generationIn : PowerInPort;
+        port batteryConnection : PcuBatteryPort;
+    }
+
+    part def PowerDistributionUnit {
+        attribute mass : MassValue;
+        port powerIn : PowerInPort;
+        port payloadPowerOut : PowerOutPort;
+    }
+
+    part def PowerMonitor {
+        attribute mass : MassValue;
+        port telemetryOut : TelemetryOutPort;
+    }
+
+    part def HostedPayload {
+        port powerIn : PowerInPort;
+    }
+
+    part def GroundStation {
+        port telemetryIn : TelemetryInPort;
+    }
+
+    part def PowerSubsystem {
+        attribute busVoltage : VoltageValue;
+        attribute mass : MassValue;
+        attribute maximumDepthOfDischarge : Real;
+
+        part solarArray1 : SolarArray;
+        part solarArray2 : SolarArray;
+        part battery : Battery;
+        part pcu : PowerControlUnit;
+        part pdu : PowerDistributionUnit;
+        part powerMonitor : PowerMonitor;
+    }
+
+    part def SpacecraftPowerSystem {
+        attribute mass : MassValue;
+
+        part powerSubsystem : PowerSubsystem;
+        ref part payload : HostedPayload;
+        ref part groundStation : GroundStation;
+
+        interface solar1ToPcu : GenerationLink
+            connect powerSubsystem.solarArray1.powerOut to powerSubsystem.pcu.generationIn;
+        interface solar2ToPcu : GenerationLink
+            connect powerSubsystem.solarArray2.powerOut to powerSubsystem.pcu.generationIn;
+        interface pcuToBattery : BatteryChargeLink
+            connect powerSubsystem.pcu.batteryConnection to powerSubsystem.battery.pcuConnection;
+        interface pduToPayload : LoadPowerLink
+            connect powerSubsystem.pdu.payloadPowerOut to payload.powerIn;
+        interface telemetryToGround : TelemetryLink
+            connect powerSubsystem.powerMonitor.telemetryOut to groundStation.telemetryIn;
+    }
+}
+
+=== file: PowerBehavior.sysml ===
+package PowerBehavior {
+    import PowerDefinitions::*;
+
+    action def MeasureGeneratedPower {
+        out attribute measuredPower : PowerValue;
+    }
+
+    action def DecideBatteryOperation {
+        in attribute availablePower : PowerValue;
+        out attribute chargeCommand : PowerValue;
+        out attribute dischargeCommand : PowerValue;
+    }
+
+    action def DistributePowerToLoads {
+        in attribute availablePower : PowerValue;
+        out attribute distributedPower : PowerValue;
+    }
+
+    action def SendPowerTelemetry {
+        in attribute generatedPower : PowerValue;
+        in attribute batteryVoltage : VoltageValue;
+        in attribute depthOfDischarge : Real;
+        out item telemetry : TelemetryPacket;
+    }
+
+    action def ManagePower {
+        in attribute batteryVoltage : VoltageValue;
+        in attribute depthOfDischarge : Real;
+        out attribute generatedPower : PowerValue;
+        out item telemetry : TelemetryPacket;
+
+        action measure : MeasureGeneratedPower;
+        action decide : DecideBatteryOperation;
+        action distribute : DistributePowerToLoads;
+        action report : SendPowerTelemetry;
+
+        first measure then decide;
+        then distribute;
+        then report;
+
+        flow generatedPower from measure.measuredPower to decide.availablePower;
+        flow generatedPower from measure.measuredPower to distribute.availablePower;
+        flow generatedPower from measure.measuredPower to report.generatedPower;
+        flow batteryVoltage from ManagePower.batteryVoltage to report.batteryVoltage;
+        flow depthOfDischarge from ManagePower.depthOfDischarge to report.depthOfDischarge;
+        flow telemetry from report.telemetry to ManagePower.telemetry;
+    }
+
+    state def PowerStateMachine {
+        in attribute batteryVoltage : VoltageValue;
+        in attribute minimumVoltage : VoltageValue;
+        in attribute sunlightAvailable : Boolean;
+
+        state DaylightCharging;
+        state EclipseDischarging;
+        state LowPowerMode;
+        state Fault;
+
+        transition eclipseBegins first DaylightCharging then EclipseDischarging;
+        transition sunlightReturns first EclipseDischarging then DaylightCharging
+            if sunlightAvailable;
+        transition batteryLow first EclipseDischarging then LowPowerMode
+            if batteryVoltage < minimumVoltage;
+        transition batteryRecovers first LowPowerMode then DaylightCharging
+            if sunlightAvailable;
+        transition powerFault first DaylightCharging then Fault;
+        transition dischargeFault first EclipseDischarging then Fault;
+    }
+}
+
+=== file: PowerRequirements.sysml ===
+package PowerRequirements {
+    import PowerDefinitions::*;
+    import PowerStructure::*;
+    import PowerBehavior::*;
+
+    requirement def MaximumDepthOfDischarge {
+        attribute requirementId = "PWR-REQ-001";
+        subject system : SpacecraftPowerSystem;
+        require constraint dodLimit {
+            system.powerSubsystem.maximumDepthOfDischarge <= 30.0;
+        }
+    }
+
+    requirement def BusVoltageRange {
+        attribute requirementId = "PWR-REQ-002";
+        subject system : SpacecraftPowerSystem;
+        require constraint busVoltageLowerBound {
+            system.powerSubsystem.busVoltage >= 26.0;
+        }
+        require constraint busVoltageUpperBound {
+            system.powerSubsystem.busVoltage <= 30.0;
+        }
+    }
+
+    requirement def MinimumSolarGeneration {
+        attribute requirementId = "PWR-REQ-003";
+        subject system : SpacecraftPowerSystem;
+        require constraint solarGenerationMinimum {
+            system.powerSubsystem.solarArray1.ratedPower
+                + system.powerSubsystem.solarArray2.ratedPower >= 100.0;
+        }
+    }
+
+    verification def VerifyBusVoltage {
+        subject system : SpacecraftPowerSystem;
+        verify requirement busVoltageRequirement : BusVoltageRange;
+    }
+
+    part systemUnderTest : SpacecraftPowerSystem {
+        satisfy requirement dodRequirement : MaximumDepthOfDischarge;
+        satisfy requirement busVoltageRequirement : BusVoltageRange;
+        satisfy requirement solarRequirement : MinimumSolarGeneration;
+
+        verification busVoltageCheck : VerifyBusVoltage;
+    }
+
+    calc def EclipseBatteryCapacityCalculation {
+        doc /* Example sizing: 80 W load for 2 h with a maximum usable depth of discharge of 0.30 yields 533.3 Wh. */
+        in attribute averageLoadPower : PowerValue = 80.0;
+        in attribute eclipseDuration : Real = 2.0;
+        in attribute usableDepthOfDischarge : Real = 0.30;
+        out attribute requiredCapacity : EnergyValue =
+            averageLoadPower * eclipseDuration / usableDepthOfDischarge;
+    }
+}

@@ -1,0 +1,184 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 19,
+ "warnings": 4,
+ "syntax_errors": 5,
+ "files": {
+  "SmartLockBehaviorRequirements.sysml": {
+   "errors": 19,
+   "warnings": 4,
+   "syntax_errors": 5,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'authenticate'"
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 22,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 20,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 22,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Controller'."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 37,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Unlock'."
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'SmartLockSystem'."
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'smartLock'."
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'unlockTime_s'."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'SmartLockSystem'."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'smartLock'."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'batteryLife_years'."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 23,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'SmartLockSystem'."
+    },
+    {
+     "severity": "warning",
+     "line": 23,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 24,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 24,
+     "column": 25,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 25,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An action must be typed by action definitions."
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    }
+   ]
+  },
+  "SmartLockStructure.sysml": {
+   "errors": 0,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": []
+  }
+ },
+ "hidden": [],
+ "unindexed": []
+}

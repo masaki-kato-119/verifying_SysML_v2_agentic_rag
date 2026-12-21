@@ -1,0 +1,862 @@
+{
+ "task": "incubator",
+ "files": 5,
+ "checker": {
+  "errors": 74,
+  "warnings": 1,
+  "syntax_errors": 14,
+  "hints": 10,
+  "files": {
+   "IncubatorAnalysis.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "IncubatorBehavior.sysml": {
+    "errors": 12,
+    "warnings": 1,
+    "syntax_errors": 5,
+    "hints": 4,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 61,
+      "rule": "parse",
+      "message": "mismatched input 'then' expecting {'{', ';'} (line 61, column 41)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 64,
+      "rule": "parse",
+      "message": "extraneous input 'def' expecting {'{', ';', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME} (line 64, column 10)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 65,
+      "rule": "parse",
+      "message": "extraneous input 'def' expecting {'{', ';', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME} (line 65, column 10)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 66,
+      "rule": "parse",
+      "message": "extraneous input 'def' expecting {'{', ';', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME} (line 66, column 10)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 67,
+      "rule": "parse",
+      "message": "extraneous input 'def' expecting {'{', ';', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME} (line 67, column 10)",
+      "syntax_error": true
+     },
+     {
+      "severity": "warning",
+      "line": 43,
+      "rule": "_check_action_body_structure",
+      "message": "[8.2.2.17] アクション 'IncubatorBehavior::MaintainIncubatorEnvironment' に初期ノードがありません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 78,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PreheatComplete'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def PreheatComplete;` を定義して `accept PreheatComplete` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 93,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'SkinTemperatureSensorDetached'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def SkinTemperatureSensorDetached;` を定義して `accept SkinTemperatureSensorDetached` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 98,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'AbnormalConditionDetected'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def AbnormalConditionDetected;` を定義して `accept AbnormalConditionDetected` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 103,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'StopRequested'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def StopRequested;` を定義して `accept StopRequested` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 108,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'StopRequested'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def StopRequested;` を定義して `accept StopRequested` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 113,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'StopRequested'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def StopRequested;` を定義して `accept StopRequested` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 118,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'StopRequested'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def StopRequested;` を定義して `accept StopRequested` とする）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "IncubatorDefinitions.sysml": {
+    "errors": 38,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 24,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 28,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 32,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 36,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 40,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 44,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 48,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 52,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 56,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 60,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 61,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 65,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 66,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 70,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 71,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 72,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 73,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 74,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 75,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 79,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 80,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 81,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 82,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 83,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 84,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 88,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 89,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 90,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 91,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 92,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 96,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 97,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 98,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 99,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 100,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "IncubatorRequirements.sysml": {
+    "errors": 11,
+    "warnings": 0,
+    "syntax_errors": 3,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 44,
+      "rule": "_check_verify_requirement_placement",
+      "message": "[8.2.2.25] verify 'OverTemperatureAlarmRequirement' は verification case の objective の直下に置かなければなりません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_official_syntax_constraints",
+      "message": "結果の式の末尾に ';' は書けません。calc/constraint の本体の最後の式は `;` を付けずに書く（例: `speed <= limit`。公式文法では構文エラー）。式を最後以外に置くこともできない",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_official_syntax_constraints",
+      "message": "結果の式の末尾に ';' は書けません。calc/constraint の本体の最後の式は `;` を付けずに書く（例: `speed <= limit`。公式文法では構文エラー）。式を最後以外に置くこともできない",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 29,
+      "rule": "_check_official_syntax_constraints",
+      "message": "結果の式の末尾に ';' は書けません。calc/constraint の本体の最後の式は `;` を付けずに書く（例: `speed <= limit`。公式文法では構文エラー）。式を最後以外に置くこともできない",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'abs'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_scoped_references",
+      "message": "Must invoke a behavior or a behavioral feature",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 35,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'AirTemperatureToleranceRequirement'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 37,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'AlarmSoundLevelRequirement'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 35,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "Must reference a requirement. 参照先が、その種類の usage ではない（または解決できない）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 36,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "Must reference a requirement. 参照先が、その種類の usage ではない（または解決できない）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 37,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "Must reference a requirement. 参照先が、その種類の usage ではない（または解決できない）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "IncubatorStructure.sysml": {
+    "errors": 13,
+    "warnings": 0,
+    "syntax_errors": 6,
+    "hints": 6,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 50,
+      "rule": "parse",
+      "message": "no viable alternative at input 'portconnection' (line 50, column 13)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 57,
+      "rule": "parse",
+      "message": "no viable alternative at input 'portconnection' (line 57, column 13)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 93,
+      "rule": "parse",
+      "message": "no viable alternative at input 'interfaceuserPanelLink:UserPanelLinkconnectuserPanel.connection' (line 93, column 30)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 93,
+      "rule": "parse",
+      "message": "mismatched input '.' expecting 'to' (line 93, column 29)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 106,
+      "rule": "parse",
+      "message": "no viable alternative at input 'interfacehospitalMonitoringLink:HospitalMonitorLinkconnectincubator.controller.hospitalMonitortohospital.connection' (line 106, column 69)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 106,
+      "rule": "parse",
+      "message": "mismatched input '.' expecting {'{', ';'} (line 106, column 68)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 92,
+      "rule": "_check_at_least_two_related_elements",
+      "message": "[8.2.2.12] Interface '(無名)' は2つ以上の要素を結ばなければなりません（endが0個）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 92,
+      "rule": "_check_at_least_two_related_elements",
+      "message": "[8.2.2.12] Interface '(無名)' は2つ以上の要素を結ばなければなりません（endが0個）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 105,
+      "rule": "_check_at_least_two_related_elements",
+      "message": "[8.2.2.12] Interface '(無名)' は2つ以上の要素を結ばなければなりません（endが0個）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 105,
+      "rule": "_check_at_least_two_related_elements",
+      "message": "[8.2.2.12] Interface '(無名)' は2つ以上の要素を結ばなければなりません（endが0個）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 106,
+      "rule": "_check_at_least_two_related_elements",
+      "message": "[8.2.2.12] Connection '(無名)' は2つ以上の要素を結ばなければなりません（endが0個）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 50,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A connection must be typed by connection definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 57,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A connection must be typed by connection definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 41,
+  "total": 43,
+  "rate": 0.9534883720930233,
+  "items": [
+   {
+    "group": "parts",
+    "item": "フード",
+    "ok": true,
+    "by": "Hood"
+   },
+   {
+    "group": "parts",
+    "item": "ヒーター",
+    "ok": true,
+    "by": "Heater"
+   },
+   {
+    "group": "parts",
+    "item": "加湿器",
+    "ok": true,
+    "by": "Humidifier"
+   },
+   {
+    "group": "parts",
+    "item": "ファン",
+    "ok": true,
+    "by": "Fan"
+   },
+   {
+    "group": "parts",
+    "item": "皮膚温センサー",
+    "ok": true,
+    "by": "SkinTemperatureSensor"
+   },
+   {
+    "group": "parts",
+    "item": "器内温度センサー",
+    "ok": true,
+    "by": "SkinTemperatureSensor"
+   },
+   {
+    "group": "parts",
+    "item": "湿度センサー",
+    "ok": true,
+    "by": "Humidifier"
+   },
+   {
+    "group": "parts",
+    "item": "制御器",
+    "ok": true,
+    "by": "Controller"
+   },
+   {
+    "group": "parts",
+    "item": "警報器",
+    "ok": true,
+    "by": "AlarmUnit"
+   },
+   {
+    "group": "parts",
+    "item": "表示・操作部",
+    "ok": true,
+    "by": "UserPanel"
+   },
+   {
+    "group": "external",
+    "item": "看護師",
+    "ok": true,
+    "by": "Nurse"
+   },
+   {
+    "group": "external",
+    "item": "新生児",
+    "ok": true,
+    "by": "Newborn"
+   },
+   {
+    "group": "external",
+    "item": "病院の監視システム",
+    "ok": true,
+    "by": "HospitalMonitoringSystem"
+   },
+   {
+    "group": "attributes",
+    "item": "設定器内温度",
+    "ok": true,
+    "by": "TemperatureDifferenceCelsius"
+   },
+   {
+    "group": "attributes",
+    "item": "設定皮膚温",
+    "ok": true,
+    "by": "measuredSkinTemperature"
+   },
+   {
+    "group": "attributes",
+    "item": "相対湿度",
+    "ok": true,
+    "by": "measuredHumidity"
+   },
+   {
+    "group": "attributes",
+    "item": "ヒーター出力",
+    "ok": true,
+    "by": "HeaterPowerWatt"
+   },
+   {
+    "group": "attributes",
+    "item": "警報音量",
+    "ok": true,
+    "by": "SoundLevelDecibel"
+   },
+   {
+    "group": "ports",
+    "item": "計測値",
+    "ok": true,
+    "by": "AirTemperatureSensorPort"
+   },
+   {
+    "group": "ports",
+    "item": "駆動指令",
+    "ok": true,
+    "by": "AirTemperatureControllerInputPort"
+   },
+   {
+    "group": "ports",
+    "item": "設定・表示",
+    "ok": false,
+    "by": null
+   },
+   {
+    "group": "ports",
+    "item": "警報",
+    "ok": true,
+    "by": "AlarmCommandPort"
+   },
+   {
+    "group": "ports",
+    "item": "記録・警報の送信",
+    "ok": true,
+    "by": "HospitalMonitorInputPort"
+   },
+   {
+    "group": "actions",
+    "item": "計測する",
+    "ok": true,
+    "by": "MeasureEnvironment"
+   },
+   {
+    "group": "actions",
+    "item": "目標を決める",
+    "ok": true,
+    "by": "SelectEnvironmentTargets"
+   },
+   {
+    "group": "actions",
+    "item": "制御する",
+    "ok": true,
+    "by": "ControlHeaterAndHumidifier"
+   },
+   {
+    "group": "actions",
+    "item": "警報する",
+    "ok": true,
+    "by": "DetectAbnormalityAndAlarm"
+   },
+   {
+    "group": "states",
+    "item": "準備中（予熱）",
+    "ok": true,
+    "by": "Preparing"
+   },
+   {
+    "group": "states",
+    "item": "器内温制御",
+    "ok": true,
+    "by": "AirTemperatureControl"
+   },
+   {
+    "group": "states",
+    "item": "皮膚温制御",
+    "ok": true,
+    "by": "SkinTemperatureControl"
+   },
+   {
+    "group": "states",
+    "item": "警報",
+    "ok": true,
+    "by": "Alarm"
+   },
+   {
+    "group": "states",
+    "item": "停止",
+    "ok": true,
+    "by": "Stopped"
+   },
+   {
+    "group": "calc",
+    "item": "予熱時間",
+    "ok": true,
+    "by": "PreheatTimeCalculation"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 9
+   },
+   {
+    "group": "counts",
+    "item": "interface_use >= 2",
+    "ok": true,
+    "by": 16
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 19
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 2",
+    "ok": true,
+    "by": 9
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 3",
+    "ok": false,
+    "by": 0
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 1,
+   "where": [
+    "incubator.controller.hospitalMonitor / hospital"
+   ]
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 1
+ }
+}

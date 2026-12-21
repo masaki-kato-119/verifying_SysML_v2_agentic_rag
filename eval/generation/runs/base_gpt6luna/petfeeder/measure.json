@@ -1,0 +1,315 @@
+{
+ "task": "petfeeder",
+ "files": 2,
+ "checker": {
+  "errors": 19,
+  "warnings": 1,
+  "syntax_errors": 1,
+  "hints": 0,
+  "files": {
+   "FeederBehavior.sysml": {
+    "errors": 19,
+    "warnings": 1,
+    "syntax_errors": 1,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 51,
+      "rule": "parse",
+      "message": "mismatched input 'then' expecting {'{', ';'} (line 51, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "warning",
+      "line": 29,
+      "rule": "_check_action_body_structure",
+      "message": "[8.2.2.17] アクション 'FeederBehavior::ScheduledFeeding' に初期ノードがありません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'currentTime_minOfDay' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 42,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'scheduledTime_minOfDay' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 43,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'portionAmount_g' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 47,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'leftoverAmount_g' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 6,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 17,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 22,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 30,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 32,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "FeederStructure.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   }
+  }
+ },
+ "coverage": {
+  "ok": 19,
+  "total": 20,
+  "rate": 0.95,
+  "items": [
+   {
+    "group": "parts",
+    "item": "フードタンク",
+    "ok": true,
+    "by": "FoodTank"
+   },
+   {
+    "group": "parts",
+    "item": "計量スクリュー",
+    "ok": true,
+    "by": "MeasuringScrew"
+   },
+   {
+    "group": "parts",
+    "item": "モーター",
+    "ok": true,
+    "by": "Motor"
+   },
+   {
+    "group": "parts",
+    "item": "重量センサー",
+    "ok": true,
+    "by": "WeightSensor"
+   },
+   {
+    "group": "parts",
+    "item": "制御器",
+    "ok": true,
+    "by": "Controller"
+   },
+   {
+    "group": "parts",
+    "item": "カメラ",
+    "ok": true,
+    "by": "Camera"
+   },
+   {
+    "group": "parts",
+    "item": "スマートフォン",
+    "ok": true,
+    "by": "OwnerSmartphone"
+   },
+   {
+    "group": "attributes",
+    "item": "タンク容量",
+    "ok": true,
+    "by": "tankCapacity_kg"
+   },
+   {
+    "group": "attributes",
+    "item": "1 回の給餌量",
+    "ok": true,
+    "by": "targetAmount_g"
+   },
+   {
+    "group": "ports",
+    "item": "指示・通知",
+    "ok": false,
+    "by": null
+   },
+   {
+    "group": "ports",
+    "item": "計測値",
+    "ok": true,
+    "by": "WeightSensorPort"
+   },
+   {
+    "group": "actions",
+    "item": "時刻を確かめる",
+    "ok": true,
+    "by": "CheckScheduledTime"
+   },
+   {
+    "group": "actions",
+    "item": "給餌量を計る",
+    "ok": true,
+    "by": "MeasurePortion"
+   },
+   {
+    "group": "actions",
+    "item": "餌を出す",
+    "ok": true,
+    "by": "DispenseFood"
+   },
+   {
+    "group": "actions",
+    "item": "食べ残しを測る",
+    "ok": true,
+    "by": "MeasureLeftovers"
+   },
+   {
+    "group": "actions",
+    "item": "通知する",
+    "ok": true,
+    "by": "MeasurePortion"
+   },
+   {
+    "group": "calc",
+    "item": "空になるまでの日数",
+    "ok": true,
+    "by": "DaysUntilTankEmpty"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 7
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 1,
+   "where": [
+    "ownerPhone.controlPort / feeder.controller.smartphonePort"
+   ]
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 1
+ }
+}

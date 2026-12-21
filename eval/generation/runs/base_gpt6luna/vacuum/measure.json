@@ -1,0 +1,454 @@
+{
+ "task": "vacuum",
+ "files": 5,
+ "checker": {
+  "errors": 13,
+  "warnings": 5,
+  "syntax_errors": 8,
+  "hints": 0,
+  "files": {
+   "VacuumBehavior.sysml": {
+    "errors": 7,
+    "warnings": 2,
+    "syntax_errors": 2,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 65,
+      "rule": "parse",
+      "message": "mismatched input 'then' expecting {'{', ';'} (line 65, column 33)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 88,
+      "rule": "parse",
+      "message": "mismatched input 'then' expecting {'{', ';'} (line 88, column 38)",
+      "syntax_error": true
+     },
+     {
+      "severity": "warning",
+      "line": 52,
+      "rule": "_check_action_body_structure",
+      "message": "[8.2.2.17] アクション 'VacuumBehavior::CleanAlongRoute' に初期ノードがありません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 73,
+      "rule": "_check_action_body_structure",
+      "message": "[8.2.2.17] アクション 'VacuumBehavior::CleanRoom' に初期ノードがありません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 60,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'route' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 61,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'route' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 62,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'route' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 82,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'room' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 86,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'cleaningReport' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "VacuumCalculation.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "VacuumDefinitions.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "VacuumRequirements.sysml": {
+    "errors": 0,
+    "warnings": 3,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "warning",
+      "line": 5,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'SuctionForceRequirement' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 12,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'CleaningDurationRequirement' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 19,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'StepDetectionRequirement' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     }
+    ]
+   },
+   "VacuumStructure.sysml": {
+    "errors": 6,
+    "warnings": 0,
+    "syntax_errors": 6,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 72,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 72, column 60)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 72,
+      "rule": "parse",
+      "message": "mismatched input ';' expecting {'then', 'do'} (line 72, column 81)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 73,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 73, column 61)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 73,
+      "rule": "parse",
+      "message": "mismatched input ';' expecting {'then', 'do'} (line 73, column 83)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 74,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 74, column 54)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 74,
+      "rule": "parse",
+      "message": "mismatched input ';' expecting {'then', 'do'} (line 74, column 76)",
+      "syntax_error": true
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 40,
+  "total": 41,
+  "rate": 0.975609756097561,
+  "items": [
+   {
+    "group": "parts",
+    "item": "本体",
+    "ok": true,
+    "by": "VacuumBody"
+   },
+   {
+    "group": "parts",
+    "item": "駆動輪モジュール",
+    "ok": true,
+    "by": "DriveWheelModule"
+   },
+   {
+    "group": "parts",
+    "item": "吸引ファン",
+    "ok": true,
+    "by": "SuctionFan"
+   },
+   {
+    "group": "parts",
+    "item": "メインブラシ",
+    "ok": true,
+    "by": "MainBrush"
+   },
+   {
+    "group": "parts",
+    "item": "ダストボックス",
+    "ok": true,
+    "by": "DustBox"
+   },
+   {
+    "group": "parts",
+    "item": "バッテリー",
+    "ok": true,
+    "by": "Battery"
+   },
+   {
+    "group": "parts",
+    "item": "LiDAR",
+    "ok": true,
+    "by": "LiDARSensor"
+   },
+   {
+    "group": "parts",
+    "item": "段差センサー",
+    "ok": true,
+    "by": "StepSensor"
+   },
+   {
+    "group": "parts",
+    "item": "制御基板",
+    "ok": true,
+    "by": "ControlBoard"
+   },
+   {
+    "group": "external",
+    "item": "利用者",
+    "ok": true,
+    "by": "User"
+   },
+   {
+    "group": "external",
+    "item": "充電ドック",
+    "ok": true,
+    "by": "ChargingDock"
+   },
+   {
+    "group": "external",
+    "item": "スマートフォンアプリ",
+    "ok": true,
+    "by": "SmartphoneApp"
+   },
+   {
+    "group": "attributes",
+    "item": "質量",
+    "ok": true,
+    "by": "mass_kg"
+   },
+   {
+    "group": "attributes",
+    "item": "吸引力",
+    "ok": true,
+    "by": "suctionForce_Pa"
+   },
+   {
+    "group": "attributes",
+    "item": "バッテリー容量",
+    "ok": true,
+    "by": "capacity_L"
+   },
+   {
+    "group": "attributes",
+    "item": "走行速度",
+    "ok": true,
+    "by": "maximumSpeed_mps"
+   },
+   {
+    "group": "attributes",
+    "item": "ダストボックス容量",
+    "ok": true,
+    "by": "dustBoxCapacity_L"
+   },
+   {
+    "group": "ports",
+    "item": "計測値",
+    "ok": true,
+    "by": "MeasurementOutputPort"
+   },
+   {
+    "group": "ports",
+    "item": "駆動指令",
+    "ok": true,
+    "by": "ActuatorCommandOutputPort"
+   },
+   {
+    "group": "ports",
+    "item": "給電",
+    "ok": true,
+    "by": "DockPowerOutputPort"
+   },
+   {
+    "group": "ports",
+    "item": "操作・状態通知",
+    "ok": true,
+    "by": "ActuatorCommandOutputPort"
+   },
+   {
+    "group": "actions",
+    "item": "地図を作る",
+    "ok": true,
+    "by": "BuildMap"
+   },
+   {
+    "group": "actions",
+    "item": "経路を計画する",
+    "ok": true,
+    "by": "PlanRoute"
+   },
+   {
+    "group": "actions",
+    "item": "走行しながら吸引する",
+    "ok": true,
+    "by": "DriveAlongRoute"
+   },
+   {
+    "group": "actions",
+    "item": "ドックへ戻る",
+    "ok": true,
+    "by": "ReturnToDock"
+   },
+   {
+    "group": "states",
+    "item": "待機",
+    "ok": true,
+    "by": "Idle"
+   },
+   {
+    "group": "states",
+    "item": "掃除中",
+    "ok": true,
+    "by": "Cleaning"
+   },
+   {
+    "group": "states",
+    "item": "帰還中",
+    "ok": true,
+    "by": "Returning"
+   },
+   {
+    "group": "states",
+    "item": "充電中",
+    "ok": true,
+    "by": "Charging"
+   },
+   {
+    "group": "states",
+    "item": "エラー",
+    "ok": true,
+    "by": "Error"
+   },
+   {
+    "group": "calc",
+    "item": "掃除可能時間",
+    "ok": true,
+    "by": "CleaningTimeCalculation"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 5
+   },
+   {
+    "group": "counts",
+    "item": "interface_use >= 2",
+    "ok": true,
+    "by": 8
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 18
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 7
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 2",
+    "ok": true,
+    "by": 6
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 3",
+    "ok": false,
+    "by": 0
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 1,
+   "where": [
+    "SuctionForceVerification"
+   ]
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 3,
+   "where": [
+    "smartphoneApp.commandOut / vacuum.controller.appCommandIn",
+    "vacuum.controller.appStatusOut / smartphoneApp.statusIn",
+    "chargingDock.powerOut / vacuum.battery.chargeIn"
+   ]
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 4
+ }
+}

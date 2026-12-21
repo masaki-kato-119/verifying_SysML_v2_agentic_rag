@@ -1,0 +1,292 @@
+{
+ "task": "ticketgate",
+ "files": 2,
+ "checker": {
+  "errors": 13,
+  "warnings": 2,
+  "syntax_errors": 6,
+  "hints": 4,
+  "files": {
+   "gate_behavior_requirements.sysml": {
+    "errors": 13,
+    "warnings": 2,
+    "syntax_errors": 6,
+    "hints": 4,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "parse",
+      "message": "extraneous input 'def' expecting {'{', ';', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME} (line 7, column 10)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "parse",
+      "message": "extraneous input 'def' expecting {'{', ';', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME} (line 8, column 10)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "parse",
+      "message": "extraneous input 'def' expecting {'{', ';', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME} (line 9, column 10)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "parse",
+      "message": "extraneous input 'def' expecting {'{', ';', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME} (line 10, column 10)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 62,
+      "rule": "parse",
+      "message": "no viable alternative at input 'gate.' (line 62, column 16)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 69,
+      "rule": "parse",
+      "message": "extraneous input '}' expecting {<EOF>, 'standard', 'library', 'package', '<', '{', ';', '#', 'dependency', 'then', 'event', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', 'exhibit', 'state', 'individual', 'snapshot', 'timeslice', 'item', 'part', 'action', 'attribute', 'port', 'abstract', 'def', 'constant', 'ref', '[', 'interaction', 'comment', 'locale', 'doc', 'rep', 'language', 'alias', 'case', 'variation', 'variant', 'analysis', 'verification', 'use', 'include', 'view', 'viewpoint', 'rendering', 'metadata', '@', 'calc', 'constraint', 'requirement', 'assert', 'require', 'assume', 'not', 'satisfy', 'verify', 'interface', 'connect', 'allocation', 'allocate', 'connection', 'concern', 'activity', 'type', 'derived', 'actor', 'enum', 'ordered', 'nonunique', 'flow', 'in', 'loop', 'out', 'inout', 'perform', 'message', 'binding', 'bind', 'first', 'import', 'public', 'private', 'protected', 'expose', 'filter', ID, QUOTED_NAME, DOC_COMMENT} (line 69, column 0)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 68,
+      "rule": "_check_verify_requirement_placement",
+      "message": "[8.2.2.25] verify 'cardDecisionLatency' は verification case の objective の直下に置かなければなりません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 33,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'CardDecisionLatencyRequirement' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 42,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'PassengerThroughputRequirement' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'CardInsufficient'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def CardInsufficient;` を定義して `accept CardInsufficient` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'InvalidCard'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def InvalidCard;` を定義して `accept InvalidCard` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 24,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'NoCardIntrusion'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def NoCardIntrusion;` を定義して `accept NoCardIntrusion` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PersonPassageConfirmed'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def PersonPassageConfirmed;` を定義して `accept PersonPassageConfirmed` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 30,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PersonPassageConfirmed'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def PersonPassageConfirmed;` を定義して `accept PersonPassageConfirmed` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 66,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'CardDecisionLatencyVerification'.",
+      "syntax_error": null
+     }
+    ]
+   },
+   "gate_structure.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   }
+  }
+ },
+ "coverage": {
+  "ok": 21,
+  "total": 22,
+  "rate": 0.9545454545454546,
+  "items": [
+   {
+    "group": "parts",
+    "item": "IC カードリーダー",
+    "ok": true,
+    "by": "ICCardReader"
+   },
+   {
+    "group": "parts",
+    "item": "制御器",
+    "ok": true,
+    "by": "TurnstileController"
+   },
+   {
+    "group": "parts",
+    "item": "扉",
+    "ok": true,
+    "by": "gateSystem"
+   },
+   {
+    "group": "parts",
+    "item": "通過センサー",
+    "ok": true,
+    "by": "PassageSensor"
+   },
+   {
+    "group": "parts",
+    "item": "表示器",
+    "ok": true,
+    "by": "Display"
+   },
+   {
+    "group": "parts",
+    "item": "乗客",
+    "ok": true,
+    "by": "Passenger"
+   },
+   {
+    "group": "parts",
+    "item": "駅のサーバ",
+    "ok": true,
+    "by": "StationServer"
+   },
+   {
+    "group": "attributes",
+    "item": "通過時間",
+    "ok": true,
+    "by": "maximumDecisionTime"
+   },
+   {
+    "group": "attributes",
+    "item": "扉の閉じる速さ",
+    "ok": true,
+    "by": "maximumDecisionTime"
+   },
+   {
+    "group": "ports",
+    "item": "カード情報",
+    "ok": true,
+    "by": "ReaderCardOutputPort"
+   },
+   {
+    "group": "ports",
+    "item": "照会",
+    "ok": false,
+    "by": null
+   },
+   {
+    "group": "ports",
+    "item": "開閉指令",
+    "ok": true,
+    "by": "ControllerDoorPort"
+   },
+   {
+    "group": "states",
+    "item": "開",
+    "ok": true,
+    "by": "OpenForPassage"
+   },
+   {
+    "group": "states",
+    "item": "閉",
+    "ok": true,
+    "by": "ClosedBlocking"
+   },
+   {
+    "group": "states",
+    "item": "警告",
+    "ok": true,
+    "by": "Warning"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 3",
+    "ok": true,
+    "by": 5
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 2",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 2",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 2",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 2",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 1,
+   "where": [
+    "turnstile.controller.serverPort / stationServer.controllerPort"
+   ]
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 1
+ }
+}

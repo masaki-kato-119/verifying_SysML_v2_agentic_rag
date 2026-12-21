@@ -1,0 +1,254 @@
+{
+ "task": "solarlamp",
+ "files": 2,
+ "checker": {
+  "errors": 14,
+  "warnings": 0,
+  "syntax_errors": 10,
+  "hints": 0,
+  "files": {
+   "StreetLightBehaviorAndCalculation.sysml": {
+    "errors": 10,
+    "warnings": 0,
+    "syntax_errors": 10,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 19, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "parse",
+      "message": "no viable alternative at input 'darknessThreshold_lux;' (line 19, column 61)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 24,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 24, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 24,
+      "rule": "parse",
+      "message": "no viable alternative at input 'humanDetected;' (line 24, column 28)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 29,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 29, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 29,
+      "rule": "parse",
+      "message": "no viable alternative at input 'fullOnDuration_s;' (line 29, column 50)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 34,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 34, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 34,
+      "rule": "parse",
+      "message": "no viable alternative at input 'darknessThreshold_lux;' (line 34, column 62)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 39,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 39, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 39,
+      "rule": "parse",
+      "message": "no viable alternative at input 'darknessThreshold_lux;' (line 39, column 62)",
+      "syntax_error": true
+     }
+    ]
+   },
+   "StreetLightStructure.sysml": {
+    "errors": 4,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 32,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'producer' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 32,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'consumer' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 38,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'sensor' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 38,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'controller' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 17,
+  "total": 17,
+  "rate": 1.0,
+  "items": [
+   {
+    "group": "parts",
+    "item": "太陽電池パネル",
+    "ok": true,
+    "by": "SolarPanel"
+   },
+   {
+    "group": "parts",
+    "item": "充電制御器",
+    "ok": true,
+    "by": "ChargeController"
+   },
+   {
+    "group": "parts",
+    "item": "蓄電池",
+    "ok": true,
+    "by": "Battery"
+   },
+   {
+    "group": "parts",
+    "item": "LED 灯具",
+    "ok": true,
+    "by": "StreetLightAnalysis"
+   },
+   {
+    "group": "parts",
+    "item": "照度センサー",
+    "ok": true,
+    "by": "StreetLightAnalysis"
+   },
+   {
+    "group": "parts",
+    "item": "人感センサー",
+    "ok": true,
+    "by": "MotionSensor"
+   },
+   {
+    "group": "attributes",
+    "item": "パネルの出力",
+    "ok": true,
+    "by": "power"
+   },
+   {
+    "group": "attributes",
+    "item": "蓄電池容量",
+    "ok": true,
+    "by": "capacity_Wh"
+   },
+   {
+    "group": "attributes",
+    "item": "LED の消費電力",
+    "ok": true,
+    "by": "power"
+   },
+   {
+    "group": "ports",
+    "item": "発電電力",
+    "ok": true,
+    "by": "PowerOutputPort"
+   },
+   {
+    "group": "ports",
+    "item": "検知",
+    "ok": true,
+    "by": "DetectionOutputPort"
+   },
+   {
+    "group": "states",
+    "item": "消灯",
+    "ok": true,
+    "by": "OffDay"
+   },
+   {
+    "group": "states",
+    "item": "減光点灯",
+    "ok": true,
+    "by": "Dim"
+   },
+   {
+    "group": "states",
+    "item": "全点灯",
+    "ok": true,
+    "by": "Full"
+   },
+   {
+    "group": "calc",
+    "item": "点灯できる日数",
+    "ok": true,
+    "by": "noSunDays"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 4",
+    "ok": true,
+    "by": 10
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 0,
+   "where": []
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 0
+ }
+}

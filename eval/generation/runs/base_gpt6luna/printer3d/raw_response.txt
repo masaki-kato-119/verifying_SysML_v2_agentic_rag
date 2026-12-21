@@ -1,0 +1,366 @@
+=== file: 01_PrinterDefinitions.sysml ===
+package PrinterDefinitions {
+    private import ScalarValues::*;
+
+    item def GCodeProgram;
+    item def DriveCommand;
+    item def SensorMeasurement;
+    item def OperationCommand;
+    item def StatusDisplay;
+    item def PowerFeed;
+    item def PrintSettings;
+    item def ThermalReady;
+    item def PrintedObject;
+    item def PrintNotification;
+
+    port def GCodeOutPort {
+        out item program : GCodeProgram;
+    }
+
+    port def GCodeInPort {
+        in item program : GCodeProgram;
+    }
+
+    port def DriveCommandOutPort {
+        out item command : DriveCommand;
+    }
+
+    port def DriveCommandInPort {
+        in item command : DriveCommand;
+    }
+
+    port def MeasurementOutPort {
+        out item measurement : SensorMeasurement;
+    }
+
+    port def MeasurementInPort {
+        in item measurement : SensorMeasurement;
+    }
+
+    port def PanelUserPort {
+        in item display : StatusDisplay;
+        out item operation : OperationCommand;
+    }
+
+    port def UserPanelPort {
+        out item display : StatusDisplay;
+        in item operation : OperationCommand;
+    }
+
+    port def PanelControllerPort {
+        in item display : StatusDisplay;
+        out item operation : OperationCommand;
+    }
+
+    port def ControllerPanelPort {
+        out item display : StatusDisplay;
+        in item operation : OperationCommand;
+    }
+
+    port def PowerOutPort {
+        out item power : PowerFeed;
+    }
+
+    port def PowerInPort {
+        in item power : PowerFeed;
+    }
+
+    interface def GCodeInterface {
+        end source : GCodeOutPort;
+        end target : GCodeInPort;
+        flow of GCodeProgram from source.program to target.program;
+    }
+
+    interface def DriveCommandInterface {
+        end source : DriveCommandOutPort;
+        end target : DriveCommandInPort;
+        flow of DriveCommand from source.command to target.command;
+    }
+
+    interface def MeasurementInterface {
+        end source : MeasurementOutPort;
+        end target : MeasurementInPort;
+        flow of SensorMeasurement from source.measurement to target.measurement;
+    }
+
+    interface def PanelUserInterface {
+        end panel : PanelUserPort;
+        end user : UserPanelPort;
+        flow of OperationCommand from user.operation to panel.operation;
+        flow of StatusDisplay from panel.display to user.display;
+    }
+
+    interface def PanelControllerInterface {
+        end panel : PanelControllerPort;
+        end controller : ControllerPanelPort;
+        flow of OperationCommand from panel.operation to controller.operation;
+        flow of StatusDisplay from controller.display to panel.display;
+    }
+
+    interface def PowerInterface {
+        end source : PowerOutPort;
+        end target : PowerInPort;
+        flow of PowerFeed from source.power to target.power;
+    }
+}
+
+=== file: 02_PrinterBehavior.sysml ===
+package PrinterBehavior {
+    private import ScalarValues::*;
+    private import PrinterDefinitions::*;
+
+    event def HeatingComplete;
+    event def FilamentRunout;
+    event def ErrorDetected;
+    event def ResumeRequested;
+    event def PrintCancelled;
+
+    action def ReadGCode {
+        in item program : GCodeProgram;
+        out item parsedProgram : GCodeProgram;
+    }
+
+    action def HeatNozzleAndBed {
+        in item settings : PrintSettings;
+        out item ready : ThermalReady;
+    }
+
+    action def DepositLayerByLayer {
+        in item program : GCodeProgram;
+        in item thermalReady : ThermalReady;
+        out item object : PrintedObject;
+    }
+
+    action def CoolAndNotify {
+        in item object : PrintedObject;
+        out item notification : PrintNotification;
+    }
+
+    action def BuildPart {
+        in item gcode : GCodeProgram;
+        in item settings : PrintSettings;
+        out item completion : PrintNotification;
+
+        action readGCode : ReadGCode;
+        action heatNozzleAndBed : HeatNozzleAndBed;
+        action depositLayerByLayer : DepositLayerByLayer;
+        action coolAndNotify : CoolAndNotify;
+
+        first readGCode;
+        then heatNozzleAndBed;
+        then depositLayerByLayer;
+        then coolAndNotify;
+
+        flow of GCodeProgram from gcode to readGCode.program;
+        flow of PrintSettings from settings to heatNozzleAndBed.settings;
+        flow of GCodeProgram from readGCode.parsedProgram to depositLayerByLayer.program;
+        flow of ThermalReady from heatNozzleAndBed.ready to depositLayerByLayer.thermalReady;
+        flow of PrintedObject from depositLayerByLayer.object to coolAndNotify.object;
+        flow of PrintNotification from coolAndNotify.notification to completion;
+    }
+
+    state def PrinterStateMachine {
+        state Idle;
+        state Heating;
+        state Printing;
+        state Paused;
+        state Error;
+
+        transition startHeating first Idle then Heating;
+        transition heatingComplete first Heating accept HeatingComplete then Printing;
+        transition filamentRunout first Printing accept FilamentRunout then Paused;
+        transition resumePrinting first Paused accept ResumeRequested then Printing;
+        transition printFinished first Printing then Idle;
+        transition errorFromIdle first Idle accept ErrorDetected then Error;
+        transition errorFromHeating first Heating accept ErrorDetected then Error;
+        transition errorFromPrinting first Printing accept ErrorDetected then Error;
+        transition errorFromPaused first Paused accept ErrorDetected then Error;
+        transition cancelFromPaused first Paused accept PrintCancelled then Idle;
+    }
+}
+
+=== file: 03_PrinterStructure.sysml ===
+package PrinterStructure {
+    private import ScalarValues::*;
+    private import PrinterDefinitions::*;
+    private import PrinterBehavior::*;
+
+    part def Frame;
+
+    part def XAxisStage {
+        port drive : DriveCommandInPort;
+    }
+
+    part def YAxisStage {
+        port drive : DriveCommandInPort;
+    }
+
+    part def ZAxisStage {
+        port drive : DriveCommandInPort;
+    }
+
+    part def Extruder {
+        port drive : DriveCommandInPort;
+    }
+
+    part def Hotend;
+
+    part def HeatedBed;
+
+    part def FilamentSensor {
+        port measurement : MeasurementOutPort;
+    }
+
+    part def ControlBoard {
+        port gcode : GCodeInPort;
+        port xDrive : DriveCommandOutPort;
+        port yDrive : DriveCommandOutPort;
+        port zDrive : DriveCommandOutPort;
+        port extruderDrive : DriveCommandOutPort;
+        port sensorInput : MeasurementInPort;
+        port panel : ControllerPanelPort;
+    }
+
+    part def OperatorScreen {
+        port user : PanelUserPort;
+        port controller : PanelControllerPort;
+    }
+
+    part def Printer {
+        attribute buildWidth_mm : Real;
+        attribute buildDepth_mm : Real;
+        attribute buildHeight_mm : Real;
+        attribute nozzleTemperature_degC : Real;
+        attribute bedTemperature_degC : Real;
+        attribute printSpeed_mm_per_s : Real;
+        attribute nozzleDiameter_mm : Real;
+
+        port power : PowerInPort;
+
+        part frame : Frame;
+        part xAxis : XAxisStage;
+        part yAxis : YAxisStage;
+        part zAxis : ZAxisStage;
+        part extruder : Extruder;
+        part hotend : Hotend;
+        part heatedBed : HeatedBed;
+        part filamentSensor : FilamentSensor;
+        part controlBoard : ControlBoard;
+        part operatorScreen : OperatorScreen;
+
+        interface xAxisControl : DriveCommandInterface
+            connect controlBoard.xDrive to xAxis.drive;
+        interface yAxisControl : DriveCommandInterface
+            connect controlBoard.yDrive to yAxis.drive;
+        interface zAxisControl : DriveCommandInterface
+            connect controlBoard.zDrive to zAxis.drive;
+        interface extruderControl : DriveCommandInterface
+            connect controlBoard.extruderDrive to extruder.drive;
+        interface filamentMeasurement : MeasurementInterface
+            connect filamentSensor.measurement to controlBoard.sensorInput;
+        interface screenControl : PanelControllerInterface
+            connect operatorScreen.controller to controlBoard.panel;
+
+        perform buildPart : BuildPart;
+        state lifecycle : PrinterStateMachine;
+    }
+
+    part def User {
+        port interface : UserPanelPort;
+    }
+
+    part def SlicerSoftware {
+        port gcode : GCodeOutPort;
+    }
+
+    part def PowerSupply {
+        port output : PowerOutPort;
+    }
+
+    part def PrinterSystem {
+        part printer : Printer;
+        part user : User;
+        part slicer : SlicerSoftware;
+        part powerSupply : PowerSupply;
+
+        interface slicedGCode : GCodeInterface
+            connect slicer.gcode to printer.controlBoard.gcode;
+        interface operatorInteraction : PanelUserInterface
+            connect printer.operatorScreen.user to user.interface;
+        interface printerPower : PowerInterface
+            connect powerSupply.output to printer.power;
+    }
+}
+
+=== file: 04_PrinterRequirementsAndCalculation.sysml ===
+package PrinterRequirementsAndCalculation {
+    private import ScalarValues::*;
+    private import PrinterDefinitions::*;
+    private import PrinterStructure::*;
+
+    requirement def NozzleTemperatureRequirement {
+        attribute id : String = "REQ-001";
+        subject printer : Printer;
+        attribute targetTemperature_degC : Real;
+        attribute measuredTemperature_degC : Real;
+
+        require constraint nozzleTemperatureTolerance {
+            measuredTemperature_degC >= targetTemperature_degC - 3.0 and
+            measuredTemperature_degC <= targetTemperature_degC + 3.0
+        }
+    }
+
+    requirement def HeatingTimeRequirement {
+        attribute id : String = "REQ-002";
+        subject printer : Printer;
+        attribute heatingTime_min : Real;
+
+        require constraint heatingTimeLimit {
+            heatingTime_min <= 5.0
+        }
+    }
+
+    requirement def LayerPitchRequirement {
+        attribute id : String = "REQ-003";
+        subject printer : Printer;
+        attribute layerPitch_mm : Real;
+
+        require constraint layerPitchRange {
+            layerPitch_mm >= 0.1 and layerPitch_mm <= 0.3
+        }
+    }
+
+    verification def NozzleTemperatureVerification {
+        subject printer : Printer;
+        attribute targetTemperature_degC : Real;
+        attribute measuredTemperature_degC : Real;
+
+        objective {
+            measuredTemperature_degC >= targetTemperature_degC - 3.0 and
+            measuredTemperature_degC <= targetTemperature_degC + 3.0
+        }
+    }
+
+    calc def PrintTimeEstimate {
+        in attribute buildVolume_mm3 : Real;
+        in attribute extrusionRate_mm3_per_s : Real;
+        out attribute estimatedTime_s : Real =
+            buildVolume_mm3 / extrusionRate_mm3_per_s;
+    }
+
+    part def PrinterVerificationContext {
+        part printer : Printer;
+
+        requirement nozzleTemperature : NozzleTemperatureRequirement;
+        requirement heatingTime : HeatingTimeRequirement;
+        requirement layerPitch : LayerPitchRequirement;
+        verification nozzleTemperatureTest : NozzleTemperatureVerification;
+
+        satisfy nozzleTemperature by printer;
+        satisfy heatingTime by printer;
+        satisfy layerPitch by printer;
+        verify nozzleTemperature by nozzleTemperatureTest;
+
+        calc printTime : PrintTimeEstimate;
+    }
+}

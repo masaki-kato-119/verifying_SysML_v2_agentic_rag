@@ -1,0 +1,1884 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 234,
+ "warnings": 29,
+ "syntax_errors": 26,
+ "files": {
+  "CrossingBehavior.sysml": {
+   "errors": 81,
+   "warnings": 2,
+   "syntax_errors": 7,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 15,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 14,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 31,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 29,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 121,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DetectionSignal'."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ApproachDetected'."
+    },
+    {
+     "severity": "error",
+     "line": 14,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ApproachDetected'."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DriveCommand'."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DriveCommand'."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DriveCommand'."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DriveCommand'."
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Boolean'."
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Boolean'."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DetectionSignal'."
+    },
+    {
+     "severity": "error",
+     "line": 26,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Boolean'."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DetectionSignal'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DetectionSignal'."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DriveCommand'."
+    },
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DriveCommand'."
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Boolean'."
+    },
+    {
+     "severity": "error",
+     "line": 62,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Controller'."
+    },
+    {
+     "severity": "error",
+     "line": 79,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ApproachDetected'."
+    },
+    {
+     "severity": "error",
+     "line": 88,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PassageDetected'."
+    },
+    {
+     "severity": "error",
+     "line": 93,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'BarrierUp'."
+    },
+    {
+     "severity": "error",
+     "line": 98,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DetectorFailure'."
+    },
+    {
+     "severity": "error",
+     "line": 103,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DetectorFailure'."
+    },
+    {
+     "severity": "error",
+     "line": 108,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DetectorFailure'."
+    },
+    {
+     "severity": "error",
+     "line": 113,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DetectorFailure'."
+    },
+    {
+     "severity": "error",
+     "line": 118,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'RepairDone'."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 14,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 26,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 14,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 31,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 14,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 31,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 29,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 59,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 27,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 55,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 27,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 55,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 14,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 42,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 14,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 44,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 50,
+     "column": 14,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 50,
+     "column": 43,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 62,
+     "column": 5,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 69,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 71,
+     "column": 15,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "error",
+     "line": 78,
+     "column": 23,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 79,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 87,
+     "column": 26,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 88,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 92,
+     "column": 26,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 93,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 97,
+     "column": 23,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 98,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 102,
+     "column": 26,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 103,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 107,
+     "column": 26,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 108,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 112,
+     "column": 26,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 113,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 117,
+     "column": 24,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 118,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    }
+   ]
+  },
+  "CrossingDefinitions.sysml": {
+   "errors": 27,
+   "warnings": 0,
+   "syntax_errors": 5,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 15,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 14,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 111,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Classifier 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Classifier 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Boolean'."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'LengthValue'."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Boolean'."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'String'."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Boolean'."
+    },
+    {
+     "severity": "error",
+     "line": 75,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'LengthValue'."
+    },
+    {
+     "severity": "error",
+     "line": 82,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'LengthValue'."
+    },
+    {
+     "severity": "error",
+     "line": 83,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DurationValue'."
+    },
+    {
+     "severity": "error",
+     "line": 101,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'SpeedValue'."
+    },
+    {
+     "severity": "error",
+     "line": 109,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DurationValue'."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 75,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 82,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 83,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 101,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 109,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    }
+   ]
+  },
+  "CrossingRequirements.sysml": {
+   "errors": 53,
+   "warnings": 14,
+   "syntax_errors": 8,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 15,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 14,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 31,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 29,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 28,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 68,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 23,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'SpeedValue'."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DurationValue'."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 21,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DurationValue'."
+    },
+    {
+     "severity": "error",
+     "line": 14,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'LengthValue'."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 23,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'train'."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'maxSpeed'."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'crossingSystem'."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'warningToCloseTime'."
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 25,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 's'."
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DurationValue'."
+    },
+    {
+     "severity": "error",
+     "line": 28,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DurationValue'."
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 46,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 's'."
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DurationValue'."
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 53,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 's'."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'crossingSystem'."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 50,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'warningToCloseTime'."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 's'."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'crossingSystem'."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 47,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'alarmSounder'."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 60,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'volume'."
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 45,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 's'."
+    },
+    {
+     "severity": "error",
+     "line": 56,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'crossingSystem'."
+    },
+    {
+     "severity": "error",
+     "line": 56,
+     "column": 50,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'controller'."
+    },
+    {
+     "severity": "error",
+     "line": 57,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'crossingSystem'."
+    },
+    {
+     "severity": "error",
+     "line": 57,
+     "column": 49,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'alarmSounder'."
+    },
+    {
+     "severity": "error",
+     "line": 58,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'crossingSystem'."
+    },
+    {
+     "severity": "error",
+     "line": 58,
+     "column": 49,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'battery'."
+    },
+    {
+     "severity": "error",
+     "line": 62,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'LevelCrossing'."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 14,
+     "column": 16,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 19,
+     "column": 23,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 20,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 21,
+     "column": 25,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 21,
+     "column": 25,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 28,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 29,
+     "column": 46,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 29,
+     "column": 46,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 41,
+     "column": 53,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 41,
+     "column": 53,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 45,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 46,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 46,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 49,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 52,
+     "column": 45,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 52,
+     "column": 45,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 62,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    }
+   ]
+  },
+  "CrossingStructure.sysml": {
+   "errors": 73,
+   "warnings": 13,
+   "syntax_errors": 6,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 15,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 14,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 31,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 57,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'LevelCrossing'."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 23,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'warningToCloseTime'."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 48,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 's'."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Controller'."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ApproachDetector'."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'detectionRange'."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 49,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'm'."
+    },
+    {
+     "severity": "error",
+     "line": 14,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PassageDetector'."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'detectionRange'."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 48,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'm'."
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Barrier'."
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'armLength'."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'closeTime'."
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'm'."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 's'."
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'WarningLamp'."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'AlarmSounder'."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'volume'."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ObstacleDetector'."
+    },
+    {
+     "severity": "error",
+     "line": 26,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Battery'."
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'capacity'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DetectionInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'detectionOut'."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 79,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'approachIn'."
+    },
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DetectionInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'detectionOut'."
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 78,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'passageIn'."
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DetectionInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'detectionOut'."
+    },
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 79,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'obstacleIn'."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DriveInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'barrierCmd'."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 68,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'cmdIn'."
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DriveInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'lampCmd'."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 69,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'cmdIn'."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DriveInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'soundCmd'."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 71,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'cmdIn'."
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 18,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Train'."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 23,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'maxSpeed'."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'm'."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 's'."
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 21,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'RoadUser'."
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TrafficControlCenter'."
+    },
+    {
+     "severity": "error",
+     "line": 55,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'StatusInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 56,
+     "column": 46,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'statusOut'."
+    },
+    {
+     "severity": "error",
+     "line": 56,
+     "column": 84,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'statusIn'."
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 5,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 8,
+     "column": 48,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 8,
+     "column": 48,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 12,
+     "column": 49,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 12,
+     "column": 49,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 14,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 15,
+     "column": 48,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 15,
+     "column": 48,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 18,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 18,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "warning",
+     "line": 19,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 19,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 26,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 5,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 49,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 49,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "warning",
+     "line": 49,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 5,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 5,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 55,
+     "column": 5,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    }
+   ]
+  }
+ },
+ "hidden": [],
+ "unindexed": [
+  "CrossingBehavior.sysml",
+  "CrossingDefinitions.sysml",
+  "CrossingRequirements.sysml",
+  "CrossingStructure.sysml"
+ ]
+}

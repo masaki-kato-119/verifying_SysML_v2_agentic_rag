@@ -1,0 +1,1300 @@
+{
+ "task": "tramdoor",
+ "files": 5,
+ "checker": {
+  "errors": 138,
+  "warnings": 0,
+  "syntax_errors": 38,
+  "hints": 0,
+  "files": {
+   "TramDoorBehavior.sysml": {
+    "errors": 42,
+    "warnings": 0,
+    "syntax_errors": 21,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 77,
+      "rule": "parse",
+      "message": "extraneous input 'event' expecting {'<', '{', '}', ';', '#', 'then', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', 'state', 'individual', 'item', 'part', 'action', 'attribute', 'port', 'abstract', 'constant', 'ref', '[', 'locale', 'doc', 'variation', 'variant', 'constraint', 'return', 'assert', 'require', 'assume', 'type', 'derived', 'ordered', 'nonunique', 'in', 'loop', 'out', 'inout', 'accept', 'do', 'if', 'binding', 'bind', 'first', 'succession', 'entry', 'exit', 'transition', 'public', 'private', 'protected', ID, QUOTED_NAME, DOC_COMMENT} (line 77, column 8)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 84,
+      "rule": "parse",
+      "message": "extraneous input 'entry' expecting {'standard', 'library', 'package', '<', '{', '}', ';', '#', 'dependency', 'then', 'event', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', 'exhibit', 'state', 'individual', 'snapshot', 'timeslice', 'item', 'part', 'action', 'attribute', 'port', 'abstract', 'def', 'constant', 'ref', '[', 'interaction', 'comment', 'locale', 'doc', 'rep', 'language', 'alias', 'case', 'variation', 'variant', 'analysis', 'verification', 'use', 'include', 'view', 'viewpoint', 'rendering', 'metadata', '@', 'calc', 'constraint', 'requirement', 'assert', 'require', 'assume', 'not', 'satisfy', 'verify', 'interface', 'connect', 'allocation', 'allocate', 'connection', 'concern', 'activity', 'type', 'derived', 'actor', 'enum', 'ordered', 'nonunique', 'flow', 'in', 'loop', 'out', 'inout', 'perform', 'message', 'binding', 'bind', 'first', 'import', 'public', 'private', 'protected', 'expose', 'filter', ID, QUOTED_NAME, DOC_COMMENT} (line 84, column 8)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 84,
+      "rule": "parse",
+      "message": "no viable alternative at input 'thenclosedLocked' (line 84, column 20)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 93,
+      "rule": "parse",
+      "message": "extraneous input 'transition' expecting {<EOF>, 'standard', 'library', 'package', '<', '{', '}', ';', '#', 'dependency', 'then', 'event', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', 'exhibit', 'state', 'individual', 'snapshot', 'timeslice', 'item', 'part', 'action', 'attribute', 'port', 'abstract', 'def', 'constant', 'ref', '[', 'interaction', 'comment', 'locale', 'doc', 'rep', 'language', 'alias', 'case', 'variation', 'variant', 'analysis', 'verification', 'use', 'include', 'view', 'viewpoint', 'rendering', 'metadata', '@', 'calc', 'constraint', 'requirement', 'assert', 'require', 'assume', 'not', 'satisfy', 'verify', 'interface', 'connect', 'allocation', 'allocate', 'connection', 'concern', 'activity', 'type', 'derived', 'actor', 'enum', 'ordered', 'nonunique', 'flow', 'in', 'loop', 'out', 'inout', 'perform', 'message', 'binding', 'bind', 'first', 'import', 'public', 'private', 'protected', 'expose', 'filter', ID, QUOTED_NAME, DOC_COMMENT} (line 93, column 8)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 95,
+      "rule": "parse",
+      "message": "mismatched input 'accept' expecting 'then' (line 95, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 98,
+      "rule": "parse",
+      "message": "extraneous input 'transition' expecting {<EOF>, 'standard', 'library', 'package', '<', '{', '}', ';', '#', 'dependency', 'then', 'event', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', 'exhibit', 'state', 'individual', 'snapshot', 'timeslice', 'item', 'part', 'action', 'attribute', 'port', 'abstract', 'def', 'constant', 'ref', '[', 'interaction', 'comment', 'locale', 'doc', 'rep', 'language', 'alias', 'case', 'variation', 'variant', 'analysis', 'verification', 'use', 'include', 'view', 'viewpoint', 'rendering', 'metadata', '@', 'calc', 'constraint', 'requirement', 'assert', 'require', 'assume', 'not', 'satisfy', 'verify', 'interface', 'connect', 'allocation', 'allocate', 'connection', 'concern', 'activity', 'type', 'derived', 'actor', 'enum', 'ordered', 'nonunique', 'flow', 'in', 'loop', 'out', 'inout', 'perform', 'message', 'binding', 'bind', 'first', 'import', 'public', 'private', 'protected', 'expose', 'filter', ID, QUOTED_NAME, DOC_COMMENT} (line 98, column 8)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 100,
+      "rule": "parse",
+      "message": "mismatched input 'accept' expecting 'then' (line 100, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 102,
+      "rule": "parse",
+      "message": "extraneous input 'transition' expecting {<EOF>, 'standard', 'library', 'package', '<', '{', '}', ';', '#', 'dependency', 'then', 'event', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', 'exhibit', 'state', 'individual', 'snapshot', 'timeslice', 'item', 'part', 'action', 'attribute', 'port', 'abstract', 'def', 'constant', 'ref', '[', 'interaction', 'comment', 'locale', 'doc', 'rep', 'language', 'alias', 'case', 'variation', 'variant', 'analysis', 'verification', 'use', 'include', 'view', 'viewpoint', 'rendering', 'metadata', '@', 'calc', 'constraint', 'requirement', 'assert', 'require', 'assume', 'not', 'satisfy', 'verify', 'interface', 'connect', 'allocation', 'allocate', 'connection', 'concern', 'activity', 'type', 'derived', 'actor', 'enum', 'ordered', 'nonunique', 'flow', 'in', 'loop', 'out', 'inout', 'perform', 'message', 'binding', 'bind', 'first', 'import', 'public', 'private', 'protected', 'expose', 'filter', ID, QUOTED_NAME, DOC_COMMENT} (line 102, column 8)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 104,
+      "rule": "parse",
+      "message": "mismatched input 'accept' expecting 'then' (line 104, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 106,
+      "rule": "parse",
+      "message": "extraneous input 'transition' expecting {<EOF>, 'standard', 'library', 'package', '<', '{', '}', ';', '#', 'dependency', 'then', 'event', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', 'exhibit', 'state', 'individual', 'snapshot', 'timeslice', 'item', 'part', 'action', 'attribute', 'port', 'abstract', 'def', 'constant', 'ref', '[', 'interaction', 'comment', 'locale', 'doc', 'rep', 'language', 'alias', 'case', 'variation', 'variant', 'analysis', 'verification', 'use', 'include', 'view', 'viewpoint', 'rendering', 'metadata', '@', 'calc', 'constraint', 'requirement', 'assert', 'require', 'assume', 'not', 'satisfy', 'verify', 'interface', 'connect', 'allocation', 'allocate', 'connection', 'concern', 'activity', 'type', 'derived', 'actor', 'enum', 'ordered', 'nonunique', 'flow', 'in', 'loop', 'out', 'inout', 'perform', 'message', 'binding', 'bind', 'first', 'import', 'public', 'private', 'protected', 'expose', 'filter', ID, QUOTED_NAME, DOC_COMMENT} (line 106, column 8)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 108,
+      "rule": "parse",
+      "message": "mismatched input 'accept' expecting 'then' (line 108, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 111,
+      "rule": "parse",
+      "message": "extraneous input 'transition' expecting {<EOF>, 'standard', 'library', 'package', '<', '{', '}', ';', '#', 'dependency', 'then', 'event', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', 'exhibit', 'state', 'individual', 'snapshot', 'timeslice', 'item', 'part', 'action', 'attribute', 'port', 'abstract', 'def', 'constant', 'ref', '[', 'interaction', 'comment', 'locale', 'doc', 'rep', 'language', 'alias', 'case', 'variation', 'variant', 'analysis', 'verification', 'use', 'include', 'view', 'viewpoint', 'rendering', 'metadata', '@', 'calc', 'constraint', 'requirement', 'assert', 'require', 'assume', 'not', 'satisfy', 'verify', 'interface', 'connect', 'allocation', 'allocate', 'connection', 'concern', 'activity', 'type', 'derived', 'actor', 'enum', 'ordered', 'nonunique', 'flow', 'in', 'loop', 'out', 'inout', 'perform', 'message', 'binding', 'bind', 'first', 'import', 'public', 'private', 'protected', 'expose', 'filter', ID, QUOTED_NAME, DOC_COMMENT} (line 111, column 8)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 113,
+      "rule": "parse",
+      "message": "mismatched input 'accept' expecting 'then' (line 113, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 115,
+      "rule": "parse",
+      "message": "extraneous input 'transition' expecting {<EOF>, 'standard', 'library', 'package', '<', '{', '}', ';', '#', 'dependency', 'then', 'event', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', 'exhibit', 'state', 'individual', 'snapshot', 'timeslice', 'item', 'part', 'action', 'attribute', 'port', 'abstract', 'def', 'constant', 'ref', '[', 'interaction', 'comment', 'locale', 'doc', 'rep', 'language', 'alias', 'case', 'variation', 'variant', 'analysis', 'verification', 'use', 'include', 'view', 'viewpoint', 'rendering', 'metadata', '@', 'calc', 'constraint', 'requirement', 'assert', 'require', 'assume', 'not', 'satisfy', 'verify', 'interface', 'connect', 'allocation', 'allocate', 'connection', 'concern', 'activity', 'type', 'derived', 'actor', 'enum', 'ordered', 'nonunique', 'flow', 'in', 'loop', 'out', 'inout', 'perform', 'message', 'binding', 'bind', 'first', 'import', 'public', 'private', 'protected', 'expose', 'filter', ID, QUOTED_NAME, DOC_COMMENT} (line 115, column 8)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 117,
+      "rule": "parse",
+      "message": "mismatched input 'accept' expecting 'then' (line 117, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 126,
+      "rule": "parse",
+      "message": "extraneous input '}' expecting {<EOF>, 'standard', 'library', 'package', '<', '{', ';', '#', 'dependency', 'then', 'event', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', 'exhibit', 'state', 'individual', 'snapshot', 'timeslice', 'item', 'part', 'action', 'attribute', 'port', 'abstract', 'def', 'constant', 'ref', '[', 'interaction', 'comment', 'locale', 'doc', 'rep', 'language', 'alias', 'case', 'variation', 'variant', 'analysis', 'verification', 'use', 'include', 'view', 'viewpoint', 'rendering', 'metadata', '@', 'calc', 'constraint', 'requirement', 'assert', 'require', 'assume', 'not', 'satisfy', 'verify', 'interface', 'connect', 'allocation', 'allocate', 'connection', 'concern', 'activity', 'type', 'derived', 'actor', 'enum', 'ordered', 'nonunique', 'flow', 'in', 'loop', 'out', 'inout', 'perform', 'message', 'binding', 'bind', 'first', 'import', 'public', 'private', 'protected', 'expose', 'filter', ID, QUOTED_NAME, DOC_COMMENT} (line 126, column 0)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ISQ::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import SI::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import TramDoorDefinitions::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 6,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import TramDoorSystem::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 14,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 15,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 22,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 30,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DoorClosedConfirmation'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 35,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 36,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DoorClosedConfirmation'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 66,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DoorController'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 73,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'SpeedSignal'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 75,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 122,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DoorController'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 123,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DoorStates'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 45,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 51,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "TramDoorCalculation.sysml": {
+    "errors": 7,
+    "warnings": 0,
+    "syntax_errors": 3,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ISQ::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import SI::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Natural'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Natural` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DurationValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::DurationValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Natural'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Natural` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DurationValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::DurationValue` と書く）。",
+      "syntax_error": null
+     }
+    ]
+   },
+   "TramDoorDefinitions.sysml": {
+    "errors": 19,
+    "warnings": 0,
+    "syntax_errors": 3,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ISQ::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import SI::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Classifier 'LengthValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::LengthValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Classifier 'DurationValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::DurationValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Classifier 'ForceValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ForceValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Classifier 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 14,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 15,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 22,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ForceValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ForceValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Integer'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Integer` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 30,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 127,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 138,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Natural'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Natural` と書く）。",
+      "syntax_error": null
+     }
+    ]
+   },
+   "TramDoorRequirements.sysml": {
+    "errors": 23,
+    "warnings": 0,
+    "syntax_errors": 6,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ISQ::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import SI::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import TramDoorDefinitions::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 6,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import TramDoorSystem::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import TramDoorBehavior::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ForceValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ForceValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ForceValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ForceValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'N'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::N` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DurationValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::DurationValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DurationValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::DurationValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 's'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::s` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 25,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'tramDoorContext'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 38,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'tramDoorContext::doorSystem::door::openCloseTime'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 46,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'tramDoorContext'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 47,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'tramDoorContext'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 48,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'tramDoorStateContext'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 53,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PinchSensor'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An attribute must be typed by attribute definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 38,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An attribute must be typed by attribute definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "TramDoorSystem.sysml": {
+    "errors": 47,
+    "warnings": 0,
+    "syntax_errors": 5,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ISQ::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import SI::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import TramDoorDefinitions::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 6,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import TramDoorCalculation::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Driver'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Passenger'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TractionControl'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 13,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DoorSystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 14,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'doorCount'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DoorController'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 17,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DoorMotor'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'motorVoltage'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PinchSensor'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'detectionForce'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'N'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::N` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'OpenCloseButton'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 24,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DoorStatusSwitch'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 25,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'StepLight'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'AnnouncementDevice'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Door'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 28,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'doorWidth'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 28,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'mm'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::mm` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 29,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'openCloseTime'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 29,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 's'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::s` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 35,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'permissionOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 35,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'permissionIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 34,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PermissionInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 37,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'requestOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 37,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'requestIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 36,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'RequestInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 39,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'pinchOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 39,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'pinchIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 38,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PinchInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'driveOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'driveIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 40,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DriveInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 43,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'closedOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 43,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'closedIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 42,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ClosedConfirmInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 45,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'speedOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 45,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'speedIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 44,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'SpeedInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 48,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DurationValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::DurationValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 49,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'StopDuration'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 49,
+      "rule": "_check_scoped_references",
+      "message": "Must invoke a behavior or a behavioral feature",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 49,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 's'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::s` と書く）。",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 40,
+  "total": 42,
+  "rate": 0.9523809523809523,
+  "items": [
+   {
+    "group": "parts",
+    "item": "ドア制御器",
+    "ok": true,
+    "by": "doorController"
+   },
+   {
+    "group": "parts",
+    "item": "ドア駆動モータ",
+    "ok": true,
+    "by": "DoorMotor"
+   },
+   {
+    "group": "parts",
+    "item": "挟み込み検知センサー",
+    "ok": true,
+    "by": "PinchSensor"
+   },
+   {
+    "group": "parts",
+    "item": "開閉ボタン",
+    "ok": true,
+    "by": "OpenCloseButton"
+   },
+   {
+    "group": "parts",
+    "item": "ドア状態スイッチ",
+    "ok": true,
+    "by": "DoorStatusSwitch"
+   },
+   {
+    "group": "parts",
+    "item": "ステップ照明",
+    "ok": true,
+    "by": "StepLight"
+   },
+   {
+    "group": "parts",
+    "item": "車内放送装置",
+    "ok": true,
+    "by": "AnnouncementDevice"
+   },
+   {
+    "group": "external",
+    "item": "運転士",
+    "ok": true,
+    "by": "Driver"
+   },
+   {
+    "group": "external",
+    "item": "乗客",
+    "ok": true,
+    "by": "Passenger"
+   },
+   {
+    "group": "external",
+    "item": "走行制御装置",
+    "ok": true,
+    "by": "TractionControl"
+   },
+   {
+    "group": "attributes",
+    "item": "ドアの幅",
+    "ok": true,
+    "by": "DoorWidth"
+   },
+   {
+    "group": "attributes",
+    "item": "開閉時間",
+    "ok": true,
+    "by": "OpenCloseTime"
+   },
+   {
+    "group": "attributes",
+    "item": "検知力",
+    "ok": true,
+    "by": "PinchDetectionForce"
+   },
+   {
+    "group": "attributes",
+    "item": "モータ電圧",
+    "ok": true,
+    "by": "MotorVoltage"
+   },
+   {
+    "group": "attributes",
+    "item": "ドアの数",
+    "ok": true,
+    "by": "doorCount"
+   },
+   {
+    "group": "ports",
+    "item": "開扉・閉扉の許可",
+    "ok": true,
+    "by": "PermissionPort"
+   },
+   {
+    "group": "ports",
+    "item": "要求",
+    "ok": true,
+    "by": "RequestPort"
+   },
+   {
+    "group": "ports",
+    "item": "検知",
+    "ok": true,
+    "by": "sensorToController"
+   },
+   {
+    "group": "ports",
+    "item": "駆動指令",
+    "ok": true,
+    "by": "DrivePort"
+   },
+   {
+    "group": "ports",
+    "item": "戸閉の確認",
+    "ok": true,
+    "by": "ClosedConfirmPort"
+   },
+   {
+    "group": "actions",
+    "item": "停車を確認する",
+    "ok": true,
+    "by": "ConfirmStop"
+   },
+   {
+    "group": "actions",
+    "item": "ドアを開く",
+    "ok": true,
+    "by": "OpenDoor"
+   },
+   {
+    "group": "actions",
+    "item": "乗降を待つ",
+    "ok": true,
+    "by": "WaitBoarding"
+   },
+   {
+    "group": "actions",
+    "item": "閉扉を予告する",
+    "ok": true,
+    "by": "AnnounceClosing"
+   },
+   {
+    "group": "actions",
+    "item": "ドアを閉める",
+    "ok": true,
+    "by": "CloseDoor"
+   },
+   {
+    "group": "actions",
+    "item": "戸閉を通知する",
+    "ok": true,
+    "by": "ConfirmStop"
+   },
+   {
+    "group": "states",
+    "item": "閉・施錠",
+    "ok": true,
+    "by": "closedLocked"
+   },
+   {
+    "group": "states",
+    "item": "開扉中",
+    "ok": true,
+    "by": "opening"
+   },
+   {
+    "group": "states",
+    "item": "開",
+    "ok": true,
+    "by": "opening"
+   },
+   {
+    "group": "states",
+    "item": "閉扉中",
+    "ok": true,
+    "by": "closing"
+   },
+   {
+    "group": "states",
+    "item": "再開扉",
+    "ok": true,
+    "by": "reopening"
+   },
+   {
+    "group": "calc",
+    "item": "停車時間",
+    "ok": true,
+    "by": "StopDuration"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 6
+   },
+   {
+    "group": "counts",
+    "item": "interface_use >= 2",
+    "ok": true,
+    "by": 6
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 16
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 2",
+    "ok": false,
+    "by": 0
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 3",
+    "ok": false,
+    "by": 0
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 3,
+   "where": [
+    "driver.permissionOut / doorSystem.doorController.permissionIn",
+    "doorSystem.doorController.closedOut / tractionControl.closedIn",
+    "tractionControl.speedOut / doorSystem.doorController.speedIn"
+   ]
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 3
+ }
+}

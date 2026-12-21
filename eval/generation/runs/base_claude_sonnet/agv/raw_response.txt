@@ -1,0 +1,335 @@
+=== file: AgvDefs.sysml ===
+package AgvDefs {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+
+    // ---- 授受される品目 ----
+    item def Command {
+        attribute destination : String;
+        attribute payloadId : String;
+    }
+    item def StatusReport {
+        attribute stateName : String;
+        attribute batteryRatio : Real;
+    }
+    item def ScanData {
+        attribute pointCount : Integer;
+    }
+    item def SpeedCommand {
+        attribute targetSpeed : SpeedValue;
+    }
+    item def PowerFlow {
+        attribute power : PowerValue;
+    }
+    item def Route {
+        attribute waypointCount : Integer;
+    }
+
+    // ---- 状態遷移のトリガ ----
+    item def TaskAssigned;
+    item def ArrivedAtStation;
+    item def LoadingDone;
+    item def ObstacleDetected;
+    item def BatteryLow;
+    item def ChargeComplete;
+    item def EmergencyCleared;
+
+    // ---- ポート定義 ----
+    port def WirelessLinkPort {
+        out item report : StatusReport;
+        in item command : Command;
+    }
+    port def ChargePort {
+        out item supply : PowerFlow;
+    }
+    port def ScanPort {
+        out item scan : ScanData;
+    }
+    port def SpeedCmdPort {
+        out item speedCmd : SpeedCommand;
+    }
+
+    // ---- インタフェース定義 ----
+    interface def WirelessLink {
+        end server : WirelessLinkPort;
+        end vehicle : ~WirelessLinkPort;
+    }
+    interface def ChargeLink {
+        end station : ChargePort;
+        end battery : ~ChargePort;
+    }
+    interface def ScanLink {
+        end lidarEnd : ScanPort;
+        end controllerEnd : ~ScanPort;
+    }
+    interface def SpeedLink {
+        end controllerEnd : SpeedCmdPort;
+        end driveEnd : ~SpeedCmdPort;
+    }
+
+    // ---- 部品定義 ----
+    part def Body {
+        attribute mass : MassValue;
+    }
+    part def DriveModule {
+        attribute mass : MassValue;
+        port speedIn : ~SpeedCmdPort;
+    }
+    part def Battery {
+        attribute mass : MassValue;
+        attribute capacity : EnergyValue;
+        attribute ratedVoltage : ElectricPotentialDifferenceValue;
+        port chargeIn : ~ChargePort;
+    }
+    part def NavigationController {
+        attribute mass : MassValue;
+        port scanIn : ~ScanPort;
+        port speedOut : SpeedCmdPort;
+        port link : ~WirelessLinkPort;
+    }
+    part def Lidar {
+        attribute mass : MassValue;
+        port scanOut : ScanPort;
+    }
+    part def SafetyScanner {
+        attribute mass : MassValue;
+    }
+    part def ControlServer {
+        port link : WirelessLinkPort;
+    }
+    part def ChargingStation {
+        port chargeOut : ChargePort;
+    }
+}
+
+=== file: AgvStructure.sysml ===
+package AgvStructure {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+    import AgvDefs::*;
+    import AgvBehavior::*;
+
+    calc def OperatingTime {
+        in capacity : EnergyValue;
+        in avgPower : PowerValue;
+        return time : DurationValue = capacity / avgPower;
+    }
+
+    part def Agv {
+        attribute maxPayload : MassValue = 100 [kg];
+        attribute maxSpeed : SpeedValue = 1.5 [m / s];
+        attribute avgPower : PowerValue = 400 [W];
+
+        part body : Body {
+            attribute :>> mass = 90 [kg];
+        }
+        part driveLeft : DriveModule {
+            attribute :>> mass = 15 [kg];
+        }
+        part driveRight : DriveModule {
+            attribute :>> mass = 15 [kg];
+        }
+        part battery : Battery {
+            attribute :>> mass = 40 [kg];
+            attribute :>> capacity = 18000000.0 [J];
+            attribute :>> ratedVoltage = 48 [V];
+        }
+        part nav : NavigationController {
+            attribute :>> mass = 5 [kg];
+        }
+        part lidar : Lidar {
+            attribute :>> mass = 3 [kg];
+        }
+        part scanner : SafetyScanner {
+            attribute :>> mass = 2 [kg];
+        }
+
+        // 総質量のロールアップ
+        attribute totalMass : MassValue =
+            body.mass + driveLeft.mass + driveRight.mass + battery.mass
+            + nav.mass + lidar.mass + scanner.mass;
+
+        // 走行可能時間（バッテリー容量 / 平均消費電力）
+        attribute runtime : DurationValue = OperatingTime(battery.capacity, avgPower);
+
+        // 振る舞いの割り当て
+        action transport : TransportTask;
+        perform transport.receiveCommand;
+        part navPerform : NavigationController :> nav {
+            perform transport.planRoute;
+        }
+        part drivePerform : DriveModule :> driveLeft {
+            perform transport.drive;
+        }
+    }
+
+    part def AgvSystem {
+        part agv : Agv;
+        part server : ControlServer;
+        part station : ChargingStation;
+
+        interface wireless : WirelessLink connect server.link to agv.nav.link;
+        interface charging : ChargeLink connect station.chargeOut to agv.battery.chargeIn;
+        interface scanning : ScanLink connect agv.lidar.scanOut to agv.nav.scanIn;
+        interface speedLeft : SpeedLink connect agv.nav.speedOut to agv.driveLeft.speedIn;
+        interface speedRight : SpeedLink connect agv.nav.speedOut to agv.driveRight.speedIn;
+    }
+
+    part agvSystem : AgvSystem;
+}
+
+=== file: AgvBehavior.sysml ===
+package AgvBehavior {
+    import ScalarValues::*;
+    import AgvDefs::*;
+
+    action def ReceiveCommand {
+        in command : Command;
+        out accepted : Command;
+    }
+    action def PlanRoute {
+        in command : Command;
+        out route : Route;
+    }
+    action def Drive {
+        in route : Route;
+        out arrived : Boolean;
+    }
+    action def LoadUnload {
+        in arrived : Boolean;
+        out done : Boolean;
+    }
+    action def ReportCompletion {
+        in done : Boolean;
+        out report : StatusReport;
+    }
+
+    action def TransportTask {
+        in command : Command;
+        out report : StatusReport;
+
+        first start;
+        then action receiveCommand : ReceiveCommand;
+        then action planRoute : PlanRoute;
+        then action drive : Drive;
+        then action loadUnload : LoadUnload;
+        then action reportCompletion : ReportCompletion;
+        then done;
+
+        bind receiveCommand.command = command;
+        flow from receiveCommand.accepted to planRoute.command;
+        flow from planRoute.route to drive.route;
+        flow from drive.arrived to loadUnload.arrived;
+        flow from loadUnload.done to reportCompletion.done;
+        bind report = reportCompletion.report;
+    }
+
+    state def AgvStateMachine {
+        entry; then idle;
+
+        state idle;
+        state moving;
+        state loading;
+        state charging;
+        state emergencyStop;
+
+        transition idleToMoving
+            first idle
+            accept TaskAssigned
+            then moving;
+        transition movingToLoading
+            first moving
+            accept ArrivedAtStation
+            then loading;
+        transition loadingToIdle
+            first loading
+            accept LoadingDone
+            then idle;
+        transition idleToCharging
+            first idle
+            accept BatteryLow
+            then charging;
+        transition movingToCharging
+            first moving
+            accept BatteryLow
+            then charging;
+        transition chargingToIdle
+            first charging
+            accept ChargeComplete
+            then idle;
+        transition movingToStop
+            first moving
+            accept ObstacleDetected
+            then emergencyStop;
+        transition loadingToStop
+            first loading
+            accept ObstacleDetected
+            then emergencyStop;
+        transition idleToStop
+            first idle
+            accept ObstacleDetected
+            then emergencyStop;
+        transition stopToIdle
+            first emergencyStop
+            accept EmergencyCleared
+            then idle;
+    }
+}
+
+=== file: AgvRequirements.sysml ===
+package AgvRequirements {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+    import AgvStructure::*;
+
+    requirement def <'R-001'> TotalMassRequirement {
+        doc /* AGV の総質量は 250 kg 以下であること。 */
+        subject agv : Agv;
+        attribute massLimit : MassValue = 250 [kg];
+        require constraint { agv.totalMass <= massLimit }
+    }
+
+    requirement def <'R-002'> MaxSpeedRequirement {
+        doc /* AGV の最高速度は 2 m/s 以下であること。 */
+        subject agv : Agv;
+        attribute speedLimit : SpeedValue = 2 [m / s];
+        require constraint { agv.maxSpeed <= speedLimit }
+    }
+
+    requirement def <'R-003'> OperatingTimeRequirement {
+        doc /* 連続稼働時間は 8 時間（28800 s）以上であること。 */
+        subject agv : Agv;
+        attribute minRuntime : DurationValue = 28800 [s];
+        require constraint { agv.runtime >= minRuntime }
+    }
+
+    // 設計による充足
+    part agvDesign : Agv;
+
+    satisfy requirement massReq : TotalMassRequirement by agvDesign;
+    satisfy requirement speedReq : MaxSpeedRequirement by agvDesign;
+    satisfy requirement runtimeReq : OperatingTimeRequirement by agvDesign;
+}
+
+=== file: AgvVerification.sysml ===
+package AgvVerification {
+    import ScalarValues::*;
+    import AgvStructure::*;
+    import AgvRequirements::*;
+
+    // 総質量要求を検証する検証ケース
+    verification def TotalMassVerification {
+        subject testAgv : Agv;
+        objective {
+            verify requirement massCheck : TotalMassRequirement;
+        }
+        return verdict : Boolean = testAgv.totalMass <= 250 [kg];
+    }
+
+    verification totalMassTest : TotalMassVerification {
+        subject testAgv = AgvRequirements::agvDesign;
+    }
+}

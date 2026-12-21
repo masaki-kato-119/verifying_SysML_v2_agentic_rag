@@ -1,0 +1,217 @@
+{
+ "task": "smartlock",
+ "files": 2,
+ "checker": {
+  "errors": 3,
+  "warnings": 3,
+  "syntax_errors": 3,
+  "hints": 0,
+  "files": {
+   "SmartLockBehaviorRequirements.sysml": {
+    "errors": 3,
+    "warnings": 3,
+    "syntax_errors": 3,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "parse",
+      "message": "no viable alternative at input 'authenticatethen' (line 23, column 21)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 24,
+      "rule": "parse",
+      "message": "no viable alternative at input 'driveMotorthen' (line 24, column 19)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 25,
+      "rule": "parse",
+      "message": "no viable alternative at input 'notifyUnlockthen' (line 25, column 21)",
+      "syntax_error": true
+     },
+     {
+      "severity": "warning",
+      "line": 10,
+      "rule": "_check_action_def",
+      "message": "Action 'DriveMotor' にパラメータがありません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 12,
+      "rule": "_check_action_def",
+      "message": "Action 'NotifyUnlock' にパラメータがありません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 14,
+      "rule": "_check_action_body_structure",
+      "message": "[8.2.2.17] アクション 'SmartLockBehaviorRequirements::Unlock' に初期ノードがありません",
+      "syntax_error": null
+     }
+    ]
+   },
+   "SmartLockStructure.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   }
+  }
+ },
+ "coverage": {
+  "ok": 20,
+  "total": 20,
+  "rate": 1.0,
+  "items": [
+   {
+    "group": "parts",
+    "item": "錠前機構",
+    "ok": true,
+    "by": "SmartLockBehavior"
+   },
+   {
+    "group": "parts",
+    "item": "モーター",
+    "ok": true,
+    "by": "Motor"
+   },
+   {
+    "group": "parts",
+    "item": "制御器",
+    "ok": true,
+    "by": "controller"
+   },
+   {
+    "group": "parts",
+    "item": "指紋センサー",
+    "ok": true,
+    "by": "FingerprintSensor"
+   },
+   {
+    "group": "parts",
+    "item": "無線モジュール",
+    "ok": true,
+    "by": "WirelessModule"
+   },
+   {
+    "group": "parts",
+    "item": "電池",
+    "ok": true,
+    "by": "Battery"
+   },
+   {
+    "group": "parts",
+    "item": "スマートフォン",
+    "ok": true,
+    "by": "Smartphone"
+   },
+   {
+    "group": "attributes",
+    "item": "電池容量",
+    "ok": true,
+    "by": "capacity_mAh"
+   },
+   {
+    "group": "attributes",
+    "item": "施錠時間",
+    "ok": true,
+    "by": "unlockTime_s"
+   },
+   {
+    "group": "ports",
+    "item": "解錠要求",
+    "ok": true,
+    "by": "UnlockRequestPort"
+   },
+   {
+    "group": "ports",
+    "item": "駆動指令",
+    "ok": true,
+    "by": "MotorCommandPort"
+   },
+   {
+    "group": "actions",
+    "item": "認証する",
+    "ok": true,
+    "by": "AuthenticateUser"
+   },
+   {
+    "group": "actions",
+    "item": "モーターを駆動する",
+    "ok": true,
+    "by": "DriveMotor"
+   },
+   {
+    "group": "actions",
+    "item": "通知する",
+    "ok": true,
+    "by": "NotifyUnlock"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 2",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 2",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 2",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 2",
+    "ok": true,
+    "by": 2
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 1,
+   "where": [
+    "smartphone.unlockRequestPort / smartLock.wirelessModule.unlockRequestPort"
+   ]
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 1
+ }
+}

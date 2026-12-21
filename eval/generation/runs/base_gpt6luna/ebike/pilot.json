@@ -1,0 +1,609 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 51,
+ "warnings": 29,
+ "syntax_errors": 29,
+ "files": {
+  "BikeBehavior.sysml": {
+   "errors": 19,
+   "warnings": 0,
+   "syntax_errors": 5,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 55,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'succession'"
+    },
+    {
+     "severity": "error",
+     "line": 55,
+     "column": 25,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'measure'"
+    },
+    {
+     "severity": "error",
+     "line": 56,
+     "column": 25,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'chooseRatio'"
+    },
+    {
+     "severity": "error",
+     "line": 57,
+     "column": 25,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'controlMotor'"
+    },
+    {
+     "severity": "error",
+     "line": 59,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 50,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 50,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 53,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 53,
+     "column": 52,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    }
+   ]
+  },
+  "BikeCalculation.sysml": {
+   "errors": 0,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": []
+  },
+  "BikeDefinitions.sysml": {
+   "errors": 0,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": []
+  },
+  "BikeRequirements.sysml": {
+   "errors": 8,
+   "warnings": 8,
+   "syntax_errors": 4,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'objective'"
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 20,
+     "syntax_error": true,
+     "message": "no viable alternative at input '.'"
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 30,
+     "syntax_error": true,
+     "message": "no viable alternative at input '>='"
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 5,
+     "syntax_error": true,
+     "message": "missing EOF at '}'"
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'totalMass_kg'."
+    },
+    {
+     "severity": "warning",
+     "line": 15,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Must be a valid feature"
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Must be a valid feature"
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Must be a valid feature"
+    },
+    {
+     "severity": "warning",
+     "line": 35,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'mass_kg' from ElectricBicycle, ElectricBicycle, ElectricBicycle, ElectricBicycle, ElectricBicycle, ElectricBicycle, ElectricBicycle"
+    },
+    {
+     "severity": "warning",
+     "line": 35,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'motor' from ElectricBicycle, ElectricBicycle"
+    },
+    {
+     "severity": "warning",
+     "line": 35,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'battery' from ElectricBicycle, ElectricBicycle"
+    },
+    {
+     "severity": "warning",
+     "line": 35,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'torqueSensor' from ElectricBicycle, ElectricBicycle"
+    },
+    {
+     "severity": "warning",
+     "line": 35,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'controller' from ElectricBicycle, ElectricBicycle"
+    },
+    {
+     "severity": "warning",
+     "line": 35,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'display' from ElectricBicycle, ElectricBicycle"
+    },
+    {
+     "severity": "warning",
+     "line": 35,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'speedSensor' from ElectricBicycle, ElectricBicycle"
+    }
+   ]
+  },
+  "BikeStates.sysml": {
+   "errors": 0,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": []
+  },
+  "BikeStructure.sysml": {
+   "errors": 24,
+   "warnings": 21,
+   "syntax_errors": 20,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'connection'"
+    },
+    {
+     "severity": "error",
+     "line": 53,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'frame'"
+    },
+    {
+     "severity": "error",
+     "line": 66,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'ref'"
+    },
+    {
+     "severity": "error",
+     "line": 67,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'ref'"
+    },
+    {
+     "severity": "error",
+     "line": 74,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'frame'"
+    },
+    {
+     "severity": "error",
+     "line": 74,
+     "column": 19,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'mass_kg'"
+    },
+    {
+     "severity": "error",
+     "line": 74,
+     "column": 27,
+     "syntax_error": true,
+     "message": "no viable alternative at input '+'"
+    },
+    {
+     "severity": "error",
+     "line": 74,
+     "column": 34,
+     "syntax_error": true,
+     "message": "no viable alternative at input '.'"
+    },
+    {
+     "severity": "error",
+     "line": 74,
+     "column": 43,
+     "syntax_error": true,
+     "message": "no viable alternative at input '+'"
+    },
+    {
+     "severity": "error",
+     "line": 74,
+     "column": 52,
+     "syntax_error": true,
+     "message": "no viable alternative at input '.'"
+    },
+    {
+     "severity": "error",
+     "line": 74,
+     "column": 61,
+     "syntax_error": true,
+     "message": "no viable alternative at input '+'"
+    },
+    {
+     "severity": "error",
+     "line": 75,
+     "column": 23,
+     "syntax_error": true,
+     "message": "no viable alternative at input '.'"
+    },
+    {
+     "severity": "error",
+     "line": 75,
+     "column": 32,
+     "syntax_error": true,
+     "message": "no viable alternative at input '+'"
+    },
+    {
+     "severity": "error",
+     "line": 75,
+     "column": 46,
+     "syntax_error": true,
+     "message": "no viable alternative at input '.'"
+    },
+    {
+     "severity": "error",
+     "line": 75,
+     "column": 55,
+     "syntax_error": true,
+     "message": "no viable alternative at input '+'"
+    },
+    {
+     "severity": "error",
+     "line": 76,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '.'"
+    },
+    {
+     "severity": "error",
+     "line": 76,
+     "column": 33,
+     "syntax_error": true,
+     "message": "no viable alternative at input '+'"
+    },
+    {
+     "severity": "error",
+     "line": 76,
+     "column": 42,
+     "syntax_error": true,
+     "message": "no viable alternative at input '.'"
+    },
+    {
+     "severity": "error",
+     "line": 91,
+     "column": 28,
+     "syntax_error": true,
+     "message": "required (...)+ loop did not match anything at input '.'"
+    },
+    {
+     "severity": "error",
+     "line": 91,
+     "column": 29,
+     "syntax_error": true,
+     "message": "extraneous input 'connection' expecting 'to'"
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 14,
+     "syntax_error": false,
+     "message": "A connection must be typed by connection definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 44,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from Part, Port"
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "warning",
+     "line": 54,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 57,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 61,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 62,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 63,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 64,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 74,
+     "column": 19,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 74,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 74,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 74,
+     "column": 45,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 74,
+     "column": 53,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 75,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 75,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 75,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 75,
+     "column": 47,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 76,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 76,
+     "column": 25,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 76,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 76,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "error",
+     "line": 91,
+     "column": 21,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 91,
+     "column": 21,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from Part, Port"
+    },
+    {
+     "severity": "error",
+     "line": 91,
+     "column": 21,
+     "syntax_error": false,
+     "message": "Cannot have only one chaining feature"
+    }
+   ]
+  }
+ },
+ "hidden": [],
+ "unindexed": []
+}

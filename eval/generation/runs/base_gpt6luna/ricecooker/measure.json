@@ -1,0 +1,278 @@
+{
+ "task": "ricecooker",
+ "files": 2,
+ "checker": {
+  "errors": 13,
+  "warnings": 0,
+  "syntax_errors": 5,
+  "hints": 5,
+  "files": {
+   "CookerBehaviorRequirements.sysml": {
+    "errors": 13,
+    "warnings": 0,
+    "syntax_errors": 5,
+    "hints": 5,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "parse",
+      "message": "extraneous input 'def' expecting {'{', ';', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME} (line 5, column 10)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 6,
+      "rule": "parse",
+      "message": "extraneous input 'def' expecting {'{', ';', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME} (line 6, column 10)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "parse",
+      "message": "extraneous input 'def' expecting {'{', ';', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME} (line 7, column 10)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "parse",
+      "message": "extraneous input 'def' expecting {'{', ';', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME} (line 8, column 10)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "parse",
+      "message": "extraneous input 'def' expecting {'{', ';', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', '[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME} (line 9, column 10)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'StartEvent'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def StartEvent;` を定義して `accept StartEvent` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 25,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'SoakingTimeElapsedEvent'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def SoakingTimeElapsedEvent;` を定義して `accept SoakingTimeElapsedEvent` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 30,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'BoilingDetectedEvent'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def BoilingDetectedEvent;` を定義して `accept BoilingDetectedEvent` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 35,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'CookingCompleteEvent'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def CookingCompleteEvent;` を定義して `accept CookingCompleteEvent` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 40,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'CancelEvent'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def CancelEvent;` を定義して `accept CancelEvent` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 45,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'CancelEvent'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def CancelEvent;` を定義して `accept CancelEvent` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 50,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'CancelEvent'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def CancelEvent;` を定義して `accept CancelEvent` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 55,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'CancelEvent'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def CancelEvent;` を定義して `accept CancelEvent` とする）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "CookerStructure.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   }
+  }
+ },
+ "coverage": {
+  "ok": 21,
+  "total": 22,
+  "rate": 0.9545454545454546,
+  "items": [
+   {
+    "group": "parts",
+    "item": "内釜",
+    "ok": true,
+    "by": "InnerPot"
+   },
+   {
+    "group": "parts",
+    "item": "IH ヒーター",
+    "ok": true,
+    "by": "IHHeater"
+   },
+   {
+    "group": "parts",
+    "item": "温度センサー",
+    "ok": true,
+    "by": "TemperatureSensor"
+   },
+   {
+    "group": "parts",
+    "item": "制御器",
+    "ok": true,
+    "by": "Controller"
+   },
+   {
+    "group": "parts",
+    "item": "操作パネル",
+    "ok": true,
+    "by": "OperationPanel"
+   },
+   {
+    "group": "parts",
+    "item": "利用者",
+    "ok": true,
+    "by": "RiceCookerOperation"
+   },
+   {
+    "group": "attributes",
+    "item": "炊飯容量",
+    "ok": true,
+    "by": "capacity"
+   },
+   {
+    "group": "attributes",
+    "item": "ヒーター出力",
+    "ok": true,
+    "by": "heaterPower"
+   },
+   {
+    "group": "attributes",
+    "item": "保温温度",
+    "ok": true,
+    "by": "temperature"
+   },
+   {
+    "group": "ports",
+    "item": "設定・表示",
+    "ok": false,
+    "by": null
+   },
+   {
+    "group": "ports",
+    "item": "計測値",
+    "ok": true,
+    "by": "TemperatureSensorPort"
+   },
+   {
+    "group": "states",
+    "item": "待機",
+    "ok": true,
+    "by": "Standby"
+   },
+   {
+    "group": "states",
+    "item": "浸水",
+    "ok": true,
+    "by": "Soaking"
+   },
+   {
+    "group": "states",
+    "item": "加熱",
+    "ok": true,
+    "by": "Heating"
+   },
+   {
+    "group": "states",
+    "item": "蒸らし",
+    "ok": true,
+    "by": "Steaming"
+   },
+   {
+    "group": "states",
+    "item": "保温",
+    "ok": true,
+    "by": "KeepingWarm"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 4",
+    "ok": true,
+    "by": 8
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 1,
+   "where": [
+    "user.panelPort / cooker.panel.userPort"
+   ]
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 1
+ }
+}

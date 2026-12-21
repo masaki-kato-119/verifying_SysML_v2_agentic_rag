@@ -1,0 +1,387 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 44,
+ "warnings": 6,
+ "syntax_errors": 15,
+ "files": {
+  "01_PrinterDefinitions.sysml": {
+   "errors": 0,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": []
+  },
+  "02_PrinterBehavior.sysml": {
+   "errors": 27,
+   "warnings": 0,
+   "syntax_errors": 5,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 11,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'def'"
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 11,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'def'"
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 11,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'def'"
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 11,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'def'"
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 11,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'def'"
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 70,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 63,
+     "column": 49,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 63,
+     "column": 57,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 64,
+     "column": 49,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 64,
+     "column": 57,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 65,
+     "column": 47,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 65,
+     "column": 55,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 67,
+     "column": 44,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 67,
+     "column": 52,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 68,
+     "column": 50,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 68,
+     "column": 58,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 69,
+     "column": 52,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 69,
+     "column": 60,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 70,
+     "column": 48,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 70,
+     "column": 56,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 71,
+     "column": 49,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 71,
+     "column": 57,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    }
+   ]
+  },
+  "03_PrinterStructure.sysml": {
+   "errors": 11,
+   "warnings": 2,
+   "syntax_errors": 4,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 58,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'frame'"
+    },
+    {
+     "severity": "error",
+     "line": 87,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'interface'"
+    },
+    {
+     "severity": "error",
+     "line": 107,
+     "column": 56,
+     "syntax_error": true,
+     "message": "required (...)+ loop did not match anything at input '.'"
+    },
+    {
+     "severity": "error",
+     "line": 107,
+     "column": 57,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'interface'"
+    },
+    {
+     "severity": "error",
+     "line": 82,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'buildPart'."
+    },
+    {
+     "severity": "error",
+     "line": 82,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Must reference an action."
+    },
+    {
+     "severity": "error",
+     "line": 87,
+     "column": 14,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 87,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from Part, Port"
+    },
+    {
+     "severity": "error",
+     "line": 87,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 107,
+     "column": 52,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 107,
+     "column": 52,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from Part, Port"
+    },
+    {
+     "severity": "error",
+     "line": 107,
+     "column": 52,
+     "syntax_error": false,
+     "message": "Cannot have only one chaining feature"
+    },
+    {
+     "severity": "error",
+     "line": 107,
+     "column": 57,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    }
+   ]
+  },
+  "04_PrinterRequirementsAndCalculation.sysml": {
+   "errors": 6,
+   "warnings": 4,
+   "syntax_errors": 6,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'objective'"
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 38,
+     "syntax_error": true,
+     "message": "no viable alternative at input '>='"
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 64,
+     "syntax_error": true,
+     "message": "no viable alternative at input '-'"
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 38,
+     "syntax_error": true,
+     "message": "no viable alternative at input '<='"
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 64,
+     "syntax_error": true,
+     "message": "no viable alternative at input '+'"
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 5,
+     "syntax_error": true,
+     "message": "missing EOF at '}'"
+    },
+    {
+     "severity": "warning",
+     "line": 44,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 44,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 45,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 45,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    }
+   ]
+  }
+ },
+ "hidden": [],
+ "unindexed": []
+}

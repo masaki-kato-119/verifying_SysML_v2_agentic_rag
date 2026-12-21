@@ -1,0 +1,448 @@
+=== file: GreenhouseTypes.sysml ===
+package GreenhouseTypes {
+    private import ScalarValues::*;
+
+    attribute def TemperatureC :> Real {
+        doc /* Temperature in degrees Celsius (°C). */
+    }
+
+    attribute def HumidityPercent :> Real {
+        doc /* Relative humidity in percent (%). */
+    }
+
+    attribute def CO2ConcentrationPpm :> Real {
+        doc /* Carbon dioxide concentration in parts per million (ppm). */
+    }
+
+    attribute def HeatingPowerKW :> Real {
+        doc /* Heating power in kilowatts (kW). */
+    }
+
+    attribute def IrrigationFlowLPerMin :> Real {
+        doc /* Irrigation flow in litres per minute (L/min). */
+    }
+
+    attribute def HeatTransferCoefficientWPerM2K :> Real {
+        doc /* Overall heat transfer coefficient in W/(m²·K). */
+    }
+
+    attribute def AreaM2 :> Real {
+        doc /* Greenhouse envelope area in square metres (m²). */
+    }
+
+    attribute def TimeMinutes :> Real {
+        doc /* Time in minutes. */
+    }
+
+    item def SensorReadings {
+        attribute temperature : TemperatureC;
+        attribute humidity : HumidityPercent;
+        attribute co2Concentration : CO2ConcentrationPpm;
+    }
+
+    item def WeatherForecast {
+        attribute forecastTemperature : TemperatureC;
+        attribute forecastHumidity : HumidityPercent;
+        attribute forecastCO2Concentration : CO2ConcentrationPpm;
+    }
+
+    item def GrowerSettings {
+        attribute setpointTemperature : TemperatureC;
+        attribute setpointHumidity : HumidityPercent;
+        attribute targetCO2Concentration : CO2ConcentrationPpm;
+    }
+
+    item def ControlCommands {
+        attribute ventilationCommand : Real;
+        attribute heatingPower : HeatingPowerKW;
+        attribute irrigationFlow : IrrigationFlowLPerMin;
+        attribute shadingCommand : Real;
+    }
+
+    item def Alarm {
+        attribute message : String;
+    }
+
+    item def ElectricSupply {
+        attribute available : Boolean;
+    }
+
+    port def SensorMeasurementPort;
+    port def ForecastPort;
+    port def SettingsPort;
+    port def AlarmPort;
+    port def ActuatorCommandPort;
+    port def PowerPort;
+
+    interface def SensorMeasurementInterface {
+        end sensor : port;
+        end controller : port;
+        flow of SensorReadings from sensor to controller;
+    }
+
+    interface def ForecastInterface {
+        end weatherService : port;
+        end controller : port;
+        flow of WeatherForecast from weatherService to controller;
+    }
+
+    interface def GrowerSettingsInterface {
+        end grower : port;
+        end controller : port;
+        flow of GrowerSettings from grower to controller;
+    }
+
+    interface def GrowerAlarmInterface {
+        end controller : port;
+        end grower : port;
+        flow of Alarm from controller to grower;
+    }
+
+    interface def ActuatorCommandInterface {
+        end controller : port;
+        end actuator : port;
+        flow of ControlCommands from controller to actuator;
+    }
+
+    interface def PowerSupplyInterface {
+        end powerSource : port;
+        end greenhouse : port;
+        flow of ElectricSupply from powerSource to greenhouse;
+    }
+}
+
+=== file: GreenhouseStates.sysml ===
+package GreenhouseStates {
+    private import GreenhouseTypes::*;
+
+    state def GreenhouseControlMode {
+        attribute measuredTemperature : TemperatureC;
+        attribute upperTemperatureLimit : TemperatureC;
+        attribute measuredHumidity : HumidityPercent;
+
+        state daytimeControl;
+        state nighttimeControl;
+        state highTemperatureWarning;
+        state irrigationInProgress;
+        state maintenance;
+
+        transition daytimeToHighTemperature
+            first daytimeControl
+            then highTemperatureWarning
+            if measuredTemperature > upperTemperatureLimit;
+
+        transition nighttimeToHighTemperature
+            first nighttimeControl
+            then highTemperatureWarning
+            if measuredTemperature > upperTemperatureLimit;
+
+        transition daytimeToNighttime
+            first daytimeControl
+            accept Sunset
+            then nighttimeControl;
+
+        transition nighttimeToDaytime
+            first nighttimeControl
+            accept Sunrise
+            then daytimeControl;
+
+        transition warningToDaytime
+            first highTemperatureWarning
+            then daytimeControl
+            if measuredTemperature <= upperTemperatureLimit;
+
+        transition warningToNighttime
+            first highTemperatureWarning
+            accept Sunset
+            then nighttimeControl
+            if measuredTemperature <= upperTemperatureLimit;
+
+        transition daytimeToIrrigation
+            first daytimeControl
+            accept StartIrrigation
+            then irrigationInProgress;
+
+        transition irrigationToDaytime
+            first irrigationInProgress
+            accept IrrigationComplete
+            then daytimeControl;
+
+        transition nighttimeToMaintenance
+            first nighttimeControl
+            accept StartMaintenance
+            then maintenance;
+
+        transition maintenanceToDaytime
+            first maintenance
+            accept MaintenanceComplete
+            then daytimeControl;
+    }
+}
+
+=== file: GreenhouseBehavior.sysml ===
+package GreenhouseBehavior {
+    private import ScalarValues::*;
+    private import GreenhouseTypes::*;
+
+    action def MeasureEnvironment {
+        out readings : SensorReadings;
+    }
+
+    action def IngestForecast {
+        in readings : SensorReadings;
+        in forecast : WeatherForecast;
+        in settings : GrowerSettings;
+        out context : EnvironmentContext;
+    }
+
+    item def EnvironmentContext {
+        attribute readings : SensorReadings;
+        attribute forecast : WeatherForecast;
+        attribute settings : GrowerSettings;
+    }
+
+    action def DetermineControlAmounts {
+        in context : EnvironmentContext;
+        out commands : ControlCommands;
+    }
+
+    action def OperateActuators {
+        in commands : ControlCommands;
+    }
+
+    action def MaintainGreenhouseEnvironment {
+        in forecast : WeatherForecast;
+        in settings : GrowerSettings;
+        out readings : SensorReadings;
+        out commands : ControlCommands;
+
+        action measure : MeasureEnvironment;
+        action ingest : IngestForecast;
+        action determine : DetermineControlAmounts;
+        action operate : OperateActuators;
+
+        first measure then ingest;
+        then determine;
+        then operate;
+
+        flow measure.readings to ingest.readings;
+        flow forecast to ingest.forecast;
+        flow settings to ingest.settings;
+        flow ingest.context to determine.context;
+        flow determine.commands to operate.commands;
+        flow measure.readings to readings;
+        flow determine.commands to commands;
+    }
+
+    action def CalculateRequiredHeatingPower {
+        in outsideTemperature : TemperatureC;
+        in setpointTemperature : TemperatureC;
+        in heatTransferCoefficient : HeatTransferCoefficientWPerM2K;
+        in envelopeArea : AreaM2;
+        out requiredHeatingPower : HeatingPowerKW;
+
+        requiredHeatingPower =
+            heatTransferCoefficient * envelopeArea *
+            (setpointTemperature - outsideTemperature) / 1000.0;
+    }
+}
+
+=== file: GreenhouseStructure.sysml ===
+package GreenhouseStructure {
+    private import GreenhouseTypes::*;
+    private import GreenhouseBehavior::*;
+    private import GreenhouseStates::*;
+
+    part def TemperatureSensor {
+        port measurement : SensorMeasurementPort;
+        attribute measuredTemperature : TemperatureC;
+    }
+
+    part def HumiditySensor {
+        port measurement : SensorMeasurementPort;
+        attribute measuredHumidity : HumidityPercent;
+    }
+
+    part def CO2Sensor {
+        port measurement : SensorMeasurementPort;
+        attribute measuredCO2Concentration : CO2ConcentrationPpm;
+    }
+
+    part def VentilationWindowActuator {
+        port command : ActuatorCommandPort;
+    }
+
+    part def Heater {
+        port command : ActuatorCommandPort;
+        attribute heatingPower : HeatingPowerKW;
+    }
+
+    part def IrrigationPump {
+        port command : ActuatorCommandPort;
+        attribute irrigationFlow : IrrigationFlowLPerMin;
+    }
+
+    part def ShadingCurtain {
+        port command : ActuatorCommandPort;
+    }
+
+    part def ControlUnit {
+        port temperatureInput : SensorMeasurementPort;
+        port humidityInput : SensorMeasurementPort;
+        port co2Input : SensorMeasurementPort;
+        port forecastInput : ForecastPort;
+        port growerSettingsInput : SettingsPort;
+        port growerAlarmOutput : AlarmPort;
+        port ventilationOutput : ActuatorCommandPort;
+        port heaterOutput : ActuatorCommandPort;
+        port irrigationOutput : ActuatorCommandPort;
+        port shadingOutput : ActuatorCommandPort;
+
+        attribute setpointTemperature : TemperatureC = 20.0;
+        attribute setpointHumidity : HumidityPercent = 65.0;
+        attribute co2Concentration : CO2ConcentrationPpm = 800.0;
+
+        state mode : GreenhouseControlMode;
+        perform action maintainEnvironment : MaintainGreenhouseEnvironment;
+    }
+
+    part def GreenhouseControlSystem {
+        part controller : ControlUnit;
+        part temperatureSensor : TemperatureSensor;
+        part humiditySensor : HumiditySensor;
+        part co2Sensor : CO2Sensor;
+        part ventilationWindow : VentilationWindowActuator;
+        part heater : Heater;
+        part irrigationPump : IrrigationPump;
+        part shadingCurtain : ShadingCurtain;
+
+        port powerInput : PowerPort;
+    }
+
+    part def Grower {
+        port settingsOutput : SettingsPort;
+        port alarmInput : AlarmPort;
+    }
+
+    part def WeatherService {
+        port forecastOutput : ForecastPort;
+    }
+
+    part def PowerSource {
+        port supplyOutput : PowerPort;
+    }
+
+    part def GreenhouseDeployment {
+        part greenhouse : GreenhouseControlSystem;
+        part grower : Grower;
+        part weatherService : WeatherService;
+        part powerSource : PowerSource;
+
+        interface temperatureMeasurement : SensorMeasurementInterface
+            connect greenhouse.temperatureSensor.measurement
+            to greenhouse.controller.temperatureInput;
+
+        interface humidityMeasurement : SensorMeasurementInterface
+            connect greenhouse.humiditySensor.measurement
+            to greenhouse.controller.humidityInput;
+
+        interface co2Measurement : SensorMeasurementInterface
+            connect greenhouse.co2Sensor.measurement
+            to greenhouse.controller.co2Input;
+
+        interface weatherForecast : ForecastInterface
+            connect weatherService.forecastOutput
+            to greenhouse.controller.forecastInput;
+
+        interface growerSettings : GrowerSettingsInterface
+            connect grower.settingsOutput
+            to greenhouse.controller.growerSettingsInput;
+
+        interface growerAlarm : GrowerAlarmInterface
+            connect greenhouse.controller.growerAlarmOutput
+            to grower.alarmInput;
+
+        interface ventilationCommand : ActuatorCommandInterface
+            connect greenhouse.controller.ventilationOutput
+            to greenhouse.ventilationWindow.command;
+
+        interface heatingCommand : ActuatorCommandInterface
+            connect greenhouse.controller.heaterOutput
+            to greenhouse.heater.command;
+
+        interface irrigationCommand : ActuatorCommandInterface
+            connect greenhouse.controller.irrigationOutput
+            to greenhouse.irrigationPump.command;
+
+        interface shadingCommand : ActuatorCommandInterface
+            connect greenhouse.controller.shadingOutput
+            to greenhouse.shadingCurtain.command;
+
+        interface powerSupply : PowerSupplyInterface
+            connect powerSource.supplyOutput
+            to greenhouse.powerInput;
+    }
+}
+
+=== file: GreenhouseRequirements.sysml ===
+package GreenhouseRequirements {
+    private import ScalarValues::*;
+    private import GreenhouseTypes::*;
+    private import GreenhouseStructure::*;
+
+    requirement def TemperatureControlRequirement {
+        attribute id = "GH-REQ-001";
+        subject greenhouse : GreenhouseControlSystem;
+
+        attribute actualTemperature : TemperatureC;
+        attribute setpointTemperature : TemperatureC;
+
+        require constraint temperatureWithinBand {
+            actualTemperature >= setpointTemperature - 2.0;
+            actualTemperature <= setpointTemperature + 2.0;
+        }
+    }
+
+    requirement def CO2LimitRequirement {
+        attribute id = "GH-REQ-002";
+        subject greenhouse : GreenhouseControlSystem;
+
+        attribute co2Concentration : CO2ConcentrationPpm;
+
+        require constraint co2BelowLimit {
+            co2Concentration <= 1500.0;
+        }
+    }
+
+    requirement def PowerLossAlarmRequirement {
+        attribute id = "GH-REQ-003";
+        subject greenhouse : GreenhouseControlSystem;
+
+        attribute alarmTime : TimeMinutes;
+
+        require constraint alarmWithinTenMinutes {
+            alarmTime <= 10.0;
+        }
+    }
+
+    part greenhouseUnderVerification : GreenhouseControlSystem;
+
+    requirement temperatureControl : TemperatureControlRequirement;
+    requirement co2Limit : CO2LimitRequirement;
+    requirement powerLossAlarm : PowerLossAlarmRequirement;
+
+    satisfy temperatureControl by greenhouseUnderVerification;
+    satisfy co2Limit by greenhouseUnderVerification;
+    satisfy powerLossAlarm by greenhouseUnderVerification;
+
+    verification def VerifyPowerLossAlarm {
+        subject greenhouse : GreenhouseControlSystem;
+        objective {
+            verify that a power-loss condition causes an alarm to reach the grower
+            within 10 minutes.
+        }
+    }
+
+    verification powerLossAlarmVerification : VerifyPowerLossAlarm;
+    verify powerLossAlarm by powerLossAlarmVerification;
+}

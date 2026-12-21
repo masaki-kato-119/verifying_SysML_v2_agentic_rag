@@ -1,0 +1,369 @@
+=== file: GreenhouseDefs.sysml ===
+package GreenhouseDefs {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+
+    // ---- 値の型 ----
+    attribute def Celsius :> Real;
+    attribute def Percent :> Real;
+    attribute def Ppm :> Real;
+    attribute def KiloWatt :> Real;
+    attribute def LitersPerMinute :> Real;
+
+    // ---- 流れる情報 ----
+    item def TemperatureReading { attribute value : Celsius; }
+    item def HumidityReading { attribute value : Percent; }
+    item def Co2Reading { attribute value : Ppm; }
+    item def ActuatorCommand { attribute level : Real; }
+    item def Forecast {
+        attribute outdoorTemperature : Celsius;
+        attribute solarRadiation : Real;
+    }
+    item def Setpoints {
+        attribute setTemperature : Celsius;
+        attribute setHumidity : Percent;
+    }
+    item def Alarm { attribute code : String; }
+    item def PowerFlow { attribute watts : Real; }
+
+    // ---- ポート定義 ----
+    port def TemperatureMeasurementPort { out item reading : TemperatureReading; }
+    port def HumidityMeasurementPort { out item reading : HumidityReading; }
+    port def Co2MeasurementPort { out item reading : Co2Reading; }
+    port def ActuatorCommandPort { out item command : ActuatorCommand; }
+    port def ForecastPort { out item forecast : Forecast; }
+    port def SettingsPort {
+        out item setpoints : Setpoints;
+        in item alarm : Alarm;
+    }
+    port def PowerPort { out item power : PowerFlow; }
+
+    // ---- インタフェース定義 ----
+    interface def TemperatureLink {
+        end sensorSide : TemperatureMeasurementPort;
+        end unitSide : ~TemperatureMeasurementPort;
+    }
+    interface def HumidityLink {
+        end sensorSide : HumidityMeasurementPort;
+        end unitSide : ~HumidityMeasurementPort;
+    }
+    interface def Co2Link {
+        end sensorSide : Co2MeasurementPort;
+        end unitSide : ~Co2MeasurementPort;
+    }
+    interface def CommandLink {
+        end unitSide : ActuatorCommandPort;
+        end actuatorSide : ~ActuatorCommandPort;
+    }
+    interface def ForecastLink {
+        end serviceSide : ForecastPort;
+        end unitSide : ~ForecastPort;
+    }
+    interface def SettingsLink {
+        end growerSide : SettingsPort;
+        end unitSide : ~SettingsPort;
+    }
+    interface def PowerLink {
+        end supplySide : PowerPort;
+        end loadSide : ~PowerPort;
+    }
+
+    // ---- 部品定義 ----
+    part def TemperatureSensor { port measurementOut : TemperatureMeasurementPort; }
+    part def HumiditySensor { port measurementOut : HumidityMeasurementPort; }
+    part def Co2Sensor { port measurementOut : Co2MeasurementPort; }
+
+    part def VentActuator {
+        port commandIn : ~ActuatorCommandPort;
+        attribute openingRatio : Percent;
+    }
+    part def Heater {
+        port commandIn : ~ActuatorCommandPort;
+        attribute heatingOutput : KiloWatt;
+    }
+    part def IrrigationPump {
+        port commandIn : ~ActuatorCommandPort;
+        attribute flowRate : LitersPerMinute;
+    }
+    part def ShadeCurtain {
+        port commandIn : ~ActuatorCommandPort;
+        attribute closedRatio : Percent;
+    }
+
+    part def Grower { port settingsPort : SettingsPort; }
+    part def WeatherService { port forecastOut : ForecastPort; }
+    part def PowerSupply { port powerOut : PowerPort; }
+}
+
+=== file: GreenhouseBehavior.sysml ===
+package GreenhouseBehavior {
+    import ScalarValues::*;
+    import GreenhouseDefs::*;
+
+    action def MeasureEnvironment {
+        out item temperature : TemperatureReading;
+        out item humidity : HumidityReading;
+        out item co2 : Co2Reading;
+    }
+
+    action def IngestForecast {
+        in item rawForecast : Forecast;
+        out item forecast : Forecast;
+    }
+
+    action def DecideControl {
+        in item temperature : TemperatureReading;
+        in item humidity : HumidityReading;
+        in item co2 : Co2Reading;
+        in item forecast : Forecast;
+        in item setpoints : Setpoints;
+        out item ventCommand : ActuatorCommand;
+        out item heaterCommand : ActuatorCommand;
+        out item pumpCommand : ActuatorCommand;
+        out item curtainCommand : ActuatorCommand;
+    }
+
+    action def DriveActuators {
+        in item ventCommand : ActuatorCommand;
+        in item heaterCommand : ActuatorCommand;
+        in item pumpCommand : ActuatorCommand;
+        in item curtainCommand : ActuatorCommand;
+    }
+
+    action def MaintainGreenhouseEnvironment {
+        in item rawForecast : Forecast;
+        in item setpoints : Setpoints;
+
+        action measure : MeasureEnvironment;
+        action ingest : IngestForecast;
+        action decide : DecideControl;
+        action actuate : DriveActuators;
+
+        bind ingest.rawForecast = rawForecast;
+        bind decide.setpoints = setpoints;
+
+        first start;
+        then measure;
+        then ingest;
+        then decide;
+        then actuate;
+        then done;
+
+        flow measure.temperature to decide.temperature;
+        flow measure.humidity to decide.humidity;
+        flow measure.co2 to decide.co2;
+        flow ingest.forecast to decide.forecast;
+        flow decide.ventCommand to actuate.ventCommand;
+        flow decide.heaterCommand to actuate.heaterCommand;
+        flow decide.pumpCommand to actuate.pumpCommand;
+        flow decide.curtainCommand to actuate.curtainCommand;
+    }
+
+    // ---- 計算: 必要暖房出力 [kW] = U * A * (室温 - 外気温) / 1000 ----
+    calc def RequiredHeatingPower {
+        in thermalTransmittance : Real;   // 熱貫流率 [W/(m^2*K)]
+        in surfaceArea : Real;            // 面積 [m^2]
+        in insideTemperature : Real;      // 設定温度 [°C]
+        in outsideTemperature : Real;     // 外気温 [°C]
+        return requiredPower : Real =
+            thermalTransmittance * surfaceArea
+            * (insideTemperature - outsideTemperature) / 1000.0;
+    }
+}
+
+=== file: GreenhouseStates.sysml ===
+package GreenhouseStates {
+    import ScalarValues::*;
+    import GreenhouseDefs::*;
+
+    item def SunsetEvent;
+    item def SunriseEvent;
+    item def IrrigationStart;
+    item def IrrigationEnd;
+    item def MaintenanceRequest;
+    item def MaintenanceDone;
+    item def TemperatureNormal;
+
+    state def ControlModeMachine {
+        attribute currentTemperature : Celsius;
+        attribute upperLimit : Celsius;
+
+        entry action initialize;
+        then daytimeControl;
+
+        state daytimeControl;
+        state nightControl;
+        state highTemperatureAlert;
+        state irrigating;
+        state maintenance;
+
+        transition dayToAlert
+            first daytimeControl
+            if currentTemperature > upperLimit
+            then highTemperatureAlert;
+
+        transition dayToNight
+            first daytimeControl
+            accept SunsetEvent
+            then nightControl;
+
+        transition nightToDay
+            first nightControl
+            accept SunriseEvent
+            then daytimeControl;
+
+        transition alertToDay
+            first highTemperatureAlert
+            accept TemperatureNormal
+            then daytimeControl;
+
+        transition dayToIrrigation
+            first daytimeControl
+            accept IrrigationStart
+            then irrigating;
+
+        transition irrigationToDay
+            first irrigating
+            accept IrrigationEnd
+            then daytimeControl;
+
+        transition dayToMaintenance
+            first daytimeControl
+            accept MaintenanceRequest
+            then maintenance;
+
+        transition nightToMaintenance
+            first nightControl
+            accept MaintenanceRequest
+            then maintenance;
+
+        transition maintenanceToDay
+            first maintenance
+            accept MaintenanceDone
+            then daytimeControl;
+    }
+}
+
+=== file: GreenhouseStructure.sysml ===
+package GreenhouseStructure {
+    import ScalarValues::*;
+    import GreenhouseDefs::*;
+    import GreenhouseBehavior::*;
+    import GreenhouseStates::*;
+
+    part def ControlUnit {
+        attribute setTemperature : Celsius;
+        attribute setHumidity : Percent;
+        attribute co2Concentration : Ppm;
+        attribute heatingOutput : KiloWatt;
+        attribute irrigationAmount : LitersPerMinute;
+
+        port temperatureIn : ~TemperatureMeasurementPort;
+        port humidityIn : ~HumidityMeasurementPort;
+        port co2In : ~Co2MeasurementPort;
+        port forecastIn : ~ForecastPort;
+        port settingsPort : ~SettingsPort;
+        port ventCommandOut : ActuatorCommandPort;
+        port heaterCommandOut : ActuatorCommandPort;
+        port pumpCommandOut : ActuatorCommandPort;
+        port curtainCommandOut : ActuatorCommandPort;
+        port powerIn : ~PowerPort;
+
+        perform action maintainEnvironment : MaintainGreenhouseEnvironment;
+        exhibit state controlMode : ControlModeMachine;
+    }
+
+    part def GreenhouseSystem {
+        part controlUnit : ControlUnit;
+        part temperatureSensor : TemperatureSensor;
+        part humiditySensor : HumiditySensor;
+        part co2Sensor : Co2Sensor;
+        part ventActuator : VentActuator;
+        part heater : Heater;
+        part irrigationPump : IrrigationPump;
+        part shadeCurtain : ShadeCurtain;
+
+        part grower : Grower;
+        part weatherService : WeatherService;
+        part powerSupply : PowerSupply;
+
+        interface tempLink : TemperatureLink
+            connect sensorSide ::> temperatureSensor.measurementOut
+                 to unitSide ::> controlUnit.temperatureIn;
+        interface humidityLink : HumidityLink
+            connect sensorSide ::> humiditySensor.measurementOut
+                 to unitSide ::> controlUnit.humidityIn;
+        interface co2Link : Co2Link
+            connect sensorSide ::> co2Sensor.measurementOut
+                 to unitSide ::> controlUnit.co2In;
+        interface ventLink : CommandLink
+            connect unitSide ::> controlUnit.ventCommandOut
+                 to actuatorSide ::> ventActuator.commandIn;
+        interface heaterLink : CommandLink
+            connect unitSide ::> controlUnit.heaterCommandOut
+                 to actuatorSide ::> heater.commandIn;
+        interface pumpLink : CommandLink
+            connect unitSide ::> controlUnit.pumpCommandOut
+                 to actuatorSide ::> irrigationPump.commandIn;
+        interface curtainLink : CommandLink
+            connect unitSide ::> controlUnit.curtainCommandOut
+                 to actuatorSide ::> shadeCurtain.commandIn;
+        interface forecastLink : ForecastLink
+            connect serviceSide ::> weatherService.forecastOut
+                 to unitSide ::> controlUnit.forecastIn;
+        interface settingsLink : SettingsLink
+            connect growerSide ::> grower.settingsPort
+                 to unitSide ::> controlUnit.settingsPort;
+        interface powerLink : PowerLink
+            connect supplySide ::> powerSupply.powerOut
+                 to loadSide ::> controlUnit.powerIn;
+    }
+
+    part greenhouse : GreenhouseSystem;
+}
+
+=== file: GreenhouseRequirements.sysml ===
+package GreenhouseRequirements {
+    import ScalarValues::*;
+    import GreenhouseDefs::*;
+    import GreenhouseStructure::*;
+
+    requirement def TemperatureHoldRequirement {
+        attribute actualTemperature : Celsius;
+        attribute targetTemperature : Celsius;
+        doc /* 室温を設定値 ±2 °C に保つ。 */
+        require constraint {
+            actualTemperature - targetTemperature <= 2.0
+            and targetTemperature - actualTemperature <= 2.0
+        }
+    }
+
+    requirement def Co2LimitRequirement {
+        attribute actualCo2 : Ppm;
+        doc /* CO2 濃度を 1500 ppm 以下に保つ。 */
+        require constraint { actualCo2 <= 1500.0 }
+    }
+
+    requirement def PowerFailAlarmRequirement {
+        attribute alarmDelayMinutes : Real;
+        doc /* 停電時に 10 分以内に警報を出す。 */
+        require constraint { alarmDelayMinutes <= 10.0 }
+    }
+
+    requirement <'REQ-001'> temperatureHold : TemperatureHoldRequirement;
+    requirement <'REQ-002'> co2Limit : Co2LimitRequirement;
+    requirement <'REQ-003'> powerFailAlarm : PowerFailAlarmRequirement;
+
+    satisfy requirement temperatureHold by greenhouse.controlUnit;
+    satisfy requirement co2Limit by greenhouse.controlUnit;
+    satisfy requirement powerFailAlarm by greenhouse.controlUnit;
+
+    verification def PowerFailAlarmTest {
+        objective {
+            verify requirement powerFailAlarm;
+        }
+    }
+
+    verification powerFailAlarmTest : PowerFailAlarmTest;
+}

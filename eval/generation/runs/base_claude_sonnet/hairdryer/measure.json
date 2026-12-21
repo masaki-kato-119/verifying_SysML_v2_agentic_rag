@@ -1,0 +1,386 @@
+{
+ "task": "hairdryer",
+ "files": 2,
+ "checker": {
+  "errors": 28,
+  "warnings": 0,
+  "syntax_errors": 7,
+  "hints": 0,
+  "files": {
+   "HairdryerBehavior.sysml": {
+    "errors": 20,
+    "warnings": 0,
+    "syntax_errors": 4,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ISQ::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import SI::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import HairdryerStructure::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 13,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ThermodynamicTemperatureValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ThermodynamicTemperatureValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 14,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::PowerValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 14,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'W'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::W` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ThermodynamicTemperatureValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ThermodynamicTemperatureValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 69,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'HairdryerBody'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 75,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ThermodynamicTemperatureValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ThermodynamicTemperatureValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 76,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ThermodynamicTemperatureValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ThermodynamicTemperatureValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 80,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::PowerValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 81,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::PowerValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 88,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ThermodynamicTemperatureValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ThermodynamicTemperatureValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 96,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::PowerValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 99,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'W'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::W` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 109,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'outletTemperature'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 109,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'outletTemperature'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 112,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'consumption'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 112,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'heaterPower'.",
+      "syntax_error": null
+     }
+    ]
+   },
+   "HairdryerStructure.sysml": {
+    "errors": 8,
+    "warnings": 0,
+    "syntax_errors": 3,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ISQ::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import SI::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 39,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::PowerValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 49,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::PowerValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 50,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'VolumetricFlowRateValue'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 51,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ThermodynamicTemperatureValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ThermodynamicTemperatureValue` と書く）。",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 22,
+  "total": 22,
+  "rate": 1.0,
+  "items": [
+   {
+    "group": "parts",
+    "item": "本体",
+    "ok": true,
+    "by": "hairdryerBehavior"
+   },
+   {
+    "group": "parts",
+    "item": "ファンモーター",
+    "ok": true,
+    "by": "FanMotor"
+   },
+   {
+    "group": "parts",
+    "item": "ヒーター",
+    "ok": true,
+    "by": "Heater"
+   },
+   {
+    "group": "parts",
+    "item": "温度ヒューズ",
+    "ok": true,
+    "by": "ThermalFuse"
+   },
+   {
+    "group": "parts",
+    "item": "温度センサー",
+    "ok": true,
+    "by": "TemperatureSensor"
+   },
+   {
+    "group": "parts",
+    "item": "切替スイッチ",
+    "ok": true,
+    "by": "SelectorSwitch"
+   },
+   {
+    "group": "parts",
+    "item": "コンセント",
+    "ok": true,
+    "by": "WallOutlet"
+   },
+   {
+    "group": "attributes",
+    "item": "ヒーター出力",
+    "ok": true,
+    "by": "powerLimit"
+   },
+   {
+    "group": "attributes",
+    "item": "風量",
+    "ok": true,
+    "by": "airflow"
+   },
+   {
+    "group": "attributes",
+    "item": "吹き出し温度",
+    "ok": true,
+    "by": "outletTemperature"
+   },
+   {
+    "group": "ports",
+    "item": "給電",
+    "ok": true,
+    "by": "PowerOutPort"
+   },
+   {
+    "group": "ports",
+    "item": "過熱の検知",
+    "ok": true,
+    "by": "OverheatSensePort"
+   },
+   {
+    "group": "states",
+    "item": "オフ",
+    "ok": true,
+    "by": "off"
+   },
+   {
+    "group": "states",
+    "item": "送風（冷風）",
+    "ok": true,
+    "by": "coolAir"
+   },
+   {
+    "group": "states",
+    "item": "温風",
+    "ok": true,
+    "by": "hotAir"
+   },
+   {
+    "group": "states",
+    "item": "過熱停止",
+    "ok": true,
+    "by": "overheatStop"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 4",
+    "ok": true,
+    "by": 9
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 2",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 2",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 2",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 2",
+    "ok": true,
+    "by": 2
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 1,
+   "where": [
+    "dryerStates.outletTemperature"
+   ]
+  },
+  "boundary_bypass": {
+   "count": 1,
+   "where": [
+    "outlet.powerOut / dryer.body.powerIn"
+   ]
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 2
+ }
+}

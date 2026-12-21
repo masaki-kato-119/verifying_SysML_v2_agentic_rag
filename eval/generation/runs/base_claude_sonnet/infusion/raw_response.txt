@@ -1,0 +1,338 @@
+=== file: PumpDefinitions.sysml ===
+package PumpDefinitions {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+
+    // 値の型
+    attribute def FlowRateRange {
+        attribute minFlow : Real;   // mL/h
+        attribute maxFlow : Real;   // mL/h
+    }
+
+    // 情報（アイテム）
+    item def InfusionSetting {
+        attribute flowRate : Real;      // mL/h
+        attribute totalVolume : Real;   // mL
+    }
+    item def DisplayInfo {
+        attribute message : String;
+        attribute currentFlow : Real;
+    }
+    item def SpeedCommand {
+        attribute rpm : Real;
+    }
+    item def DetectionSignal {
+        attribute detected : Boolean;
+    }
+    item def DoseRecord {
+        attribute deliveredVolume : Real;   // mL
+        attribute timestamp : String;
+    }
+
+    // ポート定義
+    port def SettingPort {
+        out item setting : InfusionSetting;
+        in item display : DisplayInfo;
+    }
+    port def DisplayPort {
+        in item setting : InfusionSetting;
+        out item display : DisplayInfo;
+    }
+    port def SpeedCommandOutPort {
+        out item command : SpeedCommand;
+    }
+    port def SpeedCommandInPort {
+        in item command : SpeedCommand;
+    }
+    port def SensorOutPort {
+        out item detection : DetectionSignal;
+    }
+    port def SensorInPort {
+        in item detection : DetectionSignal;
+    }
+    port def RecordOutPort {
+        out item record : DoseRecord;
+    }
+    port def RecordInPort {
+        in item record : DoseRecord;
+    }
+
+    // インタフェース定義
+    interface def SettingInterface {
+        end operatorSide : SettingPort;
+        end controllerSide : DisplayPort;
+    }
+    interface def SpeedCommandInterface {
+        end controllerSide : SpeedCommandOutPort;
+        end motorSide : SpeedCommandInPort;
+    }
+    interface def DetectionInterface {
+        end sensorSide : SensorOutPort;
+        end controllerSide : SensorInPort;
+    }
+    interface def RecordInterface {
+        end controllerSide : RecordOutPort;
+        end networkSide : RecordInPort;
+    }
+
+    // 部品定義
+    part def PumpMechanism;
+    part def Motor {
+        port speedIn : SpeedCommandInPort;
+    }
+    part def BubbleSensor {
+        port detectOut : SensorOutPort;
+    }
+    part def OcclusionSensor {
+        port detectOut : SensorOutPort;
+    }
+    part def Controller {
+        port uiPort : DisplayPort;
+        port motorCmd : SpeedCommandOutPort;
+        port bubbleIn : SensorInPort;
+        port occlusionIn : SensorInPort;
+        port recordOut : RecordOutPort;
+    }
+    part def OperatorPanel {
+        port settingPort : SettingPort;
+    }
+    part def Alarm {
+        attribute volume : Real;   // dB
+    }
+    part def Nurse;
+    part def HospitalNetwork {
+        port recordIn : RecordInPort;
+    }
+
+    part def InfusionPump {
+        attribute flowRange : FlowRateRange;        // mL/h
+        attribute flowAccuracy : Real;              // %
+        attribute batteryLife : Real;               // h
+        attribute mass : MassValue;                 // kg
+        attribute alarmVolume : Real;               // dB
+    }
+}
+
+=== file: PumpStructure.sysml ===
+package PumpStructure {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+    import PumpDefinitions::*;
+
+    part pumpSystem {
+        part pump : InfusionPump {
+            attribute :>> flowRange : FlowRateRange {
+                attribute :>> minFlow = 1.0;
+                attribute :>> maxFlow = 999.0;
+            }
+            attribute :>> flowAccuracy = 5.0;
+            attribute :>> batteryLife = 8.0;
+            attribute :>> mass = 2.5 [kg];
+            attribute :>> alarmVolume = 70.0;
+
+            part mechanism : PumpMechanism;
+            part motor : Motor;
+            part bubbleSensor : BubbleSensor;
+            part occlusionSensor : OcclusionSensor;
+            part controller : Controller;
+            part panel : OperatorPanel;
+            part alarm : Alarm {
+                attribute :>> volume = 70.0;
+            }
+
+            interface settingLink : SettingInterface connect
+                operatorSide ::> panel.settingPort to controllerSide ::> controller.uiPort;
+            interface speedLink : SpeedCommandInterface connect
+                controllerSide ::> controller.motorCmd to motorSide ::> motor.speedIn;
+            interface bubbleLink : DetectionInterface connect
+                sensorSide ::> bubbleSensor.detectOut to controllerSide ::> controller.bubbleIn;
+            interface occlusionLink : DetectionInterface connect
+                sensorSide ::> occlusionSensor.detectOut to controllerSide ::> controller.occlusionIn;
+        }
+
+        part nurse : Nurse;
+        part hospitalNetwork : HospitalNetwork;
+
+        interface recordLink : RecordInterface connect
+            controllerSide ::> pump.controller.recordOut to networkSide ::> hospitalNetwork.recordIn;
+    }
+}
+
+=== file: PumpBehavior.sysml ===
+package PumpBehavior {
+    import ScalarValues::*;
+    import PumpDefinitions::*;
+    import PumpStructure::*;
+
+    // 計算: 投与完了までの時間（h）= 総量(mL) / 流量(mL/h)
+    calc def InfusionTime {
+        in totalVolume : Real;   // mL
+        in flowRate : Real;      // mL/h
+        return time : Real = totalVolume / flowRate;   // h
+    }
+
+    // 各ステップのアクション
+    action def ReceiveSetting {
+        in item rawSetting : InfusionSetting;
+        out item setting : InfusionSetting;
+    }
+    action def ComputeFlow {
+        in item setting : InfusionSetting;
+        out item command : SpeedCommand;
+    }
+    action def DrivePump {
+        in item command : SpeedCommand;
+        out item delivered : DoseRecord;
+    }
+    action def RecordDose {
+        in item delivered : DoseRecord;
+        out item record : DoseRecord;
+    }
+
+    // 「輸液する」アクション
+    action def Infuse {
+        in item inputSetting : InfusionSetting;
+        out item doseRecord : DoseRecord;
+
+        action receiveSetting : ReceiveSetting;
+        action computeFlow : ComputeFlow;
+        action drivePump : DrivePump;
+        action recordDose : RecordDose;
+
+        first start;
+        then receiveSetting;
+        then computeFlow;
+        then drivePump;
+        then recordDose;
+        then done;
+
+        bind receiveSetting.rawSetting = inputSetting;
+        flow from receiveSetting.setting to computeFlow.setting;
+        flow from computeFlow.command to drivePump.command;
+        flow from drivePump.delivered to recordDose.delivered;
+        bind doseRecord = recordDose.record;
+    }
+
+    // 制御器が輸液を実行する
+    part pumpBehaviorOwner {
+        perform action infuse : Infuse;
+    }
+
+    // ポンプの状態機械
+    state def PumpStates {
+        entry action initialize;
+        then stopped;
+
+        state stopped;
+        state configuring;
+        state infusing;
+        state paused;
+        state alarming;
+
+        transition stopped_to_configuring
+            first stopped
+            accept startSetting : SettingStarted
+            then configuring;
+
+        transition configuring_to_infusing
+            first configuring
+            accept confirmed : SettingConfirmed
+            then infusing;
+
+        transition infusing_to_paused
+            first infusing
+            accept pauseRequest : PauseRequested
+            then paused;
+
+        transition paused_to_infusing
+            first paused
+            accept resumeRequest : ResumeRequested
+            then infusing;
+
+        transition infusing_to_alarm_bubble
+            first infusing
+            accept bubble : BubbleDetected
+            then alarming;
+
+        transition infusing_to_alarm_occlusion
+            first infusing
+            accept occlusion : OcclusionDetected
+            then alarming;
+
+        transition alarming_to_stopped
+            first alarming
+            accept acknowledged : AlarmAcknowledged
+            then stopped;
+
+        transition infusing_to_stopped
+            first infusing
+            accept completed : InfusionCompleted
+            then stopped;
+    }
+
+    // 信号
+    item def SettingStarted;
+    item def SettingConfirmed;
+    item def PauseRequested;
+    item def ResumeRequested;
+    item def BubbleDetected;
+    item def OcclusionDetected;
+    item def AlarmAcknowledged;
+    item def InfusionCompleted;
+
+    part pumpStateOwner {
+        exhibit state pumpStates : PumpStates;
+    }
+}
+
+=== file: PumpRequirements.sysml ===
+package PumpRequirements {
+    import ScalarValues::*;
+    import PumpDefinitions::*;
+    import PumpStructure::*;
+    import PumpBehavior::*;
+
+    requirement def FlowAccuracyRequirement {
+        doc /* 流量精度は ±5 % 以内とする。 */
+        attribute maxErrorPercent : Real = 5.0;
+        require constraint { pumpSystem.pump.flowAccuracy <= maxErrorPercent }
+    }
+
+    requirement def OcclusionDetectionRequirement {
+        doc /* 閉塞の検知は 30 s 以内に行う。 */
+        attribute maxDetectionSeconds : Real = 30.0;
+        attribute detectionTimeSeconds : Real;
+        require constraint { detectionTimeSeconds <= maxDetectionSeconds }
+    }
+
+    requirement def AlarmVolumeRequirement {
+        doc /* 警報音量は 65 dB 以上とする。 */
+        attribute minVolumeDb : Real = 65.0;
+        require constraint { pumpSystem.pump.alarmVolume >= minVolumeDb }
+    }
+
+    requirement flowAccuracyReq : FlowAccuracyRequirement {
+        doc /* REQ-001 流量精度 ±5 % */
+    }
+    requirement occlusionReq : OcclusionDetectionRequirement {
+        doc /* REQ-002 閉塞の検知 ≤ 30 s */
+    }
+    requirement alarmVolumeReq : AlarmVolumeRequirement {
+        doc /* REQ-003 警報音量 ≥ 65 dB */
+    }
+
+    // 充足
+    satisfy flowAccuracyReq by pumpSystem.pump;
+    satisfy occlusionReq by pumpSystem.pump.occlusionSensor;
+    satisfy alarmVolumeReq by pumpSystem.pump.alarm;
+
+    // 検証
+    verification def AlarmVolumeTest {
+        subject pumpUnderTest : InfusionPump;
+        objective {
+            verify alarmVolumeReq;
+        }
+    }
+}

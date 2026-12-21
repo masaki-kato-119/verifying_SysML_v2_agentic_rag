@@ -1,0 +1,673 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 83,
+ "warnings": 7,
+ "syntax_errors": 30,
+ "files": {
+  "VacuumBehavior.sysml": {
+   "errors": 42,
+   "warnings": 0,
+   "syntax_errors": 8,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 65,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'first'"
+    },
+    {
+     "severity": "error",
+     "line": 65,
+     "column": 21,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 65,
+     "column": 34,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 88,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'first'"
+    },
+    {
+     "severity": "error",
+     "line": 88,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 88,
+     "column": 39,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 88,
+     "column": 60,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 89,
+     "column": 5,
+     "syntax_error": true,
+     "message": "missing EOF at '}'"
+    },
+    {
+     "severity": "error",
+     "line": 69,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'CleaningReport'."
+    },
+    {
+     "severity": "error",
+     "line": 70,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'FinalCleaningReport'."
+    },
+    {
+     "severity": "error",
+     "line": 74,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'RoomDescription'."
+    },
+    {
+     "severity": "error",
+     "line": 75,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'FinalCleaningReport'."
+    },
+    {
+     "severity": "error",
+     "line": 77,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'BuildMap'."
+    },
+    {
+     "severity": "error",
+     "line": 78,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PlanRoute'."
+    },
+    {
+     "severity": "error",
+     "line": 79,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'CleanAlongRoute'."
+    },
+    {
+     "severity": "error",
+     "line": 83,
+     "column": 23,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'map'."
+    },
+    {
+     "severity": "error",
+     "line": 83,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'map'."
+    },
+    {
+     "severity": "error",
+     "line": 84,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'route'."
+    },
+    {
+     "severity": "error",
+     "line": 84,
+     "column": 49,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'route'."
+    },
+    {
+     "severity": "error",
+     "line": 85,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'report'."
+    },
+    {
+     "severity": "error",
+     "line": 60,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 60,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 61,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 61,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 62,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 62,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 69,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 70,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 74,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 75,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 77,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An action must be typed by action definitions."
+    },
+    {
+     "severity": "error",
+     "line": 78,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An action must be typed by action definitions."
+    },
+    {
+     "severity": "error",
+     "line": 79,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An action must be typed by action definitions."
+    },
+    {
+     "severity": "error",
+     "line": 82,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 82,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 82,
+     "column": 14,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 82,
+     "column": 31,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 85,
+     "column": 53,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 86,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 86,
+     "column": 27,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 86,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 86,
+     "column": 42,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    }
+   ]
+  },
+  "VacuumCalculation.sysml": {
+   "errors": 0,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": []
+  },
+  "VacuumDefinitions.sysml": {
+   "errors": 0,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": []
+  },
+  "VacuumRequirements.sysml": {
+   "errors": 21,
+   "warnings": 1,
+   "syntax_errors": 2,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'require'"
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'RobotVacuum'."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'suctionForce_Pa'."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'RobotVacuum'."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'batteryCapacity_mAh'."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 49,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'averageCurrent_mA'."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'RobotVacuum'."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'stepSensor'."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'detectionHeight_mm'."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'stepSensor'."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'stopOnDetection'."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'RobotVacuum'."
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'vacuum'."
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'suctionForce_Pa'."
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 51,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'SuctionForceVerification'."
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 34,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 5,
+     "syntax_error": false,
+     "message": "A verification case must be typed by one verification case definition."
+    }
+   ]
+  },
+  "VacuumStructure.sysml": {
+   "errors": 20,
+   "warnings": 6,
+   "syntax_errors": 20,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 72,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'transition'"
+    },
+    {
+     "severity": "error",
+     "line": 72,
+     "column": 20,
+     "syntax_error": true,
+     "message": "missing '}' at 'lowBattery'"
+    },
+    {
+     "severity": "error",
+     "line": 72,
+     "column": 31,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'first'"
+    },
+    {
+     "severity": "error",
+     "line": 72,
+     "column": 46,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 72,
+     "column": 61,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'if'"
+    },
+    {
+     "severity": "error",
+     "line": 72,
+     "column": 75,
+     "syntax_error": true,
+     "message": "no viable alternative at input '=='"
+    },
+    {
+     "severity": "error",
+     "line": 73,
+     "column": 32,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'first'"
+    },
+    {
+     "severity": "error",
+     "line": 73,
+     "column": 48,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 73,
+     "column": 62,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'if'"
+    },
+    {
+     "severity": "error",
+     "line": 73,
+     "column": 77,
+     "syntax_error": true,
+     "message": "no viable alternative at input '=='"
+    },
+    {
+     "severity": "error",
+     "line": 74,
+     "column": 29,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'first'"
+    },
+    {
+     "severity": "error",
+     "line": 74,
+     "column": 44,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 74,
+     "column": 55,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'if'"
+    },
+    {
+     "severity": "error",
+     "line": 74,
+     "column": 70,
+     "syntax_error": true,
+     "message": "no viable alternative at input '=='"
+    },
+    {
+     "severity": "error",
+     "line": 75,
+     "column": 35,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'first'"
+    },
+    {
+     "severity": "error",
+     "line": 75,
+     "column": 50,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 76,
+     "column": 9,
+     "syntax_error": true,
+     "message": "mismatched input 'transition' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 76,
+     "column": 33,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'first'"
+    },
+    {
+     "severity": "error",
+     "line": 76,
+     "column": 45,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 77,
+     "column": 5,
+     "syntax_error": true,
+     "message": "missing EOF at '}'"
+    },
+    {
+     "severity": "warning",
+     "line": 72,
+     "column": 37,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 72,
+     "column": 51,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 73,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 73,
+     "column": 53,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 74,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 75,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    }
+   ]
+  }
+ },
+ "hidden": [],
+ "unindexed": []
+}

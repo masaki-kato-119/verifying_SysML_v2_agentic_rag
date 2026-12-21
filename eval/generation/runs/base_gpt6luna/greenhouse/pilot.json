@@ -1,0 +1,668 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 89,
+ "warnings": 0,
+ "syntax_errors": 32,
+ "files": {
+  "GreenhouseBehavior.sysml": {
+   "errors": 37,
+   "warnings": 0,
+   "syntax_errors": 3,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 9,
+     "syntax_error": true,
+     "message": "mismatched input 'then' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 53,
+     "column": 5,
+     "syntax_error": true,
+     "message": "missing EOF at '}'"
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'measure'."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 22,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'readings'."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'ingest'."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'readings'."
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'forecast'."
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'ingest'."
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'forecast'."
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'settings'."
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'ingest'."
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'settings'."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'ingest'."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 21,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'context'."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'determine'."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'context'."
+    },
+    {
+     "severity": "error",
+     "line": 50,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'determine'."
+    },
+    {
+     "severity": "error",
+     "line": 50,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'commands'."
+    },
+    {
+     "severity": "error",
+     "line": 50,
+     "column": 44,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'commands'."
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'measure'."
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 22,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'readings'."
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'readings'."
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'determine'."
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'commands'."
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'commands'."
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    }
+   ]
+  },
+  "GreenhouseRequirements.sysml": {
+   "errors": 5,
+   "warnings": 0,
+   "syntax_errors": 5,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'require'"
+    },
+    {
+     "severity": "error",
+     "line": 14,
+     "column": 59,
+     "syntax_error": true,
+     "message": "mismatched input ';' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 31,
+     "syntax_error": true,
+     "message": "no viable alternative at input '<='"
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 54,
+     "syntax_error": true,
+     "message": "no viable alternative at input '+'"
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 5,
+     "syntax_error": true,
+     "message": "missing EOF at '}'"
+    }
+   ]
+  },
+  "GreenhouseStates.sysml": {
+   "errors": 12,
+   "warnings": 0,
+   "syntax_errors": 12,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'transition'"
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 20,
+     "syntax_error": true,
+     "message": "missing '}' at 'daytimeToHighTemperature'"
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'first'"
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'if'"
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 36,
+     "syntax_error": true,
+     "message": "no viable alternative at input '>'"
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 9,
+     "syntax_error": true,
+     "message": "mismatched input 'transition' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'first'"
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'if'"
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 36,
+     "syntax_error": true,
+     "message": "no viable alternative at input '>'"
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 9,
+     "syntax_error": true,
+     "message": "missing EOF at 'transition'"
+    }
+   ]
+  },
+  "GreenhouseStructure.sysml": {
+   "errors": 14,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 107,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'GrowerSettingsInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 111,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'GrowerAlarmInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 115,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ActuatorCommandInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 119,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ActuatorCommandInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 123,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ActuatorCommandInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 127,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ActuatorCommandInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 131,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerSupplyInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 107,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 111,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 115,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 119,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 123,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 127,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 131,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    }
+   ]
+  },
+  "GreenhouseTypes.sysml": {
+   "errors": 21,
+   "warnings": 0,
+   "syntax_errors": 12,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 62,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'message'"
+    },
+    {
+     "severity": "error",
+     "line": 77,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'port'"
+    },
+    {
+     "severity": "error",
+     "line": 77,
+     "column": 13,
+     "syntax_error": true,
+     "message": "missing '}' at 'sensor'"
+    },
+    {
+     "severity": "error",
+     "line": 77,
+     "column": 20,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'port'"
+    },
+    {
+     "severity": "error",
+     "line": 78,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'port'"
+    },
+    {
+     "severity": "error",
+     "line": 78,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'port'"
+    },
+    {
+     "severity": "error",
+     "line": 83,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'port'"
+    },
+    {
+     "severity": "error",
+     "line": 83,
+     "column": 13,
+     "syntax_error": true,
+     "message": "missing '}' at 'weatherService'"
+    },
+    {
+     "severity": "error",
+     "line": 83,
+     "column": 28,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'port'"
+    },
+    {
+     "severity": "error",
+     "line": 84,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'port'"
+    },
+    {
+     "severity": "error",
+     "line": 84,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'port'"
+    },
+    {
+     "severity": "error",
+     "line": 86,
+     "column": 5,
+     "syntax_error": true,
+     "message": "missing EOF at '}'"
+    },
+    {
+     "severity": "error",
+     "line": 85,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'WeatherForecast'."
+    },
+    {
+     "severity": "error",
+     "line": 76,
+     "column": 5,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 79,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 79,
+     "column": 37,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 79,
+     "column": 47,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 82,
+     "column": 5,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 85,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 85,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 85,
+     "column": 56,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    }
+   ]
+  }
+ },
+ "hidden": [],
+ "unindexed": []
+}

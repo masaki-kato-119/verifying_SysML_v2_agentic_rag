@@ -1,0 +1,1237 @@
+{
+ "task": "crossing",
+ "files": 4,
+ "checker": {
+  "errors": 133,
+  "warnings": 0,
+  "syntax_errors": 18,
+  "hints": 0,
+  "files": {
+   "CrossingBehavior.sysml": {
+    "errors": 35,
+    "warnings": 0,
+    "syntax_errors": 5,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ISQ::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import SI::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import CrossingDefinitions::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 6,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import CrossingStructure::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DetectionSignal'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ApproachDetected'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 14,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ApproachDetected'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 15,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DriveCommand'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DriveCommand'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DriveCommand'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DriveCommand'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 24,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 25,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DetectionSignal'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 30,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DetectionSignal'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DetectionSignal'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 32,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DriveCommand'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DriveCommand'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 34,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 62,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Controller'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 79,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ApproachDetected'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def ApproachDetected;` を定義して `accept ApproachDetected` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 88,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PassageDetected'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def PassageDetected;` を定義して `accept PassageDetected` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 93,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'BarrierUp'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def BarrierUp;` を定義して `accept BarrierUp` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 98,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DetectorFailure'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def DetectorFailure;` を定義して `accept DetectorFailure` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 103,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DetectorFailure'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def DetectorFailure;` を定義して `accept DetectorFailure` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 108,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DetectorFailure'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def DetectorFailure;` を定義して `accept DetectorFailure` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 113,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DetectorFailure'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def DetectorFailure;` を定義して `accept DetectorFailure` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 118,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'RepairDone'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def RepairDone;` を定義して `accept RepairDone` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 42,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 48,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 49,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 50,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A usage must be typed by definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "CrossingDefinitions.sysml": {
+    "errors": 15,
+    "warnings": 0,
+    "syntax_errors": 3,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ISQ::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import SI::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Classifier 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Classifier 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 13,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'LengthValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::LengthValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'String'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::String` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 75,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'LengthValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::LengthValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 82,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'LengthValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::LengthValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 83,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DurationValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::DurationValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 101,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'SpeedValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::SpeedValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 109,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DurationValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::DurationValue` と書く）。",
+      "syntax_error": null
+     }
+    ]
+   },
+   "CrossingRequirements.sysml": {
+    "errors": 31,
+    "warnings": 0,
+    "syntax_errors": 6,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ISQ::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import SI::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import CrossingDefinitions::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 6,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import CrossingStructure::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import CrossingBehavior::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'SpeedValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::SpeedValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DurationValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::DurationValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 13,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DurationValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::DurationValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 14,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'LengthValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::LengthValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'train'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'crossingSystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 's'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::s` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DurationValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::DurationValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 28,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DurationValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::DurationValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 29,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 's'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::s` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 34,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 40,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DurationValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::DurationValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 's'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::s` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 45,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'crossingSystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 46,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 's'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::s` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 49,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'crossingSystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 52,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 's'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::s` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 56,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'crossingSystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 57,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'crossingSystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 58,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'crossingSystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 62,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'LevelCrossing'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 45,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An attribute must be typed by attribute definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 46,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An attribute must be typed by attribute definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 49,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An attribute must be typed by attribute definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 52,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An attribute must be typed by attribute definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "CrossingStructure.sysml": {
+    "errors": 52,
+    "warnings": 0,
+    "syntax_errors": 4,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ISQ::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import SI::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import CrossingDefinitions::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'LevelCrossing'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'warningToCloseTime'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 's'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::s` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Controller'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ApproachDetector'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'detectionRange'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'm'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::m` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 14,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PassageDetector'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 15,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'detectionRange'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 15,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'm'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::m` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 17,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Barrier'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'armLength'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'm'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::m` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'closeTime'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 's'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::s` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'WarningLamp'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 22,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'AlarmSounder'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'volume'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 25,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ObstacleDetector'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Battery'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'capacity'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 32,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'detectionOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 32,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'approachIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DetectionInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 34,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'detectionOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 34,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'passageIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DetectionInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 36,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'detectionOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 36,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'obstacleIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 35,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DetectionInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 40,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'barrierCmd'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 40,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'cmdIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 39,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DriveInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 42,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'lampCmd'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 42,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'cmdIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DriveInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 44,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'soundCmd'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 44,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'cmdIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 43,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DriveInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 48,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Train'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 49,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'maxSpeed'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 49,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'm'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::m` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 49,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 's'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::s` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 51,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'RoadUser'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 52,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'TrafficControlCenter'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 56,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'statusOut'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 56,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'statusIn'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 55,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'StatusInterface'.",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 37,
+  "total": 39,
+  "rate": 0.9487179487179487,
+  "items": [
+   {
+    "group": "parts",
+    "item": "制御器",
+    "ok": true,
+    "by": "controllerBehavior"
+   },
+   {
+    "group": "parts",
+    "item": "列車検知器",
+    "ok": true,
+    "by": "TrainDetector"
+   },
+   {
+    "group": "parts",
+    "item": "遮断機",
+    "ok": true,
+    "by": "Barrier"
+   },
+   {
+    "group": "parts",
+    "item": "警報灯",
+    "ok": true,
+    "by": "WarningLamp"
+   },
+   {
+    "group": "parts",
+    "item": "警報音発生器",
+    "ok": true,
+    "by": "AlarmSounder"
+   },
+   {
+    "group": "parts",
+    "item": "障害物検知装置",
+    "ok": true,
+    "by": "ObstacleDetector"
+   },
+   {
+    "group": "parts",
+    "item": "蓄電池",
+    "ok": true,
+    "by": "Battery"
+   },
+   {
+    "group": "external",
+    "item": "列車",
+    "ok": true,
+    "by": "TrainDetector"
+   },
+   {
+    "group": "external",
+    "item": "道路利用者",
+    "ok": true,
+    "by": "RoadUser"
+   },
+   {
+    "group": "external",
+    "item": "運行管理センター",
+    "ok": true,
+    "by": "controllerBehavior"
+   },
+   {
+    "group": "attributes",
+    "item": "遮断桿の長さ",
+    "ok": true,
+    "by": "armLength"
+   },
+   {
+    "group": "attributes",
+    "item": "遮断完了までの時間",
+    "ok": true,
+    "by": "closeTime"
+   },
+   {
+    "group": "attributes",
+    "item": "警報音量",
+    "ok": true,
+    "by": "soundCommand"
+   },
+   {
+    "group": "attributes",
+    "item": "検知距離",
+    "ok": true,
+    "by": "distance"
+   },
+   {
+    "group": "attributes",
+    "item": "蓄電池容量",
+    "ok": true,
+    "by": "ChargeCapacityValue"
+   },
+   {
+    "group": "ports",
+    "item": "検知信号",
+    "ok": true,
+    "by": "DetectionPort"
+   },
+   {
+    "group": "ports",
+    "item": "駆動指令",
+    "ok": true,
+    "by": "DrivePort"
+   },
+   {
+    "group": "ports",
+    "item": "障害物",
+    "ok": true,
+    "by": "DetectionPort"
+   },
+   {
+    "group": "ports",
+    "item": "状態通知",
+    "ok": true,
+    "by": "StatusPort"
+   },
+   {
+    "group": "actions",
+    "item": "接近を検知する",
+    "ok": true,
+    "by": "DetectApproach"
+   },
+   {
+    "group": "actions",
+    "item": "警報を開始する",
+    "ok": true,
+    "by": "StartWarning"
+   },
+   {
+    "group": "actions",
+    "item": "遮断機を下ろす",
+    "ok": true,
+    "by": "LowerBarrier"
+   },
+   {
+    "group": "actions",
+    "item": "障害物を確認する",
+    "ok": true,
+    "by": "CheckObstacle"
+   },
+   {
+    "group": "states",
+    "item": "開放",
+    "ok": true,
+    "by": "open"
+   },
+   {
+    "group": "states",
+    "item": "警報中",
+    "ok": true,
+    "by": "warning"
+   },
+   {
+    "group": "states",
+    "item": "遮断中",
+    "ok": false,
+    "by": null
+   },
+   {
+    "group": "states",
+    "item": "開放中（上昇）",
+    "ok": true,
+    "by": "open"
+   },
+   {
+    "group": "states",
+    "item": "故障",
+    "ok": true,
+    "by": "fault"
+   },
+   {
+    "group": "calc",
+    "item": "必要な検知距離",
+    "ok": true,
+    "by": "RequiredDetectionDistance"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "interface_use >= 2",
+    "ok": true,
+    "by": 7
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 6
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 2",
+    "ok": true,
+    "by": 9
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 3",
+    "ok": false,
+    "by": 0
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 1,
+   "where": [
+    "crossingSystem.controller.statusOut / controlCenter.statusIn"
+   ]
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 1
+ }
+}

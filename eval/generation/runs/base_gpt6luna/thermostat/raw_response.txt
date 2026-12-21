@@ -1,0 +1,137 @@
+=== file: ThermostatStructure.sysml ===
+package ThermostatStructure {
+    private import ScalarValues::*;
+
+    item def TemperatureMeasurement {
+        doc /* Temperature value expressed in degrees Celsius. */
+        attribute valueCelsius : Real;
+    }
+
+    item def HeatingCommand {
+        attribute enabled : Boolean;
+    }
+
+    port def TemperatureOutputPort {
+        out item measurement : TemperatureMeasurement;
+    }
+
+    port def TemperatureInputPort {
+        in item measurement : TemperatureMeasurement;
+    }
+
+    port def HeatingCommandOutputPort {
+        out item command : HeatingCommand;
+    }
+
+    port def HeatingCommandInputPort {
+        in item command : HeatingCommand;
+    }
+
+    interface def TemperatureMeasurementInterface {
+        end port sensor : TemperatureOutputPort;
+        end port controller : TemperatureInputPort;
+    }
+
+    interface def HeatingCommandInterface {
+        end port controller : HeatingCommandOutputPort;
+        end port heater : HeatingCommandInputPort;
+    }
+
+    part def TemperatureSensor {
+        port measurement : TemperatureOutputPort;
+    }
+
+    part def ThermostatController {
+        attribute setpointTemperatureCelsius : Real;
+        attribute currentTemperatureCelsius : Real;
+
+        port measurement : TemperatureInputPort;
+        port heatingCommand : HeatingCommandOutputPort;
+    }
+
+    part def DisplayUnit {
+        attribute setpointTemperatureCelsius : Real;
+        attribute currentTemperatureCelsius : Real;
+    }
+
+    part def Heater {
+        port command : HeatingCommandInputPort;
+    }
+
+    part def Thermostat {
+        doc /* Temperature attributes are expressed in degrees Celsius. */
+        attribute setpointTemperatureCelsius : Real;
+        attribute currentTemperatureCelsius : Real;
+
+        part sensor : TemperatureSensor;
+        part controller : ThermostatController;
+        part display : DisplayUnit;
+
+        interface sensorToController : TemperatureMeasurementInterface
+            connect sensor.measurement to controller.measurement;
+    }
+
+    part def ThermostatSystem {
+        part thermostat : Thermostat;
+        part heater : Heater;
+
+        interface controllerToHeater : HeatingCommandInterface
+            connect thermostat.controller.heatingCommand to heater.command;
+    }
+
+    part system : ThermostatSystem;
+}
+
+=== file: ThermostatBehaviorRequirements.sysml ===
+package ThermostatBehaviorRequirements {
+    private import ScalarValues::*;
+    private import ThermostatStructure::*;
+
+    state def ThermostatOperation {
+        attribute setpointTemperatureCelsius : Real;
+        attribute currentTemperatureCelsius : Real;
+        attribute powerOn : Boolean;
+
+        entry;
+
+        state Stopped;
+        state Standby;
+        state Heating;
+
+        transition initialize first Standby;
+
+        transition standbyToHeating from Standby to Heating
+            if currentTemperatureCelsius < setpointTemperatureCelsius - 1.0;
+
+        transition heatingToStandby from Heating to Standby
+            if currentTemperatureCelsius > setpointTemperatureCelsius + 1.0;
+
+        transition standbyToStopped from Standby to Stopped
+            if not powerOn;
+
+        transition heatingToStopped from Heating to Stopped
+            if not powerOn;
+
+        transition stoppedToStandby from Stopped to Standby
+            if powerOn;
+    }
+
+    part thermostatUnderTest : Thermostat;
+
+    requirement def RoomTemperatureRequirement {
+        doc /* 室温を設定温度 ±1 °C に保つ。 */
+        attribute id : String = "REQ-001";
+        subject thermostat : Thermostat;
+
+        require constraint temperatureWithinTolerance {
+            thermostat.currentTemperatureCelsius >= thermostat.setpointTemperatureCelsius - 1.0 and
+            thermostat.currentTemperatureCelsius <= thermostat.setpointTemperatureCelsius + 1.0
+        }
+    }
+
+    requirement roomTemperature : RoomTemperatureRequirement {
+        subject thermostatUnderTest;
+    }
+
+    satisfy requirement roomTemperature by thermostatUnderTest;
+}

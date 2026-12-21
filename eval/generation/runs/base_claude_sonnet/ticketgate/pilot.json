@@ -1,0 +1,566 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 64,
+ "warnings": 13,
+ "syntax_errors": 11,
+ "files": {
+  "TicketGateBehavior.sysml": {
+   "errors": 40,
+   "warnings": 7,
+   "syntax_errors": 6,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 15,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 14,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 31,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 105,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 25,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Door'."
+    },
+    {
+     "severity": "error",
+     "line": 53,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TimeValue'."
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TimeValue'."
+    },
+    {
+     "severity": "error",
+     "line": 59,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TimeValue'."
+    },
+    {
+     "severity": "error",
+     "line": 60,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TimeValue'."
+    },
+    {
+     "severity": "error",
+     "line": 67,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TicketGate'."
+    },
+    {
+     "severity": "error",
+     "line": 68,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TimeValue'."
+    },
+    {
+     "severity": "error",
+     "line": 68,
+     "column": 50,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 's'."
+    },
+    {
+     "severity": "error",
+     "line": 70,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'decisionTime'."
+    },
+    {
+     "severity": "error",
+     "line": 77,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TicketGate'."
+    },
+    {
+     "severity": "error",
+     "line": 78,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Integer'."
+    },
+    {
+     "severity": "error",
+     "line": 79,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TimeValue'."
+    },
+    {
+     "severity": "error",
+     "line": 79,
+     "column": 51,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 's'."
+    },
+    {
+     "severity": "error",
+     "line": 81,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'passageTime'."
+    },
+    {
+     "severity": "error",
+     "line": 91,
+     "column": 23,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TicketGate'."
+    },
+    {
+     "severity": "error",
+     "line": 98,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TicketGate'."
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 5,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 53,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 59,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 60,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 67,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 68,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 68,
+     "column": 50,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 68,
+     "column": 50,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 70,
+     "column": 13,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 71,
+     "column": 13,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 77,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 78,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 79,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 79,
+     "column": 51,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 79,
+     "column": 51,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 81,
+     "column": 13,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 82,
+     "column": 13,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 91,
+     "column": 5,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 93,
+     "column": 32,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 94,
+     "column": 30,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 98,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 104,
+     "column": 5,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from Part, VerificationCase"
+    },
+    {
+     "severity": "warning",
+     "line": 104,
+     "column": 5,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'done' from Action, Part"
+    },
+    {
+     "severity": "warning",
+     "line": 104,
+     "column": 5,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'start' from Action, Part"
+    }
+   ]
+  },
+  "TicketGateStructure.sysml": {
+   "errors": 24,
+   "warnings": 6,
+   "syntax_errors": 5,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 15,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 14,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 99,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'String'."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Boolean'."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 37,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'String'."
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 74,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TimeValue'."
+    },
+    {
+     "severity": "error",
+     "line": 74,
+     "column": 48,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 's'."
+    },
+    {
+     "severity": "error",
+     "line": 75,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TimeValue'."
+    },
+    {
+     "severity": "error",
+     "line": 75,
+     "column": 53,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 's'."
+    },
+    {
+     "severity": "error",
+     "line": 76,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TimeValue'."
+    },
+    {
+     "severity": "error",
+     "line": 76,
+     "column": 52,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 's'."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 74,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 74,
+     "column": 48,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 74,
+     "column": 48,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 75,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 75,
+     "column": 53,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 75,
+     "column": 53,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 76,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 76,
+     "column": 52,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 76,
+     "column": 52,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    }
+   ]
+  }
+ },
+ "hidden": [],
+ "unindexed": [
+  "TicketGateBehavior.sysml",
+  "TicketGateStructure.sysml"
+ ]
+}

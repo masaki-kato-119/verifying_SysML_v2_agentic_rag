@@ -1,0 +1,296 @@
+{
+ "task": "aquarium",
+ "files": 2,
+ "checker": {
+  "errors": 11,
+  "warnings": 3,
+  "syntax_errors": 3,
+  "hints": 0,
+  "files": {
+   "AquariumBehaviorRequirements.sysml": {
+    "errors": 3,
+    "warnings": 3,
+    "syntax_errors": 3,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 47,
+      "rule": "parse",
+      "message": "no viable alternative at input 'controlHeaterthen' (line 47, column 22)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 48,
+      "rule": "parse",
+      "message": "no viable alternative at input 'turnOnLightingthen' (line 48, column 23)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 49,
+      "rule": "parse",
+      "message": "no viable alternative at input 'feedFishthen' (line 49, column 17)",
+      "syntax_error": true
+     },
+     {
+      "severity": "warning",
+      "line": 31,
+      "rule": "_check_action_def",
+      "message": "Action 'TurnOffLighting' にパラメータがありません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 34,
+      "rule": "_check_action_body_structure",
+      "message": "[8.2.2.17] アクション 'AquariumBehaviorRequirements::DailyCare' に初期ノードがありません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 52,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'WaterTemperatureRequirement' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     }
+    ]
+   },
+   "AquariumStructure.sysml": {
+    "errors": 8,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 15,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 23,
+  "total": 24,
+  "rate": 0.9583333333333334,
+  "items": [
+   {
+    "group": "parts",
+    "item": "制御器",
+    "ok": true,
+    "by": "controller"
+   },
+   {
+    "group": "parts",
+    "item": "水温センサー",
+    "ok": true,
+    "by": "temperatureSensor"
+   },
+   {
+    "group": "parts",
+    "item": "ヒーター",
+    "ok": true,
+    "by": "heater"
+   },
+   {
+    "group": "parts",
+    "item": "照明",
+    "ok": true,
+    "by": "lighting"
+   },
+   {
+    "group": "parts",
+    "item": "自動給餌器",
+    "ok": true,
+    "by": "automaticFeeder"
+   },
+   {
+    "group": "parts",
+    "item": "ろ過ポンプ",
+    "ok": true,
+    "by": "filtrationPump"
+   },
+   {
+    "group": "parts",
+    "item": "飼育者",
+    "ok": true,
+    "by": "keeper"
+   },
+   {
+    "group": "attributes",
+    "item": "設定水温",
+    "ok": true,
+    "by": "measuredTemperatureC"
+   },
+   {
+    "group": "attributes",
+    "item": "照明の点灯時間",
+    "ok": true,
+    "by": "lightingDurationH"
+   },
+   {
+    "group": "attributes",
+    "item": "給餌量",
+    "ok": true,
+    "by": "feedingAmountG"
+   },
+   {
+    "group": "ports",
+    "item": "計測値",
+    "ok": true,
+    "by": "sensorMeasurement"
+   },
+   {
+    "group": "ports",
+    "item": "指令",
+    "ok": true,
+    "by": "heaterCommand"
+   },
+   {
+    "group": "actions",
+    "item": "水温を測る",
+    "ok": true,
+    "by": "MeasureWaterTemperature"
+   },
+   {
+    "group": "actions",
+    "item": "ヒーターを制御する",
+    "ok": true,
+    "by": "ControlHeater"
+   },
+   {
+    "group": "actions",
+    "item": "照明を点ける",
+    "ok": true,
+    "by": "ControlHeater"
+   },
+   {
+    "group": "actions",
+    "item": "餌を与える",
+    "ok": true,
+    "by": "FeedFish"
+   },
+   {
+    "group": "actions",
+    "item": "照明を消す",
+    "ok": true,
+    "by": "TurnOffLighting"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 4
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "succession >= 1",
+    "ok": true,
+    "by": 4
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 1",
+    "ok": false,
+    "by": 0
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 0,
+   "where": []
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 0
+ }
+}

@@ -1,0 +1,243 @@
+{
+ "task": "conveyor",
+ "files": 2,
+ "checker": {
+  "errors": 7,
+  "warnings": 1,
+  "syntax_errors": 3,
+  "hints": 0,
+  "files": {
+   "SortingBehaviorRequirements.sysml": {
+    "errors": 7,
+    "warnings": 1,
+    "syntax_errors": 3,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 35,
+      "rule": "parse",
+      "message": "mismatched input 'then' expecting {'{', ';'} (line 35, column 30)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 63,
+      "rule": "_check_verify_requirement_placement",
+      "message": "[8.2.2.25] verify 'throughputRequirement' は verification case の objective の直下に置かなければなりません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 20,
+      "rule": "_check_action_body_structure",
+      "message": "[8.2.2.17] アクション 'SortingBehaviorRequirements::SortParcel' に初期ノードがありません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "_check_official_syntax_constraints",
+      "message": "結果の式の末尾に ';' は書けません。calc/constraint の本体の最後の式は `;` を付けずに書く（例: `speed <= limit`。公式文法では構文エラー）。式を最後以外に置くこともできない",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 49,
+      "rule": "_check_official_syntax_constraints",
+      "message": "結果の式の末尾に ';' は書けません。calc/constraint の本体の最後の式は `;` を付けずに書く（例: `speed <= limit`。公式文法では構文エラー）。式を最後以外に置くこともできない",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 29,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'parcel' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 32,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'destination' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'command' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "SortingStructure.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   }
+  }
+ },
+ "coverage": {
+  "ok": 22,
+  "total": 22,
+  "rate": 1.0,
+  "items": [
+   {
+    "group": "parts",
+    "item": "ベルトコンベア",
+    "ok": true,
+    "by": "Conveyor"
+   },
+   {
+    "group": "parts",
+    "item": "駆動モーター",
+    "ok": true,
+    "by": "DriveMotor"
+   },
+   {
+    "group": "parts",
+    "item": "バーコードリーダー",
+    "ok": true,
+    "by": "BarcodeReader"
+   },
+   {
+    "group": "parts",
+    "item": "振り分けゲート",
+    "ok": true,
+    "by": "SortingGate"
+   },
+   {
+    "group": "parts",
+    "item": "制御器",
+    "ok": true,
+    "by": "Controller"
+   },
+   {
+    "group": "parts",
+    "item": "倉庫管理システム",
+    "ok": true,
+    "by": "WarehouseManagementSystem"
+   },
+   {
+    "group": "attributes",
+    "item": "ベルト速度",
+    "ok": true,
+    "by": "beltSpeed_m_per_s"
+   },
+   {
+    "group": "attributes",
+    "item": "処理能力",
+    "ok": true,
+    "by": "capacity_items_per_hour"
+   },
+   {
+    "group": "ports",
+    "item": "読み取り結果",
+    "ok": true,
+    "by": "BarcodeOutputPort"
+   },
+   {
+    "group": "ports",
+    "item": "切替指令",
+    "ok": true,
+    "by": "GateCommandOutputPort"
+   },
+   {
+    "group": "ports",
+    "item": "行き先の問い合わせ",
+    "ok": true,
+    "by": "WMSQueryInterface"
+   },
+   {
+    "group": "actions",
+    "item": "バーコードを読む",
+    "ok": true,
+    "by": "ReadBarcode"
+   },
+   {
+    "group": "actions",
+    "item": "行き先を問い合わせる",
+    "ok": true,
+    "by": "QueryDestination"
+   },
+   {
+    "group": "actions",
+    "item": "ゲートを切り替える",
+    "ok": true,
+    "by": "SwitchGate"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 9
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 1,
+   "where": [
+    "ThroughputVerification"
+   ]
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 0,
+   "where": []
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 1
+ }
+}

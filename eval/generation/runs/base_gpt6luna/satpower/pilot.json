@@ -1,0 +1,873 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 118,
+ "warnings": 1,
+ "syntax_errors": 17,
+ "files": {
+  "PowerBehavior.sysml": {
+   "errors": 35,
+   "warnings": 0,
+   "syntax_errors": 5,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 28,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'action'"
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 28,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'decide'"
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 9,
+     "syntax_error": true,
+     "message": "missing EOF at 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerValue'."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerValue'."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerValue'."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerValue'."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerValue'."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerValue'."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerValue'."
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'VoltageValue'."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TelemetryPacket'."
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'VoltageValue'."
+    },
+    {
+     "severity": "error",
+     "line": 28,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerValue'."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TelemetryPacket'."
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 15,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'measure'."
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 28,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    }
+   ]
+  },
+  "PowerDefinitions.sysml": {
+   "errors": 9,
+   "warnings": 0,
+   "syntax_errors": 3,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 80,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Classifier 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Classifier 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Classifier 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Classifier 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 26,
+     "column": 45,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 26,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    }
+   ]
+  },
+  "PowerRequirements.sysml": {
+   "errors": 9,
+   "warnings": 1,
+   "syntax_errors": 6,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 28,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 26,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 25,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'require'"
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 66,
+     "syntax_error": true,
+     "message": "extraneous input ';' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'system'."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'powerSubsystem'."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'maximumDepthOfDischarge'."
+    },
+    {
+     "severity": "warning",
+     "line": 10,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    }
+   ]
+  },
+  "PowerStructure.sysml": {
+   "errors": 65,
+   "warnings": 0,
+   "syntax_errors": 3,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 28,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 73,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerValue'."
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'MassValue'."
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 25,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerOutPort'."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'EnergyValue'."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 45,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'MassValue'."
+    },
+    {
+     "severity": "error",
+     "line": 14,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'BatteryPcuPort'."
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'MassValue'."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerInPort'."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PcuBatteryPort'."
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'MassValue'."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerInPort'."
+    },
+    {
+     "severity": "error",
+     "line": 26,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerOutPort'."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'MassValue'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TelemetryOutPort'."
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerInPort'."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TelemetryInPort'."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'VoltageValue'."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'MassValue'."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 45,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 56,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'MassValue'."
+    },
+    {
+     "severity": "error",
+     "line": 62,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'GenerationLink'."
+    },
+    {
+     "severity": "error",
+     "line": 64,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'GenerationLink'."
+    },
+    {
+     "severity": "error",
+     "line": 66,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'BatteryChargeLink'."
+    },
+    {
+     "severity": "error",
+     "line": 68,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'LoadPowerLink'."
+    },
+    {
+     "severity": "error",
+     "line": 70,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TelemetryLink'."
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 14,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 26,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 56,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 62,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 63,
+     "column": 21,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 63,
+     "column": 60,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 64,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 65,
+     "column": 21,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 65,
+     "column": 60,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 66,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 67,
+     "column": 21,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 67,
+     "column": 61,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 68,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 69,
+     "column": 21,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 69,
+     "column": 59,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 70,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 71,
+     "column": 21,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 71,
+     "column": 65,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    }
+   ]
+  }
+ },
+ "hidden": [],
+ "unindexed": [
+  "PowerDefinitions.sysml"
+ ]
+}

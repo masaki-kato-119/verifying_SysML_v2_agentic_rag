@@ -1,0 +1,1836 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 255,
+ "warnings": 0,
+ "syntax_errors": 27,
+ "files": {
+  "ChargingBehavior.sysml": {
+   "errors": 84,
+   "warnings": 0,
+   "syntax_errors": 9,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 26,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'first'"
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 59,
+     "column": 5,
+     "syntax_error": true,
+     "message": "missing EOF at '}'"
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'UserIdentity'."
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'AuthenticationResult'."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'VehicleChargeStatus'."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Boolean'."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Boolean'."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'VehicleChargeStatus'."
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'UserIdentity'."
+    },
+    {
+     "severity": "error",
+     "line": 26,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'BillingAcknowledgement'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'UserIdentity'."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'VehicleChargeStatus'."
+    },
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'BillingAcknowledgement'."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'UserIdentity'."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'user'."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 56,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'user'."
+    },
+    {
+     "severity": "error",
+     "line": 50,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'AuthenticationResult'."
+    },
+    {
+     "severity": "error",
+     "line": 50,
+     "column": 56,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'result'."
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'VehicleChargeStatus'."
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'vehicleStatus'."
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 82,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'vehicleStatus'."
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Boolean'."
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 53,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'communicationReady'."
+    },
+    {
+     "severity": "error",
+     "line": 53,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Boolean'."
+    },
+    {
+     "severity": "error",
+     "line": 53,
+     "column": 46,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'insulationOK'."
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'VehicleChargeStatus'."
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'vehicleStatus'."
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 83,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'vehicleStatus'."
+    },
+    {
+     "severity": "error",
+     "line": 55,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 55,
+     "column": 51,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'deliveredEnergy_kWh'."
+    },
+    {
+     "severity": "error",
+     "line": 55,
+     "column": 88,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'energy_kWh'."
+    },
+    {
+     "severity": "error",
+     "line": 56,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'UserIdentity'."
+    },
+    {
+     "severity": "error",
+     "line": 56,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'user'."
+    },
+    {
+     "severity": "error",
+     "line": 56,
+     "column": 57,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'user'."
+    },
+    {
+     "severity": "error",
+     "line": 57,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 57,
+     "column": 51,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'deliveredEnergy_kWh'."
+    },
+    {
+     "severity": "error",
+     "line": 57,
+     "column": 74,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'deliveredEnergy_kWh'."
+    },
+    {
+     "severity": "error",
+     "line": 58,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'BillingAcknowledgement'."
+    },
+    {
+     "severity": "error",
+     "line": 58,
+     "column": 59,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'billingAcknowledgement'."
+    },
+    {
+     "severity": "error",
+     "line": 58,
+     "column": 85,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'billingAcknowledgement'."
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 26,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 50,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 50,
+     "column": 66,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 75,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 53,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 53,
+     "column": 62,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 56,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 56,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 57,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 57,
+     "column": 74,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 58,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 58,
+     "column": 85,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    }
+   ]
+  },
+  "ChargingCalculation.sysml": {
+   "errors": 13,
+   "warnings": 0,
+   "syntax_errors": 3,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 16,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    }
+   ]
+  },
+  "ChargingDomain.sysml": {
+   "errors": 55,
+   "warnings": 0,
+   "syntax_errors": 3,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 166,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'String'."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'String'."
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'String'."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'String'."
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Boolean'."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'String'."
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'String'."
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Boolean'."
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'String'."
+    },
+    {
+     "severity": "error",
+     "line": 120,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 121,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 125,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'String'."
+    },
+    {
+     "severity": "error",
+     "line": 139,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 140,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 141,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 142,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 143,
+     "column": 46,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 150,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 158,
+     "column": 37,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 120,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 121,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 125,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 139,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 140,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 141,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 142,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 143,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 150,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 158,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    }
+   ]
+  },
+  "ChargingRequirements.sysml": {
+   "errors": 25,
+   "warnings": 0,
+   "syntax_errors": 7,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 26,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 29,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 9,
+     "syntax_error": true,
+     "message": "mismatched input 'verify' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 36,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'by'"
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 5,
+     "syntax_error": true,
+     "message": "missing EOF at '}'"
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ChargingStation'."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 21,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'converter'."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'maxOutput_kW'."
+    },
+    {
+     "severity": "error",
+     "line": 14,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ChargingStation'."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 21,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'insulationMonitor'."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'detectionTime_s'."
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ChargingStation'."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 21,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'converter'."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'conversionEfficiency_pct'."
+    },
+    {
+     "severity": "error",
+     "line": 28,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ChargingStation'."
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 51,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ChargingStation'."
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 14,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 28,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    }
+   ]
+  },
+  "ChargingStructure.sysml": {
+   "errors": 78,
+   "warnings": 0,
+   "syntax_errors": 5,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 26,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 28,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 58,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'chargeVehicle'."
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ChargingController'."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerConverter'."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'maxOutput_kW'."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'minOutputVoltage_V'."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'maxOutputVoltage_V'."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'maxCurrent_A'."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'conversionEfficiency_pct'."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 22,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ChargingCable'."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'length_m'."
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'CoolingUnit'."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'InsulationMonitor'."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'detectionTime_s'."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'BillingTerminal'."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DisplayUnit'."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DCSourcePort'."
+    },
+    {
+     "severity": "error",
+     "line": 26,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ControllerCommPort'."
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PaymentClientPort'."
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DCChargingInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'dcPort'."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 47,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'dcIn'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DCChargingInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'dcOut'."
+    },
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 45,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'VehicleCommunicationInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'commPort'."
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PaymentInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 37,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'paymentPort'."
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ChargeVehicle'."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ChargerLifecycle'."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ElectricVehicle'."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'UtilityGrid'."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 21,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'User'."
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'BillingServer'."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 37,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'GridPowerInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 50,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'gridPort'."
+    },
+    {
+     "severity": "error",
+     "line": 50,
+     "column": 59,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'gridPort'."
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'VehicleDCInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 57,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'dcPort'."
+    },
+    {
+     "severity": "error",
+     "line": 53,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'VehicleCommunicationInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'commPort'."
+    },
+    {
+     "severity": "error",
+     "line": 55,
+     "column": 44,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PaymentInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 56,
+     "column": 58,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'paymentPort'."
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 26,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 36,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 44,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 52,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An action must be typed by action definitions."
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Must reference an action."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A state must be typed by state definitions."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 21,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 53,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 41,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 55,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 56,
+     "column": 21,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    }
+   ]
+  }
+ },
+ "hidden": [],
+ "unindexed": [
+  "ChargingBehavior.sysml",
+  "ChargingCalculation.sysml",
+  "ChargingDomain.sysml",
+  "ChargingRequirements.sysml",
+  "ChargingStructure.sysml"
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 10,
+ "warnings": 0,
+ "syntax_errors": 10,
+ "files": {
+  "ShutterBehaviorAndRequirements.sysml": {
+   "errors": 10,
+   "warnings": 0,
+   "syntax_errors": 10,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'transition'"
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 20,
+     "syntax_error": true,
+     "message": "missing '}' at 'beginOpening'"
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'first'"
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'if'"
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 9,
+     "syntax_error": true,
+     "message": "mismatched input 'transition' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'first'"
+    },
+    {
+     "severity": "error",
+     "line": 26,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'if'"
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 9,
+     "syntax_error": true,
+     "message": "missing EOF at 'transition'"
+    }
+   ]
+  },
+  "ShutterStructure.sysml": {
+   "errors": 0,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": []
+  }
+ },
+ "hidden": [],
+ "unindexed": []
+}

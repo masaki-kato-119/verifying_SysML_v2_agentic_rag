@@ -1,0 +1,135 @@
+=== file: TrafficLightStructure.sysml ===
+package TrafficLightStructure {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+
+    port def CrossingRequestPort {
+        out item request : Boolean;
+    }
+    port def CrossingRequestReceptor {
+        in item request : Boolean;
+    }
+    port def LampCommandPort {
+        out item lampOn : Boolean;
+    }
+    port def LampCommandReceptor {
+        in item lampOn : Boolean;
+    }
+
+    interface def RequestInterface {
+        end source : CrossingRequestPort;
+        end target : CrossingRequestReceptor;
+    }
+
+    interface def LampCommandInterface {
+        end source : LampCommandPort;
+        end target : LampCommandReceptor;
+    }
+
+    part def PushButton {
+        port requestOut : CrossingRequestPort;
+    }
+
+    part def VehicleLamp {
+        port commandIn : LampCommandReceptor;
+    }
+
+    part def PedestrianLamp {
+        port commandIn : LampCommandReceptor;
+    }
+
+    part def Controller {
+        attribute greenTime : TimeValue = 20 [s];
+        attribute yellowTime : TimeValue = 3 [s];
+        attribute pedestrianGreenTime : TimeValue = 10 [s];
+        attribute blinkTime : TimeValue = 5 [s];
+
+        port requestIn : CrossingRequestReceptor;
+        port vehicleCommandOut : LampCommandPort;
+        port pedestrianCommandOut : LampCommandPort;
+    }
+
+    part def TrafficLightSystem {
+        part controller : Controller;
+        part vehicleLamp : VehicleLamp;
+        part pedestrianLamp : PedestrianLamp;
+        part pushButton : PushButton;
+
+        interface buttonToController : RequestInterface
+            connect source ::> pushButton.requestOut to target ::> controller.requestIn;
+        interface controllerToVehicleLamp : LampCommandInterface
+            connect source ::> controller.vehicleCommandOut to target ::> vehicleLamp.commandIn;
+        interface controllerToPedestrianLamp : LampCommandInterface
+            connect source ::> controller.pedestrianCommandOut to target ::> pedestrianLamp.commandIn;
+    }
+}
+
+=== file: TrafficLightBehavior.sysml ===
+package TrafficLightBehavior {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+    import TrafficLightStructure::*;
+
+    attribute def PedestrianRequest;
+    attribute def TimeUp;
+
+    state def ControllerStates {
+        in attribute greenTime : TimeValue;
+        in attribute yellowTime : TimeValue;
+        in attribute pedestrianGreenTime : TimeValue;
+        in attribute blinkTime : TimeValue;
+
+        entry; then vehicleGreen;
+
+        state vehicleGreen;
+        state vehicleYellow;
+        state vehicleRedPedestrianGreen;
+        state pedestrianBlink;
+
+        transition greenToYellow
+            first vehicleGreen
+            accept PedestrianRequest
+            then vehicleYellow;
+        transition yellowToRed
+            first vehicleYellow
+            accept after yellowTime
+            then vehicleRedPedestrianGreen;
+        transition redToBlink
+            first vehicleRedPedestrianGreen
+            accept after pedestrianGreenTime
+            then pedestrianBlink;
+        transition blinkToGreen
+            first pedestrianBlink
+            accept after blinkTime
+            then vehicleGreen;
+    }
+
+    requirement def MinimumDurationRequirement {
+        attribute actualDuration : TimeValue;
+        attribute minimumDuration : TimeValue;
+        require constraint { actualDuration >= minimumDuration }
+    }
+
+    requirement vehicleYellowMin : MinimumDurationRequirement {
+        doc /* 車両黄は 3 s 以上 */
+        attribute :>> minimumDuration = 3 [s];
+        attribute :>> actualDuration;
+    }
+
+    requirement pedestrianGreenMin : MinimumDurationRequirement {
+        doc /* 歩行者青は 10 s 以上 */
+        attribute :>> minimumDuration = 10 [s];
+        attribute :>> actualDuration;
+    }
+
+    part trafficLightSystem : TrafficLightSystem;
+
+    satisfy requirement vehicleYellowMin by trafficLightSystem.controller {
+        attribute :>> actualDuration = trafficLightSystem.controller.yellowTime;
+    }
+    satisfy requirement pedestrianGreenMin by trafficLightSystem.controller {
+        attribute :>> actualDuration = trafficLightSystem.controller.pedestrianGreenTime;
+    }
+}

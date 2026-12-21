@@ -1,0 +1,445 @@
+{
+ "task": "windturbine",
+ "files": 4,
+ "checker": {
+  "errors": 15,
+  "warnings": 4,
+  "syntax_errors": 13,
+  "hints": 10,
+  "files": {
+   "Behavior.sysml": {
+    "errors": 10,
+    "warnings": 0,
+    "syntax_errors": 9,
+    "hints": 9,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "parse",
+      "message": "no viable alternative at input 'actiondecide' (line 27, column 15)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "parse",
+      "message": "extraneous input ':' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME} (line 27, column 22)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "parse",
+      "message": "no viable alternative at input 'flowfrommeasure.windSpeedtodecide' (line 31, column 39)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "parse",
+      "message": "mismatched input 'to' expecting {'=', ':='} (line 31, column 36)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "parse",
+      "message": "extraneous input '.' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME} (line 31, column 45)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "parse",
+      "message": "no viable alternative at input 'flowfromdecide' (line 33, column 18)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "parse",
+      "message": "extraneous input '.' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME} (line 33, column 24)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "parse",
+      "message": "mismatched input 'to' expecting {'{', ';'} (line 33, column 37)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "parse",
+      "message": "mismatched input ';' expecting {'=', ':='} (line 33, column 59)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 35,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'commandedAngle' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "Definitions.sysml": {
+    "errors": 2,
+    "warnings": 4,
+    "syntax_errors": 1,
+    "hints": 1,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "parse",
+      "message": "no viable alternative at input 'attributestate' (line 23, column 18)",
+      "syntax_error": true
+     },
+     {
+      "severity": "warning",
+      "line": 75,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'PitchCommandOutPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 86,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'WindSpeedOutPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 96,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'PowerOutPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 99,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'MonitoringPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A state must be typed by state definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "Requirements.sysml": {
+    "errors": 3,
+    "warnings": 0,
+    "syntax_errors": 3,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 34,
+      "rule": "parse",
+      "message": "no viable alternative at input '<'REQ-WT-001'>attribute' (line 34, column 8)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 38,
+      "rule": "parse",
+      "message": "no viable alternative at input '<'REQ-WT-002'>}' (line 38, column 4)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "parse",
+      "message": "no viable alternative at input '<'REQ-WT-003'>attribute' (line 41, column 8)",
+      "syntax_error": true
+     }
+    ]
+   },
+   "Structure.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   }
+  }
+ },
+ "coverage": {
+  "ok": 38,
+  "total": 39,
+  "rate": 0.9743589743589743,
+  "items": [
+   {
+    "group": "parts",
+    "item": "ロータ",
+    "ok": true,
+    "by": "Rotor"
+   },
+   {
+    "group": "parts",
+    "item": "ブレード",
+    "ok": true,
+    "by": "Blade"
+   },
+   {
+    "group": "parts",
+    "item": "ピッチ駆動装置",
+    "ok": true,
+    "by": "PitchDrive"
+   },
+   {
+    "group": "parts",
+    "item": "ナセル",
+    "ok": true,
+    "by": "Nacelle"
+   },
+   {
+    "group": "parts",
+    "item": "発電機",
+    "ok": true,
+    "by": "Generator"
+   },
+   {
+    "group": "parts",
+    "item": "風速計",
+    "ok": true,
+    "by": "Anemometer"
+   },
+   {
+    "group": "parts",
+    "item": "ピッチ制御器",
+    "ok": true,
+    "by": "PitchController"
+   },
+   {
+    "group": "parts",
+    "item": "ブレーキ",
+    "ok": true,
+    "by": "Brake"
+   },
+   {
+    "group": "external",
+    "item": "送電網",
+    "ok": true,
+    "by": "PowerGrid"
+   },
+   {
+    "group": "external",
+    "item": "遠隔監視センター",
+    "ok": true,
+    "by": "RemoteMonitoringCenter"
+   },
+   {
+    "group": "attributes",
+    "item": "定格出力",
+    "ok": true,
+    "by": "targetPower"
+   },
+   {
+    "group": "attributes",
+    "item": "ロータ直径",
+    "ok": true,
+    "by": "diameter"
+   },
+   {
+    "group": "attributes",
+    "item": "定格風速",
+    "ok": true,
+    "by": "windSpeed"
+   },
+   {
+    "group": "attributes",
+    "item": "カットアウト風速",
+    "ok": true,
+    "by": "cutOutWindSpeed"
+   },
+   {
+    "group": "attributes",
+    "item": "ピッチ角の範囲",
+    "ok": true,
+    "by": "pitchAngle"
+   },
+   {
+    "group": "ports",
+    "item": "計測値",
+    "ok": true,
+    "by": "WindSpeedOutPort"
+   },
+   {
+    "group": "ports",
+    "item": "角度指令",
+    "ok": true,
+    "by": "PitchCommandOutPort"
+   },
+   {
+    "group": "ports",
+    "item": "電力",
+    "ok": true,
+    "by": "PowerOutPort"
+   },
+   {
+    "group": "ports",
+    "item": "状態・指令",
+    "ok": true,
+    "by": "PitchCommandOutPort"
+   },
+   {
+    "group": "actions",
+    "item": "風速を計測する",
+    "ok": true,
+    "by": "MeasureWindSpeed"
+   },
+   {
+    "group": "actions",
+    "item": "目標出力を決める",
+    "ok": true,
+    "by": "DetermineTargetPower"
+   },
+   {
+    "group": "actions",
+    "item": "ピッチ角を計算する",
+    "ok": true,
+    "by": "ComputePitchAngle"
+   },
+   {
+    "group": "actions",
+    "item": "ブレードを駆動する",
+    "ok": true,
+    "by": "DrivePitch"
+   },
+   {
+    "group": "states",
+    "item": "停止",
+    "ok": true,
+    "by": "stopped"
+   },
+   {
+    "group": "states",
+    "item": "起動中",
+    "ok": true,
+    "by": "starting"
+   },
+   {
+    "group": "states",
+    "item": "部分負荷運転",
+    "ok": true,
+    "by": "partLoad"
+   },
+   {
+    "group": "states",
+    "item": "定格運転",
+    "ok": true,
+    "by": "rated"
+   },
+   {
+    "group": "states",
+    "item": "強風停止",
+    "ok": true,
+    "by": "highWindShutdown"
+   },
+   {
+    "group": "calc",
+    "item": "風車の出力",
+    "ok": true,
+    "by": "WindPower"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 4
+   },
+   {
+    "group": "counts",
+    "item": "interface_use >= 2",
+    "ok": true,
+    "by": 4
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 6
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 2",
+    "ok": true,
+    "by": 9
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 3",
+    "ok": false,
+    "by": 0
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 4,
+   "where": [
+    "operating.windSpeed",
+    "operating.ratedWindSpeed",
+    "operating.cutOutWindSpeed",
+    "operating.startWindSpeed"
+   ]
+  },
+  "boundary_bypass": {
+   "count": 3,
+   "where": [
+    "turbine.nacelle.generator.powerOut / grid.powerIn",
+    "turbine.pitchController.monitoring / monitoringCenter.monitoring",
+    "nacelle.anemometer.windOut / pitchController.windIn"
+   ]
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 7
+ }
+}

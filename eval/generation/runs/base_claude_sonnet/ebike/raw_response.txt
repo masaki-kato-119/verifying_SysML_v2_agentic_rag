@@ -1,0 +1,382 @@
+=== file: EBikeDefinitions.sysml ===
+package EBikeDefinitions {
+    import ScalarValues::*;
+
+    // ---- 流れるアイテム ----
+    item def Measurement {
+        attribute value : Real;
+    }
+    item def TorqueReading :> Measurement;
+    item def SpeedReading :> Measurement;
+
+    item def MotorCommand {
+        attribute powerW : Real;
+    }
+    item def ChargeCurrent {
+        attribute powerW : Real;
+    }
+    item def DisplayInfo {
+        attribute remainingPercent : Real;
+        attribute assistRatio : Real;
+    }
+    item def UserOperation {
+        attribute assistLevel : Integer;
+    }
+
+    // ---- ポート定義 ----
+    port def TorqueOutPort {
+        out item reading : TorqueReading;
+    }
+    port def SpeedOutPort {
+        out item reading : SpeedReading;
+    }
+    port def MotorCommandPort {
+        out item command : MotorCommand;
+    }
+    port def ChargeSupplyPort {
+        out item charge : ChargeCurrent;
+    }
+    port def DisplayPort {
+        out item info : DisplayInfo;
+        in item operation : UserOperation;
+    }
+
+    // ---- インタフェース定義 ----
+    interface def TorqueInterface {
+        end source : TorqueOutPort;
+        end sink : ~TorqueOutPort;
+    }
+    interface def SpeedInterface {
+        end source : SpeedOutPort;
+        end sink : ~SpeedOutPort;
+    }
+    interface def MotorCommandInterface {
+        end source : MotorCommandPort;
+        end sink : ~MotorCommandPort;
+    }
+    interface def ChargeInterface {
+        end source : ChargeSupplyPort;
+        end sink : ~ChargeSupplyPort;
+    }
+    interface def DisplayInterface {
+        end controllerSide : DisplayPort;
+        end displaySide : ~DisplayPort;
+    }
+
+    // ---- 部品定義 ----
+    part def Frame {
+        attribute massKg : Real;
+    }
+    part def Motor {
+        attribute massKg : Real;
+        attribute ratedPowerW : Real;
+        port commandIn : ~MotorCommandPort;
+    }
+    part def Battery {
+        attribute massKg : Real;
+        attribute capacityWh : Real;
+        attribute ratedVoltageV : Real;
+        attribute remainingPercent : Real;
+        port chargeIn : ~ChargeSupplyPort;
+    }
+    part def Controller {
+        attribute massKg : Real;
+        attribute maxAssistSpeedKmh : Real;
+        port torqueIn : ~TorqueOutPort;
+        port speedIn : ~SpeedOutPort;
+        port motorOut : MotorCommandPort;
+        port displayLink : DisplayPort;
+    }
+    part def TorqueSensor {
+        attribute massKg : Real;
+        port torqueOut : TorqueOutPort;
+    }
+    part def SpeedSensor {
+        attribute massKg : Real;
+        port speedOut : SpeedOutPort;
+    }
+    part def Display {
+        attribute massKg : Real;
+        port displayLink : ~DisplayPort;
+    }
+    part def Rider {
+        attribute massKg : Real;
+    }
+    part def Charger {
+        port chargeOut : ChargeSupplyPort;
+    }
+
+    part def EBike {
+        attribute massKg : Real;
+        attribute ratedPowerW : Real;
+        attribute batteryCapacityWh : Real;
+        attribute ratedVoltageV : Real;
+        attribute maxAssistSpeedKmh : Real;
+        attribute consumptionWhPerKm : Real;
+    }
+
+    // ---- 計算定義 ----
+    calc def EstimateRange {
+        in capacityWh : Real;
+        in consumptionWhPerKm : Real;
+        return rangeKm : Real = capacityWh / consumptionWhPerKm;
+    }
+}
+
+=== file: EBikeConfiguration.sysml ===
+package EBikeConfiguration {
+    import ScalarValues::*;
+    import EBikeDefinitions::*;
+    import EBikeBehavior::*;
+
+    part ebikeSystem {
+        part rider : Rider {
+            attribute :>> massKg = 75.0;
+        }
+        part charger : Charger;
+
+        part ebike : EBike {
+            attribute :>> massKg = 22.0;
+            attribute :>> ratedPowerW = 250.0;
+            attribute :>> batteryCapacityWh = 500.0;
+            attribute :>> ratedVoltageV = 36.0;
+            attribute :>> maxAssistSpeedKmh = 24.0;
+            attribute :>> consumptionWhPerKm = 7.0;
+
+            part frame : Frame {
+                attribute :>> massKg = 8.0;
+            }
+            part motor : Motor {
+                attribute :>> massKg = 3.5;
+                attribute :>> ratedPowerW = 250.0;
+            }
+            part battery : Battery {
+                attribute :>> massKg = 3.0;
+                attribute :>> capacityWh = 500.0;
+                attribute :>> ratedVoltageV = 36.0;
+            }
+            part controller : Controller {
+                attribute :>> massKg = 0.5;
+                attribute :>> maxAssistSpeedKmh = 24.0;
+
+                perform assistRide : AssistRide;
+            }
+            part torqueSensor : TorqueSensor {
+                attribute :>> massKg = 0.3;
+            }
+            part speedSensor : SpeedSensor {
+                attribute :>> massKg = 0.1;
+            }
+            part display : Display {
+                attribute :>> massKg = 0.2;
+            }
+
+            // センサー → コントローラ
+            interface torqueLink : TorqueInterface connect
+                torqueSensor.torqueOut to controller.torqueIn;
+            interface speedLink : SpeedInterface connect
+                speedSensor.speedOut to controller.speedIn;
+            // コントローラ → モーター
+            interface motorLink : MotorCommandInterface connect
+                controller.motorOut to motor.commandIn;
+            // 表示器 ⇔ コントローラ
+            interface displayLinkConn : DisplayInterface connect
+                controller.displayLink to display.displayLink;
+        }
+
+        // 充電器 → バッテリー
+        interface chargeLink : ChargeInterface connect
+            charger.chargeOut to ebike.battery.chargeIn;
+
+        // 航続距離の計算
+        calc estimatedRange : EstimateRange {
+            in capacityWh = ebike.batteryCapacityWh;
+            in consumptionWhPerKm = ebike.consumptionWhPerKm;
+        }
+    }
+}
+
+=== file: EBikeBehavior.sysml ===
+package EBikeBehavior {
+    import ScalarValues::*;
+    import EBikeDefinitions::*;
+
+    // ---- アクション定義 ----
+    action def MeasureInputs {
+        out item torque : TorqueReading;
+        out item speed : SpeedReading;
+    }
+    action def DecideAssistRatio {
+        in item torque : TorqueReading;
+        in item speed : SpeedReading;
+        out attribute assistRatio : Real;
+    }
+    action def ControlMotor {
+        in attribute assistRatio : Real;
+        out item command : MotorCommand;
+    }
+    action def ShowRemaining {
+        in attribute assistRatio : Real;
+        in attribute batteryPercent : Real;
+        out item info : DisplayInfo;
+    }
+
+    // 走行をアシストする
+    action def AssistRide {
+        in attribute batteryPercent : Real;
+        out item motorCommand : MotorCommand;
+        out item displayInfo : DisplayInfo;
+
+        action measure : MeasureInputs;
+        action decide : DecideAssistRatio;
+        action control : ControlMotor;
+        action show : ShowRemaining;
+
+        flow measure.torque to decide.torque;
+        flow measure.speed to decide.speed;
+        flow decide.assistRatio to control.assistRatio;
+        flow decide.assistRatio to show.assistRatio;
+
+        bind show.batteryPercent = batteryPercent;
+        bind motorCommand = control.command;
+        bind displayInfo = show.info;
+
+        first start;
+        then measure;
+        then decide;
+        then control;
+        then show;
+        then done;
+    }
+
+    // ---- 状態機械 ----
+    item def OverSpeedEvent;
+    item def BatteryEmptyEvent;
+    item def PedalEvent;
+    item def SpeedNormalEvent;
+    item def ChargerConnectedEvent;
+    item def ChargerRemovedEvent;
+    item def FaultEvent;
+    item def ResetEvent;
+
+    state def AssistStateMachine {
+        entry; then stopped;
+
+        state stopped;
+        state assisting;
+        state assistSuspended;   // アシスト停止（速度超過）
+        state charging;
+        state fault;
+
+        transition stopped_to_assisting
+            first stopped
+            accept pedalStart : PedalEvent
+            then assisting;
+
+        transition assisting_to_suspended
+            first assisting
+            accept overSpeed : OverSpeedEvent
+            then assistSuspended;
+
+        transition suspended_to_assisting
+            first assistSuspended
+            accept speedNormal : SpeedNormalEvent
+            then assisting;
+
+        transition assisting_to_stopped
+            first assisting
+            accept batteryEmpty : BatteryEmptyEvent
+            then stopped;
+
+        transition suspended_to_stopped
+            first assistSuspended
+            accept batteryEmptyWhileSuspended : BatteryEmptyEvent
+            then stopped;
+
+        transition stopped_to_charging
+            first stopped
+            accept chargerConnected : ChargerConnectedEvent
+            then charging;
+
+        transition charging_to_stopped
+            first charging
+            accept chargerRemoved : ChargerRemovedEvent
+            then stopped;
+
+        transition assisting_to_fault
+            first assisting
+            accept faultDetected : FaultEvent
+            then fault;
+
+        transition suspended_to_fault
+            first assistSuspended
+            accept faultDetectedSuspended : FaultEvent
+            then fault;
+
+        transition stopped_to_fault
+            first stopped
+            accept faultDetectedStopped : FaultEvent
+            then fault;
+
+        transition fault_to_stopped
+            first fault
+            accept resetFault : ResetEvent
+            then stopped;
+    }
+}
+
+=== file: EBikeRequirements.sysml ===
+package EBikeRequirements {
+    import ScalarValues::*;
+    import EBikeDefinitions::*;
+    import EBikeConfiguration::*;
+
+    requirement def AssistSpeedLimitRequirement {
+        doc /* 最高アシスト速度（24 km/h）を超えたらアシストしない。 */
+        subject bike : EBike;
+        attribute assistCutSpeedKmh : Real;
+        require constraint {
+            bike.maxAssistSpeedKmh <= assistCutSpeedKmh
+        }
+    }
+
+    requirement def TotalMassRequirement {
+        doc /* 総質量は 25 kg 以下とする。 */
+        subject bike : EBike;
+        attribute massLimitKg : Real;
+        require constraint {
+            bike.massKg <= massLimitKg
+        }
+    }
+
+    requirement def RangeRequirement {
+        doc /* 航続距離は 60 km 以上とする。 */
+        subject bike : EBike;
+        attribute minRangeKm : Real;
+        require constraint {
+            bike.batteryCapacityWh / bike.consumptionWhPerKm >= minRangeKm
+        }
+    }
+
+    requirement assistSpeedLimitReq : AssistSpeedLimitRequirement {
+        attribute :>> assistCutSpeedKmh = 24.0;
+    }
+    requirement totalMassReq : TotalMassRequirement {
+        attribute :>> massLimitKg = 25.0;
+    }
+    requirement rangeReq : RangeRequirement {
+        attribute :>> minRangeKm = 60.0;
+    }
+
+    satisfy assistSpeedLimitReq by ebikeSystem.ebike;
+    satisfy totalMassReq by ebikeSystem.ebike;
+    satisfy rangeReq by ebikeSystem.ebike;
+
+    // 航続距離要求の検証
+    verification def RangeVerification {
+        subject bike : EBike;
+        objective {
+            verify rangeReq;
+        }
+    }
+}

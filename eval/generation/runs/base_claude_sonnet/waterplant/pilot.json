@@ -1,0 +1,1372 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 178,
+ "warnings": 12,
+ "syntax_errors": 28,
+ "files": {
+  "WaterBehavior.sysml": {
+   "errors": 51,
+   "warnings": 6,
+   "syntax_errors": 12,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 21,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'action'"
+    },
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 23,
+     "syntax_error": true,
+     "message": "no viable alternative at input ':'"
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 45,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'filter'"
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 19,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'filter'"
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 26,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'filteredWater'"
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 40,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'to'"
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 52,
+     "syntax_error": true,
+     "message": "no viable alternative at input '.'"
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 20,
+     "syntax_error": true,
+     "message": "extraneous input ';' expecting 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 9,
+     "syntax_error": true,
+     "message": "missing EOF at 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 23,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'RawWater'."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'RawWater'."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'RawWater'."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'RawWater'."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'RawWater'."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'RawWater'."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'RawWater'."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TreatedWater'."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TreatedWater'."
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TreatedWater'."
+    },
+    {
+     "severity": "error",
+     "line": 28,
+     "column": 23,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'RawWater'."
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TreatedWater'."
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'intake'."
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 21,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'rawWater'."
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'rawWater'."
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 19,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'intake'."
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'intakeWater'."
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'coagulate'."
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 51,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'intakeWater'."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 19,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'coagulate'."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'treatedWater'."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 15,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'start'."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'intake'."
+    },
+    {
+     "severity": "warning",
+     "line": 34,
+     "column": 16,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 40,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 40,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 40,
+     "column": 53,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 28,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 37,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 29,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 57,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 42,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 29,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    }
+   ]
+  },
+  "WaterDefs.sysml": {
+   "errors": 41,
+   "warnings": 6,
+   "syntax_errors": 7,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'action'"
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'message'"
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 18,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'action'"
+    },
+    {
+     "severity": "error",
+     "line": 55,
+     "column": 17,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'action'"
+    },
+    {
+     "severity": "error",
+     "line": 131,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'String'."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'String'."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'String'."
+    },
+    {
+     "severity": "error",
+     "line": 83,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 89,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 94,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 95,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 96,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 101,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 105,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 109,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 19,
+     "syntax_error": false,
+     "message": "An action must be typed by action definitions."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 27,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 18,
+     "syntax_error": false,
+     "message": "Owned usages of a port definition (other than ports) must be referential."
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 18,
+     "syntax_error": false,
+     "message": "An action must be typed by action definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 51,
+     "column": 18,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'done' from Action, Item"
+    },
+    {
+     "severity": "warning",
+     "line": 51,
+     "column": 18,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'start' from Action, Item"
+    },
+    {
+     "severity": "warning",
+     "line": 51,
+     "column": 18,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from Action, Item"
+    },
+    {
+     "severity": "error",
+     "line": 55,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Owned usages of a port definition (other than ports) must be referential."
+    },
+    {
+     "severity": "error",
+     "line": 55,
+     "column": 17,
+     "syntax_error": false,
+     "message": "An action must be typed by action definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 55,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'done' from Action, Item"
+    },
+    {
+     "severity": "warning",
+     "line": 55,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'start' from Action, Item"
+    },
+    {
+     "severity": "warning",
+     "line": 55,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from Action, Item"
+    },
+    {
+     "severity": "error",
+     "line": 83,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 89,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 94,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 95,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 96,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 101,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 105,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 109,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    }
+   ]
+  },
+  "WaterRequirements.sysml": {
+   "errors": 17,
+   "warnings": 0,
+   "syntax_errors": 5,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 21,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 26,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'String'."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'String'."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 26,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'String'."
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 26,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    }
+   ]
+  },
+  "WaterStructure.sysml": {
+   "errors": 69,
+   "warnings": 0,
+   "syntax_errors": 4,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 21,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 25,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 71,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 28,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TurbidityMeter'."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ChlorineInjector'."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'injectionRate'."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'IntakePump'."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'capacityPerDay'."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'CoagulationTank'."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'capacityPerDay'."
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'RapidFilter'."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'headLossLimit'."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ClearWaterReservoir'."
+    },
+    {
+     "severity": "error",
+     "line": 26,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'volume'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ChlorineMeter'."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'CentralMonitor'."
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PurifyWater'."
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'RawWaterInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'waterOut'."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 74,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'waterIn'."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'RawWaterInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'waterOut'."
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 75,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'waterIn'."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'MeasurementInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'measurement'."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 74,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'turbidityIn'."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'MeasurementInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'measurement'."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 73,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'chlorineIn'."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'CommandInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'pumpCommand'."
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 70,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'command'."
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'CommandInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'injectorCommand'."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 80,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'command'."
+    },
+    {
+     "severity": "error",
+     "line": 53,
+     "column": 22,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'River'."
+    },
+    {
+     "severity": "error",
+     "line": 61,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DistributionNetwork'."
+    },
+    {
+     "severity": "error",
+     "line": 62,
+     "column": 25,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Operator'."
+    },
+    {
+     "severity": "error",
+     "line": 64,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'RawWaterInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 65,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'rawOut'."
+    },
+    {
+     "severity": "error",
+     "line": 65,
+     "column": 68,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'rawIn'."
+    },
+    {
+     "severity": "error",
+     "line": 66,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TreatedWaterInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 67,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'treatedOut'."
+    },
+    {
+     "severity": "error",
+     "line": 67,
+     "column": 73,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'waterIn'."
+    },
+    {
+     "severity": "error",
+     "line": 68,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'OperatorInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 69,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'consolePort'."
+    },
+    {
+     "severity": "error",
+     "line": 69,
+     "column": 76,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'operatorPort'."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 28,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An action must be typed by action definitions."
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 53,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 61,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 62,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 64,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 66,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 68,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    }
+   ]
+  }
+ },
+ "hidden": [],
+ "unindexed": [
+  "WaterBehavior.sysml",
+  "WaterDefs.sysml",
+  "WaterRequirements.sysml"
+ ]
+}

@@ -1,0 +1,381 @@
+=== file: VacuumDefinitions.sysml ===
+package VacuumDefinitions {
+    private import ScalarValues::*;
+
+    item def Measurement {
+        attribute value : Real;
+    }
+
+    item def ActuatorCommand {
+        attribute level : Real;
+    }
+
+    item def UserCommand {
+        attribute commandCode : Integer;
+    }
+
+    item def StatusNotification {
+        attribute statusCode : Integer;
+    }
+
+    item def PowerSupply {
+        attribute voltage_V : Real;
+        attribute current_A : Real;
+    }
+
+    port def MeasurementOutputPort {
+        out item measurement : Measurement;
+    }
+
+    port def MeasurementInputPort {
+        in item measurement : Measurement;
+    }
+
+    port def ActuatorCommandOutputPort {
+        out item command : ActuatorCommand;
+    }
+
+    port def ActuatorCommandInputPort {
+        in item command : ActuatorCommand;
+    }
+
+    port def AppCommandOutputPort {
+        out item command : UserCommand;
+    }
+
+    port def AppCommandInputPort {
+        in item command : UserCommand;
+    }
+
+    port def AppStatusOutputPort {
+        out item status : StatusNotification;
+    }
+
+    port def AppStatusInputPort {
+        in item status : StatusNotification;
+    }
+
+    port def DockPowerOutputPort {
+        out item power : PowerSupply;
+    }
+
+    port def BatteryPowerInputPort {
+        in item power : PowerSupply;
+    }
+
+    interface def SensorDataInterface {
+        end sensor : MeasurementOutputPort;
+        end controller : MeasurementInputPort;
+    }
+
+    interface def ActuatorCommandInterface {
+        end controller : ActuatorCommandOutputPort;
+        end actuator : ActuatorCommandInputPort;
+    }
+
+    interface def AppCommandInterface {
+        end app : AppCommandOutputPort;
+        end controller : AppCommandInputPort;
+    }
+
+    interface def AppStatusInterface {
+        end controller : AppStatusOutputPort;
+        end app : AppStatusInputPort;
+    }
+
+    interface def DockPowerInterface {
+        end dock : DockPowerOutputPort;
+        end battery : BatteryPowerInputPort;
+    }
+}
+
+=== file: VacuumBehavior.sysml ===
+package VacuumBehavior {
+    private import ScalarValues::*;
+
+    item def RoomDescription {
+        attribute roomArea_m2 : Real;
+    }
+
+    item def RoomMap {
+        attribute mapVersion : Integer;
+    }
+
+    item def CleaningRoute {
+        attribute waypointCount : Integer;
+    }
+
+    item def CleaningReport {
+        attribute coveragePercent : Real;
+    }
+
+    item def CleaningProgress {
+        attribute progressPercent : Real;
+    }
+
+    item def FinalCleaningReport {
+        attribute coveragePercent : Real;
+        attribute returnedToDock : Boolean;
+    }
+
+    action def BuildMap {
+        in item room : RoomDescription;
+        out item map : RoomMap;
+    }
+
+    action def PlanRoute {
+        in item map : RoomMap;
+        out item route : CleaningRoute;
+    }
+
+    action def DriveAlongRoute {
+        in item route : CleaningRoute;
+        out item progress : CleaningProgress;
+    }
+
+    action def GenerateSuction {
+        in item route : CleaningRoute;
+    }
+
+    action def BrushFloor {
+        in item route : CleaningRoute;
+    }
+
+    action def CleanAlongRoute {
+        in item route : CleaningRoute;
+        out item report : CleaningReport;
+
+        action drive : DriveAlongRoute;
+        action suction : GenerateSuction;
+        action brush : BrushFloor;
+
+        flow route to drive.route;
+        flow route to suction.route;
+        flow route to brush.route;
+        flow drive.progress to report.coveragePercent;
+
+        first drive then suction then brush;
+    }
+
+    action def ReturnToDock {
+        in item report : CleaningReport;
+        out item finalReport : FinalCleaningReport;
+    }
+
+    action def CleanRoom {
+        in item room : RoomDescription;
+        out item cleaningReport : FinalCleaningReport;
+
+        action buildMap : BuildMap;
+        action planRoute : PlanRoute;
+        action cleanAlongRoute : CleanAlongRoute;
+        action returnToDock : ReturnToDock;
+
+        flow room to buildMap.room;
+        flow buildMap.map to planRoute.map;
+        flow planRoute.route to cleanAlongRoute.route;
+        flow cleanAlongRoute.report to returnToDock.report;
+        flow returnToDock.finalReport to cleaningReport;
+
+        first buildMap then planRoute then cleanAlongRoute then returnToDock;
+    }
+}
+
+=== file: VacuumStructure.sysml ===
+package VacuumStructure {
+    private import ScalarValues::*;
+    private import VacuumDefinitions::*;
+    private import VacuumBehavior::*;
+
+    part def VacuumBody {
+        attribute mass_kg : Real;
+    }
+
+    part def DriveWheelModule {
+        attribute maximumSpeed_mps : Real;
+        port driveCommandIn : ActuatorCommandInputPort;
+        perform action driveAlongRoute : DriveAlongRoute;
+    }
+
+    part def SuctionFan {
+        attribute suctionForce_Pa : Real;
+        port driveCommandIn : ActuatorCommandInputPort;
+        perform action generateSuction : GenerateSuction;
+    }
+
+    part def MainBrush {
+        port driveCommandIn : ActuatorCommandInputPort;
+        perform action brushFloor : BrushFloor;
+    }
+
+    part def DustBox {
+        attribute capacity_L : Real;
+    }
+
+    part def Battery {
+        attribute capacity_mAh : Real;
+        port chargeIn : BatteryPowerInputPort;
+    }
+
+    part def LiDARSensor {
+        port measurementOut : MeasurementOutputPort;
+        perform action buildMap : BuildMap;
+    }
+
+    part def StepSensor {
+        attribute detectionHeight_mm : Real;
+        attribute stopOnDetection : Boolean;
+        port measurementOut : MeasurementOutputPort;
+    }
+
+    part def ControlBoard {
+        port lidarMeasurementIn : MeasurementInputPort;
+        port stepMeasurementIn : MeasurementInputPort;
+        port driveCommandOut : ActuatorCommandOutputPort;
+        port fanCommandOut : ActuatorCommandOutputPort;
+        port brushCommandOut : ActuatorCommandOutputPort;
+        port appCommandIn : AppCommandInputPort;
+        port appStatusOut : AppStatusOutputPort;
+
+        perform action planRoute : PlanRoute;
+        perform action returnToDock : ReturnToDock;
+    }
+
+    state def VacuumLifecycle {
+        attribute batteryLow : Boolean;
+        attribute dockArrived : Boolean;
+        attribute brushJammed : Boolean;
+
+        state Idle;
+        state Cleaning;
+        state Returning;
+        state Charging;
+        state Error;
+
+        transition first Idle then Cleaning;
+        transition lowBattery first Cleaning then Returning if batteryLow == true;
+        transition dockReached first Returning then Charging if dockArrived == true;
+        transition brushJam first Cleaning then Error if brushJammed == true;
+        transition chargeComplete first Charging then Idle;
+        transition errorCleared first Error then Idle;
+    }
+
+    part def RobotVacuum {
+        attribute mass_kg : Real;
+        attribute suctionForce_Pa : Real;
+        attribute batteryCapacity_mAh : Real;
+        attribute averageCurrent_mA : Real;
+        attribute maximumSpeed_mps : Real;
+        attribute dustBoxCapacity_L : Real;
+
+        part body : VacuumBody;
+        part driveWheels : DriveWheelModule;
+        part fan : SuctionFan;
+        part mainBrush : MainBrush;
+        part dustBox : DustBox;
+        part battery : Battery;
+        part lidar : LiDARSensor;
+        part stepSensor : StepSensor;
+        part controller : ControlBoard;
+
+        state lifecycle : VacuumLifecycle;
+
+        interface lidarData : SensorDataInterface
+            connect lidar.measurementOut to controller.lidarMeasurementIn;
+        interface stepData : SensorDataInterface
+            connect stepSensor.measurementOut to controller.stepMeasurementIn;
+        interface driveCommands : ActuatorCommandInterface
+            connect controller.driveCommandOut to driveWheels.driveCommandIn;
+        interface fanCommands : ActuatorCommandInterface
+            connect controller.fanCommandOut to fan.driveCommandIn;
+        interface brushCommands : ActuatorCommandInterface
+            connect controller.brushCommandOut to mainBrush.driveCommandIn;
+
+        perform action cleanRoom : CleanRoom;
+    }
+
+    part def User {
+    }
+
+    part def ChargingDock {
+        port powerOut : DockPowerOutputPort;
+    }
+
+    part def SmartphoneApp {
+        port commandOut : AppCommandOutputPort;
+        port statusIn : AppStatusInputPort;
+    }
+
+    part def HomeCleaningSystem {
+        part vacuum : RobotVacuum;
+        part user : User;
+        part chargingDock : ChargingDock;
+        part smartphoneApp : SmartphoneApp;
+
+        interface appCommands : AppCommandInterface
+            connect smartphoneApp.commandOut to vacuum.controller.appCommandIn;
+        interface appStatus : AppStatusInterface
+            connect vacuum.controller.appStatusOut to smartphoneApp.statusIn;
+        interface dockPower : DockPowerInterface
+            connect chargingDock.powerOut to vacuum.battery.chargeIn;
+    }
+}
+
+=== file: VacuumRequirements.sysml ===
+package VacuumRequirements {
+    private import ScalarValues::*;
+    private import VacuumStructure::*;
+
+    requirement def SuctionForceRequirement {
+        subject vacuum : RobotVacuum;
+        require constraint {
+            vacuum.suctionForce_Pa >= 2000.0
+        }
+    }
+
+    requirement def CleaningDurationRequirement {
+        subject vacuum : RobotVacuum;
+        require constraint {
+            vacuum.batteryCapacity_mAh / vacuum.averageCurrent_mA * 60.0 >= 90.0
+        }
+    }
+
+    requirement def StepDetectionRequirement {
+        subject vacuum : RobotVacuum;
+        require constraint {
+            vacuum.stepSensor.detectionHeight_mm >= 50.0 and
+            vacuum.stepSensor.stopOnDetection == true
+        }
+    }
+
+    requirement <'REQ-001'> reqSuctionForce : SuctionForceRequirement;
+    requirement <'REQ-002'> reqCleaningDuration : CleaningDurationRequirement;
+    requirement <'REQ-003'> reqStepDetection : StepDetectionRequirement;
+
+    verification def SuctionForceVerification {
+        subject vacuum : RobotVacuum;
+        require constraint {
+            vacuum.suctionForce_Pa >= 2000.0
+        }
+    }
+
+    verification <'VER-001'> verifySuctionForce : SuctionForceVerification;
+}
+
+=== file: VacuumCalculation.sysml ===
+package VacuumCalculation {
+    private import ScalarValues::*;
+
+    calc def CleaningTimeCalculation {
+        in batteryCapacity_mAh : Real;
+        in averageCurrent_mA : Real;
+        return cleaningTime_min : Real =
+            batteryCapacity_mAh / averageCurrent_mA * 60.0;
+    }
+
+    // 5200 mAh / 1800 mA = 2.888... hours = approximately 173.3 minutes.
+    calc exampleCleaningTime : CleaningTimeCalculation {
+        in batteryCapacity_mAh = 5200.0;
+        in averageCurrent_mA = 1800.0;
+    }
+}

@@ -1,0 +1,170 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 20,
+ "warnings": 1,
+ "syntax_errors": 10,
+ "files": {
+  "gate_behavior_requirements.sysml": {
+   "errors": 20,
+   "warnings": 1,
+   "syntax_errors": 10,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 11,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'def'"
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 11,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'def'"
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 11,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'def'"
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 11,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'def'"
+    },
+    {
+     "severity": "error",
+     "line": 61,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'objective'"
+    },
+    {
+     "severity": "error",
+     "line": 62,
+     "column": 17,
+     "syntax_error": true,
+     "message": "no viable alternative at input '.'"
+    },
+    {
+     "severity": "error",
+     "line": 62,
+     "column": 35,
+     "syntax_error": true,
+     "message": "no viable alternative at input '<='"
+    },
+    {
+     "severity": "error",
+     "line": 62,
+     "column": 42,
+     "syntax_error": true,
+     "message": "no viable alternative at input '}'"
+    },
+    {
+     "severity": "error",
+     "line": 62,
+     "column": 44,
+     "syntax_error": true,
+     "message": "no viable alternative at input ']'"
+    },
+    {
+     "severity": "error",
+     "line": 64,
+     "column": 5,
+     "syntax_error": true,
+     "message": "missing EOF at '}'"
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 33,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 41,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 33,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 41,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 33,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 41,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 33,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 41,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 26,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 34,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 35,
+     "column": 53,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    }
+   ]
+  },
+  "gate_structure.sysml": {
+   "errors": 0,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": []
+  }
+ },
+ "hidden": [],
+ "unindexed": []
+}

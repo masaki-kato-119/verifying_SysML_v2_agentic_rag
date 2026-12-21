@@ -1,0 +1,1034 @@
+{
+ "task": "tramdoor",
+ "files": 6,
+ "checker": {
+  "errors": 95,
+  "warnings": 4,
+  "syntax_errors": 23,
+  "hints": 0,
+  "files": {
+   "DoorBehavior.sysml": {
+    "errors": 6,
+    "warnings": 1,
+    "syntax_errors": 1,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "warning",
+      "line": 40,
+      "rule": "_check_action_body_structure",
+      "message": "[8.2.2.17] アクション 'DoorBehavior::StopForBoardingAction' に初期ノードがありません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 37,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 42,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 43,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 44,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     }
+    ]
+   },
+   "DoorConfiguration.sysml": {
+    "errors": 47,
+    "warnings": 0,
+    "syntax_errors": 5,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 56,
+      "rule": "_check_verify_requirement_placement",
+      "message": "[8.2.2.25] verify 'pinchForce' は verification case の objective の直下に置かなければなりません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import DoorDefinitions::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import DoorBehavior::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import DoorStates::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 6,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import DoorRequirements::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Driver'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Passenger'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'VehicleMotionController'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 13,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DoorSystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'StopForBoardingAction'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'boardingService'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DoorLifecycle'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 25,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'permit'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 25,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'controller'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 24,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DriverPermitInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 28,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'buttons'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 28,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'controller'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ButtonRequestInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'pinchSensor'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'controller'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 30,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PinchDetectionInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 34,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'controller'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 34,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'motor'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'MotorDriveInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 37,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'controller'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 37,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'doorStatus'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 36,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'VehicleConfirmationInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 40,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'controller'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 40,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'stepLight'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 39,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'StepLightInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 43,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'controller'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 43,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'announcementDevice'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 42,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'AnnouncementInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 46,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'statusSwitch'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 46,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'controller'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 45,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'DoorStatusInterface'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 48,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PinchForceRequirement'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 49,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ClosingTimeRequirement'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 50,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'MovingTrainInterlockRequirement'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 52,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'pinchSensor'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 53,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'controller'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 54,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'controller'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 52,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A requirement must be typed by one requirement definition. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 53,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A requirement must be typed by one requirement definition. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 54,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A requirement must be typed by one requirement definition. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 56,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A requirement must be typed by one requirement definition. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "DoorDefinitions.sysml": {
+    "errors": 9,
+    "warnings": 0,
+    "syntax_errors": 1,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 130,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 146,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 151,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 172,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 173,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 174,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 175,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 176,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Integer'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Integer` と書く）。",
+      "syntax_error": null
+     }
+    ]
+   },
+   "DoorRequirements.sysml": {
+    "errors": 8,
+    "warnings": 3,
+    "syntax_errors": 2,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 29,
+      "rule": "parse",
+      "message": "no viable alternative at input 'measuredForce_N<=' (line 29, column 28)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "_check_requirement_subject",
+      "message": "[8.2.2.21] 'PinchForceVerification' のsubjectは最初のパラメータでなければなりません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 4,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'PinchForceRequirement' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 11,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'ClosingTimeRequirement' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 18,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'MovingTrainInterlockRequirement' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     }
+    ]
+   },
+   "DoorStates.sysml": {
+    "errors": 18,
+    "warnings": 0,
+    "syntax_errors": 11,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 18, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "parse",
+      "message": "mismatched input ';' expecting {'then', 'do'} (line 18, column 49)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 23, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "parse",
+      "message": "no viable alternative at input 'closeRequested;' (line 23, column 29)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 26, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "parse",
+      "message": "no viable alternative at input 'obstacleDetected;' (line 26, column 31)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 31, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "parse",
+      "message": "no viable alternative at input 'obstacleDetected;' (line 31, column 35)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 34,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 34, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 34,
+      "rule": "parse",
+      "message": "mismatched input ';' expecting {'then', 'do'} (line 34, column 48)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 23,
+      "rule": "_check_transition",
+      "message": "Transition のターゲットステート 'closeRequested' が存在しません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "_check_transition",
+      "message": "Transition のターゲットステート 'obstacleDetected' が存在しません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "_check_transition",
+      "message": "Transition のターゲットステート 'obstacleDetected' が存在しません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 6,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Boolean'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Boolean` と書く）。",
+      "syntax_error": null
+     }
+    ]
+   },
+   "StopDurationCalculation.sysml": {
+    "errors": 7,
+    "warnings": 0,
+    "syntax_errors": 3,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "parse",
+      "message": "no viable alternative at input 'return(' (line 10, column 15)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 10,
+      "rule": "_check_official_syntax_constraints",
+      "message": "結果の式の末尾に ';' は書けません。calc/constraint の本体の最後の式は `;` を付けずに書く（例: `speed <= limit`。公式文法では構文エラー）。式を最後以外に置くこともできない",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 6,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'Real'. 標準ライブラリの ScalarValues にあります（`private import ScalarValues::*;` を追加するか、`ScalarValues::Real` と書く）。",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 41,
+  "total": 42,
+  "rate": 0.9761904761904762,
+  "items": [
+   {
+    "group": "parts",
+    "item": "ドア制御器",
+    "ok": true,
+    "by": "vehicleMotionController"
+   },
+   {
+    "group": "parts",
+    "item": "ドア駆動モータ",
+    "ok": true,
+    "by": "driver"
+   },
+   {
+    "group": "parts",
+    "item": "挟み込み検知センサー",
+    "ok": true,
+    "by": "PinchDetectionSensor"
+   },
+   {
+    "group": "parts",
+    "item": "開閉ボタン",
+    "ok": true,
+    "by": "DoorButton"
+   },
+   {
+    "group": "parts",
+    "item": "ドア状態スイッチ",
+    "ok": true,
+    "by": "DoorStatusSwitch"
+   },
+   {
+    "group": "parts",
+    "item": "ステップ照明",
+    "ok": true,
+    "by": "StepLight"
+   },
+   {
+    "group": "parts",
+    "item": "車内放送装置",
+    "ok": true,
+    "by": "passengers"
+   },
+   {
+    "group": "external",
+    "item": "運転士",
+    "ok": true,
+    "by": "driver"
+   },
+   {
+    "group": "external",
+    "item": "乗客",
+    "ok": true,
+    "by": "passengers"
+   },
+   {
+    "group": "external",
+    "item": "走行制御装置",
+    "ok": true,
+    "by": "vehicleMotionController"
+   },
+   {
+    "group": "attributes",
+    "item": "ドアの幅",
+    "ok": true,
+    "by": "doorWidth_mm"
+   },
+   {
+    "group": "attributes",
+    "item": "開閉時間",
+    "ok": true,
+    "by": "estimatedStopTime_s"
+   },
+   {
+    "group": "attributes",
+    "item": "検知力",
+    "ok": true,
+    "by": "detectionForce_N"
+   },
+   {
+    "group": "attributes",
+    "item": "モータ電圧",
+    "ok": true,
+    "by": "motorVoltage_V"
+   },
+   {
+    "group": "attributes",
+    "item": "ドアの数",
+    "ok": true,
+    "by": "passengerCount"
+   },
+   {
+    "group": "ports",
+    "item": "開扉・閉扉の許可",
+    "ok": true,
+    "by": "driverPermitLink"
+   },
+   {
+    "group": "ports",
+    "item": "要求",
+    "ok": true,
+    "by": "buttonRequestLink"
+   },
+   {
+    "group": "ports",
+    "item": "検知",
+    "ok": true,
+    "by": "pinchDetectionLink"
+   },
+   {
+    "group": "ports",
+    "item": "駆動指令",
+    "ok": true,
+    "by": "driverPermitLink"
+   },
+   {
+    "group": "ports",
+    "item": "戸閉の確認",
+    "ok": true,
+    "by": "vehicleConfirmationLink"
+   },
+   {
+    "group": "actions",
+    "item": "停車を確認する",
+    "ok": true,
+    "by": "ConfirmStopAction"
+   },
+   {
+    "group": "actions",
+    "item": "ドアを開く",
+    "ok": true,
+    "by": "OpenDoorAction"
+   },
+   {
+    "group": "actions",
+    "item": "乗降を待つ",
+    "ok": true,
+    "by": "WaitForBoardingAction"
+   },
+   {
+    "group": "actions",
+    "item": "閉扉を予告する",
+    "ok": true,
+    "by": "AnnounceClosingAction"
+   },
+   {
+    "group": "actions",
+    "item": "ドアを閉める",
+    "ok": true,
+    "by": "CloseDoorAction"
+   },
+   {
+    "group": "actions",
+    "item": "戸閉を通知する",
+    "ok": true,
+    "by": "ConfirmStopAction"
+   },
+   {
+    "group": "states",
+    "item": "閉・施錠",
+    "ok": true,
+    "by": "ClosedLocked"
+   },
+   {
+    "group": "states",
+    "item": "開扉中",
+    "ok": true,
+    "by": "Opening"
+   },
+   {
+    "group": "states",
+    "item": "開",
+    "ok": true,
+    "by": "Opening"
+   },
+   {
+    "group": "states",
+    "item": "閉扉中",
+    "ok": true,
+    "by": "Closing"
+   },
+   {
+    "group": "states",
+    "item": "再開扉",
+    "ok": true,
+    "by": "Reopening"
+   },
+   {
+    "group": "calc",
+    "item": "停車時間",
+    "ok": true,
+    "by": "PassengerStopDuration"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 8
+   },
+   {
+    "group": "counts",
+    "item": "interface_use >= 2",
+    "ok": true,
+    "by": 8
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 5
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 2",
+    "ok": true,
+    "by": 10
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 3",
+    "ok": false,
+    "by": 0
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 2,
+   "where": [
+    "driver.permit / doorSystem.controller.driverPermit",
+    "doorSystem.controller.vehicleConfirmation / vehicleMotionController.doorStatus"
+   ]
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 2
+ }
+}

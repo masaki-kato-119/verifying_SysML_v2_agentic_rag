@@ -1,0 +1,380 @@
+=== file: BikeDefinitions.sysml ===
+package BikeDefinitions {
+    private import ScalarValues::*;
+
+    item def TorqueMeasurement {
+        attribute value_Nm : Real;
+    }
+
+    item def SpeedMeasurement {
+        attribute value_kmh : Real;
+    }
+
+    item def MotorCommand {
+        attribute power_W : Real;
+        attribute assistRatio : Real;
+    }
+
+    item def BatterySupply {
+        attribute voltage_V : Real;
+        attribute current_A : Real;
+    }
+
+    item def DisplayData {
+        attribute remainingCapacity_Wh : Real;
+        attribute speed_kmh : Real;
+    }
+
+    item def UserOperation {
+        attribute assistEnabled : Boolean;
+        attribute assistLevel : Real;
+    }
+
+    port def TorqueSensorPort {
+        out item measurement : TorqueMeasurement;
+    }
+
+    port def ControllerTorqueInputPort {
+        in item measurement : TorqueMeasurement;
+    }
+
+    port def SpeedSensorPort {
+        out item measurement : SpeedMeasurement;
+    }
+
+    port def ControllerSpeedInputPort {
+        in item measurement : SpeedMeasurement;
+    }
+
+    port def ControllerMotorOutputPort {
+        out item command : MotorCommand;
+    }
+
+    port def MotorInputPort {
+        in item command : MotorCommand;
+    }
+
+    port def ChargerOutputPort {
+        out item supply : BatterySupply;
+    }
+
+    port def BatteryChargeInputPort {
+        in item supply : BatterySupply;
+    }
+
+    port def DisplayPort {
+        in item displayData : DisplayData;
+        out item userOperation : UserOperation;
+    }
+
+    port def ControllerDisplayPort {
+        out item displayData : DisplayData;
+        in item userOperation : UserOperation;
+    }
+
+    interface def TorqueMeasurementInterface {
+        end sensor : TorqueSensorPort;
+        end controller : ControllerTorqueInputPort;
+    }
+
+    interface def SpeedMeasurementInterface {
+        end sensor : SpeedSensorPort;
+        end controller : ControllerSpeedInputPort;
+    }
+
+    interface def MotorCommandInterface {
+        end controller : ControllerMotorOutputPort;
+        end motor : MotorInputPort;
+    }
+
+    interface def ChargingInterface {
+        end charger : ChargerOutputPort;
+        end battery : BatteryChargeInputPort;
+    }
+
+    interface def DisplayControlInterface {
+        end display : DisplayPort;
+        end controller : ControllerDisplayPort;
+    }
+}
+=== file: BikeBehavior.sysml ===
+package BikeBehavior {
+    private import ScalarValues::*;
+
+    action def MeasurePedalAndSpeed {
+        in attribute pedalForce_N : Real;
+        in attribute speed_kmh : Real;
+        out attribute measuredPedalForce_N : Real;
+        out attribute measuredSpeed_kmh : Real;
+    }
+
+    action def DetermineAssistRatio {
+        in attribute measuredPedalForce_N : Real;
+        in attribute measuredSpeed_kmh : Real;
+        out attribute assistRatio : Real;
+    }
+
+    action def ControlMotorOutput {
+        in attribute assistRatio : Real;
+        in attribute measuredPedalForce_N : Real;
+        out attribute motorPower_W : Real;
+    }
+
+    action def DisplayBatteryRemaining {
+        in attribute batteryCapacity_Wh : Real;
+        in attribute consumedEnergy_Wh : Real;
+        out attribute remainingCapacity_Wh : Real;
+    }
+
+    action def AssistRide {
+        in attribute pedalForce_N : Real;
+        in attribute speed_kmh : Real;
+        in attribute batteryCapacity_Wh : Real;
+        in attribute consumedEnergy_Wh : Real;
+        out attribute assistRatio : Real;
+        out attribute motorPower_W : Real;
+        out attribute remainingCapacity_Wh : Real;
+
+        action measure : MeasurePedalAndSpeed;
+        action chooseRatio : DetermineAssistRatio;
+        action controlMotor : ControlMotorOutput;
+        action showRemaining : DisplayBatteryRemaining;
+
+        flow pedalForce_N to measure.pedalForce_N;
+        flow speed_kmh to measure.speed_kmh;
+        flow measure.measuredPedalForce_N to chooseRatio.measuredPedalForce_N;
+        flow measure.measuredSpeed_kmh to chooseRatio.measuredSpeed_kmh;
+        flow chooseRatio.assistRatio to controlMotor.assistRatio;
+        flow measure.measuredPedalForce_N to controlMotor.measuredPedalForce_N;
+        flow chooseRatio.assistRatio to assistRatio;
+        flow controlMotor.motorPower_W to motorPower_W;
+        flow batteryCapacity_Wh to showRemaining.batteryCapacity_Wh;
+        flow consumedEnergy_Wh to showRemaining.consumedEnergy_Wh;
+        flow showRemaining.remainingCapacity_Wh to remainingCapacity_Wh;
+
+        succession flow measure then chooseRatio;
+        succession flow chooseRatio then controlMotor;
+        succession flow controlMotor then showRemaining;
+    }
+}
+=== file: BikeStates.sysml ===
+package BikeStates {
+    private import ScalarValues::*;
+
+    state def AssistStateMachine {
+        attribute speed_kmh : Real;
+        attribute batteryRemaining_Wh : Real;
+
+        state Stopped;
+        state Assisting;
+        state AssistStoppedForOverspeed;
+        state Charging;
+        state Fault;
+
+        transition startAssist
+            first Stopped
+            if batteryRemaining_Wh > 0 and speed_kmh <= 24
+            then Assisting;
+
+        transition overspeed
+            first Assisting
+            if speed_kmh > 24
+            then AssistStoppedForOverspeed;
+
+        transition speedBackWithinLimit
+            first AssistStoppedForOverspeed
+            if speed_kmh <= 24 and batteryRemaining_Wh > 0
+            then Assisting;
+
+        transition batteryEmpty
+            first Assisting
+            if batteryRemaining_Wh <= 0
+            then Stopped;
+
+        transition batteryEmptyAfterOverspeed
+            first AssistStoppedForOverspeed
+            if batteryRemaining_Wh <= 0
+            then Stopped;
+
+        transition beginCharging
+            first Stopped
+            then Charging;
+
+        transition chargingComplete
+            first Charging
+            if batteryRemaining_Wh > 0
+            then Stopped;
+
+        transition faultDetected
+            first Assisting
+            then Fault;
+
+        transition faultFromStopped
+            first Stopped
+            then Fault;
+    }
+}
+=== file: BikeStructure.sysml ===
+package BikeStructure {
+    private import ScalarValues::*;
+    private import BikeDefinitions::*;
+    private import BikeBehavior::*;
+    private import BikeStates::*;
+
+    part def Frame {
+        attribute mass_kg : Real;
+    }
+
+    part def Motor {
+        attribute mass_kg : Real;
+        attribute ratedPower_W : Real;
+        port input : MotorInputPort;
+    }
+
+    part def Battery {
+        attribute mass_kg : Real;
+        attribute capacity_Wh : Real;
+        attribute ratedVoltage_V : Real;
+        port chargeInput : BatteryChargeInputPort;
+    }
+
+    part def Controller {
+        attribute mass_kg : Real;
+        port torqueInput : ControllerTorqueInputPort;
+        port speedInput : ControllerSpeedInputPort;
+        port motorOutput : ControllerMotorOutputPort;
+        port display : ControllerDisplayPort;
+    }
+
+    part def TorqueSensor {
+        attribute mass_kg : Real;
+        port output : TorqueSensorPort;
+    }
+
+    part def SpeedSensor {
+        attribute mass_kg : Real;
+        port output : SpeedSensorPort;
+    }
+
+    part def Display {
+        attribute mass_kg : Real;
+        port connection : DisplayPort;
+    }
+
+    part def Rider;
+    part def Charger {
+        port output : ChargerOutputPort;
+    }
+
+    part def ElectricBicycle {
+        part frame : Frame;
+        part motor : Motor {
+            attribute :>> ratedPower_W = 250;
+        }
+        part battery : Battery {
+            attribute :>> capacity_Wh = 500;
+            attribute :>> ratedVoltage_V = 36;
+        }
+        part controller : Controller;
+        part torqueSensor : TorqueSensor;
+        part speedSensor : SpeedSensor;
+        part display : Display;
+
+        part ref rider : Rider;
+        part ref charger : Charger;
+
+        attribute motorRatedPower_W : Real = motor.ratedPower_W;
+        attribute batteryCapacity_Wh : Real = battery.capacity_Wh;
+        attribute batteryRatedVoltage_V : Real = battery.ratedVoltage_V;
+        attribute maximumAssistSpeed_kmh : Real = 24;
+        attribute totalMass_kg : Real =
+            frame.mass_kg + motor.mass_kg + battery.mass_kg +
+            controller.mass_kg + torqueSensor.mass_kg +
+            speedSensor.mass_kg + display.mass_kg;
+
+        state assistState : AssistStateMachine;
+
+        perform action assistRide : AssistRide;
+
+        interface torqueLink : TorqueMeasurementInterface
+            connect torqueSensor.output to controller.torqueInput;
+        interface speedLink : SpeedMeasurementInterface
+            connect speedSensor.output to controller.speedInput;
+        interface motorLink : MotorCommandInterface
+            connect controller.motorOutput to motor.input;
+        interface chargingLink : ChargingInterface
+            connect charger.output to battery.chargeInput;
+        interface displayLink : DisplayControlInterface
+            connect display.connection to controller.display;
+    }
+}
+=== file: BikeRequirements.sysml ===
+package BikeRequirements {
+    private import ScalarValues::*;
+    private import BikeStructure::*;
+
+    requirement def AssistSpeedLimitRequirement {
+        attribute maximumAssistSpeed_kmh : Real = 24;
+        require constraint {
+            maximumAssistSpeed_kmh == 24
+        }
+    }
+
+    requirement def BicycleMassRequirement {
+        attribute maximumMass_kg : Real = 25;
+        require constraint {
+            totalMass_kg <= maximumMass_kg
+        }
+    }
+
+    requirement def MinimumRangeRequirement {
+        attribute minimumRange_km : Real = 60;
+        require constraint {
+            range_km >= minimumRange_km
+        }
+    }
+
+    requirement assistSpeedLimit : AssistSpeedLimitRequirement;
+    requirement bicycleMassLimit : BicycleMassRequirement;
+    requirement minimumRange : MinimumRangeRequirement;
+
+    satisfy assistSpeedLimit by ElectricBicycle;
+    satisfy bicycleMassLimit by ElectricBicycle;
+    satisfy minimumRange by ElectricBicycle;
+
+    verification def RangeVerification {
+        subject bicycle : ElectricBicycle;
+        objective {
+            bicycle.range_km >= 60
+        }
+    }
+
+    verify minimumRange by RangeVerification;
+}
+=== file: BikeCalculation.sysml ===
+package BikeCalculation {
+    private import ScalarValues::*;
+    private import BikeStructure::*;
+
+    part def RangeCalculator {
+        attribute batteryCapacity_Wh : Real = 500;
+        attribute energyConsumption_WhPerKm : Real = 8;
+        attribute range_km : Real =
+            batteryCapacity_Wh / energyConsumption_WhPerKm;
+    }
+
+    part rangeCalculator : RangeCalculator;
+
+    constraint def RangeCalculationConstraint {
+        in attribute capacity_Wh : Real;
+        in attribute consumption_WhPerKm : Real;
+        in attribute result_km : Real;
+        result_km == capacity_Wh / consumption_WhPerKm
+    }
+
+    constraint rangeCalculation : RangeCalculationConstraint {
+        in attribute capacity_Wh = rangeCalculator.batteryCapacity_Wh;
+        in attribute consumption_WhPerKm = rangeCalculator.energyConsumption_WhPerKm;
+        in attribute result_km = rangeCalculator.range_km;
+    }
+}

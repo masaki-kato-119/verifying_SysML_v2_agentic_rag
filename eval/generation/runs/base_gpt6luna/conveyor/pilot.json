@@ -1,0 +1,135 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 15,
+ "warnings": 1,
+ "syntax_errors": 5,
+ "files": {
+  "SortingBehaviorRequirements.sysml": {
+   "errors": 15,
+   "warnings": 1,
+   "syntax_errors": 5,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'first'"
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 20,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 31,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'require'"
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 51,
+     "syntax_error": true,
+     "message": "extraneous input ';' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'SortingLine'."
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'system'."
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'capacity_items_per_hour'."
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 59,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 58,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 41,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    }
+   ]
+  },
+  "SortingStructure.sysml": {
+   "errors": 0,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": []
+  }
+ },
+ "hidden": [],
+ "unindexed": []
+}

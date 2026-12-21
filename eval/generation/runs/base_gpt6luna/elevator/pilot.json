@@ -1,0 +1,605 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 34,
+ "warnings": 50,
+ "syntax_errors": 2,
+ "files": {
+  "ElevatorDefinitions.sysml": {
+   "errors": 34,
+   "warnings": 50,
+   "syntax_errors": 2,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 292,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'require'"
+    },
+    {
+     "severity": "error",
+     "line": 302,
+     "column": 5,
+     "syntax_error": true,
+     "message": "missing EOF at 'verify'"
+    },
+    {
+     "severity": "error",
+     "line": 293,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'measuredLandingErrorMm'."
+    },
+    {
+     "severity": "error",
+     "line": 297,
+     "column": 60,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'VerifyLandingAccuracy'."
+    },
+    {
+     "severity": "error",
+     "line": 299,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'loadCapacityRequirement'."
+    },
+    {
+     "severity": "error",
+     "line": 299,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'elevator'."
+    },
+    {
+     "severity": "error",
+     "line": 300,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'ratedSpeedRequirement'."
+    },
+    {
+     "severity": "error",
+     "line": 300,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'elevator'."
+    },
+    {
+     "severity": "error",
+     "line": 301,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'landingAccuracyRequirement'."
+    },
+    {
+     "severity": "error",
+     "line": 301,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'elevator'."
+    },
+    {
+     "severity": "warning",
+     "line": 40,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 41,
+     "column": 18,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 42,
+     "column": 6,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'status' from StatusPort, StatusPort"
+    },
+    {
+     "severity": "warning",
+     "line": 45,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 46,
+     "column": 18,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 47,
+     "column": 6,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'interaction' from UserInteractionPort, UserInteractionPort"
+    },
+    {
+     "severity": "warning",
+     "line": 65,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'status' from StatusPort, StatusPort"
+    },
+    {
+     "severity": "warning",
+     "line": 66,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'status' from StatusPort, StatusPort"
+    },
+    {
+     "severity": "warning",
+     "line": 70,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'interaction' from UserInteractionPort, UserInteractionPort"
+    },
+    {
+     "severity": "warning",
+     "line": 71,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'interaction' from UserInteractionPort, UserInteractionPort"
+    },
+    {
+     "severity": "error",
+     "line": 133,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 133,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "error",
+     "line": 134,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 134,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "error",
+     "line": 138,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 138,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "error",
+     "line": 139,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 139,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "error",
+     "line": 143,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 143,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "error",
+     "line": 144,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 144,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "error",
+     "line": 149,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 149,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "error",
+     "line": 150,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 150,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "error",
+     "line": 151,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 151,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "error",
+     "line": 158,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 158,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 160,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 160,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "warning",
+     "line": 160,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "warning",
+     "line": 160,
+     "column": 51,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "warning",
+     "line": 161,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "warning",
+     "line": 161,
+     "column": 63,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "error",
+     "line": 162,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "warning",
+     "line": 162,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "error",
+     "line": 162,
+     "column": 55,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "warning",
+     "line": 162,
+     "column": 55,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "warning",
+     "line": 163,
+     "column": 22,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "warning",
+     "line": 163,
+     "column": 50,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "error",
+     "line": 164,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "warning",
+     "line": 164,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "error",
+     "line": 164,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "warning",
+     "line": 164,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "warning",
+     "line": 173,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'interaction' from UserInteractionPort, UserInteractionPort"
+    },
+    {
+     "severity": "warning",
+     "line": 177,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'status' from StatusPort, StatusPort"
+    },
+    {
+     "severity": "warning",
+     "line": 182,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'interaction' from UserInteractionPort, UserInteractionPort"
+    },
+    {
+     "severity": "warning",
+     "line": 187,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'interaction' from UserInteractionPort, UserInteractionPort"
+    },
+    {
+     "severity": "warning",
+     "line": 212,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'status' from StatusPort, StatusPort"
+    },
+    {
+     "severity": "warning",
+     "line": 250,
+     "column": 21,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'status' from StatusPort, StatusPort"
+    },
+    {
+     "severity": "warning",
+     "line": 250,
+     "column": 21,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'status' from StatusPort, StatusPort"
+    },
+    {
+     "severity": "warning",
+     "line": 250,
+     "column": 44,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'status' from StatusPort, StatusPort"
+    },
+    {
+     "severity": "warning",
+     "line": 250,
+     "column": 44,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'status' from StatusPort, StatusPort"
+    },
+    {
+     "severity": "warning",
+     "line": 253,
+     "column": 21,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'interaction' from UserInteractionPort, UserInteractionPort"
+    },
+    {
+     "severity": "warning",
+     "line": 253,
+     "column": 21,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'interaction' from UserInteractionPort, UserInteractionPort"
+    },
+    {
+     "severity": "warning",
+     "line": 253,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'interaction' from UserInteractionPort, UserInteractionPort"
+    },
+    {
+     "severity": "warning",
+     "line": 253,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'interaction' from UserInteractionPort, UserInteractionPort"
+    },
+    {
+     "severity": "warning",
+     "line": 256,
+     "column": 21,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'interaction' from UserInteractionPort, UserInteractionPort"
+    },
+    {
+     "severity": "warning",
+     "line": 256,
+     "column": 21,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'interaction' from UserInteractionPort, UserInteractionPort"
+    },
+    {
+     "severity": "warning",
+     "line": 256,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'interaction' from UserInteractionPort, UserInteractionPort"
+    },
+    {
+     "severity": "warning",
+     "line": 256,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'interaction' from UserInteractionPort, UserInteractionPort"
+    },
+    {
+     "severity": "warning",
+     "line": 293,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 297,
+     "column": 5,
+     "syntax_error": false,
+     "message": "A verification case must be typed by one verification case definition."
+    },
+    {
+     "severity": "error",
+     "line": 299,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Must reference a requirement."
+    },
+    {
+     "severity": "error",
+     "line": 299,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Must reference a constraint."
+    },
+    {
+     "severity": "warning",
+     "line": 299,
+     "column": 40,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 300,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Must reference a requirement."
+    },
+    {
+     "severity": "error",
+     "line": 300,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Must reference a constraint."
+    },
+    {
+     "severity": "warning",
+     "line": 300,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 301,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Must reference a requirement."
+    },
+    {
+     "severity": "error",
+     "line": 301,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Must reference a constraint."
+    },
+    {
+     "severity": "warning",
+     "line": 301,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    }
+   ]
+  }
+ },
+ "hidden": [],
+ "unindexed": []
+}

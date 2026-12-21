@@ -1,0 +1,383 @@
+{
+ "task": "sprinkler",
+ "files": 2,
+ "checker": {
+  "errors": 28,
+  "warnings": 1,
+  "syntax_errors": 5,
+  "hints": 2,
+  "files": {
+   "irrigation_behavior.sysml": {
+    "errors": 20,
+    "warnings": 1,
+    "syntax_errors": 5,
+    "hints": 2,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 32,
+      "rule": "parse",
+      "message": "no viable alternative at input 'actiondecide' (line 32, column 15)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 32,
+      "rule": "parse",
+      "message": "extraneous input ':' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME} (line 32, column 22)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 36,
+      "rule": "parse",
+      "message": "mismatched input 'decide' expecting {'[', 'ordered', 'nonunique', ID, QUOTED_NAME} (line 36, column 35)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 36,
+      "rule": "parse",
+      "message": "extraneous input 'then' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME} (line 36, column 42)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 36,
+      "rule": "parse",
+      "message": "mismatched input 'then' expecting {'{', ';'} (line 36, column 58)",
+      "syntax_error": true
+     },
+     {
+      "severity": "warning",
+      "line": 23,
+      "rule": "_check_action_body_structure",
+      "message": "[8.2.2.17] アクション 'IrrigationBehavior::MorningWatering' に初期ノードがありません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 6,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 7,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 12,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 13,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 14,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 24,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 25,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 26,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 28,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 29,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "irrigation_structure.sysml": {
+    "errors": 8,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 13,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 17,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 25,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 29,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 33,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 20,
+  "total": 21,
+  "rate": 0.9523809523809523,
+  "items": [
+   {
+    "group": "parts",
+    "item": "制御器",
+    "ok": true,
+    "by": "MorningWateringController"
+   },
+   {
+    "group": "parts",
+    "item": "電磁弁",
+    "ok": true,
+    "by": "SolenoidValve"
+   },
+   {
+    "group": "parts",
+    "item": "土壌水分センサー",
+    "ok": true,
+    "by": "SoilMoistureSensor"
+   },
+   {
+    "group": "parts",
+    "item": "雨センサー",
+    "ok": true,
+    "by": "RainSensor"
+   },
+   {
+    "group": "parts",
+    "item": "配管",
+    "ok": false,
+    "by": null
+   },
+   {
+    "group": "parts",
+    "item": "水道",
+    "ok": true,
+    "by": "MorningWateringController"
+   },
+   {
+    "group": "parts",
+    "item": "天気予報サービス",
+    "ok": true,
+    "by": "WeatherForecastService"
+   },
+   {
+    "group": "attributes",
+    "item": "散水量",
+    "ok": true,
+    "by": "wateringRate"
+   },
+   {
+    "group": "attributes",
+    "item": "散水時間",
+    "ok": true,
+    "by": "wateringDuration"
+   },
+   {
+    "group": "attributes",
+    "item": "土壌水分のしきい値",
+    "ok": true,
+    "by": "soilMoisture"
+   },
+   {
+    "group": "ports",
+    "item": "計測値",
+    "ok": true,
+    "by": "SoilMoistureOutputPort"
+   },
+   {
+    "group": "ports",
+    "item": "開閉指令",
+    "ok": true,
+    "by": "ValveCommandOutputPort"
+   },
+   {
+    "group": "ports",
+    "item": "降水予報",
+    "ok": true,
+    "by": "RainMeasurementOutputPort"
+   },
+   {
+    "group": "actions",
+    "item": "確かめる",
+    "ok": true,
+    "by": "CheckSoilAndForecast"
+   },
+   {
+    "group": "actions",
+    "item": "散水が要るかを決める",
+    "ok": true,
+    "by": "DecideWhetherToWater"
+   },
+   {
+    "group": "actions",
+    "item": "区画 1 に散水する",
+    "ok": true,
+    "by": "DecideWhetherToWater"
+   },
+   {
+    "group": "actions",
+    "item": "区画 2 に散水する",
+    "ok": true,
+    "by": "DecideWhetherToWater"
+   },
+   {
+    "group": "calc",
+    "item": "1 回に使う水量",
+    "ok": true,
+    "by": "waterPerCycle"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 4
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "succession >= 1",
+    "ok": true,
+    "by": 2
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 0,
+   "where": []
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 0
+ }
+}

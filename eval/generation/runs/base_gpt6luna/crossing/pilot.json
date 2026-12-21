@@ -1,0 +1,898 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 77,
+ "warnings": 45,
+ "syntax_errors": 16,
+ "files": {
+  "CrossingBehavior.sysml": {
+   "errors": 33,
+   "warnings": 16,
+   "syntax_errors": 3,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 11,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'def'"
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 11,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'def'"
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 11,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'def'"
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 7,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 11,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 12,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 16,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 17,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 21,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 23,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 29,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "warning",
+     "line": 37,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "warning",
+     "line": 37,
+     "column": 62,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "warning",
+     "line": 38,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "warning",
+     "line": 38,
+     "column": 58,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "warning",
+     "line": 39,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "warning",
+     "line": 39,
+     "column": 62,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "warning",
+     "line": 41,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 48,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "warning",
+     "line": 41,
+     "column": 48,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from DataValue, Item"
+    },
+    {
+     "severity": "error",
+     "line": 56,
+     "column": 23,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 57,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 61,
+     "column": 26,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 62,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 66,
+     "column": 26,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 67,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 71,
+     "column": 26,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 72,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 76,
+     "column": 23,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 77,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 81,
+     "column": 26,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 82,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 86,
+     "column": 26,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 87,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 91,
+     "column": 26,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 92,
+     "column": 20,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    }
+   ]
+  },
+  "CrossingCalculations.sysml": {
+   "errors": 0,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": []
+  },
+  "CrossingDefinitions.sysml": {
+   "errors": 15,
+   "warnings": 5,
+   "syntax_errors": 13,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'port'"
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 13,
+     "syntax_error": true,
+     "message": "missing '}' at 'sensor'"
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 20,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'port'"
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'port'"
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'port'"
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 26,
+     "syntax_error": true,
+     "message": "no viable alternative at input '~'"
+    },
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'port'"
+    },
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 13,
+     "syntax_error": true,
+     "message": "missing '}' at 'controller'"
+    },
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'port'"
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'port'"
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 22,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'port'"
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '~'"
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 5,
+     "syntax_error": true,
+     "message": "missing EOF at '}'"
+    },
+    {
+     "severity": "warning",
+     "line": 36,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 37,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 18,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 31,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 32,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 5,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 5,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    }
+   ]
+  },
+  "CrossingRequirements.sysml": {
+   "errors": 16,
+   "warnings": 7,
+   "syntax_errors": 0,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 55,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 's'."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 53,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'dB'."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 46,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'Ah'."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'arrivalClearance'."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'backupPower'."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'detectionDistance'."
+    },
+    {
+     "severity": "warning",
+     "line": 8,
+     "column": 55,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 8,
+     "column": 55,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "warning",
+     "line": 15,
+     "column": 53,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 15,
+     "column": 53,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "warning",
+     "line": 22,
+     "column": 46,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 22,
+     "column": 46,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 19,
+     "syntax_error": false,
+     "message": "Only one subject is allowed."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Must reference a requirement."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Must reference a constraint."
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Must reference a requirement."
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A requirement must be typed by one requirement definition."
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Must reference a constraint."
+    },
+    {
+     "severity": "warning",
+     "line": 41,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'self' from Part, RequirementCheck"
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Must reference a requirement."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Must reference a constraint."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Must reference a requirement."
+    },
+    {
+     "severity": "error",
+     "line": 43,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Must reference a constraint."
+    }
+   ]
+  },
+  "CrossingStructure.sysml": {
+   "errors": 13,
+   "warnings": 17,
+   "syntax_errors": 0,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 71,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'closeCrossing'."
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 51,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'm'."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'm'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'dB'."
+    },
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 49,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'm'."
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'Ah'."
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 59,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 's'."
+    },
+    {
+     "severity": "error",
+     "line": 53,
+     "column": 58,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 's'."
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 50,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'm'."
+    },
+    {
+     "severity": "error",
+     "line": 54,
+     "column": 52,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 's'."
+    },
+    {
+     "severity": "error",
+     "line": 92,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'StatusInterface'."
+    },
+    {
+     "severity": "warning",
+     "line": 17,
+     "column": 51,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 17,
+     "column": 51,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "warning",
+     "line": 22,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 22,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "warning",
+     "line": 31,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 31,
+     "column": 43,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "warning",
+     "line": 36,
+     "column": 49,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 36,
+     "column": 49,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "warning",
+     "line": 41,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 41,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "warning",
+     "line": 52,
+     "column": 59,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 52,
+     "column": 59,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "warning",
+     "line": 53,
+     "column": 58,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 53,
+     "column": 58,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "warning",
+     "line": 54,
+     "column": 50,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 54,
+     "column": 50,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "warning",
+     "line": 54,
+     "column": 52,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 71,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Must reference an action."
+    },
+    {
+     "severity": "error",
+     "line": 92,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    }
+   ]
+  }
+ },
+ "hidden": [],
+ "unindexed": []
+}

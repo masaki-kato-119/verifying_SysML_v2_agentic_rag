@@ -1,0 +1,1554 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 209,
+ "warnings": 7,
+ "syntax_errors": 21,
+ "files": {
+  "PrinterBehavior.sysml": {
+   "errors": 56,
+   "warnings": 5,
+   "syntax_errors": 6,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 23,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 28,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 57,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 58,
+     "column": 9,
+     "syntax_error": true,
+     "message": "missing EOF at 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'GCodeProgram'."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 23,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'GCodeProgram'."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 14,
+     "column": 21,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Boolean'."
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 22,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'GCodeProgram'."
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 25,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Integer'."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Integer'."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 22,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Notification'."
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'GCodeProgram'."
+    },
+    {
+     "severity": "error",
+     "line": 28,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 25,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 22,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Notification'."
+    },
+    {
+     "severity": "error",
+     "line": 55,
+     "column": 37,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'program'."
+    },
+    {
+     "severity": "error",
+     "line": 56,
+     "column": 45,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'printedLayers'."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 14,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 28,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 13,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 13,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 13,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 41,
+     "column": 16,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'layerPitch' from PrintLayers"
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 13,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 44,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'notice' from CoolAndNotify"
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 13,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Redefining feature must have a compatible direction"
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 14,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 27,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 14,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 34,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 14,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 31,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 50,
+     "column": 14,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 50,
+     "column": 34,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 14,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 30,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 55,
+     "column": 19,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 55,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'layerPitch' from PrintLayers, layers"
+    },
+    {
+     "severity": "warning",
+     "line": 56,
+     "column": 14,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'layerPitch' from PrintLayers, layers"
+    },
+    {
+     "severity": "error",
+     "line": 56,
+     "column": 21,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 56,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'notice' from CoolAndNotify, finish"
+    }
+   ]
+  },
+  "PrinterDefs.sysml": {
+   "errors": 40,
+   "warnings": 0,
+   "syntax_errors": 4,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'message'"
+    },
+    {
+     "severity": "error",
+     "line": 154,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Integer'."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'String'."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'String'."
+    },
+    {
+     "severity": "error",
+     "line": 85,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 96,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 97,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 102,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 135,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 136,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 137,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 138,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 139,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 140,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 141,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 142,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 27,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 85,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 96,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 97,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 102,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 135,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 136,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 137,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 138,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 139,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 140,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 141,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 142,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    }
+   ]
+  },
+  "PrinterRequirements.sysml": {
+   "errors": 33,
+   "warnings": 2,
+   "syntax_errors": 7,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 23,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 28,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 27,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 60,
+     "column": 9,
+     "syntax_error": true,
+     "message": "mismatched input 'verify' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 61,
+     "column": 5,
+     "syntax_error": true,
+     "message": "missing EOF at '}'"
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Real'."
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Printer3D'."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 44,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'nozzleTemperature'."
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Printer3D'."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Printer3D'."
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'layerPitch'."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 46,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'PrinterStructure::printerContext'."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 79,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'printer'."
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'PrinterStructure::printerContext'."
+    },
+    {
+     "severity": "error",
+     "line": 47,
+     "column": 74,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'printer'."
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Printer3D'."
+    },
+    {
+     "severity": "warning",
+     "line": 34,
+     "column": 17,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 60,
+     "column": 16,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 35,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 40,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 41,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    }
+   ]
+  },
+  "PrinterStructure.sysml": {
+   "errors": 80,
+   "warnings": 0,
+   "syntax_errors": 4,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 23,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'frame'"
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 21,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'User'."
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 23,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'SlicerSoftware'."
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ExternalPower'."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Printer3D'."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'buildVolumeX'."
+    },
+    {
+     "severity": "error",
+     "line": 11,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'buildVolumeY'."
+    },
+    {
+     "severity": "error",
+     "line": 12,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'buildVolumeZ'."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'nozzleTemperature'."
+    },
+    {
+     "severity": "error",
+     "line": 14,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'bedTemperature'."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'printSpeed'."
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'nozzleDiameter'."
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'layerPitch'."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Frame'."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'XAxisStage'."
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'YAxisStage'."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ZAxisStage'."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Extruder'."
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'HotEnd'."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'HeatBed'."
+    },
+    {
+     "severity": "error",
+     "line": 26,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'FilamentSensor'."
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ControlBoard'."
+    },
+    {
+     "severity": "error",
+     "line": 28,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'OperationPanel'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DriveLink'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 77,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'xDrive'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 107,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'drive'."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DriveLink'."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 77,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'yDrive'."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 107,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'drive'."
+    },
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DriveLink'."
+    },
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 77,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'zDrive'."
+    },
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 107,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'drive'."
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DriveLink'."
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 79,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'extruderDrive'."
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 118,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'drive'."
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'SensorLink'."
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 73,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'temperature'."
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 116,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'hotEndSense'."
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'SensorLink'."
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 71,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'temperature'."
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 114,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'bedSense'."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'SensorLink'."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 83,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'reading'."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 122,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'filamentSense'."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'UiLink'."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 63,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'ui'."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 97,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'uiPort'."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'GCodeLink'."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 67,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'gcodeOut'."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 109,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'gcodeIn'."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 34,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PowerLink'."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 77,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'powerOut'."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 119,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'power'."
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 24,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 25,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 26,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 27,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 28,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 33,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 34,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 37,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 38,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 46,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    }
+   ]
+  }
+ },
+ "hidden": [],
+ "unindexed": [
+  "PrinterBehavior.sysml",
+  "PrinterDefs.sysml",
+  "PrinterRequirements.sysml"
+ ]
+}

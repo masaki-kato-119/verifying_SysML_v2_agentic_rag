@@ -1,0 +1,332 @@
+=== file: 01_Definitions.sysml ===
+package Definitions {
+    item def Water {
+        attribute turbidityDegree : Real;       // 度
+        attribute residualChlorineMgPerL : Real; // mg/L
+    }
+
+    item def Measurement {
+        attribute value : Real;
+    }
+
+    item def OperationCommand;
+    item def OperatorAction;
+    item def Alarm;
+
+    part def River;
+    part def DistributionNetwork;
+    part def Operator;
+
+    port def RiverWaterPort {
+        out item water : Water;
+    }
+
+    port def IntakeWaterPort {
+        in item water : Water;
+    }
+
+    port def MeasurementOutputPort {
+        out item measurement : Measurement;
+    }
+
+    port def MeasurementInputPort {
+        in item measurement : Measurement;
+    }
+
+    port def CommandOutputPort {
+        out item command : OperationCommand;
+    }
+
+    port def CommandInputPort {
+        in item command : OperationCommand;
+    }
+
+    port def OperatorActionOutputPort {
+        out item action : OperatorAction;
+    }
+
+    port def OperatorActionInputPort {
+        in item action : OperatorAction;
+    }
+
+    port def AlarmOutputPort {
+        out item alarm : Alarm;
+    }
+
+    port def AlarmInputPort {
+        in item alarm : Alarm;
+    }
+
+    port def TreatedWaterOutputPort {
+        out item water : Water;
+    }
+
+    port def TreatedWaterInputPort {
+        in item water : Water;
+    }
+
+    interface def RawWaterInterface {
+        end source : RiverWaterPort;
+        end sink : IntakeWaterPort;
+        flow of Water from source.water to sink.water;
+    }
+
+    interface def MeasurementInterface {
+        end source : MeasurementOutputPort;
+        end sink : MeasurementInputPort;
+        flow of Measurement from source.measurement to sink.measurement;
+    }
+
+    interface def OperationCommandInterface {
+        end source : CommandOutputPort;
+        end sink : CommandInputPort;
+        flow of OperationCommand from source.command to sink.command;
+    }
+
+    interface def OperatorActionInterface {
+        end source : OperatorActionOutputPort;
+        end sink : OperatorActionInputPort;
+        flow of OperatorAction from source.action to sink.action;
+    }
+
+    interface def AlarmInterface {
+        end source : AlarmOutputPort;
+        end sink : AlarmInputPort;
+        flow of Alarm from source.alarm to sink.alarm;
+    }
+
+    interface def TreatedWaterInterface {
+        end source : TreatedWaterOutputPort;
+        end sink : TreatedWaterInputPort;
+        flow of Water from source.water to sink.water;
+    }
+}
+
+=== file: 02_Behavior.sysml ===
+package Behavior {
+    private import Definitions::*;
+
+    action def IntakeRawWater {
+        in item rawWater : Water;
+        out item intakenWater : Water;
+    }
+
+    action def CoagulateAndSettle {
+        in item intakenWater : Water;
+        out item settledWater : Water;
+    }
+
+    action def RapidFilter {
+        in item settledWater : Water;
+        out item filteredWater : Water;
+    }
+
+    action def Disinfect {
+        in item filteredWater : Water;
+        out item disinfectedWater : Water;
+    }
+
+    action def CheckQualityAndSend {
+        in item disinfectedWater : Water;
+        out item sentWater : Water;
+    }
+
+    action def PurifyRawWater {
+        in item rawWater : Water;
+        out item treatedWater : Water;
+
+        action intake : IntakeRawWater;
+        action coagulateAndSettle : CoagulateAndSettle;
+        action filter : RapidFilter;
+        action disinfect : Disinfect;
+        action checkAndSend : CheckQualityAndSend;
+
+        flow rawWater to intake.rawWater;
+        flow intake.intakenWater to coagulateAndSettle.intakenWater;
+        flow coagulateAndSettle.settledWater to filter.settledWater;
+        flow filter.filteredWater to disinfect.filteredWater;
+        flow disinfect.disinfectedWater to checkAndSend.disinfectedWater;
+        flow checkAndSend.sentWater to treatedWater;
+
+        first intake;
+        then coagulateAndSettle;
+        then filter;
+        then disinfect;
+        then checkAndSend;
+    }
+}
+
+=== file: 03_States.sysml ===
+package States {
+    state def PlantOperatingStates {
+        attribute filterHeadloss : Real;       // ろ過池の損失水頭
+        attribute maxFilterHeadloss : Real;    // 損失水頭上限
+        attribute rawWaterTurbidityDegree : Real;
+        attribute maxRawWaterTurbidityDegree : Real;
+
+        state NormalOperation;
+        state Backwashing;
+        state HighTurbidityOperation;
+        state Stopped;
+        state Fault;
+
+        transition startNormal first Stopped then NormalOperation;
+        transition headlossReached first NormalOperation then Backwashing
+            if filterHeadloss >= maxFilterHeadloss;
+        transition backwashComplete first Backwashing then NormalOperation;
+        transition highTurbidity first NormalOperation then HighTurbidityOperation
+            if rawWaterTurbidityDegree > maxRawWaterTurbidityDegree;
+        transition turbidityRecovered first HighTurbidityOperation then NormalOperation
+            if rawWaterTurbidityDegree <= maxRawWaterTurbidityDegree;
+        transition stopFromNormal first NormalOperation then Stopped;
+        transition stopFromBackwash first Backwashing then Stopped;
+        transition stopFromHighTurbidity first HighTurbidityOperation then Stopped;
+        transition faultFromNormal first NormalOperation then Fault;
+        transition faultFromBackwash first Backwashing then Fault;
+        transition faultFromHighTurbidity first HighTurbidityOperation then Fault;
+        transition resetFromFault first Fault then Stopped;
+    }
+}
+
+=== file: 04_Requirements.sysml ===
+package Requirements {
+    requirement def TreatedWaterTurbidityRequirement {
+        attribute treatedWaterTurbidityDegree : Real; // 度
+        require constraint turbidityLimit {
+            treatedWaterTurbidityDegree <= 0.1;
+        }
+    }
+
+    requirement def ResidualChlorineRequirement {
+        attribute residualChlorineMgPerL : Real; // mg/L
+        require constraint residualChlorineRange {
+            residualChlorineMgPerL >= 0.1 and residualChlorineMgPerL <= 1.0;
+        }
+    }
+
+    requirement def TreatmentCapacityRequirement {
+        attribute treatmentCapacityM3PerDay : Real; // m³/日
+        require constraint minimumCapacity {
+            treatmentCapacityM3PerDay >= 5000.0;
+        }
+    }
+
+    verification def TurbidityVerification {
+        doc /* 浄水出口の濁度計の測定値を確認し、上限値以下であることを検証する。 */
+    }
+}
+
+=== file: 05_Structure.sysml ===
+package Structure {
+    private import Definitions::*;
+    private import Behavior::*;
+    private import States::*;
+    private import Requirements::*;
+
+    part def IntakePump {
+        port inlet : IntakeWaterPort;
+        port operationCommand : CommandInputPort;
+    }
+
+    part def CoagulationSedimentationTank;
+
+    part def RapidFilterBasin;
+
+    part def ChlorineDosingUnit {
+        port operationCommand : CommandInputPort;
+    }
+
+    part def ClearWaterReservoir {
+        port outlet : TreatedWaterOutputPort;
+    }
+
+    part def TurbidityMeter {
+        port measurement : MeasurementOutputPort;
+    }
+
+    part def ResidualChlorineMeter {
+        port measurement : MeasurementOutputPort;
+    }
+
+    part def CentralMonitoringPanel {
+        port turbidityInput : MeasurementInputPort;
+        port residualChlorineInput : MeasurementInputPort;
+        port pumpCommand : CommandOutputPort;
+        port dosingCommand : CommandOutputPort;
+        port operatorAction : OperatorActionInputPort;
+        port alarmOutput : AlarmOutputPort;
+    }
+
+    part def WaterTreatmentPlant {
+        attribute treatmentCapacityM3PerDay : Real; // m³/日
+        attribute filtrationRateMPerDay : Real;     // m/日
+        attribute chlorineDoseMgPerL : Real;        // mg/L
+        attribute clearWaterCapacityM3 : Real;      // m³
+        attribute maximumTurbidityDegree : Real;    // 度
+
+        part river : River;
+        part distributionNetwork : DistributionNetwork;
+        part operator : Operator;
+
+        part intakePump : IntakePump;
+        part coagulationSedimentationTank : CoagulationSedimentationTank;
+        part rapidFilterBasin : RapidFilterBasin;
+        part chlorineDosingUnit : ChlorineDosingUnit;
+        part clearWaterReservoir : ClearWaterReservoir;
+        part turbidityMeter : TurbidityMeter;
+        part residualChlorineMeter : ResidualChlorineMeter;
+        part centralMonitoringPanel : CentralMonitoringPanel;
+
+        port riverOutlet : RiverWaterPort;
+        port distributionInlet : TreatedWaterInputPort;
+        port operatorActionOutput : OperatorActionOutputPort;
+        port operatorAlarmInput : AlarmInputPort;
+
+        perform purification : PurifyRawWater;
+        state operatingState : PlantOperatingStates;
+
+        interface rawWaterLink : RawWaterInterface
+            connect riverOutlet to intakePump.inlet;
+
+        interface turbidityMeasurementLink : MeasurementInterface
+            connect turbidityMeter.measurement to centralMonitoringPanel.turbidityInput;
+
+        interface chlorineMeasurementLink : MeasurementInterface
+            connect residualChlorineMeter.measurement to centralMonitoringPanel.residualChlorineInput;
+
+        interface pumpCommandLink : OperationCommandInterface
+            connect centralMonitoringPanel.pumpCommand to intakePump.operationCommand;
+
+        interface dosingCommandLink : OperationCommandInterface
+            connect centralMonitoringPanel.dosingCommand to chlorineDosingUnit.operationCommand;
+
+        interface treatedWaterLink : TreatedWaterInterface
+            connect clearWaterReservoir.outlet to distributionInlet;
+
+        interface operatorActionLink : OperatorActionInterface
+            connect operatorActionOutput to centralMonitoringPanel.operatorAction;
+
+        interface alarmLink : AlarmInterface
+            connect centralMonitoringPanel.alarmOutput to operatorAlarmInput;
+
+        satisfy TreatedWaterTurbidityRequirement;
+        satisfy ResidualChlorineRequirement;
+        satisfy TreatmentCapacityRequirement;
+
+        verify TreatedWaterTurbidityRequirement by TurbidityVerification;
+    }
+}
+
+=== file: 06_Calculation.sysml ===
+package Calculation {
+    calc def RequiredFilterArea {
+        in attribute treatmentCapacityM3PerDay : Real; // m³/日
+        in attribute filtrationRateMPerDay : Real;     // m/日
+        out attribute requiredFilterAreaM2 : Real;     // m²
+
+        constraint areaEquation {
+            requiredFilterAreaM2 ==
+                treatmentCapacityM3PerDay / filtrationRateMPerDay;
+        }
+    }
+}

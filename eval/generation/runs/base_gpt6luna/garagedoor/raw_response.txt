@@ -1,0 +1,151 @@
+=== file: ShutterStructure.sysml ===
+package ShutterStructure {
+    private import ISQ::*;
+    private import SI::*;
+
+    item def OperationSignal;
+    item def MotorDriveCommand;
+
+    port def RemoteOperationOutputPort {
+        out item operation : OperationSignal;
+    }
+
+    port def ReceiverOperationInputPort {
+        in item operation : OperationSignal;
+    }
+
+    port def ControllerDriveOutputPort {
+        out item driveCommand : MotorDriveCommand;
+    }
+
+    port def MotorDriveInputPort {
+        in item driveCommand : MotorDriveCommand;
+    }
+
+    interface def RemoteOperationInterface {
+        end port source : RemoteOperationOutputPort;
+        end port target : ReceiverOperationInputPort;
+    }
+
+    interface def MotorDriveInterface {
+        end port source : ControllerDriveOutputPort;
+        end port target : MotorDriveInputPort;
+    }
+
+    part def Shutter {
+        attribute height : LengthValue;
+        attribute openingTime : TimeValue;
+        attribute closingTime : TimeValue;
+    }
+
+    part def Motor {
+        port driveInput : MotorDriveInputPort;
+    }
+
+    part def Controller {
+        port driveOutput : ControllerDriveOutputPort;
+        attribute obstacleReversalTime : TimeValue;
+    }
+
+    part def ObstacleSensor;
+    part def RemoteControlReceiver {
+        port operationInput : ReceiverOperationInputPort;
+    }
+    part def UpperLimitSwitch;
+    part def LowerLimitSwitch;
+
+    part def RemoteControl {
+        port operationOutput : RemoteOperationOutputPort;
+    }
+
+    part def ShutterSystem {
+        part shutter : Shutter;
+        part motor : Motor;
+        part controller : Controller;
+        part obstacleSensor : ObstacleSensor;
+        part receiver : RemoteControlReceiver;
+        part upperLimitSwitch : UpperLimitSwitch;
+        part lowerLimitSwitch : LowerLimitSwitch;
+        part remoteControl : RemoteControl;
+
+        interface remoteOperationConnection : RemoteOperationInterface
+            connect remoteControl.operationOutput to receiver.operationInput;
+
+        interface motorDriveConnection : MotorDriveInterface
+            connect controller.driveOutput to motor.driveInput;
+    }
+}
+
+=== file: ShutterBehaviorAndRequirements.sysml ===
+package ShutterBehaviorAndRequirements {
+    private import ScalarValues::*;
+    private import ISQ::*;
+    private import SI::*;
+    private import ShutterStructure::*;
+
+    state def ShutterStateMachine {
+        attribute openCommand : Boolean;
+        attribute closeCommand : Boolean;
+        attribute obstacleDetected : Boolean;
+        attribute upperLimitReached : Boolean;
+        attribute lowerLimitReached : Boolean;
+
+        state closed;
+        state raising;
+        state open;
+        state lowering;
+
+        transition beginOpening
+            first closed
+            then raising
+            if openCommand;
+
+        transition reachOpenLimit
+            first raising
+            then open
+            if upperLimitReached;
+
+        transition beginClosing
+            first open
+            then lowering
+            if closeCommand;
+
+        transition obstacleReversal
+            first lowering
+            then raising
+            if obstacleDetected;
+
+        transition reachClosedLimit
+            first lowering
+            then closed
+            if lowerLimitReached;
+    }
+
+    requirement def ObstacleReversalRequirement {
+        attribute id : String = "REQ-001";
+        subject system : ShutterSystem;
+
+        require constraint reversalWithinLimit {
+            system.controller.obstacleReversalTime <= 0.5 [s];
+        }
+    }
+
+    verification def ObstacleReversalVerification {
+        subject systemUnderTest : ShutterSystem;
+
+        objective {
+            systemUnderTest.controller.obstacleReversalTime <= 0.5 [s];
+        }
+    }
+
+    part def ShutterSystemBehaviorAndVerification {
+        part system : ShutterSystem;
+        state machine shutterStates : ShutterStateMachine;
+
+        requirement obstacleReversal : ObstacleReversalRequirement;
+        verification obstacleReversalVerification : ObstacleReversalVerification;
+
+        satisfy obstacleReversal by system;
+        verify obstacleReversal by obstacleReversalVerification;
+    }
+}

@@ -1,0 +1,333 @@
+=== file: ElevatorDefinitions.sysml ===
+package ElevatorDefinitions {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+
+    // ---- 値・メッセージ ----
+    item def CallRequest {
+        attribute floor : Integer;
+    }
+    item def SpeedCommand {
+        attribute targetSpeed : SpeedValue;
+    }
+    item def DoorCommand {
+        attribute open : Boolean;
+    }
+    item def StatusReport {
+        attribute floor : Integer;
+        attribute healthy : Boolean;
+    }
+    item def OverSpeedSignal;
+    item def ArrivalSignal;
+
+    // ---- ポート定義 ----
+    port def CallPort {
+        out item call : CallRequest;
+    }
+    port def SpeedCommandPort {
+        out item command : SpeedCommand;
+    }
+    port def DoorCommandPort {
+        out item command : DoorCommand;
+    }
+    port def StatusPort {
+        out item report : StatusReport;
+        in item request : StatusReport;
+    }
+
+    // ---- インタフェース定義 ----
+    interface def CallInterface {
+        end source : CallPort;
+        end target : ~CallPort;
+    }
+    interface def SpeedCommandInterface {
+        end source : SpeedCommandPort;
+        end target : ~SpeedCommandPort;
+    }
+    interface def DoorCommandInterface {
+        end source : DoorCommandPort;
+        end target : ~DoorCommandPort;
+    }
+    interface def StatusInterface {
+        end controller : StatusPort;
+        end center : ~StatusPort;
+    }
+
+    // ---- 部品定義 ----
+    part def Car {
+        attribute capacity : Integer;
+        attribute loadLimit : MassValue;
+    }
+    part def Hoist {
+        attribute motorPower : PowerValue;
+        attribute ratedSpeed : SpeedValue;
+        port speedIn : ~SpeedCommandPort;
+    }
+    part def ControlPanel {
+        port callIn : ~CallPort[2];
+        port speedOut : SpeedCommandPort;
+        port doorOut : DoorCommandPort;
+        port statusPort : StatusPort;
+    }
+    part def DoorUnit {
+        port doorIn : ~DoorCommandPort;
+    }
+    part def CarOperatingPanel {
+        port callOut : CallPort;
+    }
+    part def HallCallButton {
+        attribute floor : Integer;
+        port callOut : CallPort;
+    }
+    part def SafetyGear;
+    part def User;
+    part def MonitoringCenter {
+        port statusPort : ~StatusPort;
+    }
+    part def ElevatorSystem {
+        attribute floorCount : Integer;
+    }
+    part def Building {
+        attribute floorCount : Integer;
+    }
+}
+
+=== file: ElevatorStructure.sysml ===
+package ElevatorStructure {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+    import ElevatorDefinitions::*;
+
+    part building : Building {
+        attribute :>> floorCount = 10;
+
+        part monitoringCenter : MonitoringCenter;
+        part user : User;
+
+        part elevator : ElevatorSystem {
+            attribute :>> floorCount = 10;
+            attribute capacity : Integer = 15;
+            attribute loadLimit : MassValue = 1000 [kg];
+            attribute ratedSpeed : SpeedValue = 1.75 [m/s];
+            attribute motorPower : PowerValue = 15 [kW];
+
+            part car : Car {
+                attribute :>> capacity = 15;
+                attribute :>> loadLimit = 1000 [kg];
+            }
+            part hoist : Hoist {
+                attribute :>> motorPower = 15 [kW];
+                attribute :>> ratedSpeed = 1.75 [m/s];
+            }
+            part controlPanel : ControlPanel;
+            part doorUnit : DoorUnit;
+            part carOperatingPanel : CarOperatingPanel;
+            part hallCallButton : HallCallButton[10];
+            part safetyGear : SafetyGear;
+
+            // 呼び出しボタン・かご内操作盤 → 制御盤
+            interface carCall : CallInterface
+                connect source ::> carOperatingPanel.callOut
+                to target ::> controlPanel.callIn;
+            interface hallCall : CallInterface
+                connect source ::> hallCallButton.callOut
+                to target ::> controlPanel.callIn;
+
+            // 制御盤 → 巻上機
+            interface speedLink : SpeedCommandInterface
+                connect source ::> controlPanel.speedOut
+                to target ::> hoist.speedIn;
+
+            // 制御盤 → ドア装置
+            interface doorLink : DoorCommandInterface
+                connect source ::> controlPanel.doorOut
+                to target ::> doorUnit.doorIn;
+        }
+
+        // 制御盤 ⇔ 監視センター
+        interface statusLink : StatusInterface
+            connect controller ::> elevator.controlPanel.statusPort
+            to center ::> monitoringCenter.statusPort;
+    }
+}
+
+=== file: ElevatorBehavior.sysml ===
+package ElevatorBehavior {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+    import ElevatorDefinitions::*;
+    import ElevatorStructure::*;
+
+    // ---- 計算: 階間の移動時間 ----
+    calc def TravelTime {
+        in distance : LengthValue;
+        in speed : SpeedValue;
+        return time : DurationValue = distance / speed;
+    }
+
+    // ---- アクション ----
+    action def ReceiveCall {
+        in item call : CallRequest;
+        out item request : CallRequest;
+    }
+    action def DecideDestination {
+        in item request : CallRequest;
+        out attribute destination : Integer;
+    }
+    action def Travel {
+        in attribute destination : Integer;
+        out item arrival : ArrivalSignal;
+    }
+    action def OperateDoor {
+        in item arrival : ArrivalSignal;
+        out attribute opened : Boolean;
+    }
+
+    action def RespondToCall {
+        in item call : CallRequest;
+        out attribute doorCycleDone : Boolean;
+
+        action receive : ReceiveCall {
+            in item call;
+            out item request;
+        }
+        action decide : DecideDestination {
+            in item request;
+            out attribute destination;
+        }
+        action move : Travel {
+            in attribute destination;
+            out item arrival;
+        }
+        action doors : OperateDoor {
+            in item arrival;
+            out attribute opened;
+        }
+
+        bind call = receive.call;
+        flow receive.request to decide.request;
+        flow decide.destination to move.destination;
+        flow move.arrival to doors.arrival;
+        bind doors.opened = doorCycleDone;
+
+        first start;
+        then receive;
+        then decide;
+        then move;
+        then doors;
+        then done;
+    }
+
+    // ---- perform による割り当て ----
+    part elevatorBehavior : ElevatorSystem {
+        perform action respond : RespondToCall;
+    }
+
+    // ---- 状態機械 ----
+    state def CarStates {
+        entry action initial;
+        state stopped;
+        state movingUp;
+        state movingDown;
+        state doorOpen;
+        state emergencyStop;
+
+        transition initialToStopped
+            first initial
+            then stopped;
+
+        transition stoppedToUp
+            first stopped
+            accept upCommand : CallRequest
+            then movingUp;
+
+        transition stoppedToDown
+            first stopped
+            accept downCommand : CallRequest
+            then movingDown;
+
+        transition upToDoorOpen
+            first movingUp
+            accept arrivalUp : ArrivalSignal
+            then doorOpen;
+
+        transition downToDoorOpen
+            first movingDown
+            accept arrivalDown : ArrivalSignal
+            then doorOpen;
+
+        transition doorOpenToStopped
+            first doorOpen
+            accept doorClosed : DoorCommand
+            then stopped;
+
+        transition upToEmergency
+            first movingUp
+            accept overSpeedUp : OverSpeedSignal
+            then emergencyStop;
+
+        transition downToEmergency
+            first movingDown
+            accept overSpeedDown : OverSpeedSignal
+            then emergencyStop;
+    }
+
+    part carBehavior : Car {
+        exhibit state carState : CarStates;
+    }
+}
+
+=== file: ElevatorRequirements.sysml ===
+package ElevatorRequirements {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+    import ElevatorDefinitions::*;
+    import ElevatorStructure::*;
+    import ElevatorBehavior::*;
+
+    requirement def LoadLimitRequirement {
+        doc /* 積載量は 1000 kg 以下とする。 */
+        attribute loadLimit : MassValue;
+        attribute maxLoad : MassValue = 1000 [kg];
+        require constraint { loadLimit <= maxLoad }
+    }
+
+    requirement def RatedSpeedRequirement {
+        doc /* 定格速度は 1.75 m/s 以下とする。 */
+        attribute ratedSpeed : SpeedValue;
+        attribute maxSpeed : SpeedValue = 1.75 [m/s];
+        require constraint { ratedSpeed <= maxSpeed }
+    }
+
+    requirement def LevelingErrorRequirement {
+        doc /* 着床誤差は 10 mm 以下とする。 */
+        attribute levelingError : LengthValue;
+        attribute maxError : LengthValue = 10 [mm];
+        require constraint { levelingError <= maxError }
+    }
+
+    requirement loadLimitReq : LoadLimitRequirement {
+        attribute :>> loadLimit = ElevatorStructure::building.elevator.loadLimit;
+    }
+    requirement ratedSpeedReq : RatedSpeedRequirement {
+        attribute :>> ratedSpeed = ElevatorStructure::building.elevator.ratedSpeed;
+    }
+    requirement levelingErrorReq : LevelingErrorRequirement;
+
+    // 充足
+    satisfy requirement loadLimitReq by ElevatorStructure::building.elevator;
+    satisfy requirement ratedSpeedReq by ElevatorStructure::building.elevator;
+
+    // 検証
+    verification def SpeedVerification {
+        objective {
+            verify ratedSpeedReq;
+        }
+        subject testTarget : ElevatorSystem;
+        return verdict : VerdictKind;
+    }
+}

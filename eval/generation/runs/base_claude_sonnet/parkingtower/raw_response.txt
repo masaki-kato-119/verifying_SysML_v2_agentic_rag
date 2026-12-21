@@ -1,0 +1,419 @@
+=== file: ParkingDefinitions.sysml ===
+package ParkingDefinitions {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+
+    // ---- 値の型 ----
+    attribute def Dimensions {
+        attribute length : LengthValue;   // mm
+        attribute width : LengthValue;    // mm
+        attribute height : LengthValue;   // mm
+    }
+
+    // ---- 信号・アイテム ----
+    item def Vehicle {
+        attribute mass : MassValue;       // kg
+    }
+    item def EntryRequest;
+    item def ExitRequest {
+        attribute slotId : Integer;
+    }
+    item def DetectionSignal {
+        attribute personPresent : Boolean;
+        attribute vehiclePresent : Boolean;
+    }
+    item def DriveCommand {
+        attribute targetPosition : Real;
+        attribute enable : Boolean;
+    }
+    item def StatusReport {
+        attribute occupied : Integer;
+        attribute full : Boolean;
+    }
+    item def AlarmSignal {
+        attribute code : Integer;
+        attribute message : String;
+    }
+
+    // ---- ポート定義 ----
+    port def RequestPort {
+        out item entryRequest : EntryRequest;
+        out item exitRequest : ExitRequest;
+    }
+    port def DetectionPort {
+        out item detection : DetectionSignal;
+    }
+    port def DrivePort {
+        out item command : DriveCommand;
+    }
+    port def StatusPort {
+        out item status : StatusReport;
+        out item alarm : AlarmSignal;
+    }
+
+    // ---- インタフェース定義 ----
+    interface def RequestInterface {
+        end source : RequestPort;
+        end target : ~RequestPort;
+    }
+    interface def DetectionInterface {
+        end source : DetectionPort;
+        end target : ~DetectionPort;
+    }
+    interface def DriveInterface {
+        end source : DrivePort;
+        end target : ~DrivePort;
+    }
+    interface def StatusInterface {
+        end source : StatusPort;
+        end target : ~StatusPort;
+    }
+
+    // ---- 部品定義 ----
+    part def LiftUnit {
+        attribute liftSpeed : Real;       // m/min
+        port drive : ~DrivePort;
+    }
+    part def TurntableUnit {
+        port drive : ~DrivePort;
+    }
+    part def TraverseCart {
+        port drive : ~DrivePort;
+    }
+    part def Pallet {
+        attribute size : Dimensions;      // mm
+    }
+    part def EntryExitGate {
+        attribute isOpen : Boolean = false;
+    }
+    part def VehicleSensor {
+        port detect : DetectionPort;
+    }
+    part def ControlPanel {
+        port request : ~RequestPort;
+        port detect : ~DetectionPort;
+        port liftDrive : DrivePort;
+        port turnDrive : DrivePort;
+        port traverseDrive : DrivePort;
+        port office : StatusPort;
+    }
+    part def OperationPanel {
+        port request : RequestPort;
+    }
+
+    // ---- 外部 ----
+    part def User;
+    part def ManagementOffice {
+        port status : ~StatusPort;
+    }
+
+    part def ParkingTower {
+        attribute capacity : Integer;             // 台
+        attribute liftSpeed : Real;               // m/min
+        attribute maxVehicleMass : MassValue;     // kg
+        attribute avgIOTime : Real;               // s
+    }
+}
+
+=== file: ParkingStructure.sysml ===
+package ParkingStructure {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+    import ParkingDefinitions::*;
+
+    part def ParkingSystem :> ParkingTower {
+        part lift : LiftUnit;
+        part turntable : TurntableUnit;
+        part cart : TraverseCart;
+        part pallets : Pallet[1..*];
+        part gate : EntryExitGate;
+        part sensor : VehicleSensor;
+        part controller : ControlPanel;
+        part panel : OperationPanel;
+
+        // 操作盤 → 制御盤
+        interface panelToController : RequestInterface
+            connect source ::> panel.request to target ::> controller.request;
+        // 車両検知センサー → 制御盤
+        interface sensorToController : DetectionInterface
+            connect source ::> sensor.detect to target ::> controller.detect;
+        // 制御盤 → 各装置
+        interface controllerToLift : DriveInterface
+            connect source ::> controller.liftDrive to target ::> lift.drive;
+        interface controllerToTurntable : DriveInterface
+            connect source ::> controller.turnDrive to target ::> turntable.drive;
+        interface controllerToCart : DriveInterface
+            connect source ::> controller.traverseDrive to target ::> cart.drive;
+    }
+
+    part def ParkingSite {
+        part tower : ParkingSystem {
+            attribute :>> capacity = 40;
+            attribute :>> liftSpeed = 30;
+            attribute :>> maxVehicleMass = 2000 [kg];
+            attribute :>> avgIOTime = 90;
+        }
+        part office : ManagementOffice;
+        part user : User;
+        part vehicle : Vehicle;
+
+        // 制御盤 ⇔ 管理事務所
+        interface controllerToOffice : StatusInterface
+            connect source ::> tower.controller.office to target ::> office.status;
+    }
+
+    part parkingSite : ParkingSite;
+
+    part standardPallet : Pallet {
+        attribute :>> size : Dimensions {
+            attribute :>> length = 5500 [mm];
+            attribute :>> width = 2000 [mm];
+            attribute :>> height = 1600 [mm];
+        }
+    }
+}
+
+=== file: ParkingBehavior.sysml ===
+package ParkingBehavior {
+    import ScalarValues::*;
+    import ParkingDefinitions::*;
+    import ParkingStructure::*;
+
+    // ---- アクション定義 ----
+    action def AcceptExitRequest {
+        in item request : ExitRequest;
+        out attribute slotId : Integer;
+    }
+    action def LocatePallet {
+        in attribute slotId : Integer;
+        out attribute palletPosition : Real;
+    }
+    action def TransportPallet {
+        in attribute palletPosition : Real;
+        out attribute arrived : Boolean;
+    }
+    action def RotateVehicle {
+        in attribute arrived : Boolean;
+        out attribute oriented : Boolean;
+    }
+    action def OpenGateAndConfirm {
+        in attribute oriented : Boolean;
+        out item vehicle : Vehicle;
+    }
+
+    // 車両を出庫する
+    action def RetrieveVehicle {
+        in item request : ExitRequest;
+        out item vehicle : Vehicle;
+
+        action accept : AcceptExitRequest;
+        action locate : LocatePallet;
+        action transport : TransportPallet;
+        action rotate : RotateVehicle;
+        action openGate : OpenGateAndConfirm;
+
+        bind accept.request = request;
+        flow from accept.slotId to locate.slotId;
+        flow from locate.palletPosition to transport.palletPosition;
+        flow from transport.arrived to rotate.arrived;
+        flow from rotate.oriented to openGate.oriented;
+        bind openGate.vehicle = vehicle;
+
+        first start;
+        then accept;
+        then locate;
+        then transport;
+        then rotate;
+        then openGate;
+        then done;
+    }
+
+    // ---- perform による割り当て ----
+    part def TowerWithBehavior :> ParkingSystem {
+        perform action retrieve : RetrieveVehicle;
+        perform retrieve.accept by controller;
+        perform retrieve.locate by controller;
+        perform retrieve.transport by lift;
+        perform retrieve.rotate by turntable;
+        perform retrieve.openGate by gate;
+    }
+
+    // ---- 状態機械 ----
+    state def ParkingStates {
+        attribute isFull : Boolean;
+        attribute personDetected : Boolean;
+
+        item entryRequested : EntryRequest;
+        item exitRequested : ExitRequest;
+        item personSensed;
+        item personCleared;
+        item entryDone;
+        item exitDone;
+        item faultOccurred;
+        item repaired;
+
+        entry action initialize;
+        entry; then standby;
+
+        state standby;
+        state storing;
+        state retrieving;
+        state suspended;
+        state fault;
+
+        // 待機 → 入庫中（満車なら受け付けない）
+        transition standbyToStoring
+            first standby
+            accept entryRequested
+            if not isFull
+            then storing;
+        transition standbyToRetrieving
+            first standby
+            accept exitRequested
+            then retrieving;
+        transition storingToStandby
+            first storing
+            accept entryDone
+            then standby;
+        transition retrievingToStandby
+            first retrieving
+            accept exitDone
+            then standby;
+
+        // 人の検知による一時停止
+        transition storingToSuspended
+            first storing
+            accept personSensed
+            then suspended;
+        transition retrievingToSuspended
+            first retrieving
+            accept personSensed
+            then suspended;
+        transition suspendedToStandby
+            first suspended
+            accept personCleared
+            then standby;
+
+        // 故障
+        transition standbyToFault
+            first standby
+            accept faultOccurred
+            then fault;
+        transition storingToFault
+            first storing
+            accept faultOccurred
+            then fault;
+        transition retrievingToFault
+            first retrieving
+            accept faultOccurred
+            then fault;
+        transition suspendedToFault
+            first suspended
+            accept faultOccurred
+            then fault;
+        transition faultToStandby
+            first fault
+            accept repaired
+            then standby;
+    }
+
+    part def StatefulTower :> TowerWithBehavior {
+        exhibit state operation : ParkingStates;
+    }
+}
+
+=== file: ParkingRequirements.sysml ===
+package ParkingRequirements {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+    import ParkingDefinitions::*;
+    import ParkingStructure::*;
+    import ParkingBehavior::*;
+    import ParkingAnalysis::*;
+
+    requirement def RetrievalTimeRequirement {
+        doc /* 出庫の平均時間は 120 s 以下であること。 */
+        attribute avgRetrievalTime : Real;   // s
+        attribute limit : Real = 120;        // s
+        require constraint { avgRetrievalTime <= limit }
+    }
+
+    requirement def PersonSafetyRequirement {
+        doc /* 入出庫口に人がいるときは装置を動かさないこと。 */
+        attribute personDetected : Boolean;
+        attribute devicesRunning : Boolean;
+        require constraint { personDetected implies not devicesRunning }
+    }
+
+    requirement def MaxMassRequirement {
+        doc /* 最大車両質量 2000 kg に耐えること。 */
+        attribute maxVehicleMass : MassValue;
+        attribute requiredMass : MassValue = 2000 [kg];
+        require constraint { maxVehicleMass >= requiredMass }
+    }
+
+    requirement retrievalTime : RetrievalTimeRequirement {
+        subject tower : ParkingSystem;
+        attribute :>> avgRetrievalTime = tower.avgIOTime;
+    }
+    requirement personSafety : PersonSafetyRequirement {
+        subject tower : ParkingSystem;
+    }
+    requirement maxMass : MaxMassRequirement {
+        subject tower : ParkingSystem;
+        attribute :>> maxVehicleMass = tower.maxVehicleMass;
+    }
+
+    // ---- satisfy ----
+    part tower : StatefulTower {
+        attribute :>> avgIOTime = 90;
+        attribute :>> maxVehicleMass = 2000 [kg];
+        attribute :>> capacity = 40;
+    }
+
+    satisfy retrievalTime by tower;
+    satisfy personSafety by tower;
+    satisfy maxMass by tower;
+
+    // ---- 検証 ----
+    verification def MassLoadTest {
+        subject testTower : ParkingSystem;
+        objective {
+            verify requirement maxMass;
+        }
+        action applyLoad;
+        action measureDeflection;
+        first applyLoad then measureDeflection;
+        return verdict : VerdictKind = VerdictKind::pass;
+    }
+
+    part loadTestRig {
+        perform action massTest : MassLoadTest;
+    }
+}
+
+=== file: ParkingAnalysis.sysml ===
+package ParkingAnalysis {
+    import ScalarValues::*;
+    import ParkingDefinitions::*;
+
+    // 1 時間に出庫できる台数
+    // = 3600 s / 平均時間 [s] × 同時に動かせる装置の数
+    calc def RetrievalsPerHour {
+        in avgIOTime : Real;              // s
+        in parallelUnits : Integer;       // 同時に動かせる装置の数
+        return retrievalsPerHour : Real = parallelUnits * 3600 / avgIOTime;
+    }
+
+    part def ThroughputStudy {
+        attribute avgIOTime : Real = 90;
+        attribute parallelUnits : Integer = 2;
+        calc throughput : RetrievalsPerHour {
+            in avgIOTime = ThroughputStudy::avgIOTime;
+            in parallelUnits = ThroughputStudy::parallelUnits;
+        }
+    }
+}

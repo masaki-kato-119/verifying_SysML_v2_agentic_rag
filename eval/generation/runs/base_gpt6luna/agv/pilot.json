@@ -1,0 +1,351 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 36,
+ "warnings": 8,
+ "syntax_errors": 20,
+ "files": {
+  "01_AGVDefinitions.sysml": {
+   "errors": 0,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": []
+  },
+  "02_AGVArchitecture.sysml": {
+   "errors": 0,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": []
+  },
+  "03_AGVBehavior.sysml": {
+   "errors": 16,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 14,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 14,
+     "column": 19,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 42,
+     "syntax_error": false,
+     "message": "Cannot identify flow end (use dot notation)"
+    }
+   ]
+  },
+  "04_AGVStates.sysml": {
+   "errors": 16,
+   "warnings": 2,
+   "syntax_errors": 16,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 11,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'def'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 11,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'def'"
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 11,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'def'"
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 11,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'def'"
+    },
+    {
+     "severity": "error",
+     "line": 6,
+     "column": 11,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'def'"
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 11,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'def'"
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'transition'"
+    },
+    {
+     "severity": "error",
+     "line": 16,
+     "column": 20,
+     "syntax_error": true,
+     "message": "missing '}' at 'startTask'"
+    },
+    {
+     "severity": "error",
+     "line": 17,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'first'"
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'accept'"
+    },
+    {
+     "severity": "error",
+     "line": 21,
+     "column": 9,
+     "syntax_error": true,
+     "message": "mismatched input 'transition' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'first'"
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'then'"
+    },
+    {
+     "severity": "error",
+     "line": 24,
+     "column": 13,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'accept'"
+    },
+    {
+     "severity": "error",
+     "line": 26,
+     "column": 9,
+     "syntax_error": true,
+     "message": "missing EOF at 'transition'"
+    },
+    {
+     "severity": "warning",
+     "line": 4,
+     "column": 15,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    },
+    {
+     "severity": "warning",
+     "line": 19,
+     "column": 20,
+     "syntax_error": false,
+     "message": "Duplicate of other owned member name"
+    }
+   ]
+  },
+  "05_AGVRequirements.sysml": {
+   "errors": 4,
+   "warnings": 6,
+   "syntax_errors": 4,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 49,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'objective'"
+    },
+    {
+     "severity": "error",
+     "line": 50,
+     "column": 16,
+     "syntax_error": true,
+     "message": "no viable alternative at input '.'"
+    },
+    {
+     "severity": "error",
+     "line": 50,
+     "column": 30,
+     "syntax_error": true,
+     "message": "no viable alternative at input '<='"
+    },
+    {
+     "severity": "error",
+     "line": 52,
+     "column": 5,
+     "syntax_error": true,
+     "message": "missing EOF at '}'"
+    },
+    {
+     "severity": "warning",
+     "line": 32,
+     "column": 19,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'id' from TotalMassRequirement"
+    },
+    {
+     "severity": "warning",
+     "line": 36,
+     "column": 19,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'id' from MaximumSpeedRequirement"
+    },
+    {
+     "severity": "warning",
+     "line": 40,
+     "column": 19,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'id' from ContinuousOperationRequirement"
+    },
+    {
+     "severity": "warning",
+     "line": 43,
+     "column": 5,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'id' from TotalMassRequirement, totalMassRequirement"
+    },
+    {
+     "severity": "warning",
+     "line": 44,
+     "column": 5,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'id' from MaximumSpeedRequirement, maximumSpeedRequirement"
+    },
+    {
+     "severity": "warning",
+     "line": 45,
+     "column": 5,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'id' from ContinuousOperationRequirement, continuousOperationRequirement"
+    }
+   ]
+  }
+ },
+ "hidden": [],
+ "unindexed": []
+}

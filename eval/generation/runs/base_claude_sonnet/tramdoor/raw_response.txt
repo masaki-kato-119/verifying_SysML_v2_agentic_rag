@@ -1,0 +1,411 @@
+=== file: TramDoorDefinitions.sysml ===
+package TramDoorDefinitions {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+
+    // ---- 値の型 ----
+    attribute def DoorWidth :> LengthValue;
+    attribute def OpenCloseTime :> DurationValue;
+    attribute def PinchDetectionForce :> ForceValue;
+    attribute def MotorVoltage :> Real;
+
+    // ---- 信号（ポートで流れる項目） ----
+    item def DoorPermission {
+        attribute openAllowed : Boolean;
+        attribute closeAllowed : Boolean;
+    }
+    item def DoorRequest {
+        attribute openRequested : Boolean;
+        attribute closeRequested : Boolean;
+    }
+    item def PinchSignal {
+        attribute detected : Boolean;
+        attribute force : ForceValue;
+    }
+    item def DriveCommand {
+        attribute direction : Integer; // 1: 開, -1: 閉, 0: 停止
+        attribute voltage : Real;
+    }
+    item def DoorClosedConfirmation {
+        attribute closedAndLocked : Boolean;
+    }
+    item def SpeedSignal {
+        attribute speedKmh : Real;
+    }
+
+    // ---- ポート定義 ----
+    port def PermissionPort {
+        out item permission : DoorPermission;
+    }
+    port def PermissionInPort {
+        in item permission : DoorPermission;
+    }
+    port def RequestPort {
+        out item request : DoorRequest;
+    }
+    port def RequestInPort {
+        in item request : DoorRequest;
+    }
+    port def PinchPort {
+        out item pinch : PinchSignal;
+    }
+    port def PinchInPort {
+        in item pinch : PinchSignal;
+    }
+    port def DrivePort {
+        out item command : DriveCommand;
+    }
+    port def DriveInPort {
+        in item command : DriveCommand;
+    }
+    port def ClosedConfirmPort {
+        out item confirmation : DoorClosedConfirmation;
+    }
+    port def ClosedConfirmInPort {
+        in item confirmation : DoorClosedConfirmation;
+    }
+    port def SpeedInPort {
+        in item speed : SpeedSignal;
+    }
+    port def SpeedOutPort {
+        out item speed : SpeedSignal;
+    }
+
+    // ---- インタフェース定義 ----
+    interface def PermissionInterface {
+        end supplier : PermissionPort;
+        end consumer : PermissionInPort;
+        flow of DoorPermission from supplier.permission to consumer.permission;
+    }
+    interface def RequestInterface {
+        end supplier : RequestPort;
+        end consumer : RequestInPort;
+        flow of DoorRequest from supplier.request to consumer.request;
+    }
+    interface def PinchInterface {
+        end supplier : PinchPort;
+        end consumer : PinchInPort;
+        flow of PinchSignal from supplier.pinch to consumer.pinch;
+    }
+    interface def DriveInterface {
+        end supplier : DrivePort;
+        end consumer : DriveInPort;
+        flow of DriveCommand from supplier.command to consumer.command;
+    }
+    interface def ClosedConfirmInterface {
+        end supplier : ClosedConfirmPort;
+        end consumer : ClosedConfirmInPort;
+        flow of DoorClosedConfirmation from supplier.confirmation to consumer.confirmation;
+    }
+    interface def SpeedInterface {
+        end supplier : SpeedOutPort;
+        end consumer : SpeedInPort;
+        flow of SpeedSignal from supplier.speed to consumer.speed;
+    }
+
+    // ---- 部品定義 ----
+    part def DoorController {
+        port permissionIn : PermissionInPort;
+        port requestIn : RequestInPort;
+        port pinchIn : PinchInPort;
+        port driveOut : DrivePort;
+        port closedOut : ClosedConfirmPort;
+        port speedIn : SpeedInPort;
+    }
+    part def DoorMotor {
+        attribute motorVoltage : MotorVoltage;
+        port driveIn : DriveInPort;
+    }
+    part def PinchSensor {
+        attribute detectionForce : PinchDetectionForce;
+        port pinchOut : PinchPort;
+    }
+    part def OpenCloseButton {
+        port requestOut : RequestPort;
+    }
+    part def DoorStatusSwitch {
+        attribute closedAndLocked : Boolean;
+    }
+    part def StepLight;
+    part def AnnouncementDevice;
+
+    part def Door {
+        attribute doorWidth : DoorWidth;
+        attribute openCloseTime : OpenCloseTime;
+    }
+
+    part def DoorSystem {
+        attribute doorCount : Natural;
+    }
+
+    // 外部の関係者
+    part def Driver {
+        port permissionOut : PermissionPort;
+    }
+    part def Passenger;
+    part def TractionControl {
+        port closedIn : ClosedConfirmInPort;
+        port speedOut : SpeedOutPort;
+    }
+}
+
+=== file: TramDoorCalculation.sysml ===
+package TramDoorCalculation {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+
+    // 停留所での停車時間 = 乗降の人数 × 1 人あたりの時間 ÷ ドアの数
+    calc def StopDuration {
+        in passengerCount : Natural;
+        in timePerPassenger : DurationValue;
+        in doorCount : Natural;
+        return stopTime : DurationValue = passengerCount * timePerPassenger / doorCount;
+    }
+}
+
+=== file: TramDoorSystem.sysml ===
+package TramDoorSystem {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+    import TramDoorDefinitions::*;
+    import TramDoorCalculation::*;
+
+    part tramDoorContext {
+        part driver : Driver;
+        part passenger : Passenger;
+        part tractionControl : TractionControl;
+
+        part doorSystem : DoorSystem {
+            attribute :>> doorCount = 4;
+
+            part doorController : DoorController;
+            part doorMotor : DoorMotor {
+                attribute :>> motorVoltage = 24.0;
+            }
+            part pinchSensor : PinchSensor {
+                attribute :>> detectionForce = 100 [N];
+            }
+            part openCloseButton : OpenCloseButton;
+            part doorStatusSwitch : DoorStatusSwitch;
+            part stepLight : StepLight;
+            part announcement : AnnouncementDevice;
+            part door : Door[4] {
+                attribute :>> doorWidth = 1300 [mm];
+                attribute :>> openCloseTime = 3 [s];
+            }
+        }
+
+        // 接続（インタフェース定義を使う）
+        interface driverToController : PermissionInterface connect
+            supplier ::> driver.permissionOut to consumer ::> doorSystem.doorController.permissionIn;
+        interface buttonToController : RequestInterface connect
+            supplier ::> doorSystem.openCloseButton.requestOut to consumer ::> doorSystem.doorController.requestIn;
+        interface sensorToController : PinchInterface connect
+            supplier ::> doorSystem.pinchSensor.pinchOut to consumer ::> doorSystem.doorController.pinchIn;
+        interface controllerToMotor : DriveInterface connect
+            supplier ::> doorSystem.doorController.driveOut to consumer ::> doorSystem.doorMotor.driveIn;
+        interface controllerToTraction : ClosedConfirmInterface connect
+            supplier ::> doorSystem.doorController.closedOut to consumer ::> tractionControl.closedIn;
+        interface tractionToController : SpeedInterface connect
+            supplier ::> tractionControl.speedOut to consumer ::> doorSystem.doorController.speedIn;
+
+        // 計算の利用例
+        attribute stopTimeAtStation : DurationValue =
+            StopDuration(passengerCount = 40, timePerPassenger = 1.5 [s], doorCount = 4);
+    }
+}
+
+=== file: TramDoorBehavior.sysml ===
+package TramDoorBehavior {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+    import TramDoorDefinitions::*;
+    import TramDoorSystem::*;
+
+    // ---- アクション ----
+    action def ConfirmStop {
+        in speedKmh : Real;
+        out stopped : Boolean;
+    }
+    action def OpenDoor {
+        in stopped : Boolean;
+        out opened : Boolean;
+    }
+    action def WaitBoarding {
+        in opened : Boolean;
+        out boardingDone : Boolean;
+    }
+    action def AnnounceClosing {
+        in boardingDone : Boolean;
+        out announced : Boolean;
+    }
+    action def CloseDoor {
+        in announced : Boolean;
+        out closed : Boolean;
+    }
+    action def NotifyClosed {
+        in closed : Boolean;
+        out confirmation : DoorClosedConfirmation;
+    }
+
+    action def ServeStop {
+        in speedKmh : Real;
+        out confirmation : DoorClosedConfirmation;
+
+        action confirmStop : ConfirmStop;
+        action openDoor : OpenDoor;
+        action waitBoarding : WaitBoarding;
+        action announceClosing : AnnounceClosing;
+        action closeDoor : CloseDoor;
+        action notifyClosed : NotifyClosed;
+
+        bind confirmStop.speedKmh = speedKmh;
+        flow confirmStop.stopped to openDoor.stopped;
+        flow openDoor.opened to waitBoarding.opened;
+        flow waitBoarding.boardingDone to announceClosing.boardingDone;
+        flow announceClosing.announced to closeDoor.announced;
+        flow closeDoor.closed to notifyClosed.closed;
+        bind notifyClosed.confirmation = confirmation;
+
+        first start;
+        then merge m;
+        then confirmStop;
+        then openDoor;
+        then waitBoarding;
+        then announceClosing;
+        then closeDoor;
+        then notifyClosed;
+        then done;
+    }
+
+    // ---- perform による割り当て ----
+    part tramDoorBehaviorContext {
+        part doorController : DoorController {
+            perform action serveStop : ServeStop;
+        }
+    }
+
+    // ---- 状態機械 ----
+    state def DoorStates {
+        in item speed : SpeedSignal;
+
+        attribute speedKmh : Real;
+
+        event occurrence openCommand;
+        event occurrence closeCommand;
+        event occurrence pinchDetected;
+        event occurrence fullyOpened;
+        event occurrence fullyClosed;
+        event occurrence reopened;
+
+        entry; then closedLocked;
+
+        state closedLocked;
+        state opening;
+        state opened;
+        state closing;
+        state reopening; // 障害物検知による再開扉
+
+        // 走行中（速度 > 3 km/h）は開扉しない
+        transition closedLocked_to_opening
+            first closedLocked
+            accept openCommand
+            if speedKmh <= 3.0
+            then opening;
+        transition opening_to_opened
+            first opening
+            accept fullyOpened
+            then opened;
+        transition opened_to_closing
+            first opened
+            accept closeCommand
+            then closing;
+        transition closing_to_closed
+            first closing
+            accept fullyClosed
+            then closedLocked;
+        // 挟み込みを検知したら再開扉
+        transition closing_to_reopening
+            first closing
+            accept pinchDetected
+            then reopening;
+        transition reopening_to_opened
+            first reopening
+            accept reopened
+            then opened;
+    }
+
+    part tramDoorStateContext {
+        part doorController : DoorController {
+            exhibit state doorStates : DoorStates;
+        }
+    }
+}
+
+=== file: TramDoorRequirements.sysml ===
+package TramDoorRequirements {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+    import TramDoorDefinitions::*;
+    import TramDoorSystem::*;
+    import TramDoorBehavior::*;
+
+    requirement def PinchForceRequirement {
+        doc /* 挟み込みの検知力は 150 N 以下とする。 */
+        attribute detectionForce : ForceValue;
+        attribute maxForce : ForceValue = 150 [N];
+        require constraint { detectionForce <= maxForce }
+    }
+
+    requirement def CloseTimeRequirement {
+        doc /* 閉扉時間は 4 s 以下とする。 */
+        attribute closeTime : DurationValue;
+        attribute maxTime : DurationValue = 4 [s];
+        require constraint { closeTime <= maxTime }
+    }
+
+    requirement def NoOpenWhileRunningRequirement {
+        doc /* 走行中（速度 > 3 km/h）は開扉しない。 */
+        attribute speedKmh : Real;
+        attribute openCommanded : Boolean;
+        attribute thresholdKmh : Real = 3.0;
+        require constraint { speedKmh > thresholdKmh implies not openCommanded }
+    }
+
+    requirement pinchForce : PinchForceRequirement {
+        doc /* REQ-DOOR-001 */
+        attribute :>> detectionForce = tramDoorContext.doorSystem.pinchSensor.detectionForce;
+    }
+
+    requirement closeTime : CloseTimeRequirement {
+        doc /* REQ-DOOR-002 */
+        attribute :>> closeTime = tramDoorContext.doorSystem.door::openCloseTime;
+    }
+
+    requirement noOpenWhileRunning : NoOpenWhileRunningRequirement {
+        doc /* REQ-DOOR-003 */
+    }
+
+    // 充足の関係
+    satisfy pinchForce by tramDoorContext.doorSystem.pinchSensor;
+    satisfy closeTime by tramDoorContext.doorSystem.door;
+    satisfy noOpenWhileRunning by tramDoorStateContext.doorController;
+
+    // 検証
+    verification def PinchForceTest {
+        doc /* 挟み込み検知力の試験。 */
+        subject testTarget : PinchSensor;
+        objective {
+            verify pinchForce;
+        }
+    }
+
+    part pinchForceTestRun {
+        perform action verifyPinch;
+    }
+}

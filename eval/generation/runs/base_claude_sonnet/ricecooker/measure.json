@@ -1,0 +1,347 @@
+{
+ "task": "ricecooker",
+ "files": 2,
+ "checker": {
+  "errors": 20,
+  "warnings": 3,
+  "syntax_errors": 7,
+  "hints": 0,
+  "files": {
+   "RiceCookerBehavior.sysml": {
+    "errors": 9,
+    "warnings": 1,
+    "syntax_errors": 4,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "warning",
+      "line": 82,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'KeepWarmRequirementWithId' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ISQ::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import SI::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 5,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import RiceCookerStructure::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 70,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ThermodynamicTemperatureValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ThermodynamicTemperatureValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 72,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element '°C'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::°C` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 72,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element '°C'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::°C` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 84,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'RiceCooker'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 78,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An attribute must be typed by attribute definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "RiceCookerStructure.sysml": {
+    "errors": 11,
+    "warnings": 2,
+    "syntax_errors": 3,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "warning",
+      "line": 39,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'SettingDisplayPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 40,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'MeasurementPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 2,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ScalarValues::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 3,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import ISQ::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 4,
+      "rule": "_check_official_syntax_constraints",
+      "message": "import には可視性の指定が必要です: `private import SI::*;` と書く（公式文法では `private` / `public` を省略できず、構文エラーになる）",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 13,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ThermodynamicTemperatureValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ThermodynamicTemperatureValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::PowerValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 51,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'PowerValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::PowerValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 51,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'W'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::W` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 52,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ThermodynamicTemperatureValue'. 標準ライブラリの ISQ にあります（`private import ISQ::*;` を追加するか、`ISQ::ThermodynamicTemperatureValue` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 52,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element '°C'. 標準ライブラリの SI にあります（`private import SI::*;` を追加するか、`SI::°C` と書く）。",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 8,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 9,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "An occurrence, item or part must be typed by occurrence definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 22,
+  "total": 22,
+  "rate": 1.0,
+  "items": [
+   {
+    "group": "parts",
+    "item": "内釜",
+    "ok": true,
+    "by": "InnerPot"
+   },
+   {
+    "group": "parts",
+    "item": "IH ヒーター",
+    "ok": true,
+    "by": "IHHeater"
+   },
+   {
+    "group": "parts",
+    "item": "温度センサー",
+    "ok": true,
+    "by": "TemperatureSensor"
+   },
+   {
+    "group": "parts",
+    "item": "制御器",
+    "ok": true,
+    "by": "Controller"
+   },
+   {
+    "group": "parts",
+    "item": "操作パネル",
+    "ok": true,
+    "by": "OperationPanel"
+   },
+   {
+    "group": "parts",
+    "item": "利用者",
+    "ok": true,
+    "by": "ricecookerInstance"
+   },
+   {
+    "group": "attributes",
+    "item": "炊飯容量",
+    "ok": true,
+    "by": "capacityGo"
+   },
+   {
+    "group": "attributes",
+    "item": "ヒーター出力",
+    "ok": true,
+    "by": "heaterPower"
+   },
+   {
+    "group": "attributes",
+    "item": "保温温度",
+    "ok": true,
+    "by": "keepWarmTemperature"
+   },
+   {
+    "group": "ports",
+    "item": "設定・表示",
+    "ok": true,
+    "by": "SettingDisplayPort"
+   },
+   {
+    "group": "ports",
+    "item": "計測値",
+    "ok": true,
+    "by": "MeasurementPort"
+   },
+   {
+    "group": "states",
+    "item": "待機",
+    "ok": true,
+    "by": "standby"
+   },
+   {
+    "group": "states",
+    "item": "浸水",
+    "ok": true,
+    "by": "soaking"
+   },
+   {
+    "group": "states",
+    "item": "加熱",
+    "ok": true,
+    "by": "heating"
+   },
+   {
+    "group": "states",
+    "item": "蒸らし",
+    "ok": true,
+    "by": "steaming"
+   },
+   {
+    "group": "states",
+    "item": "保温",
+    "ok": true,
+    "by": "keepWarm"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 4",
+    "ok": true,
+    "by": 9
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 1",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 0,
+   "where": []
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 0
+ }
+}

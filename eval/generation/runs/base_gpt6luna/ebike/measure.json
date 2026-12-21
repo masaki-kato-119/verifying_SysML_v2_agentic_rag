@@ -1,0 +1,528 @@
+{
+ "task": "ebike",
+ "files": 6,
+ "checker": {
+  "errors": 27,
+  "warnings": 4,
+  "syntax_errors": 13,
+  "hints": 7,
+  "files": {
+   "BikeBehavior.sysml": {
+    "errors": 10,
+    "warnings": 1,
+    "syntax_errors": 3,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 55,
+      "rule": "parse",
+      "message": "no viable alternative at input 'measurethen' (line 55, column 32)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 56,
+      "rule": "parse",
+      "message": "no viable alternative at input 'chooseRatiothen' (line 56, column 36)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 57,
+      "rule": "parse",
+      "message": "no viable alternative at input 'controlMotorthen' (line 57, column 37)",
+      "syntax_error": true
+     },
+     {
+      "severity": "warning",
+      "line": 29,
+      "rule": "_check_action_body_structure",
+      "message": "[8.2.2.17] アクション 'BikeBehavior::AssistRide' に初期ノードがありません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 43,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'pedalForce_N' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 44,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'speed_kmh' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 49,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'assistRatio' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 50,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'motorPower_W' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 51,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'batteryCapacity_Wh' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 52,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'consumedEnergy_Wh' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 53,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'remainingCapacity_Wh' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "BikeCalculation.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "BikeDefinitions.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "BikeRequirements.sysml": {
+    "errors": 4,
+    "warnings": 3,
+    "syntax_errors": 1,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 37,
+      "rule": "parse",
+      "message": "no viable alternative at input 'bicycle.' (line 37, column 19)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 41,
+      "rule": "_check_verify_requirement_placement",
+      "message": "[8.2.2.25] verify 'minimumRange' は verification case の objective の直下に置かなければなりません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 5,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'AssistSpeedLimitRequirement' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 12,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'BicycleMassRequirement' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 19,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'MinimumRangeRequirement' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 15,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'totalMass_kg'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 22,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'range_km'.",
+      "syntax_error": null
+     }
+    ]
+   },
+   "BikeStates.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "BikeStructure.sysml": {
+    "errors": 13,
+    "warnings": 0,
+    "syntax_errors": 9,
+    "hints": 7,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 44,
+      "rule": "parse",
+      "message": "no viable alternative at input 'portconnection' (line 44, column 13)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 53,
+      "rule": "parse",
+      "message": "no viable alternative at input 'partframe' (line 53, column 13)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 66,
+      "rule": "parse",
+      "message": "no viable alternative at input 'partref' (line 66, column 13)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 67,
+      "rule": "parse",
+      "message": "no viable alternative at input 'partref' (line 67, column 13)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 74,
+      "rule": "parse",
+      "message": "mismatched input 'frame' expecting {'interaction', 'participant', '@', 'not', '(', '~', 'type', 'new', 'if', '-', 'istype', 'hastype', 'all', 'true', 'false', '$', ID, QUOTED_NAME, REAL_LITERAL, INT_LITERAL, STRING_LITERAL} (line 74, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 74,
+      "rule": "parse",
+      "message": "extraneous input '.' expecting {'{', ';', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', '[', 'interaction', 'participant', 'concern', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME} (line 74, column 17)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 74,
+      "rule": "parse",
+      "message": "mismatched input '+' expecting {'{', ';', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', '[', 'ordered', 'nonunique'} (line 74, column 26)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 91,
+      "rule": "parse",
+      "message": "no viable alternative at input 'interfacedisplayLink:DisplayControlInterfaceconnectdisplay.connection' (line 91, column 28)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 91,
+      "rule": "parse",
+      "message": "mismatched input '.' expecting 'to' (line 91, column 27)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 90,
+      "rule": "_check_at_least_two_related_elements",
+      "message": "[8.2.2.12] Interface '(無名)' は2つ以上の要素を結ばなければなりません（endが0個）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 90,
+      "rule": "_check_at_least_two_related_elements",
+      "message": "[8.2.2.12] Interface '(無名)' は2つ以上の要素を結ばなければなりません（endが0個）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 44,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A connection must be typed by connection definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 53,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A requirement must be typed by one requirement definition. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 37,
+  "total": 38,
+  "rate": 0.9736842105263158,
+  "items": [
+   {
+    "group": "parts",
+    "item": "フレーム",
+    "ok": true,
+    "by": "Frame"
+   },
+   {
+    "group": "parts",
+    "item": "モーター",
+    "ok": true,
+    "by": "Motor"
+   },
+   {
+    "group": "parts",
+    "item": "バッテリー",
+    "ok": true,
+    "by": "Battery"
+   },
+   {
+    "group": "parts",
+    "item": "コントローラ",
+    "ok": true,
+    "by": "Controller"
+   },
+   {
+    "group": "parts",
+    "item": "トルクセンサー",
+    "ok": true,
+    "by": "TorqueSensor"
+   },
+   {
+    "group": "parts",
+    "item": "速度センサー",
+    "ok": true,
+    "by": "SpeedSensor"
+   },
+   {
+    "group": "parts",
+    "item": "表示器",
+    "ok": true,
+    "by": "Display"
+   },
+   {
+    "group": "external",
+    "item": "乗り手",
+    "ok": true,
+    "by": "Rider"
+   },
+   {
+    "group": "external",
+    "item": "充電器",
+    "ok": true,
+    "by": "Charger"
+   },
+   {
+    "group": "attributes",
+    "item": "質量",
+    "ok": true,
+    "by": "maximumAssistSpeed_kmh"
+   },
+   {
+    "group": "attributes",
+    "item": "モーター定格出力",
+    "ok": true,
+    "by": "motorPower_W"
+   },
+   {
+    "group": "attributes",
+    "item": "バッテリー容量",
+    "ok": true,
+    "by": "batteryCapacity_Wh"
+   },
+   {
+    "group": "attributes",
+    "item": "定格電圧",
+    "ok": true,
+    "by": "voltage_V"
+   },
+   {
+    "group": "attributes",
+    "item": "最高アシスト速度",
+    "ok": true,
+    "by": "speed_kmh"
+   },
+   {
+    "group": "ports",
+    "item": "計測値",
+    "ok": true,
+    "by": "TorqueSensorPort"
+   },
+   {
+    "group": "ports",
+    "item": "出力指令",
+    "ok": true,
+    "by": "ControllerMotorOutputPort"
+   },
+   {
+    "group": "ports",
+    "item": "給電",
+    "ok": true,
+    "by": "ChargerOutputPort"
+   },
+   {
+    "group": "ports",
+    "item": "表示・操作",
+    "ok": true,
+    "by": "DisplayPort"
+   },
+   {
+    "group": "actions",
+    "item": "踏力と速度を計測",
+    "ok": true,
+    "by": "MeasurePedalAndSpeed"
+   },
+   {
+    "group": "actions",
+    "item": "アシスト比を決める",
+    "ok": true,
+    "by": "DetermineAssistRatio"
+   },
+   {
+    "group": "actions",
+    "item": "モーター出力を制御",
+    "ok": true,
+    "by": "ControlMotorOutput"
+   },
+   {
+    "group": "actions",
+    "item": "残量を表示",
+    "ok": true,
+    "by": "DisplayBatteryRemaining"
+   },
+   {
+    "group": "states",
+    "item": "停止",
+    "ok": true,
+    "by": "Stopped"
+   },
+   {
+    "group": "states",
+    "item": "アシスト中",
+    "ok": true,
+    "by": "Assisting"
+   },
+   {
+    "group": "states",
+    "item": "アシスト停止",
+    "ok": true,
+    "by": "AssistStoppedForOverspeed"
+   },
+   {
+    "group": "states",
+    "item": "充電中",
+    "ok": true,
+    "by": "Charging"
+   },
+   {
+    "group": "states",
+    "item": "故障",
+    "ok": true,
+    "by": "Fault"
+   },
+   {
+    "group": "calc",
+    "item": "航続距離",
+    "ok": true,
+    "by": "range_km"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 5
+   },
+   {
+    "group": "counts",
+    "item": "interface_use >= 2",
+    "ok": true,
+    "by": 8
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 22
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 2",
+    "ok": true,
+    "by": 9
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 3",
+    "ok": false,
+    "by": 0
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 0,
+   "where": []
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 0
+ }
+}

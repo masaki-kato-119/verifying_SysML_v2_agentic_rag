@@ -1,0 +1,552 @@
+{
+ "task": "parkingtower",
+ "files": 5,
+ "checker": {
+  "errors": 29,
+  "warnings": 4,
+  "syntax_errors": 6,
+  "hints": 0,
+  "files": {
+   "ParkingBehavior.sysml": {
+    "errors": 18,
+    "warnings": 1,
+    "syntax_errors": 1,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 47,
+      "rule": "parse",
+      "message": "mismatched input 'then' expecting {'{', ';'} (line 47, column 39)",
+      "syntax_error": true
+     },
+     {
+      "severity": "warning",
+      "line": 30,
+      "rule": "_check_action_body_structure",
+      "message": "[8.2.2.17] アクション 'ParkingBehavior::RetrieveVehicle' に初期ノードがありません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 40,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'request' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 45,
+      "rule": "_check_one_flow_end",
+      "message": "Cannot identify flow end (use dot notation): flow の端点 'exitedVehicle' は `<所有する要素>.<feature>` の形で書く（例: `flow extract.coffee to serve.coffee;`）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 61,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'isFull'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 67,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'isFull'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 77,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'entryCompleted'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def entryCompleted;` を定義して `accept entryCompleted` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 82,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'exitCompleted'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def exitCompleted;` を定義して `accept exitCompleted` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 87,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'personDetected'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def personDetected;` を定義して `accept personDetected` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 92,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'personDetected'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def personDetected;` を定義して `accept personDetected` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 97,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'areaClear'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def areaClear;` を定義して `accept areaClear` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 98,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'currentOperationIsEntry'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 103,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'areaClear'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def areaClear;` を定義して `accept areaClear` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 104,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Element 'currentOperationIsExit'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 109,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'faultDetected'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def faultDetected;` を定義して `accept faultDetected` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 114,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'faultDetected'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def faultDetected;` を定義して `accept faultDetected` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 119,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'faultDetected'. accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を宣言しない（例: `item def faultDetected;` を定義して `accept faultDetected` とする）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 124,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'retrieveVehicle'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 125,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'stateMachine'.",
+      "syntax_error": null
+     }
+    ]
+   },
+   "ParkingCalculation.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "ParkingDefinitions.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "ParkingRequirements.sysml": {
+    "errors": 11,
+    "warnings": 3,
+    "syntax_errors": 5,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "parse",
+      "message": "no viable alternative at input '{ifsystem.vehicleSensor.detectionthen' (line 20, column 46)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "parse",
+      "message": "no viable alternative at input 'system.vehicleSensor.detectionthen' (line 20, column 46)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "parse",
+      "message": "mismatched input 'then' expecting {'=', ':='} (line 20, column 46)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "parse",
+      "message": "mismatched input '==' expecting {'=', ':='} (line 21, column 42)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 42,
+      "rule": "parse",
+      "message": "no viable alternative at input 'system.' (line 42, column 18)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 46,
+      "rule": "_check_verify_requirement_placement",
+      "message": "[8.2.2.25] verify 'REQ001_ExitTime' は verification case の objective の直下に置かなければなりません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 8,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'REQ001_ExitTime' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 16,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'REQ002_PersonSafety' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 25,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'REQ003_MaximumVehicleMass' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 36,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'REQ002_PersonSafety'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 37,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Feature 'REQ003_MaximumVehicleMass'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 35,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "Must reference a requirement. 参照先が、その種類の usage ではない（または解決できない）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 36,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "Must reference a requirement. 参照先が、その種類の usage ではない（または解決できない）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 37,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "Must reference a requirement. 参照先が、その種類の usage ではない（または解決できない）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "ParkingStructure.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   }
+  }
+ },
+ "coverage": {
+  "ok": 38,
+  "total": 41,
+  "rate": 0.926829268292683,
+  "items": [
+   {
+    "group": "parts",
+    "item": "昇降装置",
+    "ok": true,
+    "by": "LiftDevice"
+   },
+   {
+    "group": "parts",
+    "item": "旋回装置",
+    "ok": true,
+    "by": "TurningDevice"
+   },
+   {
+    "group": "parts",
+    "item": "横行台車",
+    "ok": true,
+    "by": "TraversingCart"
+   },
+   {
+    "group": "parts",
+    "item": "パレット",
+    "ok": true,
+    "by": "Pallet"
+   },
+   {
+    "group": "parts",
+    "item": "ゲート",
+    "ok": true,
+    "by": "Gate"
+   },
+   {
+    "group": "parts",
+    "item": "車両検知センサー",
+    "ok": true,
+    "by": "VehicleDetectionSensor"
+   },
+   {
+    "group": "parts",
+    "item": "制御盤",
+    "ok": true,
+    "by": "ControlPanel"
+   },
+   {
+    "group": "parts",
+    "item": "操作盤",
+    "ok": true,
+    "by": "ControlPanel"
+   },
+   {
+    "group": "external",
+    "item": "利用者",
+    "ok": true,
+    "by": "User"
+   },
+   {
+    "group": "external",
+    "item": "車両",
+    "ok": true,
+    "by": "Vehicle"
+   },
+   {
+    "group": "external",
+    "item": "管理事務所",
+    "ok": true,
+    "by": "ManagementOffice"
+   },
+   {
+    "group": "attributes",
+    "item": "収容台数",
+    "ok": true,
+    "by": "capacityCars"
+   },
+   {
+    "group": "attributes",
+    "item": "昇降速度",
+    "ok": true,
+    "by": "liftSpeed"
+   },
+   {
+    "group": "attributes",
+    "item": "最大車両質量",
+    "ok": true,
+    "by": "maximumVehicleMass"
+   },
+   {
+    "group": "attributes",
+    "item": "パレットの寸法",
+    "ok": true,
+    "by": "length"
+   },
+   {
+    "group": "attributes",
+    "item": "平均時間",
+    "ok": true,
+    "by": "averageTransactionTime"
+   },
+   {
+    "group": "ports",
+    "item": "入庫・出庫の要求",
+    "ok": true,
+    "by": "OperatorCommandPort"
+   },
+   {
+    "group": "ports",
+    "item": "検知",
+    "ok": true,
+    "by": "SensorDetectionPort"
+   },
+   {
+    "group": "ports",
+    "item": "駆動指令",
+    "ok": true,
+    "by": "OperatorCommandPort"
+   },
+   {
+    "group": "ports",
+    "item": "状態・警報",
+    "ok": false,
+    "by": null
+   },
+   {
+    "group": "actions",
+    "item": "要求を受け付ける",
+    "ok": true,
+    "by": "AcceptExitRequest"
+   },
+   {
+    "group": "actions",
+    "item": "パレットの位置を探す",
+    "ok": true,
+    "by": "FindPallet"
+   },
+   {
+    "group": "actions",
+    "item": "パレットを搬送する",
+    "ok": true,
+    "by": "TransportPallet"
+   },
+   {
+    "group": "actions",
+    "item": "車両を旋回させる",
+    "ok": true,
+    "by": "TurnVehicle"
+   },
+   {
+    "group": "actions",
+    "item": "出庫を確認する",
+    "ok": true,
+    "by": "AcceptExitRequest"
+   },
+   {
+    "group": "states",
+    "item": "待機",
+    "ok": false,
+    "by": null
+   },
+   {
+    "group": "states",
+    "item": "入庫中",
+    "ok": true,
+    "by": "entryInProgress"
+   },
+   {
+    "group": "states",
+    "item": "出庫中",
+    "ok": true,
+    "by": "exitInProgress"
+   },
+   {
+    "group": "states",
+    "item": "一時停止",
+    "ok": true,
+    "by": "temporarilyPaused"
+   },
+   {
+    "group": "states",
+    "item": "故障",
+    "ok": true,
+    "by": "fault"
+   },
+   {
+    "group": "calc",
+    "item": "1 時間の出庫台数",
+    "ok": true,
+    "by": "HourlyExitCapacity"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 4
+   },
+   {
+    "group": "counts",
+    "item": "interface_use >= 2",
+    "ok": true,
+    "by": 6
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 12
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 2",
+    "ok": true,
+    "by": 12
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 3",
+    "ok": false,
+    "by": 0
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 0,
+   "where": []
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 0
+ }
+}

@@ -1,0 +1,300 @@
+=== file: CrossingDefinitions.sysml ===
+package CrossingDefinitions {
+    public import ScalarValues::*;
+
+    item def DetectionSignal {
+        attribute detected : Boolean;
+        attribute detectorFault : Boolean;
+    }
+
+    item def ActuatorCommand {
+        attribute activate : Boolean;
+    }
+
+    item def CrossingStatus {
+        attribute stateName : String;
+        attribute detectorFault : Boolean;
+    }
+
+    port def DetectionPort {
+        out item detection : DetectionSignal;
+    }
+
+    port def CommandPort {
+        out item command : ActuatorCommand;
+    }
+
+    port def StatusPort {
+        out item status : CrossingStatus;
+    }
+
+    interface def DetectionInterface {
+        end sensor : port DetectionPort;
+        end controller : port ~DetectionPort;
+    }
+
+    interface def CommandInterface {
+        end controller : port CommandPort;
+        end actuator : port ~CommandPort;
+    }
+
+    interface def StatusInterface {
+        end controller : port StatusPort;
+        end operationsCenter : port ~StatusPort;
+    }
+}
+
+=== file: CrossingBehavior.sysml ===
+package CrossingBehavior {
+    public import ScalarValues::*;
+    public import CrossingDefinitions::*;
+
+    action def DetectApproach {
+        in item approachSignal : DetectionSignal;
+        out item approachDetected : Boolean;
+    }
+
+    action def StartWarning {
+        in item activation : Boolean;
+        out item warningStarted : Boolean;
+    }
+
+    action def LowerBarrier {
+        in item activation : Boolean;
+        out item barrierLowered : Boolean;
+    }
+
+    action def CheckObstruction {
+        in item activation : Boolean;
+        in item obstacleSignal : DetectionSignal;
+        out item crossingClear : Boolean;
+    }
+
+    action def CloseCrossing {
+        in item approachSignal : DetectionSignal;
+        in item obstacleSignal : DetectionSignal;
+        out item crossingClear : Boolean;
+
+        action detectApproach : DetectApproach;
+        action startWarning : StartWarning;
+        action lowerBarrier : LowerBarrier;
+        action checkObstruction : CheckObstruction;
+
+        flow approachSignal to detectApproach.approachSignal;
+        flow detectApproach.approachDetected to startWarning.activation;
+        flow startWarning.warningStarted to lowerBarrier.activation;
+        flow lowerBarrier.barrierLowered to checkObstruction.activation;
+        flow obstacleSignal to checkObstruction.obstacleSignal;
+        flow checkObstruction.crossingClear to crossingClear;
+    }
+
+    event def ApproachDetected;
+    event def TrainPassed;
+    event def DetectorFailure;
+
+    state def CrossingStateMachine {
+        state Open;
+        state Warning;
+        state Blocked;
+        state Raising;
+        state Fault;
+
+        transition beginWarning
+            first Open
+            accept ApproachDetected
+            then Warning;
+
+        transition finishClosing
+            first Warning
+            accept TrainPassed
+            then Blocked;
+
+        transition beginOpening
+            first Blocked
+            accept TrainPassed
+            then Raising;
+
+        transition finishOpening
+            first Raising
+            accept TrainPassed
+            then Open;
+
+        transition openFault
+            first Open
+            accept DetectorFailure
+            then Fault;
+
+        transition warningFault
+            first Warning
+            accept DetectorFailure
+            then Fault;
+
+        transition blockedFault
+            first Blocked
+            accept DetectorFailure
+            then Fault;
+
+        transition raisingFault
+            first Raising
+            accept DetectorFailure
+            then Fault;
+    }
+}
+
+=== file: CrossingStructure.sysml ===
+package CrossingStructure {
+    public import ScalarValues::*;
+    public import CrossingDefinitions::*;
+    public import CrossingBehavior::*;
+
+    part def CrossingController {
+        port approachDetection : ~DetectionPort;
+        port passageDetection : ~DetectionPort;
+        port obstacleDetection : ~DetectionPort;
+        port barrierCommand : CommandPort;
+        port warningLightCommand : CommandPort;
+        port warningSoundCommand : CommandPort;
+        port statusOut : StatusPort;
+    }
+
+    part def TrainDetector {
+        attribute detectionDistance : Real = 500 [m];
+        port signalOut : DetectionPort;
+    }
+
+    part def Barrier {
+        attribute boomLength : Real = 8 [m];
+        port commandIn : ~CommandPort;
+    }
+
+    part def WarningLight {
+        port commandIn : ~CommandPort;
+    }
+
+    part def WarningSoundGenerator {
+        attribute soundLevel : Real = 75 [dB];
+        port commandIn : ~CommandPort;
+    }
+
+    part def ObstacleDetector {
+        attribute detectionDistance : Real = 5 [m];
+        port signalOut : DetectionPort;
+    }
+
+    part def Battery {
+        attribute capacity : Real = 40 [Ah];
+    }
+
+    part def Train;
+    part def RoadUser;
+
+    part def OperationsCenter {
+        port statusIn : ~StatusPort;
+    }
+
+    part def CrossingSystem {
+        attribute warningToBarrierCompletion : Real = 12 [s];
+        attribute guaranteedArrivalLeadTime : Real = 35 [s];
+        attribute maximumTrainSpeed : Real = 40 [m/s];
+        attribute requiredDetectionDistance : Real =
+            maximumTrainSpeed * warningToBarrierCompletion;
+
+        part controller : CrossingController;
+        part approachDetector : TrainDetector;
+        part passageDetector : TrainDetector;
+        part barrier : Barrier;
+        part warningLight : WarningLight;
+        part warningSound : WarningSoundGenerator;
+        part obstacleDetector : ObstacleDetector;
+        part battery : Battery;
+
+        part train : Train;
+        part roadUsers : RoadUser;
+        part operationsCenter : OperationsCenter;
+
+        perform closeCrossing : CloseCrossing;
+        state crossingLifecycle : CrossingStateMachine;
+
+        interface approachSignal : DetectionInterface
+            connect approachDetector.signalOut to controller.approachDetection;
+
+        interface passageSignal : DetectionInterface
+            connect passageDetector.signalOut to controller.passageDetection;
+
+        interface obstacleSignal : DetectionInterface
+            connect obstacleDetector.signalOut to controller.obstacleDetection;
+
+        interface barrierDrive : CommandInterface
+            connect controller.barrierCommand to barrier.commandIn;
+
+        interface lightDrive : CommandInterface
+            connect controller.warningLightCommand to warningLight.commandIn;
+
+        interface soundDrive : CommandInterface
+            connect controller.warningSoundCommand to warningSound.commandIn;
+
+        interface operationsStatus : StatusInterface
+            connect controller.statusOut to operationsCenter.statusIn;
+    }
+}
+
+=== file: CrossingCalculations.sysml ===
+package CrossingCalculations {
+    public import ScalarValues::*;
+
+    calc def RequiredDetectionDistance {
+        in attribute maximumTrainSpeed : Real;
+        in attribute warningToBarrierCompletion : Real;
+        return attribute requiredDetectionDistance : Real =
+            maximumTrainSpeed * warningToBarrierCompletion;
+    }
+}
+
+=== file: CrossingRequirements.sysml ===
+package CrossingRequirements {
+    public import ScalarValues::*;
+    public import CrossingStructure::*;
+
+    requirement def ArrivalClearanceRequirement {
+        subject crossing : CrossingSystem;
+        require constraint {
+            crossing.guaranteedArrivalLeadTime >= 30 [s]
+        }
+    }
+
+    requirement def WarningSoundRequirement {
+        subject crossing : CrossingSystem;
+        require constraint {
+            crossing.warningSound.soundLevel >= 70 [dB]
+        }
+    }
+
+    requirement def BackupPowerRequirement {
+        subject crossing : CrossingSystem;
+        require constraint {
+            crossing.battery.capacity >= 40 [Ah]
+        }
+    }
+
+    requirement def DetectionDistanceRequirement {
+        subject crossing : CrossingSystem;
+        require constraint {
+            crossing.approachDetector.detectionDistance
+                >= crossing.requiredDetectionDistance
+        }
+    }
+
+    verification def VerifyWarningSound {
+        subject crossing : CrossingSystem;
+        objective warningSoundRequirement : WarningSoundRequirement;
+    }
+
+    part def RequirementsCompliantCrossing :> CrossingSystem {
+        satisfy arrivalClearance : ArrivalClearanceRequirement;
+        satisfy warningSound : WarningSoundRequirement;
+        satisfy backupPower : BackupPowerRequirement;
+        satisfy detectionDistance : DetectionDistanceRequirement;
+
+        verification warningSoundCheck : VerifyWarningSound;
+    }
+}

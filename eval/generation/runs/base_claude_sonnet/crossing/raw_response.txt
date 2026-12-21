@@ -1,0 +1,364 @@
+=== file: CrossingDefinitions.sysml ===
+package CrossingDefinitions {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+
+    // ---- 値の型 ----
+    attribute def SoundLevelValue :> Real;     // dB
+    attribute def ChargeCapacityValue :> Real; // Ah
+
+    // ---- 信号・イベント ----
+    item def DetectionSignal {
+        attribute detected : Boolean;
+        attribute distance : LengthValue;
+    }
+    item def DriveCommand {
+        attribute activate : Boolean;
+    }
+    item def StatusNotice {
+        attribute stateName : String;
+        attribute healthy : Boolean;
+    }
+    item def ApproachDetected;
+    item def PassageDetected;
+    item def DetectorFailure;
+    item def RepairDone;
+    item def BarrierUp;
+
+    // ---- ポート定義 ----
+    port def DetectionPort {
+        out item detection : DetectionSignal;
+    }
+    port def DetectionInPort {
+        in item detection : DetectionSignal;
+    }
+    port def DrivePort {
+        out item command : DriveCommand;
+    }
+    port def DriveInPort {
+        in item command : DriveCommand;
+    }
+    port def StatusPort {
+        out item notice : StatusNotice;
+    }
+    port def StatusInPort {
+        in item notice : StatusNotice;
+    }
+
+    // ---- インタフェース定義 ----
+    interface def DetectionInterface {
+        end source : DetectionPort;
+        end target : DetectionInPort;
+    }
+    interface def DriveInterface {
+        end source : DrivePort;
+        end target : DriveInPort;
+    }
+    interface def StatusInterface {
+        end source : StatusPort;
+        end target : StatusInPort;
+    }
+
+    // ---- 部品定義 ----
+    part def Controller {
+        port approachIn : DetectionInPort;
+        port passageIn : DetectionInPort;
+        port obstacleIn : DetectionInPort;
+        port barrierCmd : DrivePort;
+        port lampCmd : DrivePort;
+        port soundCmd : DrivePort;
+        port statusOut : StatusPort;
+    }
+
+    part def TrainDetector {
+        port detectionOut : DetectionPort;
+        attribute detectionRange : LengthValue;
+    }
+    part def ApproachDetector :> TrainDetector;
+    part def PassageDetector :> TrainDetector;
+
+    part def Barrier {
+        port cmdIn : DriveInPort;
+        attribute armLength : LengthValue;
+        attribute closeTime : DurationValue;
+    }
+    part def WarningLamp {
+        port cmdIn : DriveInPort;
+    }
+    part def AlarmSounder {
+        port cmdIn : DriveInPort;
+        attribute volume : SoundLevelValue;
+    }
+    part def ObstacleDetector {
+        port detectionOut : DetectionPort;
+    }
+    part def Battery {
+        attribute capacity : ChargeCapacityValue;
+    }
+
+    // ---- 外部 ----
+    part def Train {
+        attribute maxSpeed : SpeedValue;
+    }
+    part def RoadUser;
+    part def TrafficControlCenter {
+        port statusIn : StatusInPort;
+    }
+
+    part def LevelCrossing {
+        attribute warningToCloseTime : DurationValue;
+    }
+}
+
+=== file: CrossingStructure.sysml ===
+package CrossingStructure {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+    import CrossingDefinitions::*;
+
+    part crossingSystem : LevelCrossing {
+        attribute :>> warningToCloseTime = 20 [s];
+
+        part controller : Controller;
+        part approachDetector : ApproachDetector {
+            attribute :>> detectionRange = 800 [m];
+        }
+        part passageDetector : PassageDetector {
+            attribute :>> detectionRange = 50 [m];
+        }
+        part barrier : Barrier {
+            attribute :>> armLength = 5 [m];
+            attribute :>> closeTime = 8 [s];
+        }
+        part warningLamp : WarningLamp;
+        part alarmSounder : AlarmSounder {
+            attribute :>> volume = 85;
+        }
+        part obstacleDetector : ObstacleDetector;
+        part battery : Battery {
+            attribute :>> capacity = 100;
+        }
+
+        // 検知信号
+        interface approachToController : DetectionInterface connect
+            source ::> approachDetector.detectionOut to target ::> controller.approachIn;
+        interface passageToController : DetectionInterface connect
+            source ::> passageDetector.detectionOut to target ::> controller.passageIn;
+        interface obstacleToController : DetectionInterface connect
+            source ::> obstacleDetector.detectionOut to target ::> controller.obstacleIn;
+
+        // 駆動指令
+        interface controllerToBarrier : DriveInterface connect
+            source ::> controller.barrierCmd to target ::> barrier.cmdIn;
+        interface controllerToLamp : DriveInterface connect
+            source ::> controller.lampCmd to target ::> warningLamp.cmdIn;
+        interface controllerToSounder : DriveInterface connect
+            source ::> controller.soundCmd to target ::> alarmSounder.cmdIn;
+    }
+
+    // 外部要素
+    part train : Train {
+        attribute :>> maxSpeed = 33 [m/s];
+    }
+    part roadUser : RoadUser;
+    part controlCenter : TrafficControlCenter;
+
+    // 状態通知は踏切の外側（運行管理センター）へ
+    interface statusToCenter : StatusInterface connect
+        source ::> crossingSystem.controller.statusOut to target ::> controlCenter.statusIn;
+}
+
+=== file: CrossingBehavior.sysml ===
+package CrossingBehavior {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+    import CrossingDefinitions::*;
+    import CrossingStructure::*;
+
+    // ---- 振る舞い: 踏切を閉じる ----
+    action def DetectApproach {
+        in item detection : DetectionSignal;
+        out item approachEvent : ApproachDetected;
+    }
+    action def StartWarning {
+        in item approachEvent : ApproachDetected;
+        out item lampCommand : DriveCommand;
+        out item soundCommand : DriveCommand;
+    }
+    action def LowerBarrier {
+        in item lampCommand : DriveCommand;
+        out item barrierCommand : DriveCommand;
+        out item closedFlag : Boolean;
+    }
+    action def CheckObstacle {
+        in item closedFlag : Boolean;
+        in item obstacleSignal : DetectionSignal;
+        out item crossingSafe : Boolean;
+    }
+
+    action def CloseCrossing {
+        in item trainDetection : DetectionSignal;
+        in item obstacleSignal : DetectionSignal;
+        out item barrierCommand : DriveCommand;
+        out item soundCommand : DriveCommand;
+        out item crossingSafe : Boolean;
+
+        action detectApproach : DetectApproach;
+        action startWarning : StartWarning;
+        action lowerBarrier : LowerBarrier;
+        action checkObstacle : CheckObstacle;
+
+        bind trainDetection = detectApproach.detection;
+        bind obstacleSignal = checkObstacle.obstacleSignal;
+
+        flow detectApproach.approachEvent to startWarning.approachEvent;
+        flow startWarning.lampCommand to lowerBarrier.lampCommand;
+        flow lowerBarrier.closedFlag to checkObstacle.closedFlag;
+
+        bind startWarning.soundCommand = soundCommand;
+        bind lowerBarrier.barrierCommand = barrierCommand;
+        bind checkObstacle.crossingSafe = crossingSafe;
+
+        first start;
+        then merge begin;
+        then detectApproach;
+        then startWarning;
+        then lowerBarrier;
+        then checkObstacle;
+        then done;
+    }
+
+    // 制御器へ割り当てる
+    part controllerBehavior : Controller {
+        perform action closeCrossing : CloseCrossing;
+    }
+
+    // ---- 状態: 踏切の状態機械 ----
+    state def CrossingStates {
+        entry action initial;
+        then state open;
+
+        state open;
+        state warning;
+        state closing;
+        state opening;
+        state fault;
+
+        transition openToWarning
+            first open
+            accept ApproachDetected
+            then warning;
+
+        transition warningToClosing
+            first warning
+            then closing;
+
+        transition closingToOpening
+            first closing
+            accept PassageDetected
+            then opening;
+
+        transition openingToOpen
+            first opening
+            accept BarrierUp
+            then open;
+
+        transition openFail
+            first open
+            accept DetectorFailure
+            then fault;
+
+        transition warningFail
+            first warning
+            accept DetectorFailure
+            then fault;
+
+        transition closingFail
+            first closing
+            accept DetectorFailure
+            then fault;
+
+        transition openingFail
+            first opening
+            accept DetectorFailure
+            then fault;
+
+        transition faultRepair
+            first fault
+            accept RepairDone
+            then open;
+    }
+}
+
+=== file: CrossingRequirements.sysml ===
+package CrossingRequirements {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+    import CrossingDefinitions::*;
+    import CrossingStructure::*;
+    import CrossingBehavior::*;
+
+    // ---- 計算: 必要な検知距離 ----
+    calc def RequiredDetectionDistance {
+        in maxSpeed : SpeedValue;
+        in closeTime : DurationValue;
+        in margin : DurationValue;
+        return requiredDistance : LengthValue = maxSpeed * (closeTime + margin);
+    }
+
+    // 列車 33 m/s、遮断完了 20 s、余裕 30 s
+    calc requiredDistanceCalc : RequiredDetectionDistance {
+        in maxSpeed = train.maxSpeed;
+        in closeTime = crossingSystem.warningToCloseTime;
+        in margin = 30 [s];
+    }
+
+    // ---- 要求 ----
+    requirement def ClosureBeforeArrival {
+        doc /* 列車の踏切到達の 30 s 以上前に遮断を完了する。 */
+        attribute closeTime : DurationValue;
+        attribute leadTime : DurationValue;
+        require constraint { closeTime + 30 [s] <= leadTime }
+    }
+
+    requirement def AlarmVolume {
+        doc /* 警報音量は 70 dB 以上とする。 */
+        attribute volume : Real;
+        require constraint { volume >= 70 }
+    }
+
+    requirement def BackupOperation {
+        doc /* 停電時にも 1 時間以上動作を継続する。 */
+        attribute operatingTime : DurationValue;
+        require constraint { operatingTime >= 3600 [s] }
+    }
+
+    requirement closureRequirement : ClosureBeforeArrival {
+        attribute :>> closeTime = crossingSystem.warningToCloseTime;
+        attribute :>> leadTime = 60 [s];
+    }
+    requirement volumeRequirement : AlarmVolume {
+        attribute :>> volume = crossingSystem.alarmSounder.volume;
+    }
+    requirement backupRequirement : BackupOperation {
+        attribute :>> operatingTime = 3600 [s];
+    }
+
+    // ---- 充足 ----
+    satisfy closureRequirement by crossingSystem.controller;
+    satisfy volumeRequirement by crossingSystem.alarmSounder;
+    satisfy backupRequirement by crossingSystem.battery;
+
+    // ---- 検証 ----
+    verification def AlarmVolumeTest {
+        subject crossing : LevelCrossing;
+        objective {
+            verify volumeRequirement;
+        }
+    }
+    part def VolumeTestBench;
+}

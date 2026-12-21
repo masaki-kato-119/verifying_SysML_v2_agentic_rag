@@ -1,0 +1,346 @@
+{
+ "task": "garagedoor",
+ "files": 2,
+ "checker": {
+  "errors": 22,
+  "warnings": 1,
+  "syntax_errors": 15,
+  "hints": 1,
+  "files": {
+   "ShutterBehaviorAndRequirements.sysml": {
+    "errors": 22,
+    "warnings": 1,
+    "syntax_errors": 15,
+    "hints": 1,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 22,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 22, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 22,
+      "rule": "parse",
+      "message": "no viable alternative at input 'openCommand;' (line 22, column 26)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 27, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "parse",
+      "message": "no viable alternative at input 'upperLimitReached;' (line 27, column 32)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 32,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 32, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 32,
+      "rule": "parse",
+      "message": "no viable alternative at input 'closeCommand;' (line 32, column 27)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 37,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 37, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 37,
+      "rule": "parse",
+      "message": "no viable alternative at input 'obstacleDetected;' (line 37, column 31)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 42,
+      "rule": "parse",
+      "message": "mismatched input 'if' expecting {'{', ';'} (line 42, column 12)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 42,
+      "rule": "parse",
+      "message": "no viable alternative at input 'lowerLimitReached;' (line 42, column 32)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 58,
+      "rule": "parse",
+      "message": "no viable alternative at input 'systemUnderTest.' (line 58, column 27)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 64,
+      "rule": "parse",
+      "message": "extraneous input 'shutterStates' expecting {'{', ';', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'parallel', '[', 'ordered', 'nonunique'} (line 64, column 22)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 72,
+      "rule": "parse",
+      "message": "extraneous input '}' expecting {<EOF>, 'standard', 'library', 'package', '<', '{', ';', '#', 'dependency', 'then', 'event', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', 'exhibit', 'state', 'individual', 'snapshot', 'timeslice', 'item', 'part', 'action', 'attribute', 'port', 'abstract', 'def', 'constant', 'ref', '[', 'interaction', 'comment', 'locale', 'doc', 'rep', 'language', 'alias', 'case', 'variation', 'variant', 'analysis', 'verification', 'use', 'include', 'view', 'viewpoint', 'rendering', 'metadata', '@', 'calc', 'constraint', 'requirement', 'assert', 'require', 'assume', 'not', 'satisfy', 'verify', 'interface', 'connect', 'allocation', 'allocate', 'connection', 'concern', 'activity', 'type', 'derived', 'actor', 'enum', 'ordered', 'nonunique', 'flow', 'in', 'loop', 'out', 'inout', 'perform', 'message', 'binding', 'bind', 'first', 'import', 'public', 'private', 'protected', 'expose', 'filter', ID, QUOTED_NAME, DOC_COMMENT} (line 72, column 0)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 70,
+      "rule": "_check_verify_requirement_placement",
+      "message": "[8.2.2.25] verify 'obstacleReversal' は verification case の objective の直下に置かなければなりません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 45,
+      "rule": "_check_requirement_structure",
+      "message": "[8.2.2.19] Requirement 'ObstacleReversalRequirement' はdoc（説明文）を持つことが推奨されます",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 50,
+      "rule": "_check_official_syntax_constraints",
+      "message": "結果の式の末尾に ';' は書けません。calc/constraint の本体の最後の式は `;` を付けずに書く（例: `speed <= limit`。公式文法では構文エラー）。式を最後以外に置くこともできない",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 58,
+      "rule": "_check_official_syntax_constraints",
+      "message": "結果の式の末尾に ';' は書けません。calc/constraint の本体の最後の式は `;` を付けずに書く（例: `speed <= limit`。公式文法では構文エラー）。式を最後以外に置くこともできない",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 63,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ShutterSystem'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 64,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ShutterStateMachine'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 66,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ObstacleReversalRequirement'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 67,
+      "rule": "_check_scoped_references",
+      "message": "Couldn't resolve reference to Type 'ObstacleReversalVerification'.",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 69,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A requirement must be typed by one requirement definition. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 70,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A requirement must be typed by one requirement definition. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "ShutterStructure.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   }
+  }
+ },
+ "coverage": {
+  "ok": 20,
+  "total": 22,
+  "rate": 0.9090909090909091,
+  "items": [
+   {
+    "group": "parts",
+    "item": "シャッター",
+    "ok": true,
+    "by": "ShutterSystemBehaviorAndVerification"
+   },
+   {
+    "group": "parts",
+    "item": "モーター",
+    "ok": true,
+    "by": "Motor"
+   },
+   {
+    "group": "parts",
+    "item": "制御器",
+    "ok": true,
+    "by": "Controller"
+   },
+   {
+    "group": "parts",
+    "item": "障害物センサー",
+    "ok": true,
+    "by": "ObstacleSensor"
+   },
+   {
+    "group": "parts",
+    "item": "リモコン受信機",
+    "ok": true,
+    "by": "RemoteControlReceiver"
+   },
+   {
+    "group": "parts",
+    "item": "上限・下限スイッチ",
+    "ok": true,
+    "by": "UpperLimitSwitch"
+   },
+   {
+    "group": "parts",
+    "item": "リモコン",
+    "ok": true,
+    "by": "RemoteControlReceiver"
+   },
+   {
+    "group": "attributes",
+    "item": "開閉時間",
+    "ok": true,
+    "by": "openingTime"
+   },
+   {
+    "group": "attributes",
+    "item": "高さ",
+    "ok": true,
+    "by": "height"
+   },
+   {
+    "group": "ports",
+    "item": "操作信号",
+    "ok": true,
+    "by": "RemoteOperationOutputPort"
+   },
+   {
+    "group": "ports",
+    "item": "駆動指令",
+    "ok": true,
+    "by": "ControllerDriveOutputPort"
+   },
+   {
+    "group": "states",
+    "item": "閉",
+    "ok": true,
+    "by": "closed"
+   },
+   {
+    "group": "states",
+    "item": "上昇中",
+    "ok": false,
+    "by": null
+   },
+   {
+    "group": "states",
+    "item": "開",
+    "ok": true,
+    "by": "open"
+   },
+   {
+    "group": "states",
+    "item": "下降中",
+    "ok": true,
+    "by": "lowering"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 4",
+    "ok": true,
+    "by": 10
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 1",
+    "ok": false,
+    "by": 0
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 0,
+   "where": []
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 0
+ }
+}

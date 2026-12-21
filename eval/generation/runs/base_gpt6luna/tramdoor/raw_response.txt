@@ -1,0 +1,400 @@
+=== file: DoorDefinitions.sysml ===
+package DoorDefinitions {
+    import ScalarValues::*;
+
+    item def OpenPermit;
+    item def ClosePermit;
+    item def DoorOpenRequest;
+    item def DoorCloseRequest;
+    item def ObstacleDetection;
+    item def MotorDriveCommand;
+    item def DoorClosedConfirmation;
+    item def StepLightCommand;
+    item def AnnouncementCommand;
+    item def DoorStatus;
+
+    port def DriverPermitPort {
+        out item openPermit : OpenPermit;
+        out item closePermit : ClosePermit;
+    }
+
+    port def ControllerDriverPermitPort {
+        in item openPermit : OpenPermit;
+        in item closePermit : ClosePermit;
+    }
+
+    port def DoorButtonPort {
+        out item openRequest : DoorOpenRequest;
+        out item closeRequest : DoorCloseRequest;
+    }
+
+    port def ControllerButtonPort {
+        in item openRequest : DoorOpenRequest;
+        in item closeRequest : DoorCloseRequest;
+    }
+
+    port def PinchSensorPort {
+        out item obstacle : ObstacleDetection;
+    }
+
+    port def ControllerPinchSensorPort {
+        in item obstacle : ObstacleDetection;
+    }
+
+    port def ControllerMotorPort {
+        out item driveCommand : MotorDriveCommand;
+    }
+
+    port def MotorCommandPort {
+        in item driveCommand : MotorDriveCommand;
+    }
+
+    port def ControllerVehiclePort {
+        out item closedConfirmation : DoorClosedConfirmation;
+    }
+
+    port def VehicleDoorPort {
+        in item closedConfirmation : DoorClosedConfirmation;
+    }
+
+    port def ControllerLightPort {
+        out item lightCommand : StepLightCommand;
+    }
+
+    port def StepLightPort {
+        in item lightCommand : StepLightCommand;
+    }
+
+    port def ControllerAnnouncementPort {
+        out item announcement : AnnouncementCommand;
+    }
+
+    port def AnnouncementPort {
+        in item announcement : AnnouncementCommand;
+    }
+
+    port def DoorStatusPort {
+        out item status : DoorStatus;
+    }
+
+    port def ControllerStatusPort {
+        in item status : DoorStatus;
+    }
+
+    interface def DriverPermitInterface {
+        end port driver : DriverPermitPort;
+        end port controller : ControllerDriverPermitPort;
+    }
+
+    interface def ButtonRequestInterface {
+        end port button : DoorButtonPort;
+        end port controller : ControllerButtonPort;
+    }
+
+    interface def PinchDetectionInterface {
+        end port sensor : PinchSensorPort;
+        end port controller : ControllerPinchSensorPort;
+    }
+
+    interface def MotorDriveInterface {
+        end port controller : ControllerMotorPort;
+        end port motor : MotorCommandPort;
+    }
+
+    interface def VehicleConfirmationInterface {
+        end port controller : ControllerVehiclePort;
+        end port vehicle : VehicleDoorPort;
+    }
+
+    interface def StepLightInterface {
+        end port controller : ControllerLightPort;
+        end port light : StepLightPort;
+    }
+
+    interface def AnnouncementInterface {
+        end port controller : ControllerAnnouncementPort;
+        end port announcer : AnnouncementPort;
+    }
+
+    interface def DoorStatusInterface {
+        end port statusSwitch : DoorStatusPort;
+        end port controller : ControllerStatusPort;
+    }
+
+    part def Driver {
+        port permit : DriverPermitPort;
+    }
+
+    part def Passenger;
+
+    part def VehicleMotionController {
+        attribute speed_kmh : Real;
+        port doorStatus : VehicleDoorPort;
+    }
+
+    part def DoorController {
+        port driverPermit : ControllerDriverPermitPort;
+        port buttonRequest : ControllerButtonPort;
+        port pinchDetection : ControllerPinchSensorPort;
+        port motorDrive : ControllerMotorPort;
+        port vehicleConfirmation : ControllerVehiclePort;
+        port stepLight : ControllerLightPort;
+        port announcement : ControllerAnnouncementPort;
+        port doorStatus : ControllerStatusPort;
+    }
+
+    part def DoorMotor {
+        attribute motorVoltage_V : Real;
+        port command : MotorCommandPort;
+    }
+
+    part def PinchDetectionSensor {
+        attribute detectionForce_N : Real;
+        port detection : PinchSensorPort;
+    }
+
+    part def DoorButton {
+        port request : DoorButtonPort;
+    }
+
+    part def DoorStatusSwitch {
+        port status : DoorStatusPort;
+    }
+
+    part def StepLight {
+        port command : StepLightPort;
+    }
+
+    part def InVehicleAnnouncementDevice {
+        port announcement : AnnouncementPort;
+    }
+
+    part def DoorSystem {
+        attribute doorWidth_mm : Real;
+        attribute openingTime_s : Real;
+        attribute detectionForce_N : Real;
+        attribute motorVoltage_V : Real;
+        attribute doorCount : Integer;
+
+        part controller : DoorController;
+        part motor : DoorMotor;
+        part pinchSensor : PinchDetectionSensor;
+        part buttons : DoorButton;
+        part statusSwitch : DoorStatusSwitch;
+        part stepLight : StepLight;
+        part announcementDevice : InVehicleAnnouncementDevice;
+    }
+}
+
+=== file: DoorBehavior.sysml ===
+package DoorBehavior {
+    import ScalarValues::*;
+
+    item def StopConfirmation;
+    item def DoorOpenCommand;
+    item def BoardingComplete;
+    item def ClosingAnnouncement;
+    item def DoorCloseCommand;
+    item def StopDuration;
+
+    action def ConfirmStopAction {
+        out item stopped : StopConfirmation;
+    }
+
+    action def OpenDoorAction {
+        in item stopConfirmed : StopConfirmation;
+        out item doorOpen : DoorOpenCommand;
+    }
+
+    action def WaitForBoardingAction {
+        in item doorOpen : DoorOpenCommand;
+        out item boardingComplete : BoardingComplete;
+    }
+
+    action def AnnounceClosingAction {
+        in item boardingComplete : BoardingComplete;
+        out item closingAnnounced : ClosingAnnouncement;
+    }
+
+    action def CloseDoorAction {
+        in item closingAnnounced : ClosingAnnouncement;
+        out item doorClosed : DoorCloseCommand;
+    }
+
+    action def NotifyDoorClosedAction {
+        in item doorClosed : DoorCloseCommand;
+        out item confirmationSent : Boolean;
+    }
+
+    action def StopForBoardingAction {
+        in attribute passengerCount : Real;
+        in attribute secondsPerPassenger : Real;
+        in attribute doorCount : Real;
+        out attribute estimatedStopTime_s : Real;
+
+        action confirmStop : ConfirmStopAction;
+        action openDoor : OpenDoorAction;
+        action waitForBoarding : WaitForBoardingAction;
+        action announceClosing : AnnounceClosingAction;
+        action closeDoor : CloseDoorAction;
+        action notifyDoorClosed : NotifyDoorClosedAction;
+
+        first confirmStop then openDoor;
+        then waitForBoarding;
+        then announceClosing;
+        then closeDoor;
+        then notifyDoorClosed;
+
+        flow of StopConfirmation from confirmStop.stopped to openDoor.stopConfirmed;
+        flow of DoorOpenCommand from openDoor.doorOpen to waitForBoarding.doorOpen;
+        flow of BoardingComplete from waitForBoarding.boardingComplete to announceClosing.boardingComplete;
+        flow of ClosingAnnouncement from announceClosing.closingAnnounced to closeDoor.closingAnnounced;
+        flow of DoorCloseCommand from closeDoor.doorClosed to notifyDoorClosed.doorClosed;
+    }
+}
+
+=== file: DoorStates.sysml ===
+package DoorStates {
+    import ScalarValues::*;
+
+    state def DoorLifecycle {
+        in attribute speed_kmh : Real;
+        in attribute obstacleDetected : Boolean;
+        in attribute openRequested : Boolean;
+        in attribute closeRequested : Boolean;
+
+        entry;
+        state ClosedLocked;
+        state Opening;
+        state Open;
+        state Closing;
+        state Reopening;
+
+        transition openRequest first ClosedLocked then Opening
+            if openRequested and speed_kmh <= 3.0;
+
+        transition openingComplete first Opening then Open;
+
+        transition closeRequest first Open then Closing
+            if closeRequested;
+
+        transition obstacleReopen first Closing then Reopening
+            if obstacleDetected;
+
+        transition reopeningComplete first Reopening then Open;
+
+        transition closingComplete first Closing then ClosedLocked
+            if not obstacleDetected;
+
+        transition inhibitOpeningWhileMoving first ClosedLocked then ClosedLocked
+            if openRequested and speed_kmh > 3.0;
+    }
+}
+
+=== file: DoorRequirements.sysml ===
+package DoorRequirements {
+    import ScalarValues::*;
+
+    requirement def PinchForceRequirement {
+        attribute detectionForce_N : Real;
+        require constraint forceLimit {
+            detectionForce_N <= 150.0
+        }
+    }
+
+    requirement def ClosingTimeRequirement {
+        attribute closingTime_s : Real;
+        require constraint closingTimeLimit {
+            closingTime_s <= 4.0
+        }
+    }
+
+    requirement def MovingTrainInterlockRequirement {
+        attribute speed_kmh : Real;
+        attribute openPermitGranted : Boolean;
+        require constraint movingTrainInterlock {
+            not (speed_kmh > 3.0 and openPermitGranted)
+        }
+    }
+
+    verification def PinchForceVerification {
+        in attribute measuredForce_N : Real;
+        objective {
+            measuredForce_N <= 150.0
+        }
+    }
+}
+
+=== file: DoorConfiguration.sysml ===
+package DoorConfiguration {
+    import ScalarValues::*;
+    import DoorDefinitions::*;
+    import DoorBehavior::*;
+    import DoorStates::*;
+    import DoorRequirements::*;
+
+    part def DoorSystemContext {
+        part driver : Driver;
+        part passengers : Passenger;
+        part vehicleMotionController : VehicleMotionController;
+
+        part doorSystem : DoorSystem {
+            attribute doorWidth_mm = 1300.0;
+            attribute openingTime_s = 3.5;
+            attribute detectionForce_N = 120.0;
+            attribute motorVoltage_V = 24.0;
+            attribute doorCount = 2;
+
+            perform boardingService : StopForBoardingAction;
+            state doorLifecycle : DoorLifecycle;
+        }
+
+        interface driverPermitLink : DriverPermitInterface
+            connect driver.permit to doorSystem.controller.driverPermit;
+
+        interface buttonRequestLink : ButtonRequestInterface
+            connect doorSystem.buttons.request to doorSystem.controller.buttonRequest;
+
+        interface pinchDetectionLink : PinchDetectionInterface
+            connect doorSystem.pinchSensor.detection to doorSystem.controller.pinchDetection;
+
+        interface motorDriveLink : MotorDriveInterface
+            connect doorSystem.controller.motorDrive to doorSystem.motor.command;
+
+        interface vehicleConfirmationLink : VehicleConfirmationInterface
+            connect doorSystem.controller.vehicleConfirmation to vehicleMotionController.doorStatus;
+
+        interface stepLightLink : StepLightInterface
+            connect doorSystem.controller.stepLight to doorSystem.stepLight.command;
+
+        interface announcementLink : AnnouncementInterface
+            connect doorSystem.controller.announcement to doorSystem.announcementDevice.announcement;
+
+        interface doorStatusLink : DoorStatusInterface
+            connect doorSystem.statusSwitch.status to doorSystem.controller.doorStatus;
+
+        requirement pinchForce : PinchForceRequirement;
+        requirement closingTime : ClosingTimeRequirement;
+        requirement movingTrainInterlock : MovingTrainInterlockRequirement;
+
+        satisfy pinchForce by doorSystem.pinchSensor;
+        satisfy closingTime by doorSystem.controller;
+        satisfy movingTrainInterlock by doorSystem.controller;
+
+        verify pinchForce by PinchForceVerification;
+    }
+}
+
+=== file: StopDurationCalculation.sysml ===
+package StopDurationCalculation {
+    import ScalarValues::*;
+
+    calc def PassengerStopDuration {
+        in attribute passengerCount : Real;
+        in attribute secondsPerPassenger : Real;
+        in attribute doorCount : Real;
+        out attribute stopDuration_s : Real;
+
+        return (passengerCount * secondsPerPassenger) / doorCount;
+    }
+}

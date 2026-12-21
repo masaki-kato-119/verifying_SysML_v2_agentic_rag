@@ -1,0 +1,152 @@
+=== file: ParkingStructure.sysml ===
+package ParkingStructure {
+    import ScalarValues::*;
+
+    item def UnlockCommand {
+        attribute spaceNumber : Integer;
+    }
+
+    item def SalesData {
+        attribute amount : Integer;
+    }
+
+    port def UnlockCommandOut {
+        out item unlockCommand : UnlockCommand;
+    }
+
+    port def UnlockCommandIn {
+        in item unlockCommand : UnlockCommand;
+    }
+
+    port def SalesOut {
+        out item sales : SalesData;
+    }
+
+    port def SalesIn {
+        in item sales : SalesData;
+    }
+
+    interface def UnlockInterface {
+        end port source : UnlockCommandOut;
+        end port target : UnlockCommandIn;
+    }
+
+    interface def SalesInterface {
+        end port source : SalesOut;
+        end port target : SalesIn;
+    }
+
+    part def Controller;
+    part def CoinSlot;
+    part def BillSlot;
+    part def Display;
+    part def ReceiptPrinter;
+
+    part def FareMachine {
+        attribute ratePer30Min : Integer;
+        attribute maxFee : Integer;
+
+        part controller : Controller;
+        part coinSlot : CoinSlot;
+        part billSlot : BillSlot;
+        part display : Display;
+        part receiptPrinter : ReceiptPrinter;
+
+        port unlockOut : UnlockCommandOut;
+        port salesOut : SalesOut;
+    }
+
+    part def User;
+
+    part def LockPlate {
+        port unlockIn : UnlockCommandIn;
+    }
+
+    part def ManagementServer {
+        port salesIn : SalesIn;
+    }
+
+    part def ParkingSystem {
+        part fareMachine : FareMachine;
+        part user : User;
+        part lockPlate : LockPlate;
+        part managementServer : ManagementServer;
+
+        interface unlockLink : UnlockInterface connect
+            source ::> fareMachine.unlockOut to target ::> lockPlate.unlockIn;
+
+        interface salesLink : SalesInterface connect
+            source ::> fareMachine.salesOut to target ::> managementServer.salesIn;
+    }
+}
+
+=== file: ParkingBehavior.sysml ===
+package ParkingBehavior {
+    import ScalarValues::*;
+    import ParkingStructure::*;
+
+    calc def ParkingFee {
+        in parkedMinutes : Integer;
+        in ratePer30Min : Integer;
+        in maxFee : Integer;
+        return fee : Integer =
+            if ((parkedMinutes + 29) / 30) * ratePer30Min > maxFee
+                ? maxFee
+                : ((parkedMinutes + 29) / 30) * ratePer30Min;
+    }
+
+    action def SettleFare {
+        in item spaceNumber : Integer;
+        in item parkedMinutes : Integer;
+        in item payment : Integer;
+        out item receipt : Integer;
+
+        action acceptSpaceNumber {
+            in item inSpace : Integer;
+            out item space : Integer;
+        }
+        action calculateFare {
+            in item space : Integer;
+            in item minutes : Integer;
+            out item fare : Integer;
+        }
+        action receivePayment {
+            in item fare : Integer;
+            in item paid : Integer;
+            out item paidAmount : Integer;
+        }
+        action lowerLockPlate {
+            in item space : Integer;
+            in item paidAmount : Integer;
+        }
+        action issueReceipt {
+            in item paidAmount : Integer;
+            out item receiptOut : Integer;
+        }
+
+        bind acceptSpaceNumber.inSpace = spaceNumber;
+        bind calculateFare.minutes = parkedMinutes;
+        bind receivePayment.paid = payment;
+        bind receipt = issueReceipt.receiptOut;
+
+        first start;
+        then acceptSpaceNumber;
+        then calculateFare;
+        then receivePayment;
+        then lowerLockPlate;
+        then issueReceipt;
+        then done;
+
+        flow acceptSpaceNumber.space to calculateFare.space;
+        flow acceptSpaceNumber.space to lowerLockPlate.space;
+        flow calculateFare.fare to receivePayment.fare;
+        flow receivePayment.paidAmount to lowerLockPlate.paidAmount;
+        flow receivePayment.paidAmount to issueReceipt.paidAmount;
+    }
+
+    part parkingSystem : ParkingSystem {
+        part :>> fareMachine {
+            perform action settleFare : SettleFare;
+        }
+    }
+}

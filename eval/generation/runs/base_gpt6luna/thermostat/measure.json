@@ -1,0 +1,234 @@
+{
+ "task": "thermostat",
+ "files": 2,
+ "checker": {
+  "errors": 11,
+  "warnings": 0,
+  "syntax_errors": 11,
+  "hints": 10,
+  "files": {
+   "ThermostatBehaviorRequirements.sysml": {
+    "errors": 11,
+    "warnings": 0,
+    "syntax_errors": 11,
+    "hints": 10,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 16,
+      "rule": "parse",
+      "message": "mismatched input ';' expecting {'then', 'accept', 'do', 'if'} (line 16, column 43)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 18,
+      "rule": "parse",
+      "message": "no viable alternative at input 'standbyToHeatingfrom' (line 18, column 36)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 19,
+      "rule": "parse",
+      "message": "mismatched input ';' expecting {'then', 'do'} (line 19, column 75)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 21,
+      "rule": "parse",
+      "message": "no viable alternative at input 'heatingToStandbyfrom' (line 21, column 36)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 22,
+      "rule": "parse",
+      "message": "mismatched input ';' expecting {'then', 'do'} (line 22, column 75)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 24,
+      "rule": "parse",
+      "message": "no viable alternative at input 'standbyToStoppedfrom' (line 24, column 36)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 25,
+      "rule": "parse",
+      "message": "no viable alternative at input 'powerOn;' (line 25, column 26)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 27,
+      "rule": "parse",
+      "message": "no viable alternative at input 'heatingToStoppedfrom' (line 27, column 36)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 28,
+      "rule": "parse",
+      "message": "no viable alternative at input 'powerOn;' (line 28, column 26)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 30,
+      "rule": "parse",
+      "message": "no viable alternative at input 'stoppedToStandbyfrom' (line 30, column 36)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 31,
+      "rule": "parse",
+      "message": "no viable alternative at input 'powerOn;' (line 31, column 22)",
+      "syntax_error": true
+     }
+    ]
+   },
+   "ThermostatStructure.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   }
+  }
+ },
+ "coverage": {
+  "ok": 16,
+  "total": 17,
+  "rate": 0.9411764705882353,
+  "items": [
+   {
+    "group": "parts",
+    "item": "温度センサー",
+    "ok": true,
+    "by": "TemperatureSensor"
+   },
+   {
+    "group": "parts",
+    "item": "制御器",
+    "ok": true,
+    "by": "ThermostatController"
+   },
+   {
+    "group": "parts",
+    "item": "表示部",
+    "ok": true,
+    "by": "DisplayUnit"
+   },
+   {
+    "group": "parts",
+    "item": "暖房機",
+    "ok": true,
+    "by": "Heater"
+   },
+   {
+    "group": "attributes",
+    "item": "設定温度",
+    "ok": true,
+    "by": "setpointTemperatureCelsius"
+   },
+   {
+    "group": "attributes",
+    "item": "現在温度",
+    "ok": true,
+    "by": "setpointTemperatureCelsius"
+   },
+   {
+    "group": "ports",
+    "item": "計測値",
+    "ok": true,
+    "by": "TemperatureOutputPort"
+   },
+   {
+    "group": "ports",
+    "item": "運転指令",
+    "ok": true,
+    "by": "HeatingCommandOutputPort"
+   },
+   {
+    "group": "states",
+    "item": "停止",
+    "ok": true,
+    "by": "Stopped"
+   },
+   {
+    "group": "states",
+    "item": "待機",
+    "ok": true,
+    "by": "Standby"
+   },
+   {
+    "group": "states",
+    "item": "暖房中",
+    "ok": true,
+    "by": "Heating"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 1",
+    "ok": false,
+    "by": 0
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 1,
+   "where": [
+    "thermostat.controller.heatingCommand / heater.command"
+   ]
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 1
+ }
+}

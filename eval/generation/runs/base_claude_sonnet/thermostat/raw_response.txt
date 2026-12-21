@@ -1,0 +1,125 @@
+=== file: ThermostatStructure.sysml ===
+package ThermostatStructure {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+
+    // ポート定義
+    port def MeasurementPort {
+        out attribute measuredTemperature : TemperatureValue;
+    }
+
+    port def HeatCommandPort {
+        out attribute heatOn : Boolean;
+    }
+
+    // インタフェース定義
+    interface def MeasurementInterface {
+        end sensorEnd : MeasurementPort;
+        end controllerEnd : ~MeasurementPort;
+    }
+
+    interface def HeatCommandInterface {
+        end controllerEnd : HeatCommandPort;
+        end heaterEnd : ~HeatCommandPort;
+    }
+
+    // 構成要素
+    part def TemperatureSensor {
+        port measurementOut : MeasurementPort;
+    }
+
+    part def Controller {
+        port measurementIn : ~MeasurementPort;
+        port commandOut : HeatCommandPort;
+    }
+
+    part def Display;
+
+    part def Heater {
+        port commandIn : ~HeatCommandPort;
+    }
+
+    part def Thermostat {
+        attribute setTemperature : TemperatureValue;
+        attribute currentTemperature : TemperatureValue;
+
+        part sensor : TemperatureSensor;
+        part controller : Controller;
+        part display : Display;
+
+        interface sensorToController : MeasurementInterface
+            connect sensorEnd ::> sensor.measurementOut to controllerEnd ::> controller.measurementIn;
+    }
+
+    // 外部の暖房機を含むシステム
+    part def ThermostatSystem {
+        part thermostat : Thermostat;
+        part heater : Heater;
+
+        interface controllerToHeater : HeatCommandInterface
+            connect controllerEnd ::> thermostat.controller.commandOut to heaterEnd ::> heater.commandIn;
+    }
+}
+
+=== file: ThermostatBehavior.sysml ===
+package ThermostatBehavior {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+    import ThermostatStructure::*;
+
+    // 電源オフのイベント
+    attribute def PowerOff;
+
+    // 運転の状態機械を持つサーモスタット
+    part thermostatUnit : Thermostat {
+        exhibit state operation {
+            entry action initial;
+
+            then state stopped;
+            state standby;
+            state heating;
+
+            transition initialToStandby
+                first stopped
+                then standby;
+
+            transition standbyToHeating
+                first standby
+                if currentTemperature < setTemperature - 1 [SI::'°C']
+                then heating;
+
+            transition heatingToStandby
+                first heating
+                if currentTemperature > setTemperature + 1 [SI::'°C']
+                then standby;
+
+            transition standbyToStopped
+                first standby
+                accept PowerOff
+                then stopped;
+
+            transition heatingToStopped
+                first heating
+                accept PowerOff
+                then stopped;
+        }
+    }
+
+    // 要求
+    requirement def <'REQ-001'> KeepRoomTemperature {
+        doc /* 室温を設定温度 ±1 °C に保つ */
+        subject thermostat : Thermostat;
+        require constraint tempWithinBand {
+            thermostat.currentTemperature >= thermostat.setTemperature - 1 [SI::'°C'] and
+            thermostat.currentTemperature <= thermostat.setTemperature + 1 [SI::'°C']
+        }
+    }
+
+    requirement keepRoomTemperature : KeepRoomTemperature {
+        subject thermostat : Thermostat = thermostatUnit;
+    }
+
+    satisfy keepRoomTemperature by thermostatUnit;
+}

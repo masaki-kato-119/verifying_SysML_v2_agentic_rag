@@ -1,0 +1,169 @@
+=== file: ConveyorStructure.sysml ===
+package ConveyorStructure {
+    import ScalarValues::*;
+    import ISQ::*;
+    import SI::*;
+
+    // ---- ポート定義 ----
+    port def ScanResultPort {
+        out item barcode : String;
+    }
+    port def ScanResultInPort {
+        in item barcode : String;
+    }
+    port def SwitchCommandOutPort {
+        out item gateCommand : String;
+    }
+    port def SwitchCommandInPort {
+        in item gateCommand : String;
+    }
+    port def DestinationQueryPort {
+        out item queryBarcode : String;
+        in item destination : String;
+    }
+    port def DestinationServicePort {
+        in item queryBarcode : String;
+        out item destination : String;
+    }
+
+    // ---- インタフェース定義 ----
+    interface def ScanResultInterface {
+        end source : ScanResultPort;
+        end target : ScanResultInPort;
+    }
+    interface def SwitchCommandInterface {
+        end source : SwitchCommandOutPort;
+        end target : SwitchCommandInPort;
+    }
+    interface def DestinationQueryInterface {
+        end requester : DestinationQueryPort;
+        end provider : DestinationServicePort;
+    }
+
+    // ---- 部品定義 ----
+    part def BeltConveyor {
+        attribute beltSpeed : SpeedValue;
+    }
+    part def DriveMotor;
+    part def BarcodeReader {
+        port scanOut : ScanResultPort;
+    }
+    part def SortingGate {
+        port commandIn : SwitchCommandInPort;
+    }
+    part def Controller {
+        port scanIn : ScanResultInPort;
+        port gate1Cmd : SwitchCommandOutPort;
+        port gate2Cmd : SwitchCommandOutPort;
+        port wmsQuery : DestinationQueryPort;
+    }
+    part def WarehouseManagementSystem {
+        port queryService : DestinationServicePort;
+    }
+
+    // ---- 仕分けライン ----
+    part def SortingLine {
+        attribute throughput : Real;   // 処理能力 [個/時]
+
+        part conveyor : BeltConveyor;
+        part motor : DriveMotor;
+        part reader : BarcodeReader;
+        part gate1 : SortingGate;
+        part gate2 : SortingGate;
+        part controller : Controller;
+
+        interface scanLink : ScanResultInterface connect source ::> reader.scanOut to target ::> controller.scanIn;
+        interface gate1Link : SwitchCommandInterface connect source ::> controller.gate1Cmd to target ::> gate1.commandIn;
+        interface gate2Link : SwitchCommandInterface connect source ::> controller.gate2Cmd to target ::> gate2.commandIn;
+    }
+
+    // ---- 全体システム ----
+    part def SortingSystem {
+        part line : SortingLine;
+        part wms : WarehouseManagementSystem;
+
+        interface wmsLink : DestinationQueryInterface connect requester ::> line.controller.wmsQuery to provider ::> wms.queryService;
+    }
+
+    part sortingSystem : SortingSystem;
+}
+
+=== file: ConveyorBehavior.sysml ===
+package ConveyorBehavior {
+    import ScalarValues::*;
+    import ConveyorStructure::*;
+
+    // ---- 振る舞い ----
+    action def ReadBarcode {
+        in item rawLabel : String;
+        out item barcode : String;
+    }
+    action def QueryDestination {
+        in item barcode : String;
+        out item destination : String;
+    }
+    action def SwitchGate {
+        in item destination : String;
+        out item gateCommand : String;
+    }
+
+    action def SortParcel {
+        in item label : String;
+        out item command : String;
+
+        action read : ReadBarcode;
+        action query : QueryDestination;
+        action switchGate : SwitchGate;
+
+        bind label = read.rawLabel;
+        flow readToQuery from read.barcode to query.barcode;
+        flow queryToSwitch from query.destination to switchGate.destination;
+        bind command = switchGate.gateCommand;
+
+        first start;
+        then read;
+        then query;
+        then switchGate;
+        then done;
+    }
+
+    // ---- perform による割り当て ----
+    part def SortingSystemWithBehavior :> SortingSystem {
+        perform action sortParcel : SortParcel;
+    }
+
+    // ---- 要求 ----
+    requirement def ThroughputRequirement {
+        doc /* 仕分けラインの処理能力は 1200 個/時以上であること */
+        attribute required : Real = 1200;
+        attribute actual : Real;
+        require constraint throughputConstraint {
+            actual >= required
+        }
+    }
+
+    requirement <'REQ-001'> minThroughput : ThroughputRequirement {
+        doc /* 処理能力 1200 個/時以上 */
+    }
+
+    // ---- 充足 ----
+    part sortingSystemDesign : SortingSystemWithBehavior {
+        satisfy minThroughput by sortingSystemDesign {
+            // 設計値を要求の actual に結び付ける
+            attribute :>> actual = line.throughput;
+        }
+    }
+
+    // ---- 検証 ----
+    verification def ThroughputVerification {
+        subject testTarget : SortingSystem;
+        objective {
+            verify minThroughput;
+        }
+        return verdict : VerdictKind;
+    }
+
+    verification throughputTest : ThroughputVerification {
+        subject testTarget = sortingSystemDesign;
+    }
+}

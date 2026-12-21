@@ -1,0 +1,664 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 77,
+ "warnings": 14,
+ "syntax_errors": 11,
+ "files": {
+  "AquariumBehavior.sysml": {
+   "errors": 52,
+   "warnings": 8,
+   "syntax_errors": 6,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 15,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 14,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 5,
+     "column": 29,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 86,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TemperatureValue'."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TemperatureValue'."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TemperatureValue'."
+    },
+    {
+     "severity": "error",
+     "line": 14,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TemperatureValue'."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Boolean'."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DurationValue'."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'MassValue'."
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 37,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TemperatureValue'."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DurationValue'."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'MassValue'."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Boolean'."
+    },
+    {
+     "severity": "error",
+     "line": 50,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Feature 'measured'."
+    },
+    {
+     "severity": "error",
+     "line": 55,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Classifier 'Controller'."
+    },
+    {
+     "severity": "error",
+     "line": 57,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'AssignedController::targetTemperature'."
+    },
+    {
+     "severity": "error",
+     "line": 58,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'AssignedController::lightingDuration'."
+    },
+    {
+     "severity": "error",
+     "line": 59,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'AssignedController::feedAmount'."
+    },
+    {
+     "severity": "error",
+     "line": 66,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TemperatureValue'."
+    },
+    {
+     "severity": "error",
+     "line": 67,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TemperatureValue'."
+    },
+    {
+     "severity": "error",
+     "line": 68,
+     "column": 31,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TemperatureValue'."
+    },
+    {
+     "severity": "error",
+     "line": 68,
+     "column": 53,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'SI::degC'."
+    },
+    {
+     "severity": "error",
+     "line": 8,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 9,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 13,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 14,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 15,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 19,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 23,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 29,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 30,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 31,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 32,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An occurrence, item or part must be typed by occurrence definitions."
+    },
+    {
+     "severity": "error",
+     "line": 36,
+     "column": 13,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 38,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'setpoint' from ControlHeater, controlHeater"
+    },
+    {
+     "severity": "warning",
+     "line": 39,
+     "column": 16,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'setpoint' from ControlHeater"
+    },
+    {
+     "severity": "error",
+     "line": 39,
+     "column": 13,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 41,
+     "column": 13,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'setpoint' from ControlHeater, controlHeater"
+    },
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 13,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 13,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 50,
+     "column": 39,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 14,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 51,
+     "column": 25,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "error",
+     "line": 57,
+     "column": 13,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 57,
+     "column": 36,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 58,
+     "column": 13,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 58,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 59,
+     "column": 13,
+     "syntax_error": false,
+     "message": "A usage must be typed by definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 59,
+     "column": 29,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 66,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 67,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 68,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 68,
+     "column": 53,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 68,
+     "column": 53,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 79,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 80,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    }
+   ]
+  },
+  "AquariumStructure.sysml": {
+   "errors": 25,
+   "warnings": 6,
+   "syntax_errors": 5,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 5,
+     "syntax_error": true,
+     "message": "mismatched input 'import' expecting '}'"
+    },
+    {
+     "severity": "error",
+     "line": 2,
+     "column": 24,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 3,
+     "column": 15,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 4,
+     "column": 14,
+     "syntax_error": true,
+     "message": "no viable alternative at input '::'"
+    },
+    {
+     "severity": "error",
+     "line": 128,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 7,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Classifier 'ISQ::TemperatureValue'."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'ISQ::TemperatureValue'."
+    },
+    {
+     "severity": "error",
+     "line": 14,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Boolean'."
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'Boolean'."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 28,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'MassValue'."
+    },
+    {
+     "severity": "error",
+     "line": 71,
+     "column": 39,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TemperatureValue'."
+    },
+    {
+     "severity": "error",
+     "line": 71,
+     "column": 62,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'SI::degC'."
+    },
+    {
+     "severity": "error",
+     "line": 72,
+     "column": 38,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DurationValue'."
+    },
+    {
+     "severity": "error",
+     "line": 72,
+     "column": 57,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'SI::h'."
+    },
+    {
+     "severity": "error",
+     "line": 73,
+     "column": 32,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'MassValue'."
+    },
+    {
+     "severity": "error",
+     "line": 73,
+     "column": 47,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Element 'SI::g'."
+    },
+    {
+     "severity": "error",
+     "line": 82,
+     "column": 41,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'TemperatureValue'."
+    },
+    {
+     "severity": "error",
+     "line": 10,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 14,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 18,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 22,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 71,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 71,
+     "column": 62,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 71,
+     "column": 62,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 72,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 72,
+     "column": 57,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 72,
+     "column": 57,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 73,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "warning",
+     "line": 73,
+     "column": 47,
+     "syntax_error": false,
+     "message": "Should be a measurement reference (unit)."
+    },
+    {
+     "severity": "warning",
+     "line": 73,
+     "column": 47,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    },
+    {
+     "severity": "error",
+     "line": 82,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    }
+   ]
+  }
+ },
+ "hidden": [],
+ "unindexed": [
+  "AquariumBehavior.sysml",
+  "AquariumStructure.sysml"
+ ]
+}
