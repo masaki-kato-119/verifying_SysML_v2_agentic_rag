@@ -93,6 +93,9 @@ def test_errors_name_the_change_in_the_whole_list():
     assert "変更 3 と変更 2 の範囲が重なっています" in r["error"]
     assert "変更 3: op は" in preview(MODEL, [RENAME, DELETE, {"op": "x"}], [2])["error"]
     assert "ありません" in _all(MISSING)["error"]
+    # 要素の名前に「変更 N」が入っていても、番号とみなさない
+    named = preview(MODEL, [RENAME, {"op": "delete", "target": "変更 1: 変更 99"}], [1])
+    assert named["error"] == "要素 '変更 1: 変更 99' がありません"
     assert "構文エラー" in _all(DELETE, text="package P { part def }")["error"]
 
 

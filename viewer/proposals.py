@@ -347,6 +347,14 @@ def _outside(m: ModelText, changes: Sequence[Dict], element_ids: Sequence[str]) 
     return out
 
 
+def _renumbered(message: str, selected: Sequence[int]) -> str:
+    """apply_changes の「変更 N」は、選んだ中での番号。文面の先頭にだけ出る（後ろは、要素の名前などのことがある）。"""
+    head = re.match(r"変更 \d+(?: と変更 \d+ の範囲|:)", message)
+    if head is None:
+        return message
+    return re.sub(r"\d+", lambda m: str(selected[int(m[0]) - 1] + 1), head[0]) + message[head.end():]
+
+
 def preview(text: str, changes: Sequence[Dict], selected: Sequence[int], view_type: Optional[str] = None,
             pinned_positions: Optional[Dict[str, Dict]] = None, element_ids: Sequence[str] = ()) -> Dict:
     """changes のうち selected（番号）を当てた結果。text は変えない（確定は呼び出し側）。
@@ -362,8 +370,7 @@ def preview(text: str, changes: Sequence[Dict], selected: Sequence[int], view_ty
     try:
         result = apply_changes({_FILE: text}, chosen)
     except EditError as e:
-        message = re.sub(r"変更 (\d+)(?= と変更|:| の範囲)", lambda m: f"変更 {selected[int(m[1]) - 1] + 1}", str(e))
-        return {"error": message, "outside_scope": outside}
+        return {"error": _renumbered(str(e), selected), "outside_scope": outside}
     edits = result.edits.get(_FILE, [])
     after = _analyze(result.files[_FILE])
     pairs = match_nodes(before.nodes, after.nodes, edits)
