@@ -1,0 +1,50 @@
+{
+ "max_rounds": 6,
+ "rounds": [
+  {
+   "round": 1,
+   "time": "2026-12-24T02:44:33Z",
+   "digest": "cf8c570369336383",
+   "syntax": 13,
+   "errors": 57,
+   "design": 2,
+   "fixed": 0,
+   "unchanged": 0,
+   "status": "continue",
+   "signatures": [
+    "WaterRequirements.sysml|model|satisfy residualChlorine by waterSupply.plant;|Couldn't resolve reference to Feature 'waterSupply'.",
+    "WaterRequirements.sysml|model|satisfy treatedTurbidity by waterSupply.plant;|Couldn't resolve reference to Feature 'waterSupply'.",
+    "WaterRequirements.sysml|model|satisfy treatmentCapacity by waterSupply.plant;|Couldn't resolve reference to Feature 'waterSupply'.",
+    "WaterRequirements.sysml|model|subject plant = waterSupply.plant;|Couldn't resolve reference to Element 'waterSupply'.",
+    "WaterStructure.sysml|design|exhibit state modes : PlantStates {|exhibit_unbound: modes.headLoss",
+    "WaterStructure.sysml|design|exhibit state modes : PlantStates {|exhibit_unbound: modes.rawTurbidity",
+    "WaterStructure.sysml|model|interface filterToInjector : WaterInterface connect filter.outlet to injector.inlet;|Must have at least two related elements",
+    "WaterStructure.sysml|syntax|attribute requiredFilterArea : AreaValue = FilterArea(capacity, filter.filtrationRate);|no viable alternative at input ')'",
+    "WaterStructure.sysml|syntax|attribute requiredFilterArea : AreaValue = FilterArea(capacity, filter.filtrationRate);|no viable alternative at input 'filter'",
+    "WaterStructure.sysml|syntax|in attribute :>> headLoss = filter.headLoss;|no viable alternative at input 'filter'",
+    "WaterStructure.sysml|syntax|in attribute :>> headLoss = filter.headLoss;|no viable alternative at input 'in'",
+    "WaterStructure.sysml|syntax|interface basinToFilter : WaterInterface connect basin.outlet to filter.inlet;|no viable alternative at input 'filter'",
+    "WaterStructure.sysml|syntax|interface filterToInjector : WaterInterface connect filter.outlet to injector.inlet;|no viable alternative at input '.'",
+    "WaterStructure.sysml|syntax|interface filterToInjector : WaterInterface connect filter.outlet to injector.inlet;|no viable alternative at input 'filter'",
+    "WaterStructure.sysml|syntax|interface filterToInjector : WaterInterface connect filter.outlet to injector.inlet;|no viable alternative at input 'to'",
+    "WaterStructure.sysml|syntax|part filter : RapidFilter {|missing '}' at 'filter'",
+    "WaterStructure.sysml|syntax|part filter : RapidFilter {|no viable alternative at input ':'",
+    "WaterStructure.sysml|syntax|part filter : RapidFilter {|no viable alternative at input 'filter'",
+    "WaterStructure.sysml|syntax|}|extraneous input '}' expecting {<EOF>, 'standard', 'library', 'package', '<', '{', ';', '#', 'dependency', 'then', 'event', 'occurrence', ':>', ':>>', 'subsets', 'redefines', '::>', 'references', ':', 'default', '=', ':=', 'exhibit', 'state', 'individual', 'snapshot', 'timeslice', 'item', 'part', 'action', 'attribute', 'port', 'abstract', 'def', 'constant', 'ref', '[', 'interaction', 'comment', 'locale', 'doc', 'rep', 'language', 'alias', 'case', 'variation', 'variant', 'analysis', 'verification', 'use', 'include', 'view', 'viewpoint', 'rendering', 'metadata', '@', 'calc', 'constraint', 'requirement', 'assert', 'require', 'assume', 'not', 'satisfy', 'verify', 'interface', 'connect', 'allocation', 'allocate', 'connection', 'concern', 'activity', 'type', 'derived', 'actor', 'enum', 'ordered', 'nonunique', 'flow', 'in', 'loop', 'out', 'inout', 'perform', 'message', 'binding', 'bind', 'first', 'import', 'public', 'private', 'protected', 'expose', 'filter', ID, QUOTED_NAME, DOC_COMMENT}",
+    "WaterStructure.sysml|syntax|}|missing EOF at '}'"
+   ]
+  },
+  {
+   "round": 2,
+   "time": "2026-12-24T02:44:45Z",
+   "digest": "00077f7e888e7649",
+   "syntax": 0,
+   "errors": 0,
+   "design": 0,
+   "fixed": 20,
+   "unchanged": 0,
+   "status": "done",
+   "signatures": []
+  }
+ ]
+}

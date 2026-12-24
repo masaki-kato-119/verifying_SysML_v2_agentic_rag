@@ -1,0 +1,347 @@
+=== file: DoorDefinitions.sysml ===
+package DoorDefinitions {
+    private import ScalarValues::*;
+
+    item def DoorPermission {
+        attribute openPermitted : Boolean;
+        attribute closePermitted : Boolean;
+    }
+    item def ButtonRequest;
+    item def PinchDetection {
+        attribute detected : Boolean;
+    }
+    item def DriveCommand {
+        attribute openDirection : Boolean;
+    }
+    item def DoorClosedConfirmation {
+        attribute allClosed : Boolean;
+    }
+
+    item def StopConfirmation;
+    item def DoorOpened;
+    item def BoardingCompleted;
+    item def ClosingNotice;
+    item def DoorClosed;
+
+    attribute def OpenRequest;
+    attribute def CloseRequest;
+    attribute def FullyOpened;
+    attribute def FullyClosed;
+    attribute def ObstacleDetected;
+
+    port def PermissionPort {
+        out item permission : DoorPermission;
+    }
+    port def ButtonPort {
+        out item request : ButtonRequest;
+    }
+    port def PinchPort {
+        out item detection : PinchDetection;
+    }
+    port def DrivePort {
+        out item command : DriveCommand;
+    }
+    port def DoorClosedPort {
+        out item confirmation : DoorClosedConfirmation;
+    }
+
+    interface def PermissionInterface {
+        end port source : PermissionPort;
+        end port target : ~PermissionPort;
+        flow source.permission to target.permission;
+    }
+    interface def ButtonInterface {
+        end port source : ButtonPort;
+        end port target : ~ButtonPort;
+        flow source.request to target.request;
+    }
+    interface def PinchInterface {
+        end port source : PinchPort;
+        end port target : ~PinchPort;
+        flow source.detection to target.detection;
+    }
+    interface def DriveInterface {
+        end port source : DrivePort;
+        end port target : ~DrivePort;
+        flow source.command to target.command;
+    }
+    interface def DoorClosedInterface {
+        end port source : DoorClosedPort;
+        end port target : ~DoorClosedPort;
+        flow source.confirmation to target.confirmation;
+    }
+}
+
+=== file: DoorStructure.sysml ===
+package DoorStructure {
+    private import ScalarValues::*;
+    private import ISQ::*;
+    private import SI::*;
+    private import DoorDefinitions::*;
+
+    part def DoorController {
+        port permissionIn : ~PermissionPort;
+        port buttonIn : ~ButtonPort;
+        port pinchIn : ~PinchPort;
+        port driveOut : DrivePort;
+        port closedOut : DoorClosedPort;
+    }
+    part def DoorDriveMotor {
+        attribute motorVoltage : ElectricPotentialDifferenceValue = 24 [V];
+        port driveIn : ~DrivePort;
+    }
+    part def PinchSensor {
+        attribute pinchDetectionForce : ForceValue = 120 [N];
+        port pinchOut : PinchPort;
+    }
+    part def DoorButton {
+        port buttonOut : ButtonPort;
+    }
+    part def DoorStateSwitch;
+    part def StepLight;
+    part def AnnouncementDevice;
+
+    part def Driver {
+        port permissionOut : PermissionPort;
+    }
+    part def Passenger;
+    part def TravelController {
+        port closedIn : ~DoorClosedPort;
+    }
+
+    part def DoorSystem {
+        attribute doorWidth : LengthValue = 1300 [mm];
+        attribute openingTime : DurationValue = 2.5 [s];
+        attribute closingTime : DurationValue = 3.0 [s];
+        attribute doorCount : Natural = 4;
+        attribute vehicleSpeed : SpeedValue;
+        attribute openingCommanded : Boolean;
+
+        part controller : DoorController;
+        part motor : DoorDriveMotor;
+        part pinchSensor : PinchSensor;
+        part button : DoorButton;
+        part stateSwitch : DoorStateSwitch;
+        part stepLight : StepLight;
+        part announcer : AnnouncementDevice;
+
+        interface buttonLink : ButtonInterface connect button.buttonOut to controller.buttonIn;
+        interface pinchLink : PinchInterface connect pinchSensor.pinchOut to controller.pinchIn;
+        interface driveLink : DriveInterface connect controller.driveOut to motor.driveIn;
+    }
+
+    part def TramContext {
+        part driver : Driver;
+        part passengers : Passenger[0..*];
+        part travelController : TravelController;
+        part doorSystem : DoorSystem;
+
+        interface permissionLink : PermissionInterface
+            connect driver.permissionOut to doorSystem.controller.permissionIn;
+        interface closedLink : DoorClosedInterface
+            connect doorSystem.controller.closedOut to travelController.closedIn;
+    }
+}
+
+=== file: DoorBehavior.sysml ===
+package DoorBehavior {
+    private import DoorDefinitions::*;
+
+    action def ConfirmStop {
+        out item stopped : StopConfirmation;
+    }
+    action def OpenDoor {
+        in item stopped : StopConfirmation;
+        out item opened : DoorOpened;
+    }
+    action def WaitForBoarding {
+        in item opened : DoorOpened;
+        out item completed : BoardingCompleted;
+    }
+    action def AnnounceClosing {
+        in item completed : BoardingCompleted;
+        out item notice : ClosingNotice;
+    }
+    action def CloseDoor {
+        in item notice : ClosingNotice;
+        out item closed : DoorClosed;
+    }
+    action def NotifyDoorClosed {
+        in item closed : DoorClosed;
+        out item confirmation : DoorClosedConfirmation;
+    }
+
+    action def ServeStop {
+        out item confirmation : DoorClosedConfirmation;
+
+        action confirmStop : ConfirmStop;
+        then action openDoor : OpenDoor;
+        then action waitForBoarding : WaitForBoarding;
+        then action announceClosing : AnnounceClosing;
+        then action closeDoor : CloseDoor;
+        then action notifyClosed : NotifyDoorClosed;
+
+        flow confirmStop.stopped to openDoor.stopped;
+        flow openDoor.opened to waitForBoarding.opened;
+        flow waitForBoarding.completed to announceClosing.completed;
+        flow announceClosing.notice to closeDoor.notice;
+        flow closeDoor.closed to notifyClosed.closed;
+
+        bind confirmation = notifyClosed.confirmation;
+    }
+}
+
+=== file: DoorStateMachine.sysml ===
+package DoorStateMachine {
+    private import ISQ::*;
+    private import SI::*;
+    private import DoorDefinitions::*;
+
+    state def DoorStates {
+        in attribute vehicleSpeed : SpeedValue;
+
+        entry; then closedLocked;
+
+        state closedLocked;
+        state opening;
+        state opened;
+        state closing;
+        state reopening;
+
+        transition startOpening
+            first closedLocked
+            accept OpenRequest
+            if vehicleSpeed <= 3 ['km/h']
+            then opening;
+        transition finishOpening
+            first opening
+            accept FullyOpened
+            then opened;
+        transition startClosing
+            first opened
+            accept CloseRequest
+            then closing;
+        transition finishClosing
+            first closing
+            accept FullyClosed
+            then closedLocked;
+        transition detectObstacle
+            first closing
+            accept ObstacleDetected
+            then reopening;
+        transition finishReopening
+            first reopening
+            accept FullyOpened
+            then opened;
+    }
+}
+
+=== file: DoorConfiguration.sysml ===
+package DoorConfiguration {
+    private import DoorStructure::*;
+    private import DoorBehavior::*;
+    private import DoorStateMachine::*;
+
+    part tram : TramContext {
+        part :>> doorSystem {
+            perform action serveStop : ServeStop;
+
+            part :>> controller {
+                perform serveStop.confirmStop;
+                perform serveStop.notifyClosed;
+                exhibit state doorStates : DoorStates {
+                    in :>> vehicleSpeed = doorSystem.vehicleSpeed;
+                }
+            }
+            part :>> motor {
+                perform serveStop.openDoor;
+                perform serveStop.closeDoor;
+            }
+            part :>> announcer {
+                perform serveStop.announceClosing;
+            }
+        }
+        part :>> passengers {
+            perform doorSystem.serveStop.waitForBoarding;
+        }
+    }
+}
+
+=== file: DoorRequirements.sysml ===
+package DoorRequirements {
+    private import ScalarValues::*;
+    private import ISQ::*;
+    private import SI::*;
+    private import VerificationCases::*;
+    private import DoorStructure::*;
+    private import DoorConfiguration::*;
+
+    requirement def <'REQ-DOOR-001'> PinchForceRequirement {
+        doc /* 挟み込みの検知力は 150 N 以下とする。 */
+        subject door : DoorSystem;
+        require constraint { door.pinchSensor.pinchDetectionForce <= 150 [N] }
+    }
+    requirement def <'REQ-DOOR-002'> ClosingTimeRequirement {
+        doc /* 閉扉時間は 4 s 以下とする。 */
+        subject door : DoorSystem;
+        require constraint { door.closingTime <= 4 [s] }
+    }
+    requirement def <'REQ-DOOR-003'> NoOpeningWhileRunningRequirement {
+        doc /* 走行中（速度が 3 km/h を超える）は開扉しない。 */
+        subject door : DoorSystem;
+        require constraint {
+            (door.vehicleSpeed > 3 ['km/h']) implies (not door.openingCommanded)
+        }
+    }
+
+    requirement pinchForce : PinchForceRequirement;
+    requirement closingTimeLimit : ClosingTimeRequirement;
+    requirement noOpeningWhileRunning : NoOpeningWhileRunningRequirement;
+
+    satisfy pinchForce by tram.doorSystem;
+    satisfy closingTimeLimit by tram.doorSystem;
+    satisfy noOpeningWhileRunning by tram.doorSystem;
+
+    verification def PinchForceTest {
+        subject door : DoorSystem;
+        objective {
+            verify pinchForce;
+        }
+        action measureForce {
+            out attribute measuredForce : ForceValue = door.pinchSensor.pinchDetectionForce;
+        }
+        return verdict : VerdictKind = PassIf(measureForce.measuredForce <= 150 [N]);
+    }
+
+    verification pinchForceTest : PinchForceTest {
+        subject door = tram.doorSystem;
+    }
+}
+
+=== file: DoorAnalysis.sysml ===
+package DoorAnalysis {
+    private import ScalarValues::*;
+    private import ISQ::*;
+    private import SI::*;
+    private import DoorConfiguration::*;
+
+    calc def StopDwellTime {
+        in boardingCount : Natural;
+        in alightingCount : Natural;
+        in timePerPerson : DurationValue;
+        in doorCount : Natural;
+        in openingTime : DurationValue;
+        in closingTime : DurationValue;
+        return dwellTime : DurationValue =
+            openingTime + timePerPerson * ((boardingCount + alightingCount) / doorCount) + closingTime;
+    }
+
+    calc typicalDwellTime : StopDwellTime {
+        in boardingCount = 12;
+        in alightingCount = 8;
+        in timePerPerson = 2.0 [s];
+        in doorCount = tram.doorSystem.doorCount;
+        in openingTime = tram.doorSystem.openingTime;
+        in closingTime = tram.doorSystem.closingTime;
+    }
+}

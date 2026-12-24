@@ -1,0 +1,48 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 1,
+ "warnings": 0,
+ "syntax_errors": 1,
+ "files": {
+  "ParkingAnalysis.sysml": {
+   "errors": 0,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": []
+  },
+  "ParkingBehavior.sysml": {
+   "errors": 0,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": []
+  },
+  "ParkingDefinitions.sysml": {
+   "errors": 1,
+   "warnings": 0,
+   "syntax_errors": 1,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 20,
+     "column": 9,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'message'"
+    }
+   ]
+  },
+  "ParkingRequirements.sysml": {
+   "errors": 0,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": []
+  },
+  "ParkingStructure.sysml": {
+   "errors": 0,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": []
+  }
+ },
+ "hidden": [],
+ "unindexed": []
+}

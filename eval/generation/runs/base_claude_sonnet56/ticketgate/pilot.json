@@ -1,0 +1,353 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 46,
+ "warnings": 1,
+ "syntax_errors": 6,
+ "files": {
+  "TicketGateBehavior.sysml": {
+   "errors": 3,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 44,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 45,
+     "column": 13,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 48,
+     "column": 17,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    }
+   ]
+  },
+  "TicketGateStructure.sysml": {
+   "errors": 43,
+   "warnings": 1,
+   "syntax_errors": 6,
+   "issues": [
+    {
+     "severity": "error",
+     "line": 42,
+     "column": 18,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'message'"
+    },
+    {
+     "severity": "error",
+     "line": 69,
+     "column": 37,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'message'"
+    },
+    {
+     "severity": "error",
+     "line": 69,
+     "column": 43,
+     "syntax_error": true,
+     "message": "mismatched input '.' expecting 'to'"
+    },
+    {
+     "severity": "error",
+     "line": 69,
+     "column": 55,
+     "syntax_error": true,
+     "message": "no viable alternative at input 'target'"
+    },
+    {
+     "severity": "error",
+     "line": 69,
+     "column": 61,
+     "syntax_error": true,
+     "message": "no viable alternative at input '.'"
+    },
+    {
+     "severity": "error",
+     "line": 121,
+     "column": 1,
+     "syntax_error": true,
+     "message": "extraneous input '}' expecting EOF"
+    },
+    {
+     "severity": "error",
+     "line": 94,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DurationValue'."
+    },
+    {
+     "severity": "error",
+     "line": 95,
+     "column": 35,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DurationValue'."
+    },
+    {
+     "severity": "error",
+     "line": 83,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DurationValue'."
+    },
+    {
+     "severity": "error",
+     "line": 73,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'CardDataPort'."
+    },
+    {
+     "severity": "error",
+     "line": 76,
+     "column": 23,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to ConjugatedPortDefinition '~CardDataPort'."
+    },
+    {
+     "severity": "error",
+     "line": 77,
+     "column": 25,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'FareQueryPort'."
+    },
+    {
+     "severity": "error",
+     "line": 78,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DoorCommandPort'."
+    },
+    {
+     "severity": "error",
+     "line": 79,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to ConjugatedPortDefinition '~PassagePort'."
+    },
+    {
+     "severity": "error",
+     "line": 80,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DisplayPort'."
+    },
+    {
+     "severity": "error",
+     "line": 84,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to ConjugatedPortDefinition '~DoorCommandPort'."
+    },
+    {
+     "severity": "error",
+     "line": 87,
+     "column": 27,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PassagePort'."
+    },
+    {
+     "severity": "error",
+     "line": 90,
+     "column": 26,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to ConjugatedPortDefinition '~DisplayPort'."
+    },
+    {
+     "severity": "error",
+     "line": 103,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'CardDataInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 104,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DoorCommandInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 105,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'PassageInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 106,
+     "column": 33,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'DisplayInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 111,
+     "column": 25,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to ConjugatedPortDefinition '~FareQueryPort'."
+    },
+    {
+     "severity": "error",
+     "line": 119,
+     "column": 30,
+     "syntax_error": false,
+     "message": "Couldn't resolve reference to Type 'FareQueryInterface'."
+    },
+    {
+     "severity": "error",
+     "line": 69,
+     "column": 9,
+     "syntax_error": false,
+     "message": "Must have at least two related elements"
+    },
+    {
+     "severity": "warning",
+     "line": 69,
+     "column": 37,
+     "syntax_error": false,
+     "message": "Flow ends should use dot notation"
+    },
+    {
+     "severity": "error",
+     "line": 73,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 77,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 78,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 80,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 83,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 87,
+     "column": 9,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 94,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 95,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An attribute must be typed by attribute definitions."
+    },
+    {
+     "severity": "error",
+     "line": 103,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 103,
+     "column": 56,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 104,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 104,
+     "column": 59,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 105,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 105,
+     "column": 58,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 106,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 106,
+     "column": 58,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    },
+    {
+     "severity": "error",
+     "line": 119,
+     "column": 9,
+     "syntax_error": false,
+     "message": "An interface must be typed by interface definitions."
+    },
+    {
+     "severity": "error",
+     "line": 119,
+     "column": 57,
+     "syntax_error": false,
+     "message": "A port must be typed by port definitions."
+    }
+   ]
+  }
+ },
+ "hidden": [],
+ "unindexed": []
+}

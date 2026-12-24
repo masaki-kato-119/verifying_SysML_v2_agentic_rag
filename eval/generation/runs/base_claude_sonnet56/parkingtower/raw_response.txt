@@ -1,0 +1,379 @@
+=== file: ParkingDefinitions.sysml ===
+package ParkingDefinitions {
+    private import ScalarValues::*;
+    private import ISQ::*;
+
+    item def EntryRequest;
+    item def RetrievalRequest {
+        attribute ticketNumber : Natural;
+    }
+    item def VehicleDetection {
+        attribute vehiclePresent : Boolean;
+        attribute personPresent : Boolean;
+    }
+    item def DriveCommand {
+        attribute targetPosition : Natural;
+    }
+    item def StatusReport {
+        attribute storedCount : Natural;
+    }
+    item def Alarm {
+        attribute message : String;
+    }
+    item def OfficeCommand;
+
+    item def PersonDetected;
+    item def PersonCleared;
+    item def EntryCompleted;
+    item def RetrievalCompleted;
+    item def FaultOccurred;
+    item def FaultReset;
+
+    attribute def PalletDimensions {
+        attribute palletLength : LengthValue;
+        attribute palletWidth : LengthValue;
+        attribute palletHeight : LengthValue;
+    }
+
+    port def RequestPort {
+        out item entryRequest : EntryRequest;
+        out item retrievalRequest : RetrievalRequest;
+    }
+    port def DetectionPort {
+        out item detection : VehicleDetection;
+    }
+    port def DrivePort {
+        out item command : DriveCommand;
+    }
+    port def MonitoringPort {
+        out item status : StatusReport;
+        out item alarm : Alarm;
+        in item officeCommand : OfficeCommand;
+    }
+
+    interface def RequestInterface {
+        end port panelEnd : RequestPort;
+        end port controllerEnd : ~RequestPort;
+        flow of EntryRequest from panelEnd.entryRequest to controllerEnd.entryRequest;
+        flow of RetrievalRequest from panelEnd.retrievalRequest to controllerEnd.retrievalRequest;
+    }
+    interface def DetectionInterface {
+        end port sensorEnd : DetectionPort;
+        end port controllerEnd : ~DetectionPort;
+        flow of VehicleDetection from sensorEnd.detection to controllerEnd.detection;
+    }
+    interface def DriveInterface {
+        end port controllerEnd : DrivePort;
+        end port deviceEnd : ~DrivePort;
+        flow of DriveCommand from controllerEnd.command to deviceEnd.command;
+    }
+    interface def MonitoringInterface {
+        end port controllerEnd : MonitoringPort;
+        end port officeEnd : ~MonitoringPort;
+        flow of StatusReport from controllerEnd.status to officeEnd.status;
+        flow of Alarm from controllerEnd.alarm to officeEnd.alarm;
+        flow of OfficeCommand from officeEnd.officeCommand to controllerEnd.officeCommand;
+    }
+}
+
+=== file: ParkingBehavior.sysml ===
+package ParkingBehavior {
+    private import ScalarValues::*;
+    private import ParkingDefinitions::*;
+
+    item def PalletLocation {
+        attribute slotNumber : Natural;
+    }
+    item def CarriedPallet {
+        attribute slotNumber : Natural;
+    }
+
+    action def AcceptRetrievalRequest {
+        in item request : RetrievalRequest;
+        out item acceptedRequest : RetrievalRequest;
+    }
+    action def LocatePallet {
+        in item request : RetrievalRequest;
+        out item location : PalletLocation;
+    }
+    action def TransportPallet {
+        in item location : PalletLocation;
+        out item pallet : CarriedPallet;
+    }
+    action def TurnVehicle {
+        in item pallet : CarriedPallet;
+        out item turnedPallet : CarriedPallet;
+    }
+    action def OpenGateAndConfirmExit {
+        in item pallet : CarriedPallet;
+        out item completion : RetrievalCompleted;
+    }
+
+    action def RetrieveVehicle {
+        in item request : RetrievalRequest;
+        out item completion : RetrievalCompleted;
+
+        action acceptRequest : AcceptRetrievalRequest {
+            in item request = RetrieveVehicle::request;
+            out item acceptedRequest;
+        }
+        action locatePallet : LocatePallet;
+        action transportPallet : TransportPallet;
+        action turnVehicle : TurnVehicle;
+        action confirmExit : OpenGateAndConfirmExit;
+
+        flow from acceptRequest.acceptedRequest to locatePallet.request;
+        flow from locatePallet.location to transportPallet.location;
+        flow from transportPallet.pallet to turnVehicle.pallet;
+        flow from turnVehicle.turnedPallet to confirmExit.pallet;
+
+        bind completion = confirmExit.completion;
+
+        first start then acceptRequest;
+        first acceptRequest then locatePallet;
+        first locatePallet then transportPallet;
+        first transportPallet then turnVehicle;
+        first turnVehicle then confirmExit;
+        first confirmExit then done;
+    }
+
+    state def ParkingStates {
+        attribute isFull : Boolean default false;
+
+        entry; then standby;
+
+        state standby;
+        state entering;
+        state retrieving;
+        state pausedEntering;
+        state pausedRetrieving;
+        state fault;
+
+        transition standby_to_entering
+            first standby
+            accept EntryRequest
+            if not isFull
+            then entering;
+        transition standby_to_retrieving
+            first standby
+            accept RetrievalRequest
+            then retrieving;
+        transition entering_to_standby
+            first entering
+            accept EntryCompleted
+            then standby;
+        transition retrieving_to_standby
+            first retrieving
+            accept RetrievalCompleted
+            then standby;
+
+        transition entering_to_paused
+            first entering
+            accept PersonDetected
+            then pausedEntering;
+        transition paused_to_entering
+            first pausedEntering
+            accept PersonCleared
+            then entering;
+        transition retrieving_to_paused
+            first retrieving
+            accept PersonDetected
+            then pausedRetrieving;
+        transition paused_to_retrieving
+            first pausedRetrieving
+            accept PersonCleared
+            then retrieving;
+
+        transition standby_to_fault
+            first standby
+            accept FaultOccurred
+            then fault;
+        transition entering_to_fault
+            first entering
+            accept FaultOccurred
+            then fault;
+        transition retrieving_to_fault
+            first retrieving
+            accept FaultOccurred
+            then fault;
+        transition pausedEntering_to_fault
+            first pausedEntering
+            accept FaultOccurred
+            then fault;
+        transition pausedRetrieving_to_fault
+            first pausedRetrieving
+            accept FaultOccurred
+            then fault;
+        transition fault_to_standby
+            first fault
+            accept FaultReset
+            then standby;
+    }
+}
+
+=== file: ParkingStructure.sysml ===
+package ParkingStructure {
+    private import ScalarValues::*;
+    private import ISQ::*;
+    private import SI::*;
+    private import ParkingDefinitions::*;
+    private import ParkingBehavior::*;
+
+    part def Lifter {
+        attribute liftingSpeed : SpeedValue;
+        port drive : ~DrivePort;
+    }
+    part def Turntable {
+        port drive : ~DrivePort;
+    }
+    part def TraverseCarriage {
+        port drive : ~DrivePort;
+    }
+    part def Pallet {
+        attribute dimensions : PalletDimensions;
+    }
+    part def EntranceGate;
+    part def VehicleSensor {
+        port detectionOut : DetectionPort;
+    }
+    part def ControlBoard {
+        port requestIn : ~RequestPort;
+        port detectionIn : ~DetectionPort;
+        port lifterDrive : DrivePort;
+        port turntableDrive : DrivePort;
+        port carriageDrive : DrivePort;
+        port monitoring : MonitoringPort;
+    }
+    part def OperationPanel {
+        port requestOut : RequestPort;
+    }
+
+    part def User;
+    part def Vehicle {
+        attribute vehicleMass : MassValue;
+    }
+    part def ManagementOffice {
+        port monitoring : ~MonitoringPort;
+    }
+
+    part def ParkingTower {
+        attribute capacity : Natural default 50;
+        attribute storedCount : Natural default 0;
+        attribute maxVehicleMass : MassValue default 2000 [kg];
+        attribute averageHandlingTime : DurationValue default 110 [s];
+        attribute simultaneousDeviceCount : Natural default 1;
+        attribute personAtGate : Boolean default false;
+        attribute equipmentMoving : Boolean default false;
+
+        part lifter : Lifter {
+            attribute :>> liftingSpeed = 60 [m / min];
+            perform retrieveVehicle.transportPallet;
+        }
+        part turntable : Turntable {
+            perform retrieveVehicle.turnVehicle;
+        }
+        part carriage : TraverseCarriage;
+        part pallets : Pallet[1..*] {
+            attribute :>> dimensions {
+                attribute :>> palletLength = 5300 [mm];
+                attribute :>> palletWidth = 2050 [mm];
+                attribute :>> palletHeight = 1600 [mm];
+            }
+        }
+        part gate : EntranceGate {
+            perform retrieveVehicle.confirmExit;
+        }
+        part sensor : VehicleSensor;
+        part controller : ControlBoard {
+            perform retrieveVehicle.acceptRequest;
+            perform retrieveVehicle.locatePallet;
+        }
+        part panel : OperationPanel;
+
+        interface : RequestInterface connect panel.requestOut to controller.requestIn;
+        interface : DetectionInterface connect sensor.detectionOut to controller.detectionIn;
+        interface : DriveInterface connect controller.lifterDrive to lifter.drive;
+        interface : DriveInterface connect controller.turntableDrive to turntable.drive;
+        interface : DriveInterface connect controller.carriageDrive to carriage.drive;
+
+        perform action retrieveVehicle : RetrieveVehicle;
+
+        exhibit state operatingState : ParkingStates {
+            attribute :>> isFull = storedCount >= capacity;
+        }
+    }
+
+    part def ParkingSystem {
+        part tower : ParkingTower;
+        part user : User[0..*];
+        part vehicle : Vehicle[0..*];
+        part office : ManagementOffice;
+
+        interface : MonitoringInterface connect tower.controller.monitoring to office.monitoring;
+    }
+
+    part parkingSystem : ParkingSystem;
+}
+
+=== file: ParkingRequirements.sysml ===
+package ParkingRequirements {
+    private import ISQ::*;
+    private import SI::*;
+    private import VerificationCases::*;
+    private import ParkingStructure::*;
+
+    requirement def RetrievalTimeRequirement {
+        doc /* 出庫の平均時間は 120 s 以下とする。 */
+        subject tower : ParkingTower;
+        require constraint { tower.averageHandlingTime <= 120 [s] }
+    }
+    requirement def PersonSafetyRequirement {
+        doc /* 入出庫口に人がいるときは装置を動かさない。 */
+        subject tower : ParkingTower;
+        require constraint { not (tower.personAtGate and tower.equipmentMoving) }
+    }
+    requirement def VehicleMassRequirement {
+        doc /* 最大車両質量 2000 kg に耐える。 */
+        subject tower : ParkingTower;
+        require constraint { tower.maxVehicleMass >= 2000 [kg] }
+    }
+
+    requirement <'REQ-001'> retrievalTimeRequirement : RetrievalTimeRequirement;
+    requirement <'REQ-002'> personSafetyRequirement : PersonSafetyRequirement;
+    requirement <'REQ-003'> vehicleMassRequirement : VehicleMassRequirement;
+
+    satisfy retrievalTimeRequirement by parkingSystem.tower;
+    satisfy personSafetyRequirement by parkingSystem.tower;
+    satisfy vehicleMassRequirement by parkingSystem.tower;
+
+    verification def RetrievalTimeTest {
+        subject tower : ParkingTower;
+        objective {
+            verify retrievalTimeRequirement;
+        }
+        return verdict : VerdictKind = PassIf(tower.averageHandlingTime <= 120 [s]);
+    }
+
+    verification retrievalTimeTest : RetrievalTimeTest {
+        subject tower = parkingSystem.tower;
+    }
+}
+
+=== file: ParkingAnalysis.sysml ===
+package ParkingAnalysis {
+    private import ScalarValues::*;
+    private import ISQ::*;
+    private import SI::*;
+    private import ParkingStructure::*;
+
+    calc def HourlyRetrievalCapacity {
+        in averageTime : DurationValue;
+        in deviceCount : Natural;
+        return vehiclesPerHour : Real = 3600 [s] / averageTime * deviceCount;
+    }
+
+    attribute hourlyRetrievalCount : Real = HourlyRetrievalCapacity(
+        parkingSystem.tower.averageHandlingTime,
+        parkingSystem.tower.simultaneousDeviceCount
+    );
+}

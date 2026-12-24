@@ -1,0 +1,66 @@
+{
+ "max_rounds": 6,
+ "rounds": [
+  {
+   "round": 1,
+   "time": "2026-12-24T02:43:44Z",
+   "digest": "d7bb25051b7c6ab8",
+   "syntax": 21,
+   "errors": 25,
+   "design": 0,
+   "fixed": 0,
+   "unchanged": 0,
+   "status": "continue",
+   "signatures": [
+    "SprinklerBehavior.sysml|syntax|bind decide.threshold = threshold;|extraneous input '.' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME}",
+    "SprinklerBehavior.sysml|syntax|bind decide.threshold = threshold;|mismatched input '=' expecting {'{', ';'}",
+    "SprinklerBehavior.sysml|syntax|bind decide.threshold = threshold;|mismatched input 'decide' expecting {'[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME}",
+    "SprinklerBehavior.sysml|syntax|flow check.moisture to decide.moisture;|extraneous input '.' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME}",
+    "SprinklerBehavior.sysml|syntax|flow check.moisture to decide.moisture;|mismatched input 'to' expecting {'=', ':='}",
+    "SprinklerBehavior.sysml|syntax|flow check.moisture to decide.moisture;|no viable alternative at input 'flowcheck.moisturetodecide'",
+    "SprinklerBehavior.sysml|syntax|flow check.rainExpected to decide.rainExpected;|extraneous input '.' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME}",
+    "SprinklerBehavior.sysml|syntax|flow check.rainExpected to decide.rainExpected;|mismatched input 'to' expecting {'=', ':='}",
+    "SprinklerBehavior.sysml|syntax|flow check.rainExpected to decide.rainExpected;|no viable alternative at input 'flowcheck.rainExpectedtodecide'",
+    "SprinklerBehavior.sysml|syntax|flow decide.needed to waterZone1.needed;|extraneous input '.' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME}",
+    "SprinklerBehavior.sysml|syntax|flow decide.needed to waterZone1.needed;|mismatched input ';' expecting {'=', ':='}",
+    "SprinklerBehavior.sysml|syntax|flow decide.needed to waterZone1.needed;|mismatched input 'to' expecting {'{', ';'}",
+    "SprinklerBehavior.sysml|syntax|flow decide.needed to waterZone1.needed;|no viable alternative at input 'flowdecide'",
+    "SprinklerBehavior.sysml|syntax|flow decide.needed to waterZone2.needed;|extraneous input '.' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME}",
+    "SprinklerBehavior.sysml|syntax|flow decide.needed to waterZone2.needed;|mismatched input ';' expecting {'=', ':='}",
+    "SprinklerBehavior.sysml|syntax|flow decide.needed to waterZone2.needed;|mismatched input 'to' expecting {'{', ';'}",
+    "SprinklerBehavior.sysml|syntax|flow decide.needed to waterZone2.needed;|no viable alternative at input 'flowdecide'",
+    "SprinklerBehavior.sysml|syntax|then action decide : DecideWatering;|no viable alternative at input 'decide'",
+    "SprinklerBehavior.sysml|syntax|then action decide : DecideWatering;|no viable alternative at input 'then'",
+    "SprinklerBehavior.sysml|syntax|then action waterZone1 : WaterZone;|mismatched input 'then' expecting '}'",
+    "SprinklerBehavior.sysml|syntax|then action waterZone2 : WaterZone;|missing EOF at 'then'"
+   ]
+  },
+  {
+   "round": 2,
+   "time": "2026-12-24T02:44:10Z",
+   "digest": "d0056e33a397a7fa",
+   "syntax": 0,
+   "errors": 2,
+   "design": 0,
+   "fixed": 21,
+   "unchanged": 0,
+   "status": "continue",
+   "signatures": [
+    "SprinklerStructure.sysml|model|in attribute :>> duration = wateringDuration;|An attribute must be typed by attribute definitions.",
+    "SprinklerStructure.sysml|model|in attribute :>> threshold = moistureThreshold;|An attribute must be typed by attribute definitions."
+   ]
+  },
+  {
+   "round": 3,
+   "time": "2026-12-24T02:44:27Z",
+   "digest": "5e4adfe06a44ced2",
+   "syntax": 0,
+   "errors": 0,
+   "design": 0,
+   "fixed": 2,
+   "unchanged": 0,
+   "status": "done",
+   "signatures": []
+  }
+ ]
+}

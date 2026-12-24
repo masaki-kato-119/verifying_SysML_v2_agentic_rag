@@ -145,130 +145,17 @@ def coverage(task: Task, found: list[dict]) -> dict:
 
 # ---------------------------------------------------------------- 意味の誤り
 
-# 前の評価（sysml_models/eval/RESULT_sonnet.md の R23〜R26）で、チェックリストが無いと残った 4 つの誤り
-COMPARISONS = {"<", "<=", ">", ">=", "==", "!=", "==="}
-LITERALS = {"literal", "quantity_literal"}
-INHERITED_NAMES = {"start", "done", "result", "self", "that", "startShot", "endShot", "snapshots", "timeSlices"}
-
-
-def _path(end: Any) -> list[str] | None:
-    """接続の端の参照を名前の列にする（`a.b.c`・`a::b`）。"""
-    if isinstance(end, dict):
-        if end.get("segments"):
-            return [s[0] for s in end["segments"]]
-        for key in ("reference", "referenced_feature"):
-            if isinstance(end.get(key), str):
-                return _path(end[key])
-        if isinstance(end.get("reference_subsetting"), dict):
-            return _path(end["reference_subsetting"])
-        return None
-    if isinstance(end, str) and end:
-        return [s for s in re.split(r"\.|::", end) if s]
-    return None
-
-
-def connection_ends(node: dict) -> list[list[str]]:
-    t = node["type"]
-    if t == "interface_usage":
-        part = node.get("interface_part") or {}
-        raw = [part.get("from_end"), part.get("to_end")] + list(part.get("ends") or [])
-    elif t == "connect_usage":
-        raw = [node.get("from_end"), node.get("to_end")] + list(node.get("ends") or [])
-    elif t == "connection_usage":
-        raw = [node.get("firstEnd"), node.get("thenEnd")] + list(node.get("ends") or [])
-    elif t == "flow_usage":
-        raw = [node.get("from_end"), node.get("to_end")]
-    else:
-        return []
-    return [p for p in (_path(e) for e in raw) if p]
-
-
-def _is_literal(expr: Any) -> bool:
-    if not isinstance(expr, dict):
-        return False
-    if expr.get("type") in LITERALS:
-        return True
-    if expr.get("type") == "unary_expr":  # -5 [kg]
-        return _is_literal(expr.get("operand") or expr.get("expression"))
-    return False
-
-
-# 名前を宣言する節点（`first start; then done;` の start・done や satisfy の名前は参照なので数えない）
-DECLARING = {"param", "calc_parameter", "part_instance", "perform_action"}
-REFERRING = {"satisfy_requirement_usage", "verify_requirement_usage"}
-
-
-def _declares(node: dict) -> bool:
-    t = node["type"]
-    return t in DECLARING or (t.endswith("_usage") and t not in REFERRING)
-
-
 def semantic_errors(asts: list[tuple[str, dict]]) -> dict:
-    """4 つの意味の誤りを数える。各項目は (件数, 例)。
+    """4 つの意味の誤りを数える。各項目は (件数, 例)。数え方はチェッカーの design_checks.py
+    （MCP の review_sysml_model が返すものと同じ。F4 でここから移した）。"""
+    from sysml_v2_checker_advanced.design_checks import RULES, design_findings
 
-    - verify_literal: 検証ケースの判定が、比べる片方がリテラル（`agv.mass <= 250 [kg]`）。要求の属性か
-      要求の呼び出しで判定していない（R23）。検証ケース 1 つにつき 1 件。
-    - exhibit_unbound: `exhibit state` の型の状態定義で、遷移のガードが使う入力（`in` の属性・項目と、値を
-      既定値も無い属性）を、exhibit で結んでいない（`in attribute :>> x = 部品.属性;` が無い。R24）。
-      結ばれていない入力 1 つにつき 1 件。
-    - boundary_bypass: 接続の端の深さが違い、深いほうが 3 段以上（`server.link` と `agv.controller.link`）。
-      外部と内部の部品を直接つないでいて、システムの境界のポートを経ていない（R25）。接続 1 つにつき 1 件。
-    - inherited_name: 継承した名前（`done`・`start`・`result` など）を、属性・パラメータ・部品などの名前に使った（R26）。
-    """
-    found = all_nodes(asts)
+    found = design_findings(asts)
     out: dict[str, dict] = {}
-
-    # R23
-    examples = []
-    for case in (x for x in found if x["type"] in ("verification_case_def", "verification_case_usage")):
-        for expr in nodes(case.get("children", [])):
-            if expr["type"] == "binary_expr" and expr.get("op") in COMPARISONS and (
-                    _is_literal(expr.get("left")) or _is_literal(expr.get("right"))):
-                examples.append(case.get("name"))
-                break
-    out["verify_literal"] = {"count": len(examples), "where": examples}
-
-    # R24
-    state_defs = {x.get("name"): x for x in found if x["type"] == "state_def" and x.get("name")}
-    examples = []
-    for exhibit in (x for x in found if x["type"] == "exhibit_state_usage"):
-        target = state_defs.get(exhibit.get("type_name"))
-        if target is None:
-            continue
-        # ガードが使う、状態定義の入力と、値も既定値も無い属性（`= 式`・`default 値` の属性はしきい値などの
-        # 定数として除く）
-        used = {ref.get("reference", "").replace("::", ".").split(".")[0]
-                for tr in nodes(target.get("children", [])) if tr["type"] == "transition" and tr.get("guard")
-                for ref in nodes(tr["guard"]) if ref["type"] == "name_ref"}
-        inputs = [c.get("name") for c in target.get("children", [])
-                  if c.get("type") in ("param", "attribute_usage") and c.get("name") in used
-                  and (c.get("type") == "param" or (c.get("value") is None and c.get("defaultValue") is None))]
-        bound = set()
-        for c in exhibit.get("children", []):
-            if c.get("value") is None and c.get("defaultValue") is None:
-                continue
-            bound.update(r.get("target") for r in c.get("redefines") or [])
-            bound.add(c.get("name"))
-        for name in inputs:
-            if name not in bound:
-                examples.append(f"{exhibit.get('name')}.{name}")
-    out["exhibit_unbound"] = {"count": len(examples), "where": examples}
-
-    # R25
-    examples = []
-    for conn in found:
-        ends = connection_ends(conn)
-        if len(ends) >= 2:
-            depths = [len(p) for p in ends]
-            if max(depths) >= 3 and max(depths) > min(depths):
-                examples.append(" / ".join(".".join(p) for p in ends))
-    out["boundary_bypass"] = {"count": len(examples), "where": examples}
-
-    # R26
-    examples = [f"{x['type']} {x['name']}" for x in found if x.get("name") in INHERITED_NAMES and _declares(x)]
-    out["inherited_name"] = {"count": len(examples), "where": examples}
-
-    out["total"] = sum(v["count"] for v in out.values())
+    for rule in RULES:
+        examples = [f.where for f in found if f.rule == rule]
+        out[rule] = {"count": len(examples), "where": examples}
+    out["total"] = len(found)
     return out
 
 

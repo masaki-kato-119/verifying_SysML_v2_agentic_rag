@@ -1,0 +1,213 @@
+{
+ "task": "ricecooker",
+ "files": 2,
+ "checker": {
+  "errors": 2,
+  "warnings": 2,
+  "syntax_errors": 1,
+  "hints": 1,
+  "files": {
+   "RiceCookerBehavior.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "RiceCookerStructure.sysml": {
+    "errors": 2,
+    "warnings": 2,
+    "syntax_errors": 1,
+    "hints": 1,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "parse",
+      "message": "no viable alternative at input 'attributemessage' (line 11, column 18)",
+      "syntax_error": true
+     },
+     {
+      "severity": "warning",
+      "line": 53,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'PanelPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 54,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'MeasurementPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "error",
+      "line": 11,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A flow usage must be typed by flow definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 21,
+  "total": 22,
+  "rate": 0.9545454545454546,
+  "items": [
+   {
+    "group": "parts",
+    "item": "内釜",
+    "ok": true,
+    "by": "InnerPot"
+   },
+   {
+    "group": "parts",
+    "item": "IH ヒーター",
+    "ok": true,
+    "by": "IHHeater"
+   },
+   {
+    "group": "parts",
+    "item": "温度センサー",
+    "ok": true,
+    "by": "TemperatureSensor"
+   },
+   {
+    "group": "parts",
+    "item": "制御器",
+    "ok": true,
+    "by": "Controller"
+   },
+   {
+    "group": "parts",
+    "item": "操作パネル",
+    "ok": true,
+    "by": "OperationPanel"
+   },
+   {
+    "group": "parts",
+    "item": "利用者",
+    "ok": true,
+    "by": "riceCookerContext"
+   },
+   {
+    "group": "attributes",
+    "item": "炊飯容量",
+    "ok": true,
+    "by": "cookingCapacityGo"
+   },
+   {
+    "group": "attributes",
+    "item": "ヒーター出力",
+    "ok": true,
+    "by": "outputPower"
+   },
+   {
+    "group": "attributes",
+    "item": "保温温度",
+    "ok": true,
+    "by": "keepWarmSetting"
+   },
+   {
+    "group": "ports",
+    "item": "設定・表示",
+    "ok": false,
+    "by": null
+   },
+   {
+    "group": "ports",
+    "item": "計測値",
+    "ok": true,
+    "by": "MeasurementPort"
+   },
+   {
+    "group": "states",
+    "item": "待機",
+    "ok": true,
+    "by": "standby"
+   },
+   {
+    "group": "states",
+    "item": "浸水",
+    "ok": true,
+    "by": "soaking"
+   },
+   {
+    "group": "states",
+    "item": "加熱",
+    "ok": true,
+    "by": "heating"
+   },
+   {
+    "group": "states",
+    "item": "蒸らし",
+    "ok": true,
+    "by": "steaming"
+   },
+   {
+    "group": "states",
+    "item": "保温",
+    "ok": true,
+    "by": "keepingWarm"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 4",
+    "ok": true,
+    "by": 9
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 0,
+   "where": []
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 0
+ }
+}

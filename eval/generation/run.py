@@ -135,7 +135,18 @@ def measure_folder(task: measure.Task, folder: Path, lint=measure.lint_in_proces
 
 
 def run_folders(run: Path, tasks: list[measure.Task]) -> list[tuple[measure.Task, Path]]:
-    return [(t, run / t.id) for t in tasks if (run / t.id / "raw_response.txt").exists()]
+    # 1 回で書き切る run は raw_response.txt、書く → 検証 → 直すの run（loop_client.py）は .sysml を直接書く
+    return [(t, run / t.id) for t in tasks
+            if (run / t.id / "raw_response.txt").exists() or any((run / t.id).glob("*.sysml"))]
+
+
+def rounds(folder: Path) -> tuple[int | None, str | None]:
+    """往復の数と、最後の状態（review_sysml_model の記録。1 回で書き切る run には無い）。"""
+    path = folder / ".sysml_review.json"
+    if not path.exists():
+        return None, None
+    last = json.loads(path.read_text(encoding="utf-8"))["rounds"][-1]
+    return last["round"], last["status"]
 
 
 def cmd_measure(args) -> None:
@@ -171,7 +182,7 @@ def row(task: measure.Task, folder: Path) -> dict | None:
             "checker_errors": m["checker"]["errors"], "checker_warnings": m["checker"]["warnings"],
             "coverage": m["coverage"]["rate"], **{k: m["semantic"][k]["count"] for k in SEMANTIC},
             "tokens": (meta.get("input_tokens") or 0) + (meta.get("output_tokens") or 0) or meta.get("subagent_tokens"),
-            "seconds": meta.get("seconds")}
+            "seconds": meta.get("seconds"), "rounds": rounds(folder)[0], "status": rounds(folder)[1]}
 
 
 def _fmt(v, pct=False) -> str:
@@ -217,13 +228,14 @@ def table(run_name: str) -> str:
         lines.append(f"| {label} | {s['tasks']} | {s['pilot_clean']} | {s['pilot_syntax_clean']} | {s['pilot_errors']} | "
                      f"{_fmt(s['coverage'], True)} | " + " | ".join(str(s[k]) for k in SEMANTIC) + f" | {s['tokens']} |")
     lines += ["", "## 課題ごと", "",
-              "| 課題 | 規模 | 区分 | ファイル | Pilot エラー（構文） | チェッカー エラー / 警告 | 網羅 | 検証リテラル | 入力未接続 | 境界の迂回 | 継承名 | トークン | 秒 |",
-              "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+              "| 課題 | 規模 | 区分 | ファイル | Pilot エラー（構文） | チェッカー エラー / 警告 | 網羅 | 検証リテラル | 入力未接続 | 境界の迂回 | 継承名 | 往復 | トークン | 秒 |",
+              "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         pilot = "失敗" if r["pilot_failed"] else f"{_fmt(r['pilot_errors'])}（{_fmt(r['pilot_syntax'])}）"
         lines.append(f"| {r['task']} | {r['size']} | {r['split']} | {r['files']} | {pilot} | "
                      f"{r['checker_errors']} / {r['checker_warnings']} | {_fmt(r['coverage'], True)} | "
-                     + " | ".join(str(r[k]) for k in SEMANTIC) + f" | {_fmt(r['tokens'])} | {_fmt(r['seconds'])} |")
+                     + " | ".join(str(r[k]) for k in SEMANTIC)
+                     + f" | {_fmt(r['rounds'])}{'（' + r['status'] + '）' if r['status'] else ''} | {_fmt(r['tokens'])} | {_fmt(r['seconds'])} |")
     text = "\n".join(lines) + "\n"
     (run / "SUMMARY.md").write_text(text, encoding="utf-8")
     return text
@@ -247,6 +259,24 @@ def cmd_compare(args) -> int:
         print(f"{name}: {same} same")
     print(f"differ {differ}")
     return 1 if differ else 0
+
+
+def cmd_versus(args) -> None:
+    """2 つの run を、両方にある課題だけで比べる（例: 1 回で書き切る基準と、書く → 検証 → 直す）。"""
+    tasks = measure.load_tasks()
+    both = [(t, a, b) for t in tasks
+            if (a := row(t, RUNS / args.run / t.id)) and (b := row(t, RUNS / args.b / t.id))]
+    print("| 区分 | run | 課題 | Pilot エラー 0 | Pilot エラー計 | 網羅 | " + " | ".join(SEMANTIC) + " | 往復（平均） |")
+    print("|---|---|---|---|---|---|" + "---|" * (len(SEMANTIC) + 1))
+    for split in ("dev", "heldout"):
+        part = [x for x in both if x[0].split == split]
+        for name, rows in ((args.run, [a for _, a, _ in part]), (args.b, [b for _, _, b in part])):
+            if rows:
+                s = summarize(rows)
+                n = [r["rounds"] for r in rows if r["rounds"]]
+                mean = f"{sum(n) / len(n):.1f}" if n else "—"
+                print(f"| {split} | {name} | {s['tasks']} | {s['pilot_clean']} | {s['pilot_errors']} | "
+                      f"{_fmt(s['coverage'], True)} | " + " | ".join(str(s[k]) for k in SEMANTIC) + f" | {mean} |")
 
 
 def cmd_table(args) -> None:
@@ -285,6 +315,9 @@ def main() -> None:
     p.add_argument("--run", nargs="+", required=True)
     p.add_argument("--a", default="measure.json")
     p.add_argument("--b", required=True)
+    p = sub.add_parser("versus", help="2 つの run を、両方にある課題だけで比べる")
+    p.add_argument("--run", required=True)
+    p.add_argument("--b", required=True)
     p = sub.add_parser("table", help="結果を表にする")
     p.add_argument("--run", nargs="+", required=True)
     args = ap.parse_args()
@@ -300,6 +333,8 @@ def main() -> None:
         cmd_measure(args)
     elif args.cmd == "compare":
         sys.exit(cmd_compare(args))
+    elif args.cmd == "versus":
+        cmd_versus(args)
     else:
         cmd_table(args)
 

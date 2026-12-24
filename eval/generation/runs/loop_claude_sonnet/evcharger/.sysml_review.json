@@ -1,0 +1,33 @@
+{
+ "max_rounds": 6,
+ "rounds": [
+  {
+   "round": 1,
+   "time": "2026-12-24T02:43:29Z",
+   "digest": "aa6f760670a5c49d",
+   "syntax": 0,
+   "errors": 0,
+   "design": 3,
+   "fixed": 0,
+   "unchanged": 0,
+   "status": "continue",
+   "signatures": [
+    "EvBehavior.sysml|design|in item result : AuthResult;|inherited_name: param result",
+    "EvBehavior.sysml|design|out item result : AuthResult;|inherited_name: param result",
+    "EvDefs.sysml|design|in item result : AuthResult;|inherited_name: param result"
+   ]
+  },
+  {
+   "round": 2,
+   "time": "2026-12-24T02:43:54Z",
+   "digest": "6287101789adfbca",
+   "syntax": 0,
+   "errors": 0,
+   "design": 0,
+   "fixed": 3,
+   "unchanged": 0,
+   "status": "done",
+   "signatures": []
+  }
+ ]
+}

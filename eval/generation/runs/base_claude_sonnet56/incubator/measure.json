@@ -1,0 +1,431 @@
+{
+ "task": "incubator",
+ "files": 5,
+ "checker": {
+  "errors": 0,
+  "warnings": 13,
+  "syntax_errors": 0,
+  "hints": 0,
+  "files": {
+   "IncubatorAnalysis.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "IncubatorBehavior.sysml": {
+    "errors": 0,
+    "warnings": 1,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "warning",
+      "line": 44,
+      "rule": "_check_action_body_structure",
+      "message": "[8.2.2.17] アクション 'IncubatorBehavior::MaintainEnvironment' に初期ノードがありません",
+      "syntax_error": null
+     }
+    ]
+   },
+   "IncubatorDefinitions.sysml": {
+    "errors": 0,
+    "warnings": 11,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "warning",
+      "line": 137,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'HeaterCommandPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 141,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'HumidifierCommandPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 145,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'FanCommandPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 150,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'SkinContactPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 162,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'TemperaturePort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 163,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'SkinTemperaturePort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 164,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'HumidityPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 168,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'PanelPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 175,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'AlarmPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 180,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'OperationPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 192,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'RecordPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     }
+    ]
+   },
+   "IncubatorRequirements.sysml": {
+    "errors": 0,
+    "warnings": 1,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "warning",
+      "line": 41,
+      "rule": "_check_verification_verdict_literal",
+      "message": "検証ケース 'OverTemperatureAlarmTest' の判定が数を直接比べている。要求の値を書き写すと、要求を変えても検証が追従しない。要求の属性（`<要求>.<属性>`）か要求の呼び出し（`<要求>(<対象>)`）で判定する",
+      "syntax_error": null
+     }
+    ]
+   },
+   "IncubatorStructure.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   }
+  }
+ },
+ "coverage": {
+  "ok": 43,
+  "total": 43,
+  "rate": 1.0,
+  "items": [
+   {
+    "group": "parts",
+    "item": "フード",
+    "ok": true,
+    "by": "Hood"
+   },
+   {
+    "group": "parts",
+    "item": "ヒーター",
+    "ok": true,
+    "by": "Heater"
+   },
+   {
+    "group": "parts",
+    "item": "加湿器",
+    "ok": true,
+    "by": "Humidifier"
+   },
+   {
+    "group": "parts",
+    "item": "ファン",
+    "ok": true,
+    "by": "Fan"
+   },
+   {
+    "group": "parts",
+    "item": "皮膚温センサー",
+    "ok": true,
+    "by": "SkinTemperatureSensor"
+   },
+   {
+    "group": "parts",
+    "item": "器内温度センサー",
+    "ok": true,
+    "by": "SkinTemperatureSensor"
+   },
+   {
+    "group": "parts",
+    "item": "湿度センサー",
+    "ok": true,
+    "by": "Humidifier"
+   },
+   {
+    "group": "parts",
+    "item": "制御器",
+    "ok": true,
+    "by": "Controller"
+   },
+   {
+    "group": "parts",
+    "item": "警報器",
+    "ok": true,
+    "by": "Alarm"
+   },
+   {
+    "group": "parts",
+    "item": "表示・操作部",
+    "ok": true,
+    "by": "OperatorPanel"
+   },
+   {
+    "group": "external",
+    "item": "看護師",
+    "ok": true,
+    "by": "OperatorPanel"
+   },
+   {
+    "group": "external",
+    "item": "新生児",
+    "ok": true,
+    "by": "Newborn"
+   },
+   {
+    "group": "external",
+    "item": "病院の監視システム",
+    "ok": true,
+    "by": "HospitalMonitoringSystem"
+   },
+   {
+    "group": "attributes",
+    "item": "設定器内温度",
+    "ok": true,
+    "by": "sensedAirTemperature"
+   },
+   {
+    "group": "attributes",
+    "item": "設定皮膚温",
+    "ok": true,
+    "by": "sensedSkinTemperature"
+   },
+   {
+    "group": "attributes",
+    "item": "相対湿度",
+    "ok": true,
+    "by": "sensedHumidity"
+   },
+   {
+    "group": "attributes",
+    "item": "ヒーター出力",
+    "ok": true,
+    "by": "heaterPower"
+   },
+   {
+    "group": "attributes",
+    "item": "警報音量",
+    "ok": true,
+    "by": "alarmVolume_dB"
+   },
+   {
+    "group": "ports",
+    "item": "計測値",
+    "ok": true,
+    "by": "TemperaturePort"
+   },
+   {
+    "group": "ports",
+    "item": "駆動指令",
+    "ok": true,
+    "by": "HeaterCommandPort"
+   },
+   {
+    "group": "ports",
+    "item": "設定・表示",
+    "ok": true,
+    "by": "OperationPort"
+   },
+   {
+    "group": "ports",
+    "item": "警報",
+    "ok": true,
+    "by": "AlarmPort"
+   },
+   {
+    "group": "ports",
+    "item": "記録・警報の送信",
+    "ok": true,
+    "by": "TemperaturePort"
+   },
+   {
+    "group": "actions",
+    "item": "計測する",
+    "ok": true,
+    "by": "MeasureEnvironment"
+   },
+   {
+    "group": "actions",
+    "item": "目標を決める",
+    "ok": true,
+    "by": "DetermineTarget"
+   },
+   {
+    "group": "actions",
+    "item": "制御する",
+    "ok": true,
+    "by": "ControlHeaterAndHumidifier"
+   },
+   {
+    "group": "actions",
+    "item": "警報する",
+    "ok": true,
+    "by": "JudgeAndAlarm"
+   },
+   {
+    "group": "states",
+    "item": "準備中（予熱）",
+    "ok": true,
+    "by": "preheating"
+   },
+   {
+    "group": "states",
+    "item": "器内温制御",
+    "ok": true,
+    "by": "airTemperatureControl"
+   },
+   {
+    "group": "states",
+    "item": "皮膚温制御",
+    "ok": true,
+    "by": "skinTemperatureControl"
+   },
+   {
+    "group": "states",
+    "item": "警報",
+    "ok": true,
+    "by": "alarming"
+   },
+   {
+    "group": "states",
+    "item": "停止",
+    "ok": true,
+    "by": "stopped"
+   },
+   {
+    "group": "calc",
+    "item": "予熱時間",
+    "ok": true,
+    "by": "PreheatTime"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 11
+   },
+   {
+    "group": "counts",
+    "item": "interface_use >= 2",
+    "ok": true,
+    "by": 11
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 12
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 2",
+    "ok": true,
+    "by": 14
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 1,
+   "where": [
+    "OverTemperatureAlarmTest"
+   ]
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 3,
+   "where": [
+    "nurse.operation / incubator.panel.operation",
+    "newborn.skin / incubator.skinSensor.contact",
+    "incubator.controller.recordOutput / hospitalSystem.recordInput"
+   ]
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 4
+ }
+}

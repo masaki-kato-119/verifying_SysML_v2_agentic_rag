@@ -1,0 +1,370 @@
+=== file: EvDefinitions.sysml ===
+package EvDefinitions {
+    private import ScalarValues::*;
+    private import ISQ::*;
+    private import SI::*;
+
+    item def AcPower {
+        attribute voltage : ElectricPotentialDifferenceValue;
+        attribute current : ElectricCurrentValue;
+    }
+    item def DcPower {
+        attribute voltage : ElectricPotentialDifferenceValue;
+        attribute current : ElectricCurrentValue;
+    }
+    item def CurrentRequest {
+        attribute requestedCurrent : ElectricCurrentValue;
+    }
+    item def BatteryStatus {
+        attribute stateOfCharge : Real;
+        attribute batteryCapacity : EnergyValue;
+        attribute batteryVoltage : ElectricPotentialDifferenceValue;
+    }
+    item def ChargerStatus {
+        attribute availableCurrent : ElectricCurrentValue;
+    }
+    item def UserCredential;
+    item def AuthRequest;
+    item def AuthResult {
+        attribute accepted : Boolean;
+    }
+    item def ChargingSession;
+    item def InsulationResult {
+        attribute insulationOk : Boolean;
+    }
+    item def ChargeResult {
+        attribute deliveredEnergy : EnergyValue;
+    }
+    item def BillingRecord {
+        attribute amountYen : Real;
+    }
+
+    port def AcPowerPort {
+        out item power : AcPower;
+    }
+    port def DcPowerPort {
+        out item power : DcPower;
+    }
+    port def ChargingCommPort {
+        in item currentRequest : CurrentRequest;
+        in item batteryStatus : BatteryStatus;
+        out item chargerStatus : ChargerStatus;
+    }
+    port def BillingPort {
+        out item authRequest : AuthRequest;
+        in item authResult : AuthResult;
+        out item billingRecord : BillingRecord;
+    }
+
+    interface def GridSupplyInterface {
+        end supplier : AcPowerPort;
+        end receiver : ~AcPowerPort;
+        flow supplier.power to receiver.power;
+    }
+    interface def DcSupplyInterface {
+        end supplier : DcPowerPort;
+        end receiver : ~DcPowerPort;
+        flow supplier.power to receiver.power;
+    }
+    interface def ChargingCommInterface {
+        end charger : ChargingCommPort;
+        end vehicle : ~ChargingCommPort;
+        flow vehicle.currentRequest to charger.currentRequest;
+        flow vehicle.batteryStatus to charger.batteryStatus;
+        flow charger.chargerStatus to vehicle.chargerStatus;
+    }
+    interface def BillingInterface {
+        end terminal : BillingPort;
+        end server : ~BillingPort;
+        flow terminal.authRequest to server.authRequest;
+        flow server.authResult to terminal.authResult;
+        flow terminal.billingRecord to server.billingRecord;
+    }
+}
+
+=== file: EvBehavior.sysml ===
+package EvBehavior {
+    private import ScalarValues::*;
+    private import EvDefinitions::*;
+
+    action def AuthenticateUser {
+        in item credential : UserCredential;
+        out item authResult : AuthResult;
+    }
+    action def EstablishCommunication {
+        in item authResult : AuthResult;
+        out item session : ChargingSession;
+        out item batteryStatus : BatteryStatus;
+    }
+    action def CheckInsulation {
+        in item session : ChargingSession;
+        out item insulationResult : InsulationResult;
+    }
+    action def SupplyControlledPower {
+        in item insulationResult : InsulationResult;
+        in item batteryStatus : BatteryStatus;
+        out item chargeResult : ChargeResult;
+    }
+    action def BillCharge {
+        in item chargeResult : ChargeResult;
+        out item billingRecord : BillingRecord;
+    }
+
+    action def ChargeVehicle {
+        in item userCredential : UserCredential;
+        out item receipt : BillingRecord;
+
+        first start;
+        then action authenticate : AuthenticateUser {
+            in item credential = userCredential;
+            out item authResult;
+        }
+        then action establishCommunication : EstablishCommunication;
+        then action checkInsulation : CheckInsulation;
+        then action supplyPower : SupplyControlledPower;
+        then action bill : BillCharge;
+        then done;
+
+        flow authenticate.authResult to establishCommunication.authResult;
+        flow establishCommunication.session to checkInsulation.session;
+        flow checkInsulation.insulationResult to supplyPower.insulationResult;
+        flow establishCommunication.batteryStatus to supplyPower.batteryStatus;
+        flow supplyPower.chargeResult to bill.chargeResult;
+
+        bind receipt = bill.billingRecord;
+    }
+
+    attribute def UserAuthenticated;
+    attribute def CommunicationEstablished;
+    attribute def InsulationConfirmed;
+    attribute def InsulationFault;
+    attribute def FaultCleared;
+
+    state def StationStates {
+        attribute socNow : Real;
+        attribute socGoal : Real;
+
+        entry; then standby;
+
+        state standby;
+        state authenticated;
+        state preparing;
+        state charging;
+        state fault;
+
+        transition standbyToAuthenticated
+            first standby
+            accept UserAuthenticated
+            then authenticated;
+        transition authenticatedToPreparing
+            first authenticated
+            accept CommunicationEstablished
+            then preparing;
+        transition preparingToCharging
+            first preparing
+            accept InsulationConfirmed
+            then charging;
+        transition preparingToFault
+            first preparing
+            accept InsulationFault
+            then fault;
+        transition chargingToFault
+            first charging
+            accept InsulationFault
+            then fault;
+        transition chargingToStandby
+            first charging
+            accept when socNow >= socGoal
+            then standby;
+        transition faultToStandby
+            first fault
+            accept FaultCleared
+            then standby;
+    }
+}
+
+=== file: EvCalculations.sysml ===
+package EvCalculations {
+    private import ScalarValues::*;
+    private import ISQ::*;
+
+    calc def ChargingTime {
+        in batteryCapacity : EnergyValue;
+        in currentSocPercent : Real;
+        in targetSocPercent : Real;
+        in outputPower : PowerValue;
+        return chargingTime : DurationValue =
+            batteryCapacity * ((targetSocPercent - currentSocPercent) / 100.0) / outputPower;
+    }
+}
+
+=== file: EvStructure.sysml ===
+package EvStructure {
+    private import ScalarValues::*;
+    private import ISQ::*;
+    private import SI::*;
+    private import EvDefinitions::*;
+    private import EvBehavior::*;
+    private import EvCalculations::*;
+
+    part def ChargeController {
+        port vehicleComm : ChargingCommPort;
+    }
+    part def PowerConverter {
+        attribute maxOutputPower : PowerValue;
+        attribute minOutputVoltage : ElectricPotentialDifferenceValue;
+        attribute maxOutputVoltage : ElectricPotentialDifferenceValue;
+        attribute maxCurrent : ElectricCurrentValue;
+        attribute conversionEfficiencyPercent : Real;
+        port acIn : ~AcPowerPort;
+        port dcOut : DcPowerPort;
+    }
+    part def Connector;
+    part def ChargingCable {
+        attribute cableLength : LengthValue;
+        port dcIn : ~DcPowerPort;
+        port dcOut : DcPowerPort;
+        part connector : Connector;
+    }
+    part def CoolingUnit;
+    part def InsulationMonitor {
+        attribute detectAndStopTime : DurationValue;
+    }
+    part def BillingTerminal {
+        port billing : BillingPort;
+    }
+    part def Display;
+
+    part def ChargingStation {
+        attribute currentSocPercent : Real;
+        attribute targetSocPercent : Real default 80.0;
+
+        perform action chargeVehicle : ChargeVehicle;
+
+        exhibit state stationState : StationStates {
+            :>> socNow = currentSocPercent;
+            :>> socGoal = targetSocPercent;
+        }
+
+        part controller : ChargeController {
+            perform chargeVehicle.establishCommunication;
+        }
+        part converter : PowerConverter {
+            perform chargeVehicle.supplyPower;
+        }
+        part cable : ChargingCable;
+        part cooling : CoolingUnit;
+        part insulationMonitor : InsulationMonitor {
+            perform chargeVehicle.checkInsulation;
+        }
+        part billingTerminal : BillingTerminal {
+            perform chargeVehicle.authenticate;
+            perform chargeVehicle.bill;
+        }
+        part display : Display;
+
+        interface converterToCable : DcSupplyInterface
+            connect supplier ::> converter.dcOut to receiver ::> cable.dcIn;
+    }
+
+    part def ElectricVehicle {
+        attribute batteryCapacity : EnergyValue;
+        port dcIn : ~DcPowerPort;
+        port comm : ~ChargingCommPort;
+    }
+    part def PowerGrid {
+        port acOut : AcPowerPort;
+    }
+    part def User;
+    part def BillingServer {
+        port billing : ~BillingPort;
+    }
+
+    part def ChargingSystem {
+        part station : ChargingStation;
+        part vehicle : ElectricVehicle;
+        part grid : PowerGrid;
+        part user : User;
+        part billingServer : BillingServer;
+
+        interface gridSupply : GridSupplyInterface
+            connect supplier ::> grid.acOut to receiver ::> station.converter.acIn;
+        interface vehicleSupply : DcSupplyInterface
+            connect supplier ::> station.cable.dcOut to receiver ::> vehicle.dcIn;
+        interface chargingComm : ChargingCommInterface
+            connect charger ::> station.controller.vehicleComm to vehicle ::> vehicle.comm;
+        interface billingLink : BillingInterface
+            connect terminal ::> station.billingTerminal.billing to server ::> billingServer.billing;
+    }
+
+    part evChargingSystem : ChargingSystem {
+        part :>> station {
+            part :>> converter {
+                attribute :>> maxOutputPower = 150000.0 [W];
+                attribute :>> minOutputVoltage = 150.0 [V];
+                attribute :>> maxOutputVoltage = 1000.0 [V];
+                attribute :>> maxCurrent = 350.0 [A];
+                attribute :>> conversionEfficiencyPercent = 95.0;
+            }
+            part :>> cable {
+                attribute :>> cableLength = 5.0 [m];
+            }
+            part :>> insulationMonitor {
+                attribute :>> detectAndStopTime = 0.5 [s];
+            }
+        }
+        part :>> vehicle {
+            attribute :>> batteryCapacity = 216000000.0 [J];
+        }
+        attribute estimatedChargingTime : DurationValue =
+            ChargingTime(vehicle.batteryCapacity, 20.0, 80.0, station.converter.maxOutputPower);
+    }
+}
+
+=== file: EvRequirements.sysml ===
+package EvRequirements {
+    private import ScalarValues::*;
+    private import ISQ::*;
+    private import SI::*;
+    private import VerificationCases::*;
+    private import EvStructure::*;
+
+    requirement def <'REQ-EV-001'> MaxOutputPowerRequirement {
+        doc /* 充電スタンドの最大出力は 90 kW 以上であること。 */
+        subject station : ChargingStation;
+        require constraint { station.converter.maxOutputPower >= 90000.0 [W] }
+    }
+    requirement def <'REQ-EV-002'> InsulationFaultStopRequirement {
+        doc /* 絶縁不良を 1 s 以内に検知して給電を停止すること。 */
+        subject station : ChargingStation;
+        require constraint { station.insulationMonitor.detectAndStopTime <= 1.0 [s] }
+    }
+    requirement def <'REQ-EV-003'> ConversionEfficiencyRequirement {
+        doc /* 電力変換効率は 94 % 以上であること。 */
+        subject station : ChargingStation;
+        require constraint { station.converter.conversionEfficiencyPercent >= 94.0 }
+    }
+
+    requirement maxOutputPower : MaxOutputPowerRequirement;
+    requirement insulationFaultStop : InsulationFaultStopRequirement;
+    requirement conversionEfficiency : ConversionEfficiencyRequirement;
+
+    satisfy maxOutputPower by evChargingSystem.station;
+    satisfy insulationFaultStop by evChargingSystem.station;
+    satisfy conversionEfficiency by evChargingSystem.station;
+
+    verification def InsulationFaultStopTest {
+        subject station : ChargingStation;
+        objective {
+            verify insulationFaultStop;
+        }
+        action measureStopTime {
+            out attribute stopTime : DurationValue = station.insulationMonitor.detectAndStopTime;
+        }
+        return verdict : VerdictKind = PassIf(measureStopTime.stopTime <= 1.0 [s]);
+    }
+
+    verification insulationFaultStopTest : InsulationFaultStopTest {
+        subject station = evChargingSystem.station;
+    }
+}

@@ -1,0 +1,235 @@
+{
+ "task": "sprinkler",
+ "files": 2,
+ "checker": {
+  "errors": 0,
+  "warnings": 8,
+  "syntax_errors": 0,
+  "hints": 0,
+  "files": {
+   "SprinklerBehavior.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "SprinklerStructure.sysml": {
+    "errors": 0,
+    "warnings": 8,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "warning",
+      "line": 56,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'MoisturePort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 57,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'RainPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 58,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'ForecastPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 71,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'ValveCommandPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 72,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'WaterPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 82,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'WaterPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 101,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'WaterPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 102,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'ForecastPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 21,
+  "total": 21,
+  "rate": 1.0,
+  "items": [
+   {
+    "group": "parts",
+    "item": "制御器",
+    "ok": true,
+    "by": "Controller"
+   },
+   {
+    "group": "parts",
+    "item": "電磁弁",
+    "ok": true,
+    "by": "SolenoidValve"
+   },
+   {
+    "group": "parts",
+    "item": "土壌水分センサー",
+    "ok": true,
+    "by": "SoilMoistureSensor"
+   },
+   {
+    "group": "parts",
+    "item": "雨センサー",
+    "ok": true,
+    "by": "RainSensor"
+   },
+   {
+    "group": "parts",
+    "item": "配管",
+    "ok": true,
+    "by": "Pipe"
+   },
+   {
+    "group": "parts",
+    "item": "水道",
+    "ok": true,
+    "by": "WaterSupply"
+   },
+   {
+    "group": "parts",
+    "item": "天気予報サービス",
+    "ok": true,
+    "by": "WeatherService"
+   },
+   {
+    "group": "attributes",
+    "item": "散水量",
+    "ok": true,
+    "by": "flowRate"
+   },
+   {
+    "group": "attributes",
+    "item": "散水時間",
+    "ok": true,
+    "by": "duration"
+   },
+   {
+    "group": "attributes",
+    "item": "土壌水分のしきい値",
+    "ok": true,
+    "by": "moisture"
+   },
+   {
+    "group": "ports",
+    "item": "計測値",
+    "ok": true,
+    "by": "MoisturePort"
+   },
+   {
+    "group": "ports",
+    "item": "開閉指令",
+    "ok": true,
+    "by": "ValveCommandPort"
+   },
+   {
+    "group": "ports",
+    "item": "降水予報",
+    "ok": true,
+    "by": "RainPort"
+   },
+   {
+    "group": "actions",
+    "item": "確かめる",
+    "ok": true,
+    "by": "CheckConditions"
+   },
+   {
+    "group": "actions",
+    "item": "散水が要るかを決める",
+    "ok": true,
+    "by": "DecideWatering"
+   },
+   {
+    "group": "actions",
+    "item": "区画 1 に散水する",
+    "ok": true,
+    "by": "DecideWatering"
+   },
+   {
+    "group": "actions",
+    "item": "区画 2 に散水する",
+    "ok": true,
+    "by": "DecideWatering"
+   },
+   {
+    "group": "calc",
+    "item": "1 回に使う水量",
+    "ok": true,
+    "by": "WaterPerRun"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 5
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "succession >= 1",
+    "ok": true,
+    "by": 2
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 0,
+   "where": []
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 0
+ }
+}

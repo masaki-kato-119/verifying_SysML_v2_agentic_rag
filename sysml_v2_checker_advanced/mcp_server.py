@@ -593,6 +593,106 @@ def trace_requirements_file(file_path: Optional[str] = None, directory: Optional
         return {"success": False, "error": f"予期しないエラー: {str(e)}"}
 
 
+_GUIDE_PATH = Path(__file__).with_name("writing_guide.md")
+
+
+@mcp.tool()
+def review_sysml_model(directory: str, start: bool = False, max_rounds: int = 6) -> Dict[str, Any]:
+    """
+    モデルのフォルダ全体を検証し、直すべき指摘を直す順にまとめて返す。モデルを書いたら呼び、status が continue のあいだ、直して呼び直す
+
+    チェッカーと、設定があれば参照実装（Pilot）の検証（環境変数 SYSML_PILOT_MCP）をまとめる。
+    同じ直し方の指摘は 1 つにまとめ、場所を並べる。呼び出しごとの記録をフォルダの .sysml_review.json に残し、
+    止める条件（エラーと設計の指摘が 0、往復の上限、同じ指摘が減らない）を判定する。ファイルは直さない。
+
+    Args:
+        directory: モデルのフォルダ（サブフォルダも含む .sysml をすべて検証する）
+        start: 新しく書き始めるとき true（前の往復の記録を消して 1 回目から数える）
+        max_rounds: 往復の上限（1 回目の呼び出しの値を使う）
+
+    Returns:
+        status: "continue"（直して呼び直す）/ "done"（エラーと設計の指摘が無い）/ "stop"（止めて利用者に伝える）。
+        stop_reason: clean / max_rounds / stalled（同じ指摘が減らない）/ design_only（エラーは 0 で設計の指摘だけが残る）。
+        next_action: 次にすること。summary: 件数。
+        problems: [{kind, message, hint（直し方）, found_by（pilot / checker）, count, places: [{file, line, source}]}]。
+        kind は直す順に syntax（構文）、model（参照・型など）、design（検証器はエラーにしない設計の誤り）、
+        checker_only（参照実装がエラーにしていない。参考）。provisional が true のものは構文エラーを直すと変わることがある。
+        requirements: 満たす要素（satisfy）・検証（verify）の無い要求。history: 往復ごとの件数。
+    """
+    from sysml_v2_checker_advanced.model_review import review_folder
+    from sysml_v2_checker_advanced.pilot_client import PilotError, shared_client
+
+    try:
+        if not Path(directory).is_dir():
+            return {"success": False, "error": f"フォルダ '{directory}' が見つかりません"}
+        if max_rounds < 1:
+            return {"success": False, "error": "max_rounds は 1 以上にしてください"}
+        try:
+            pilot = shared_client()
+        except PilotError as error:
+            return {"success": False, "error": str(error)}
+        return review_folder(directory, lambda text, others: _lint_result(text, others, None, directory),
+                             pilot, start, max_rounds)
+
+    # MCPツール境界: 想定外の例外もクライアントへのエラー応答に変換するため意図的に広く捕捉する
+    except Exception as e:  # noqa: BLE001
+        return {"success": False, "error": f"予期しないエラー: {str(e)}"}
+
+
+@mcp.tool()
+def lookup_sysml_name(name: str, directory: Optional[str] = None) -> Dict[str, Any]:
+    """
+    型・単位・要素の名前が標準ライブラリ（と directory のモデル）にあるかを確かめる。使う前に推測せず確かめる
+
+    Args:
+        name: 名前（"MassValue"、"ISQ::MassValue"、"kg"）
+        directory: 一緒に探すモデルのフォルダ
+
+    Returns:
+        found、matches: [{qname, kind, library, import（書くべき import。ライブラリのとき） / file, line（モデルのとき）}]、
+        similar: 見つからないときの近い名前
+    """
+    from sysml_v2_checker_advanced.model_review import lookup_name
+
+    try:
+        if directory and not Path(directory).is_dir():
+            return {"success": False, "error": f"フォルダ '{directory}' が見つかりません"}
+        return lookup_name(name, directory)
+
+    # MCPツール境界: 想定外の例外もクライアントへのエラー応答に変換するため意図的に広く捕捉する
+    except Exception as e:  # noqa: BLE001
+        return {"success": False, "error": f"予期しないエラー: {str(e)}"}
+
+
+@mcp.tool()
+def get_sysml_writing_guide() -> str:
+    """
+    SysML v2 の書き方の手引き（多い誤りと正しい書き方、参照実装で確かめた見本）を返す。モデルを書き始める前に読む
+    """
+    return _GUIDE_PATH.read_text(encoding="utf-8")
+
+
+@mcp.prompt()
+def write_sysml_model(spec: str, directory: str) -> str:
+    """仕様から SysML v2 のモデルを書き、検証が通るまで直す手順"""
+    return f"""次の仕様の SysML v2 のモデルを、フォルダ {directory} に .sysml ファイルとして書いてください。
+
+手順:
+1. get_sysml_writing_guide を読む。
+2. 知らない型・単位・要素の名前は lookup_sysml_name で確かめる（推測で書かない）。仕様書を探す RAG のツールがあれば、書き方の根拠はそれで確かめる。
+3. ファイルを書く。
+4. review_sysml_model を directory="{directory}"、start=true で呼ぶ。
+5. status が "continue" なら、problems を並んでいる順に、places のすべての場所で直し、review_sysml_model を呼び直す（start は付けない）。
+6. status が "done" か "stop" なら終わる。"stop" なら、残っている指摘と試したことを伝える。
+
+守ること: エラーを消すために仕様の内容（部品・要求・接続など）を削らない。残った指摘を隠さない。
+
+仕様:
+
+{spec}
+"""
+
+
 @mcp.tool()
 def get_server_info() -> Dict[str, Any]:
     """
@@ -612,7 +712,8 @@ def get_server_info() -> Dict[str, Any]:
             "AST生成（JSON形式）",
             "完全解析（パース + リント + AST）",
             "Semantic Model生成（stable ID・source range・参照エッジ）",
-            "要求の追跡（satisfy・verify の対応表）"
+            "要求の追跡（satisfy・verify の対応表）",
+            "書く → 検証 → 直すの流れ（フォルダの検証のまとめ・往復の記録・名前の確認・書き方の手引き）"
         ],
         "tools": [
             "parse_sysml_file",
@@ -624,6 +725,9 @@ def get_server_info() -> Dict[str, Any]:
             "get_semantic_model_file",
             "get_semantic_model_text",
             "trace_requirements_file",
+            "review_sysml_model",
+            "lookup_sysml_name",
+            "get_sysml_writing_guide",
             "get_server_info"
         ]
     }

@@ -21,6 +21,9 @@ EXPECTED_TOOLS = {
     "get_semantic_model_file",
     "get_semantic_model_text",
     "trace_requirements_file",
+    "review_sysml_model",
+    "lookup_sysml_name",
+    "get_sysml_writing_guide",
     "get_server_info",
 }
 
@@ -151,3 +154,17 @@ async def test_lint_sysml_file_reports_the_line_of_each_error(sysml_client, tmp_
 
     assert result.data["success"] is True
     assert _error_lines(result.data["issues"]) == EXPECTED_ERROR_LINES
+
+
+async def test_write_check_fix_flow_over_mcp(sysml_client, tmp_path):
+    """F4: プロンプト・手引き・フォルダの検証が MCP 経由で動く。"""
+    prompt = await sysml_client.get_prompt("write_sysml_model", {"spec": "ポンプ", "directory": str(tmp_path)})
+    assert "review_sysml_model" in prompt.messages[0].content.text
+
+    guide = await sysml_client.call_tool("get_sysml_writing_guide", {})
+    assert "private import" in guide.data
+
+    (tmp_path / "M.sysml").write_text("package M {\n    import ScalarValues::*;\n}\n", encoding="utf-8")
+    result = await sysml_client.call_tool("review_sysml_model", {"directory": str(tmp_path), "start": True})
+    assert result.data["status"] == "continue"
+    assert result.data["problems"][0]["kind"] == "syntax"

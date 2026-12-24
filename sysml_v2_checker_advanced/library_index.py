@@ -162,3 +162,19 @@ def membership_names(qualified_name: str) -> List[str]:
         if name in (short, long):
             names.update((short, long))
     return sorted(names)
+
+
+def similar_names(name: str, extra: List[str] = (), limit: int = 5) -> List[str]:
+    """つづりの近い名前（ライブラリの `Pkg::名前` と、extra の名前）。名前を含むものを先に出す。"""
+    wanted = _unquote(name)
+    owner: Dict[str, str] = {}
+    for package in _packages():
+        for member in _packages()[package]["members"]:
+            owner.setdefault(member, package)
+    candidates = list(extra) + [m for m in owner if m not in extra]
+    lowered = wanted.lower()
+    contains = sorted((c for c in candidates if len(lowered) >= 3 and lowered in c.lower()),
+                      key=lambda c: (c not in extra, len(c), c))
+    close = difflib.get_close_matches(wanted, candidates, n=limit, cutoff=0.75)
+    ordered = list(dict.fromkeys(contains[:limit] + close))[:limit]
+    return [c if c in extra else f"{packages_defining(c, 1)[0]}::{_quote_if_needed(c)}" for c in ordered]

@@ -1,0 +1,354 @@
+{
+ "task": "parkingtower",
+ "files": 5,
+ "checker": {
+  "errors": 2,
+  "warnings": 2,
+  "syntax_errors": 1,
+  "hints": 1,
+  "files": {
+   "ParkingAnalysis.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "ParkingBehavior.sysml": {
+    "errors": 0,
+    "warnings": 1,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "warning",
+      "line": 33,
+      "rule": "_check_action_body_structure",
+      "message": "[8.2.2.17] アクション 'ParkingBehavior::RetrieveVehicle' に初期ノードがありません",
+      "syntax_error": null
+     }
+    ]
+   },
+   "ParkingDefinitions.sysml": {
+    "errors": 2,
+    "warnings": 0,
+    "syntax_errors": 1,
+    "hints": 1,
+    "issues": [
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "parse",
+      "message": "no viable alternative at input 'attributemessage' (line 20, column 18)",
+      "syntax_error": true
+     },
+     {
+      "severity": "error",
+      "line": 20,
+      "rule": "_check_usage_kinds_scoped",
+      "message": "A flow usage must be typed by flow definitions. 型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）か、型そのものが解決できていない（先にそちらを直す）",
+      "syntax_error": null
+     }
+    ]
+   },
+   "ParkingRequirements.sysml": {
+    "errors": 0,
+    "warnings": 1,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "warning",
+      "line": 31,
+      "rule": "_check_verification_verdict_literal",
+      "message": "検証ケース 'RetrievalTimeTest' の判定が数を直接比べている。要求の値を書き写すと、要求を変えても検証が追従しない。要求の属性（`<要求>.<属性>`）か要求の呼び出し（`<要求>(<対象>)`）で判定する",
+      "syntax_error": null
+     }
+    ]
+   },
+   "ParkingStructure.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   }
+  }
+ },
+ "coverage": {
+  "ok": 39,
+  "total": 41,
+  "rate": 0.9512195121951219,
+  "items": [
+   {
+    "group": "parts",
+    "item": "昇降装置",
+    "ok": true,
+    "by": "Lifter"
+   },
+   {
+    "group": "parts",
+    "item": "旋回装置",
+    "ok": true,
+    "by": "Turntable"
+   },
+   {
+    "group": "parts",
+    "item": "横行台車",
+    "ok": true,
+    "by": "TraverseCarriage"
+   },
+   {
+    "group": "parts",
+    "item": "パレット",
+    "ok": true,
+    "by": "Pallet"
+   },
+   {
+    "group": "parts",
+    "item": "ゲート",
+    "ok": true,
+    "by": "EntranceGate"
+   },
+   {
+    "group": "parts",
+    "item": "車両検知センサー",
+    "ok": true,
+    "by": "VehicleSensor"
+   },
+   {
+    "group": "parts",
+    "item": "制御盤",
+    "ok": true,
+    "by": "ControlBoard"
+   },
+   {
+    "group": "parts",
+    "item": "操作盤",
+    "ok": true,
+    "by": "OperationPanel"
+   },
+   {
+    "group": "external",
+    "item": "利用者",
+    "ok": true,
+    "by": "User"
+   },
+   {
+    "group": "external",
+    "item": "車両",
+    "ok": true,
+    "by": "TraverseCarriage"
+   },
+   {
+    "group": "external",
+    "item": "管理事務所",
+    "ok": true,
+    "by": "ManagementOffice"
+   },
+   {
+    "group": "attributes",
+    "item": "収容台数",
+    "ok": true,
+    "by": "hourlyRetrievalCount"
+   },
+   {
+    "group": "attributes",
+    "item": "昇降速度",
+    "ok": true,
+    "by": "liftingSpeed"
+   },
+   {
+    "group": "attributes",
+    "item": "最大車両質量",
+    "ok": true,
+    "by": "vehicleMass"
+   },
+   {
+    "group": "attributes",
+    "item": "パレットの寸法",
+    "ok": true,
+    "by": "PalletDimensions"
+   },
+   {
+    "group": "attributes",
+    "item": "平均時間",
+    "ok": true,
+    "by": "averageHandlingTime"
+   },
+   {
+    "group": "ports",
+    "item": "入庫・出庫の要求",
+    "ok": true,
+    "by": "RequestPort"
+   },
+   {
+    "group": "ports",
+    "item": "検知",
+    "ok": true,
+    "by": "DetectionPort"
+   },
+   {
+    "group": "ports",
+    "item": "駆動指令",
+    "ok": true,
+    "by": "DrivePort"
+   },
+   {
+    "group": "ports",
+    "item": "状態・警報",
+    "ok": false,
+    "by": null
+   },
+   {
+    "group": "actions",
+    "item": "要求を受け付ける",
+    "ok": true,
+    "by": "AcceptRetrievalRequest"
+   },
+   {
+    "group": "actions",
+    "item": "パレットの位置を探す",
+    "ok": true,
+    "by": "LocatePallet"
+   },
+   {
+    "group": "actions",
+    "item": "パレットを搬送する",
+    "ok": true,
+    "by": "AcceptRetrievalRequest"
+   },
+   {
+    "group": "actions",
+    "item": "車両を旋回させる",
+    "ok": true,
+    "by": "TurnVehicle"
+   },
+   {
+    "group": "actions",
+    "item": "出庫を確認する",
+    "ok": true,
+    "by": "OpenGateAndConfirmExit"
+   },
+   {
+    "group": "states",
+    "item": "待機",
+    "ok": true,
+    "by": "standby"
+   },
+   {
+    "group": "states",
+    "item": "入庫中",
+    "ok": false,
+    "by": null
+   },
+   {
+    "group": "states",
+    "item": "出庫中",
+    "ok": true,
+    "by": "retrieving"
+   },
+   {
+    "group": "states",
+    "item": "一時停止",
+    "ok": true,
+    "by": "pausedEntering"
+   },
+   {
+    "group": "states",
+    "item": "故障",
+    "ok": true,
+    "by": "fault"
+   },
+   {
+    "group": "calc",
+    "item": "1 時間の出庫台数",
+    "ok": true,
+    "by": "HourlyRetrievalCapacity"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 4
+   },
+   {
+    "group": "counts",
+    "item": "interface_use >= 2",
+    "ok": true,
+    "by": 6
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 15
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 6
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 2",
+    "ok": true,
+    "by": 15
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 1,
+   "where": [
+    "RetrievalTimeTest"
+   ]
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 1,
+   "where": [
+    "tower.controller.monitoring / office.monitoring"
+   ]
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 2
+ }
+}

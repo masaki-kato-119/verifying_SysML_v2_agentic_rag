@@ -1,0 +1,234 @@
+{
+ "task": "ticketgate",
+ "files": 2,
+ "checker": {
+  "errors": 0,
+  "warnings": 7,
+  "syntax_errors": 0,
+  "hints": 0,
+  "files": {
+   "GateBehaviorRequirements.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "GateStructure.sysml": {
+    "errors": 0,
+    "warnings": 7,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "warning",
+      "line": 67,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'CardPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 71,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'CardInfoPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 74,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'PassagePort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 78,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'DoorCommandPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 85,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'DisplayPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 93,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'CardPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 115,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'FarePort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 22,
+  "total": 22,
+  "rate": 1.0,
+  "items": [
+   {
+    "group": "parts",
+    "item": "IC カードリーダー",
+    "ok": true,
+    "by": "CardReader"
+   },
+   {
+    "group": "parts",
+    "item": "制御器",
+    "ok": true,
+    "by": "Controller"
+   },
+   {
+    "group": "parts",
+    "item": "扉",
+    "ok": true,
+    "by": "Door"
+   },
+   {
+    "group": "parts",
+    "item": "通過センサー",
+    "ok": true,
+    "by": "PassageSensor"
+   },
+   {
+    "group": "parts",
+    "item": "表示器",
+    "ok": true,
+    "by": "Display"
+   },
+   {
+    "group": "parts",
+    "item": "乗客",
+    "ok": true,
+    "by": "Passenger"
+   },
+   {
+    "group": "parts",
+    "item": "駅のサーバ",
+    "ok": true,
+    "by": "StationServer"
+   },
+   {
+    "group": "attributes",
+    "item": "通過時間",
+    "ok": true,
+    "by": "maxJudgementTime"
+   },
+   {
+    "group": "attributes",
+    "item": "扉の閉じる速さ",
+    "ok": true,
+    "by": "maxJudgementTime"
+   },
+   {
+    "group": "ports",
+    "item": "カード情報",
+    "ok": true,
+    "by": "CardPort"
+   },
+   {
+    "group": "ports",
+    "item": "照会",
+    "ok": true,
+    "by": "FarePort"
+   },
+   {
+    "group": "ports",
+    "item": "開閉指令",
+    "ok": true,
+    "by": "DoorCommandPort"
+   },
+   {
+    "group": "states",
+    "item": "開",
+    "ok": true,
+    "by": "opened"
+   },
+   {
+    "group": "states",
+    "item": "閉",
+    "ok": true,
+    "by": "blocked"
+   },
+   {
+    "group": "states",
+    "item": "警告",
+    "ok": true,
+    "by": "warning"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 6
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 3",
+    "ok": true,
+    "by": 7
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 2",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 2",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 2",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 2",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 0,
+   "where": []
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 0
+ }
+}

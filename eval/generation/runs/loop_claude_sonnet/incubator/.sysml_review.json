@@ -1,0 +1,54 @@
+{
+ "max_rounds": 6,
+ "rounds": [
+  {
+   "round": 1,
+   "time": "2026-12-24T02:43:44Z",
+   "digest": "97a5aa9a3b2675fc",
+   "syntax": 24,
+   "errors": 28,
+   "design": 0,
+   "fixed": 0,
+   "unchanged": 0,
+   "status": "continue",
+   "signatures": [
+    "IncubatorBehavior.sysml|syntax|bind airSetpoint = decide.airSetpoint;|extraneous input '.' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME}",
+    "IncubatorBehavior.sysml|syntax|bind airSetpoint = decide.airSetpoint;|mismatched input 'decide' expecting {'[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME}",
+    "IncubatorBehavior.sysml|syntax|bind mode = decide.mode;|extraneous input '.' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME}",
+    "IncubatorBehavior.sysml|syntax|bind mode = decide.mode;|mismatched input 'decide' expecting {'[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME}",
+    "IncubatorBehavior.sysml|syntax|bind skinSetpoint = decide.skinSetpoint;|extraneous input '.' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME}",
+    "IncubatorBehavior.sysml|syntax|bind skinSetpoint = decide.skinSetpoint;|mismatched input 'decide' expecting {'[', 'interaction', 'participant', 'type', 'ordered', 'nonunique', '$', ID, QUOTED_NAME}",
+    "IncubatorBehavior.sysml|syntax|flow decide.controlledTemperature to control.controlledTemperature;|extraneous input '.' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME}",
+    "IncubatorBehavior.sysml|syntax|flow decide.controlledTemperature to control.controlledTemperature;|mismatched input ';' expecting {'=', ':='}",
+    "IncubatorBehavior.sysml|syntax|flow decide.controlledTemperature to control.controlledTemperature;|mismatched input 'to' expecting {'{', ';'}",
+    "IncubatorBehavior.sysml|syntax|flow decide.controlledTemperature to control.controlledTemperature;|no viable alternative at input 'flowdecide'",
+    "IncubatorBehavior.sysml|syntax|flow decide.targetTemperature to control.targetTemperature;|extraneous input '.' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME}",
+    "IncubatorBehavior.sysml|syntax|flow decide.targetTemperature to control.targetTemperature;|mismatched input ';' expecting {'=', ':='}",
+    "IncubatorBehavior.sysml|syntax|flow decide.targetTemperature to control.targetTemperature;|mismatched input 'to' expecting {'{', ';'}",
+    "IncubatorBehavior.sysml|syntax|flow decide.targetTemperature to control.targetTemperature;|no viable alternative at input 'flowdecide'",
+    "IncubatorBehavior.sysml|syntax|flow measure.airTemperature to decide.airTemperature;|extraneous input '.' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME}",
+    "IncubatorBehavior.sysml|syntax|flow measure.airTemperature to decide.airTemperature;|mismatched input 'to' expecting {'=', ':='}",
+    "IncubatorBehavior.sysml|syntax|flow measure.airTemperature to decide.airTemperature;|no viable alternative at input 'flowmeasure.airTemperaturetodecide'",
+    "IncubatorBehavior.sysml|syntax|flow measure.skinTemperature to decide.skinTemperature;|extraneous input '.' expecting {'<', '{', ';', 'type', ID, QUOTED_NAME}",
+    "IncubatorBehavior.sysml|syntax|flow measure.skinTemperature to decide.skinTemperature;|mismatched input 'to' expecting {'=', ':='}",
+    "IncubatorBehavior.sysml|syntax|flow measure.skinTemperature to decide.skinTemperature;|no viable alternative at input 'flowmeasure.skinTemperaturetodecide'",
+    "IncubatorBehavior.sysml|syntax|then action control : ControlClimate;|mismatched input 'then' expecting '}'",
+    "IncubatorBehavior.sysml|syntax|then action decide : DecideTarget;|no viable alternative at input 'decide'",
+    "IncubatorBehavior.sysml|syntax|then action decide : DecideTarget;|no viable alternative at input 'then'",
+    "IncubatorBehavior.sysml|syntax|then action detect : DetectAbnormality;|missing EOF at 'then'"
+   ]
+  },
+  {
+   "round": 2,
+   "time": "2026-12-24T02:44:08Z",
+   "digest": "3ccf5e62df8b7a70",
+   "syntax": 0,
+   "errors": 0,
+   "design": 0,
+   "fixed": 24,
+   "unchanged": 0,
+   "status": "done",
+   "signatures": []
+  }
+ ]
+}

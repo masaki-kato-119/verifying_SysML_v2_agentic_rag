@@ -1,0 +1,17 @@
+{
+ "max_rounds": 6,
+ "rounds": [
+  {
+   "round": 1,
+   "time": "2026-12-24T02:38:07Z",
+   "digest": "7f6707f77829fe07",
+   "syntax": 0,
+   "errors": 0,
+   "design": 0,
+   "fixed": 0,
+   "unchanged": 0,
+   "status": "done",
+   "signatures": []
+  }
+ ]
+}

@@ -25,7 +25,7 @@
 
 ## 意味の誤り（`measure.semantic_errors`）
 
-前の評価（`sysml_models/eval/RESULT_sonnet.md` の R23〜R26）で、検証ツールでは見つからず、チェックリストが無いと残った誤り。AST から機械的に数える。
+前の評価（`sysml_models/eval/RESULT_sonnet.md` の R23〜R26）で、検証ツールでは見つからず、チェックリストが無いと残った誤り。AST から機械的に数える（検査は `sysml_v2_checker_advanced/design_checks.py`。MCP の `review_sysml_model` と同じ）。
 
 | 列 | 数えるもの |
 |---|---|
@@ -70,6 +70,18 @@
 
 ```
 .venv\Scripts\python.exe -I eval\generation\trace_compare.py --run <名前かフォルダ> [--only <文字列>] [--out 結果.json]
+```
+
+## 書く → 検証 → 直すの流れで書かせる（F4）
+
+`loop_client.py serve` でチェッカーの MCP サーバー（Pilot つき）を 127.0.0.1 に立て、書き手のサブエージェントには
+`loop_client.py prompt <課題> <フォルダ>` の手順どおりに、`guide`・`lookup`・`review` のコマンドで進めさせる。
+書き手は `.sysml` をフォルダに直接書く（`raw_response.txt` は無い）。往復の記録は `.sysml_review.json`。
+測るのは同じ `measure`・`table`。2 つの run を同じ課題だけで比べるのは `versus`。
+
+```
+.venv\Scripts\python.exe -I eval\generation\loop_client.py serve
+.venv\Scripts\python.exe -I eval\generation\run.py versus --run <基準の run> --b <流れの run>
 ```
 
 ## 結果

@@ -171,7 +171,43 @@ SysMLテキストを直接指定してSemantic Modelを取得します（`get_se
 `lint_sysml_file` も、この表から、満たす要素の無い要求・検証の無い要求を `info`（`_check_requirement_trace`）で、
 検証ケースの判定が数を直接比べている（要求の属性を使っていない）ものを `warning`（`_check_verification_verdict_literal`）で返す。
 
-### 10. `get_server_info`
+### 10. `review_sysml_model`
+モデルのフォルダ全体を検証し、直すべき指摘を直す順にまとめて返します（書く → 検証 → 直すの流れ）。ファイルは直しません。
+LLM も呼びません（直すのは呼び出し側の LLM）。
+
+**パラメータ:**
+- `directory`: モデルのフォルダ（サブフォルダも含む `.sysml` をすべて検証する）
+- `start`: 新しく書き始めるとき `true`（往復の記録を消して 1 回目から数える）
+- `max_rounds`: 往復の上限（デフォルト: 6）
+
+**戻り値:**
+- `status`: `continue`（直して呼び直す）/ `done`（エラーと設計の指摘が無い）/ `stop`（止めて利用者に伝える）
+- `stop_reason`: `clean` / `max_rounds` / `stalled`（同じ指摘が減らない）/ `design_only`（設計の指摘だけが残る）
+- `next_action`: 次にすること
+- `problems`: 同じ直し方ごとにまとめた指摘（`kind`・`message`・`hint`・`found_by`・`count`・`places`）。`kind` は直す順に
+  `syntax`・`model`・`design`（検証器がエラーにしない設計の誤り。`design_checks.py`）・`checker_only`（参照実装がエラーにしていない。参考）
+- `requirements`: 満たす要素・検証の無い要求、`history`: 往復ごとの件数、`pilot`: 参照実装を使ったか
+
+往復の記録は、モデルのフォルダの `.sysml_review.json` に残ります。
+
+**参照実装（Pilot）の検証も使う（任意）:** 環境変数 `SYSML_PILOT_MCP` に、`validate_sysml` を持つ MCP サーバー
+（sysml-mcp-server）の起動のコマンドを書きます。JSON の配列か、実行ファイルのパス 1 つです。無ければチェッカーだけで検証します。
+
+```json
+"env": {"SYSML_PILOT_MCP": "[\"C:/path/to/python.exe\", \"-m\", \"sysml_mcp.server\"]"}
+```
+
+### 11. `lookup_sysml_name`
+型・単位・要素の名前が、標準ライブラリ（と `directory` のモデル）にあるかを確かめます。あれば書くべき import を、
+無ければ近い名前を返します。
+
+### 12. `get_sysml_writing_guide`
+書き方の手引き（`writing_guide.md`。多い誤りと正しい書き方、参照実装で確かめた見本）を返します。
+
+### プロンプト `write_sysml_model`
+仕様（`spec`）とフォルダ（`directory`）から、手引きを読む → 書く → `review_sysml_model` → 直す、の手順を LLM に渡します。
+
+### 13. `get_server_info`
 MCPサーバーの情報を取得します。
 
 **戻り値:**

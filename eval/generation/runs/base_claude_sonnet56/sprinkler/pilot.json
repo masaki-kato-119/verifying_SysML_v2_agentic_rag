@@ -1,0 +1,44 @@
+{
+ "pilot_version": "jupyter-sysml-kernel-0.63.1-all.jar",
+ "errors": 0,
+ "warnings": 3,
+ "syntax_errors": 0,
+ "files": {
+  "SprinklerBehavior.sysml": {
+   "errors": 0,
+   "warnings": 3,
+   "syntax_errors": 0,
+   "issues": [
+    {
+     "severity": "warning",
+     "line": 75,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'thresholdPercent' from MorningWatering"
+    },
+    {
+     "severity": "warning",
+     "line": 76,
+     "column": 24,
+     "syntax_error": false,
+     "message": "Duplicate of inherited member name 'durationMin' from MorningWatering"
+    },
+    {
+     "severity": "warning",
+     "line": 76,
+     "column": 21,
+     "syntax_error": false,
+     "message": "Bound features should have conforming types"
+    }
+   ]
+  },
+  "SprinklerStructure.sysml": {
+   "errors": 0,
+   "warnings": 0,
+   "syntax_errors": 0,
+   "issues": []
+  }
+ },
+ "hidden": [],
+ "unindexed": []
+}

@@ -1,0 +1,173 @@
+=== file: RiceCookerStructure.sysml ===
+package RiceCookerStructure {
+    private import ScalarValues::*;
+    private import ISQ::*;
+    private import SI::*;
+
+    item def Setting {
+        attribute keepWarmSetting : CelsiusTemperatureValue;
+    }
+
+    item def Status {
+        attribute message : String;
+    }
+
+    item def Measurement {
+        attribute temperature : CelsiusTemperatureValue;
+    }
+
+    port def PanelPort {
+        out item setting : Setting;
+        in item status : Status;
+    }
+
+    port def MeasurementPort {
+        out item measurement : Measurement;
+    }
+
+    interface def PanelControlInterface {
+        end port panelSide : PanelPort;
+        end port controllerSide : ~PanelPort;
+
+        flow panelSide.setting to controllerSide.setting;
+        flow controllerSide.status to panelSide.status;
+    }
+
+    interface def MeasurementInterface {
+        end port sensorSide : MeasurementPort;
+        end port controllerSide : ~MeasurementPort;
+
+        flow sensorSide.measurement to controllerSide.measurement;
+    }
+
+    part def InnerPot;
+
+    part def IHHeater {
+        attribute outputPower : PowerValue;
+    }
+
+    part def TemperatureSensor {
+        port measurementOut : MeasurementPort;
+    }
+
+    part def Controller {
+        port panelIn : ~PanelPort;
+        port measurementIn : ~MeasurementPort;
+    }
+
+    part def OperationPanel {
+        port controlPort : PanelPort;
+    }
+
+    part def User;
+
+    part def RiceCooker {
+        attribute cookingCapacityGo : Real;
+        attribute keepWarmTemperature : CelsiusTemperatureValue;
+
+        part innerPot : InnerPot;
+        part heater : IHHeater;
+        part sensor : TemperatureSensor;
+        part controller : Controller;
+        part panel : OperationPanel;
+
+        interface panelControl : PanelControlInterface
+            connect panel.controlPort to controller.panelIn;
+
+        interface sensing : MeasurementInterface
+            connect sensor.measurementOut to controller.measurementIn;
+    }
+}
+
+=== file: RiceCookerBehavior.sysml ===
+package RiceCookerBehavior {
+    private import ScalarValues::*;
+    private import SI::*;
+    private import RiceCookerStructure::*;
+
+    attribute def Start;
+    attribute def BoilDetected;
+    attribute def Finish;
+    attribute def Cancel;
+
+    state def CookingStates {
+        entry; then standby;
+
+        state standby;
+        state soaking;
+        state heating;
+        state steaming;
+        state keepingWarm;
+
+        transition standby_to_soaking
+            first standby
+            accept Start
+            then soaking;
+
+        transition soaking_to_heating
+            first soaking
+            accept after 30 [min]
+            then heating;
+
+        transition heating_to_steaming
+            first heating
+            accept BoilDetected
+            then steaming;
+
+        transition steaming_to_keepingWarm
+            first steaming
+            accept Finish
+            then keepingWarm;
+
+        transition soaking_cancel
+            first soaking
+            accept Cancel
+            then standby;
+
+        transition heating_cancel
+            first heating
+            accept Cancel
+            then standby;
+
+        transition steaming_cancel
+            first steaming
+            accept Cancel
+            then standby;
+
+        transition keepingWarm_cancel
+            first keepingWarm
+            accept Cancel
+            then standby;
+    }
+
+    requirement def <'REQ-RC-001'> KeepWarmTemperatureRequirement {
+        doc /* 保温温度を 70〜75 °C に保つ */
+
+        subject cooker : RiceCooker;
+
+        require constraint {
+            cooker.keepWarmTemperature >= 70 ['°C'] and
+            cooker.keepWarmTemperature <= 75 ['°C']
+        }
+    }
+
+    part riceCookerContext {
+        part user : User;
+
+        part riceCooker : RiceCooker {
+            attribute :>> cookingCapacityGo = 5.5;
+            attribute :>> keepWarmTemperature = 73 ['°C'];
+            part :>> heater {
+                attribute :>> outputPower = 1200 [W];
+            }
+
+            exhibit state cooking : CookingStates;
+        }
+
+        connection operation connect user to riceCooker.panel;
+
+        requirement keepWarmRequirement : KeepWarmTemperatureRequirement;
+
+        satisfy keepWarmRequirement by riceCooker;
+    }
+}

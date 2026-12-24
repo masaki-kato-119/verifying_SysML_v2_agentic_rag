@@ -1,0 +1,360 @@
+{
+ "task": "tramdoor",
+ "files": 7,
+ "checker": {
+  "errors": 0,
+  "warnings": 2,
+  "syntax_errors": 0,
+  "hints": 0,
+  "files": {
+   "DoorAnalysis.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "DoorBehavior.sysml": {
+    "errors": 0,
+    "warnings": 1,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "warning",
+      "line": 28,
+      "rule": "_check_action_body_structure",
+      "message": "[8.2.2.17] アクション 'DoorBehavior::ServeStop' に初期ノードがありません",
+      "syntax_error": null
+     }
+    ]
+   },
+   "DoorConfiguration.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "DoorDefinitions.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "DoorRequirements.sysml": {
+    "errors": 0,
+    "warnings": 1,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "warning",
+      "line": 35,
+      "rule": "_check_verification_verdict_literal",
+      "message": "検証ケース 'PinchForceTest' の判定が数を直接比べている。要求の値を書き写すと、要求を変えても検証が追従しない。要求の属性（`<要求>.<属性>`）か要求の呼び出し（`<要求>(<対象>)`）で判定する",
+      "syntax_error": null
+     }
+    ]
+   },
+   "DoorStateMachine.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "DoorStructure.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   }
+  }
+ },
+ "coverage": {
+  "ok": 40,
+  "total": 42,
+  "rate": 0.9523809523809523,
+  "items": [
+   {
+    "group": "parts",
+    "item": "ドア制御器",
+    "ok": true,
+    "by": "DoorController"
+   },
+   {
+    "group": "parts",
+    "item": "ドア駆動モータ",
+    "ok": true,
+    "by": "DoorDriveMotor"
+   },
+   {
+    "group": "parts",
+    "item": "挟み込み検知センサー",
+    "ok": true,
+    "by": "PinchSensor"
+   },
+   {
+    "group": "parts",
+    "item": "開閉ボタン",
+    "ok": true,
+    "by": "DoorButton"
+   },
+   {
+    "group": "parts",
+    "item": "ドア状態スイッチ",
+    "ok": true,
+    "by": "DoorStateSwitch"
+   },
+   {
+    "group": "parts",
+    "item": "ステップ照明",
+    "ok": true,
+    "by": "StepLight"
+   },
+   {
+    "group": "parts",
+    "item": "車内放送装置",
+    "ok": true,
+    "by": "AnnouncementDevice"
+   },
+   {
+    "group": "external",
+    "item": "運転士",
+    "ok": true,
+    "by": "Driver"
+   },
+   {
+    "group": "external",
+    "item": "乗客",
+    "ok": true,
+    "by": "Passenger"
+   },
+   {
+    "group": "external",
+    "item": "走行制御装置",
+    "ok": false,
+    "by": null
+   },
+   {
+    "group": "attributes",
+    "item": "ドアの幅",
+    "ok": true,
+    "by": "doorWidth"
+   },
+   {
+    "group": "attributes",
+    "item": "開閉時間",
+    "ok": true,
+    "by": "openingTime"
+   },
+   {
+    "group": "attributes",
+    "item": "検知力",
+    "ok": true,
+    "by": "measuredForce"
+   },
+   {
+    "group": "attributes",
+    "item": "モータ電圧",
+    "ok": true,
+    "by": "motorVoltage"
+   },
+   {
+    "group": "attributes",
+    "item": "ドアの数",
+    "ok": true,
+    "by": "doorCount"
+   },
+   {
+    "group": "ports",
+    "item": "開扉・閉扉の許可",
+    "ok": true,
+    "by": "PermissionPort"
+   },
+   {
+    "group": "ports",
+    "item": "要求",
+    "ok": true,
+    "by": "ButtonPort"
+   },
+   {
+    "group": "ports",
+    "item": "検知",
+    "ok": false,
+    "by": null
+   },
+   {
+    "group": "ports",
+    "item": "駆動指令",
+    "ok": true,
+    "by": "DrivePort"
+   },
+   {
+    "group": "ports",
+    "item": "戸閉の確認",
+    "ok": true,
+    "by": "DoorClosedPort"
+   },
+   {
+    "group": "actions",
+    "item": "停車を確認する",
+    "ok": true,
+    "by": "ConfirmStop"
+   },
+   {
+    "group": "actions",
+    "item": "ドアを開く",
+    "ok": true,
+    "by": "OpenDoor"
+   },
+   {
+    "group": "actions",
+    "item": "乗降を待つ",
+    "ok": true,
+    "by": "WaitForBoarding"
+   },
+   {
+    "group": "actions",
+    "item": "閉扉を予告する",
+    "ok": true,
+    "by": "AnnounceClosing"
+   },
+   {
+    "group": "actions",
+    "item": "ドアを閉める",
+    "ok": true,
+    "by": "CloseDoor"
+   },
+   {
+    "group": "actions",
+    "item": "戸閉を通知する",
+    "ok": true,
+    "by": "ConfirmStop"
+   },
+   {
+    "group": "states",
+    "item": "閉・施錠",
+    "ok": true,
+    "by": "closedLocked"
+   },
+   {
+    "group": "states",
+    "item": "開扉中",
+    "ok": true,
+    "by": "opening"
+   },
+   {
+    "group": "states",
+    "item": "開",
+    "ok": true,
+    "by": "opening"
+   },
+   {
+    "group": "states",
+    "item": "閉扉中",
+    "ok": true,
+    "by": "closing"
+   },
+   {
+    "group": "states",
+    "item": "再開扉",
+    "ok": true,
+    "by": "reopening"
+   },
+   {
+    "group": "calc",
+    "item": "停車時間",
+    "ok": true,
+    "by": "StopDwellTime"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 5
+   },
+   {
+    "group": "counts",
+    "item": "interface_use >= 2",
+    "ok": true,
+    "by": 5
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 15
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 7
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 2",
+    "ok": true,
+    "by": 7
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 1,
+   "where": [
+    "PinchForceTest"
+   ]
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 2,
+   "where": [
+    "driver.permissionOut / doorSystem.controller.permissionIn",
+    "doorSystem.controller.closedOut / travelController.closedIn"
+   ]
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 3
+ }
+}

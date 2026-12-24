@@ -1,0 +1,324 @@
+{
+ "task": "incubator",
+ "files": 4,
+ "checker": {
+  "errors": 0,
+  "warnings": 0,
+  "syntax_errors": 0,
+  "hints": 0,
+  "files": {
+   "IncubatorBehavior.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "IncubatorDefinitions.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "IncubatorRequirements.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "IncubatorStructure.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   }
+  }
+ },
+ "coverage": {
+  "ok": 42,
+  "total": 43,
+  "rate": 0.9767441860465116,
+  "items": [
+   {
+    "group": "parts",
+    "item": "フード",
+    "ok": true,
+    "by": "Hood"
+   },
+   {
+    "group": "parts",
+    "item": "ヒーター",
+    "ok": true,
+    "by": "Heater"
+   },
+   {
+    "group": "parts",
+    "item": "加湿器",
+    "ok": true,
+    "by": "Humidifier"
+   },
+   {
+    "group": "parts",
+    "item": "ファン",
+    "ok": true,
+    "by": "Fan"
+   },
+   {
+    "group": "parts",
+    "item": "皮膚温センサー",
+    "ok": true,
+    "by": "SkinTemperatureSensor"
+   },
+   {
+    "group": "parts",
+    "item": "器内温度センサー",
+    "ok": true,
+    "by": "SkinTemperatureSensor"
+   },
+   {
+    "group": "parts",
+    "item": "湿度センサー",
+    "ok": true,
+    "by": "Humidifier"
+   },
+   {
+    "group": "parts",
+    "item": "制御器",
+    "ok": true,
+    "by": "Controller"
+   },
+   {
+    "group": "parts",
+    "item": "警報器",
+    "ok": true,
+    "by": "AlarmUnit"
+   },
+   {
+    "group": "parts",
+    "item": "表示・操作部",
+    "ok": true,
+    "by": "OperationPanel"
+   },
+   {
+    "group": "external",
+    "item": "看護師",
+    "ok": true,
+    "by": "Nurse"
+   },
+   {
+    "group": "external",
+    "item": "新生児",
+    "ok": true,
+    "by": "Neonate"
+   },
+   {
+    "group": "external",
+    "item": "病院の監視システム",
+    "ok": true,
+    "by": "HospitalMonitoringSystem"
+   },
+   {
+    "group": "attributes",
+    "item": "設定器内温度",
+    "ok": true,
+    "by": "airInput"
+   },
+   {
+    "group": "attributes",
+    "item": "設定皮膚温",
+    "ok": true,
+    "by": "skinInput"
+   },
+   {
+    "group": "attributes",
+    "item": "相対湿度",
+    "ok": true,
+    "by": "humidityInput"
+   },
+   {
+    "group": "attributes",
+    "item": "ヒーター出力",
+    "ok": true,
+    "by": "power"
+   },
+   {
+    "group": "attributes",
+    "item": "警報音量",
+    "ok": true,
+    "by": "minimumVolume"
+   },
+   {
+    "group": "ports",
+    "item": "計測値",
+    "ok": true,
+    "by": "AirTemperaturePort"
+   },
+   {
+    "group": "ports",
+    "item": "駆動指令",
+    "ok": true,
+    "by": "HeaterDrivePort"
+   },
+   {
+    "group": "ports",
+    "item": "設定・表示",
+    "ok": true,
+    "by": "operation"
+   },
+   {
+    "group": "ports",
+    "item": "警報",
+    "ok": true,
+    "by": "AlarmPort"
+   },
+   {
+    "group": "ports",
+    "item": "記録・警報の送信",
+    "ok": true,
+    "by": "AirTemperaturePort"
+   },
+   {
+    "group": "actions",
+    "item": "計測する",
+    "ok": true,
+    "by": "MeasureEnvironment"
+   },
+   {
+    "group": "actions",
+    "item": "目標を決める",
+    "ok": true,
+    "by": "DecideTarget"
+   },
+   {
+    "group": "actions",
+    "item": "制御する",
+    "ok": true,
+    "by": "ControlClimate"
+   },
+   {
+    "group": "actions",
+    "item": "警報する",
+    "ok": false,
+    "by": null
+   },
+   {
+    "group": "states",
+    "item": "準備中（予熱）",
+    "ok": true,
+    "by": "preheating"
+   },
+   {
+    "group": "states",
+    "item": "器内温制御",
+    "ok": true,
+    "by": "airControl"
+   },
+   {
+    "group": "states",
+    "item": "皮膚温制御",
+    "ok": true,
+    "by": "skinControl"
+   },
+   {
+    "group": "states",
+    "item": "警報",
+    "ok": true,
+    "by": "alarming"
+   },
+   {
+    "group": "states",
+    "item": "停止",
+    "ok": true,
+    "by": "stopped"
+   },
+   {
+    "group": "calc",
+    "item": "予熱時間",
+    "ok": true,
+    "by": "PreheatTime"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 9
+   },
+   {
+    "group": "counts",
+    "item": "interface_use >= 2",
+    "ok": true,
+    "by": 10
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 23
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 1
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 2",
+    "ok": true,
+    "by": 15
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 0,
+   "where": []
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 0
+ }
+}

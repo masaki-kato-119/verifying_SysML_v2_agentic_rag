@@ -1,0 +1,201 @@
+{
+ "task": "hairdryer",
+ "files": 2,
+ "checker": {
+  "errors": 0,
+  "warnings": 2,
+  "syntax_errors": 0,
+  "hints": 0,
+  "files": {
+   "HairDryerBehaviorRequirements.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "HairDryerStructure.sysml": {
+    "errors": 0,
+    "warnings": 2,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "warning",
+      "line": 36,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'PowerPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 48,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'OverheatPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 22,
+  "total": 22,
+  "rate": 1.0,
+  "items": [
+   {
+    "group": "parts",
+    "item": "本体",
+    "ok": true,
+    "by": "ControlledHairDryer"
+   },
+   {
+    "group": "parts",
+    "item": "ファンモーター",
+    "ok": true,
+    "by": "FanMotor"
+   },
+   {
+    "group": "parts",
+    "item": "ヒーター",
+    "ok": true,
+    "by": "Heater"
+   },
+   {
+    "group": "parts",
+    "item": "温度ヒューズ",
+    "ok": true,
+    "by": "ThermalFuse"
+   },
+   {
+    "group": "parts",
+    "item": "温度センサー",
+    "ok": true,
+    "by": "TemperatureSensor"
+   },
+   {
+    "group": "parts",
+    "item": "切替スイッチ",
+    "ok": true,
+    "by": "SelectorSwitch"
+   },
+   {
+    "group": "parts",
+    "item": "コンセント",
+    "ok": true,
+    "by": "Outlet"
+   },
+   {
+    "group": "attributes",
+    "item": "ヒーター出力",
+    "ok": true,
+    "by": "power"
+   },
+   {
+    "group": "attributes",
+    "item": "風量",
+    "ok": true,
+    "by": "airFlowRate"
+   },
+   {
+    "group": "attributes",
+    "item": "吹き出し温度",
+    "ok": true,
+    "by": "outletTemperature"
+   },
+   {
+    "group": "ports",
+    "item": "給電",
+    "ok": true,
+    "by": "PowerPort"
+   },
+   {
+    "group": "ports",
+    "item": "過熱の検知",
+    "ok": true,
+    "by": "OverheatPort"
+   },
+   {
+    "group": "states",
+    "item": "オフ",
+    "ok": true,
+    "by": "off"
+   },
+   {
+    "group": "states",
+    "item": "送風（冷風）",
+    "ok": true,
+    "by": "coolAir"
+   },
+   {
+    "group": "states",
+    "item": "温風",
+    "ok": true,
+    "by": "hotAir"
+   },
+   {
+    "group": "states",
+    "item": "過熱停止",
+    "ok": true,
+    "by": "overheatStop"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 4",
+    "ok": true,
+    "by": 10
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 2",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 2",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 2",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 2",
+    "ok": true,
+    "by": 2
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 1,
+   "where": [
+    "outlet.powerOut / dryer.body.powerIn"
+   ]
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 1
+ }
+}

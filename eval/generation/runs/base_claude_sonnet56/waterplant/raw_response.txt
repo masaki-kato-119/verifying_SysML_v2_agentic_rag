@@ -1,0 +1,384 @@
+=== file: WaterPlantDefinitions.sysml ===
+package WaterPlantDefinitions {
+    private import ScalarValues::*;
+
+    doc /* 浄水設備で流れるもの、ポート、インタフェースの定義 */
+
+    item def RawWater {
+        attribute turbidity : Real; // 度
+    }
+    item def FlocculatedWater;
+    item def FilteredWater;
+    item def CleanWater {
+        attribute turbidity : Real;        // 度
+        attribute residualChlorine : Real; // mg/L
+    }
+
+    item def Measurement {
+        attribute value : Real;
+    }
+    item def OperationCommand {
+        attribute setpoint : Real;
+    }
+    item def OperatorInput;
+    item def Alarm {
+        attribute message : String;
+    }
+
+    port def RawWaterPort {
+        out item water : RawWater;
+    }
+    port def CleanWaterPort {
+        out item water : CleanWater;
+    }
+    port def MeasurementPort {
+        out item measurement : Measurement;
+    }
+    port def CommandPort {
+        out item command : OperationCommand;
+    }
+    port def OperationPort {
+        in item input : OperatorInput;
+        out item alarm : Alarm;
+    }
+
+    interface def RawWaterInterface {
+        end port source : RawWaterPort;
+        end port intake : ~RawWaterPort;
+        flow of RawWater from source.water to intake.water;
+    }
+    interface def MeasurementInterface {
+        end port instrument : MeasurementPort;
+        end port monitor : ~MeasurementPort;
+        flow of Measurement from instrument.measurement to monitor.measurement;
+    }
+    interface def CommandInterface {
+        end port controller : CommandPort;
+        end port actuator : ~CommandPort;
+        flow of OperationCommand from controller.command to actuator.command;
+    }
+    interface def WaterSupplyInterface {
+        end port supplier : CleanWaterPort;
+        end port network : ~CleanWaterPort;
+        flow of CleanWater from supplier.water to network.water;
+    }
+    interface def OperationInterface {
+        end port panel : OperationPort;
+        end port operator : ~OperationPort;
+        flow of Alarm from panel.alarm to operator.alarm;
+        flow of OperatorInput from operator.input to panel.input;
+    }
+}
+
+=== file: WaterPlantBehavior.sysml ===
+package WaterPlantBehavior {
+    private import ScalarValues::*;
+    private import WaterPlantDefinitions::*;
+
+    action def IntakeWater {
+        in item source : RawWater;
+        out item drawn : RawWater;
+    }
+    action def CoagulateAndSettle {
+        in item drawn : RawWater;
+        out item settled : FlocculatedWater;
+    }
+    action def FilterWater {
+        in item settled : FlocculatedWater;
+        out item filtered : FilteredWater;
+    }
+    action def Disinfect {
+        in item filtered : FilteredWater;
+        out item disinfected : CleanWater;
+    }
+    action def CheckAndDeliver {
+        in item disinfected : CleanWater;
+        out item delivered : CleanWater;
+    }
+
+    action def PurifyRawWater {
+        doc /* 原水を浄化する */
+        in item rawWater : RawWater;
+        out item cleanWater : CleanWater;
+
+        action intake : IntakeWater {
+            in item source = PurifyRawWater::rawWater;
+            out item drawn;
+        }
+        action coagulate : CoagulateAndSettle;
+        action filtration : FilterWater;
+        action disinfect : Disinfect;
+        action deliver : CheckAndDeliver {
+            in item disinfected;
+            out item delivered;
+        }
+
+        first start then intake;
+        first intake then coagulate;
+        first coagulate then filtration;
+        first filtration then disinfect;
+        first disinfect then deliver;
+        first deliver then done;
+
+        flow from intake.drawn to coagulate.drawn;
+        flow from coagulate.settled to filtration.settled;
+        flow from filtration.filtered to disinfect.filtered;
+        flow from disinfect.disinfected to deliver.disinfected;
+
+        bind cleanWater = deliver.delivered;
+    }
+
+    attribute def StopCommand;
+    attribute def StartCommand;
+    attribute def FaultDetected;
+    attribute def FaultCleared;
+    attribute def BackwashCompleted;
+
+    state def OperationStates {
+        doc /* 設備の運転の状態 */
+        in attribute headLoss : Real;          // m
+        in attribute headLossLimit : Real;     // m
+        in attribute rawTurbidity : Real;      // 度
+        in attribute rawTurbidityLimit : Real; // 度
+
+        entry; then stopped;
+
+        state stopped;
+        state normal;
+        state backwashing;
+        state highTurbidity;
+        state abnormal;
+
+        transition stopped_to_normal
+            first stopped
+            accept StartCommand
+            then normal;
+        transition normal_to_backwashing
+            first normal
+            accept when headLoss >= headLossLimit
+            then backwashing;
+        transition backwashing_to_normal
+            first backwashing
+            accept BackwashCompleted
+            then normal;
+        transition normal_to_highTurbidity
+            first normal
+            accept when rawTurbidity > rawTurbidityLimit
+            then highTurbidity;
+        transition highTurbidity_to_normal
+            first highTurbidity
+            accept when rawTurbidity <= rawTurbidityLimit
+            then normal;
+        transition highTurbidity_to_backwashing
+            first highTurbidity
+            accept when headLoss >= headLossLimit
+            then backwashing;
+        transition normal_to_stopped
+            first normal
+            accept StopCommand
+            then stopped;
+        transition highTurbidity_to_stopped
+            first highTurbidity
+            accept StopCommand
+            then stopped;
+        transition normal_to_abnormal
+            first normal
+            accept FaultDetected
+            then abnormal;
+        transition backwashing_to_abnormal
+            first backwashing
+            accept FaultDetected
+            then abnormal;
+        transition highTurbidity_to_abnormal
+            first highTurbidity
+            accept FaultDetected
+            then abnormal;
+        transition abnormal_to_stopped
+            first abnormal
+            accept FaultCleared
+            then stopped;
+    }
+}
+
+=== file: WaterPlantCalculations.sysml ===
+package WaterPlantCalculations {
+    private import ScalarValues::*;
+
+    calc def RequiredFiltrationArea {
+        doc /* 必要ろ過面積 [m^2] = 処理能力 [m^3/日] / ろ過速度 [m/日] */
+        in capacity : Real;
+        in filtrationRate : Real;
+        return area : Real = capacity / filtrationRate;
+    }
+}
+
+=== file: WaterPlantStructure.sysml ===
+package WaterPlantStructure {
+    private import ScalarValues::*;
+    private import WaterPlantDefinitions::*;
+    private import WaterPlantBehavior::*;
+    private import WaterPlantCalculations::*;
+
+    part def IntakePump {
+        port rawWaterIn : ~RawWaterPort;
+        port commandIn : ~CommandPort;
+    }
+    part def CoagulationSedimentationTank;
+    part def RapidSandFilter {
+        attribute filtrationRate : Real default 120.0; // m/日
+        attribute headLoss : Real;                     // m
+        attribute headLossLimit : Real default 2.0;    // m
+        attribute filtrationArea : Real;               // m^2
+    }
+    part def ChlorineInjector {
+        attribute injectionRate : Real default 1.0; // mg/L
+        port commandIn : ~CommandPort;
+    }
+    part def ClearWaterReservoir {
+        attribute volume : Real default 1000.0; // m^3
+        port supplyOut : CleanWaterPort;
+    }
+    part def TurbidityMeter {
+        port measurementOut : MeasurementPort;
+    }
+    part def ResidualChlorineMeter {
+        port measurementOut : MeasurementPort;
+    }
+    part def CentralMonitoringPanel {
+        port turbidityIn : ~MeasurementPort;
+        port chlorineIn : ~MeasurementPort;
+        port pumpCommandOut : CommandPort;
+        port injectorCommandOut : CommandPort;
+        port operation : OperationPort;
+    }
+
+    part def River {
+        port rawWaterOut : RawWaterPort;
+    }
+    part def DistributionNetwork {
+        port supplyIn : ~CleanWaterPort;
+    }
+    part def Operator {
+        port operation : ~OperationPort;
+    }
+
+    part def WaterPlant {
+        attribute capacity : Real default 6000.0;           // m^3/日
+        attribute treatedTurbidity : Real default 0.05;     // 度
+        attribute residualChlorine : Real default 0.4;      // mg/L
+        attribute turbidityLimit : Real default 0.1;        // 度(浄水の上限)
+        attribute rawTurbidity : Real;                      // 度
+        attribute rawTurbidityLimit : Real default 10.0;    // 度(高濁度運転の判定値)
+
+        port rawWaterIn : ~RawWaterPort;
+        port supplyOut : CleanWaterPort;
+        port operation : OperationPort;
+
+        part intakePump : IntakePump {
+            perform purify.intake;
+        }
+        part sedimentationTank : CoagulationSedimentationTank {
+            perform purify.coagulate;
+        }
+        part rapidFilter : RapidSandFilter {
+            perform purify.filtration;
+            attribute :>> filtrationArea = RequiredFiltrationArea(WaterPlant::capacity, filtrationRate);
+        }
+        part chlorineInjector : ChlorineInjector {
+            perform purify.disinfect;
+        }
+        part reservoir : ClearWaterReservoir {
+            perform purify.deliver;
+        }
+        part turbidityMeter : TurbidityMeter;
+        part chlorineMeter : ResidualChlorineMeter;
+        part monitoringPanel : CentralMonitoringPanel;
+
+        perform action purify : PurifyRawWater;
+
+        exhibit state operationState : OperationStates {
+            in attribute headLoss = rapidFilter.headLoss;
+            in attribute headLossLimit = rapidFilter.headLossLimit;
+            in attribute rawTurbidity = WaterPlant::rawTurbidity;
+            in attribute rawTurbidityLimit = WaterPlant::rawTurbidityLimit;
+        }
+
+        bind rawWaterIn = intakePump.rawWaterIn;
+        bind supplyOut = reservoir.supplyOut;
+        bind operation = monitoringPanel.operation;
+
+        interface turbidityLink : MeasurementInterface
+            connect turbidityMeter.measurementOut to monitoringPanel.turbidityIn;
+        interface chlorineLink : MeasurementInterface
+            connect chlorineMeter.measurementOut to monitoringPanel.chlorineIn;
+        interface pumpCommandLink : CommandInterface
+            connect monitoringPanel.pumpCommandOut to intakePump.commandIn;
+        interface injectorCommandLink : CommandInterface
+            connect monitoringPanel.injectorCommandOut to chlorineInjector.commandIn;
+    }
+
+    part def WaterSupplyContext {
+        part river : River;
+        part plant : WaterPlant;
+        part distributionNetwork : DistributionNetwork;
+        part plantOperator : Operator;
+
+        interface rawWaterLink : RawWaterInterface
+            connect river.rawWaterOut to plant.rawWaterIn;
+        interface supplyLink : WaterSupplyInterface
+            connect plant.supplyOut to distributionNetwork.supplyIn;
+        interface operationLink : OperationInterface
+            connect plant.operation to plantOperator.operation;
+    }
+
+    part waterSupply : WaterSupplyContext;
+}
+
+=== file: WaterPlantRequirements.sysml ===
+package WaterPlantRequirements {
+    private import ScalarValues::*;
+    private import VerificationCases::*;
+    private import WaterPlantStructure::*;
+
+    requirement def TurbidityRequirement {
+        doc /* 浄水の濁度は上限(0.1 度)以下であること */
+        subject plant : WaterPlant;
+        require constraint { plant.treatedTurbidity <= 0.1 }
+    }
+    requirement def ResidualChlorineRequirement {
+        doc /* 残留塩素は 0.1 mg/L 以上 1.0 mg/L 以下であること */
+        subject plant : WaterPlant;
+        require constraint {
+            plant.residualChlorine >= 0.1 and plant.residualChlorine <= 1.0
+        }
+    }
+    requirement def CapacityRequirement {
+        doc /* 処理能力は 5000 m^3/日 以上であること */
+        subject plant : WaterPlant;
+        require constraint { plant.capacity >= 5000.0 }
+    }
+
+    requirement <'WP-REQ-001'> turbidityRequirement : TurbidityRequirement;
+    requirement <'WP-REQ-002'> chlorineRequirement : ResidualChlorineRequirement;
+    requirement <'WP-REQ-003'> capacityRequirement : CapacityRequirement;
+
+    satisfy turbidityRequirement by waterSupply.plant;
+    satisfy chlorineRequirement by waterSupply.plant;
+    satisfy capacityRequirement by waterSupply.plant;
+
+    verification def TurbidityTest {
+        doc /* 濁度計の測定値で浄水の濁度を確認する */
+        subject plant : WaterPlant;
+        objective {
+            verify turbidityRequirement;
+        }
+        action measureTurbidity {
+            out attribute measured : Real = plant.treatedTurbidity;
+        }
+        return verdict : VerdictKind = PassIf(measureTurbidity.measured <= 0.1);
+    }
+
+    verification turbidityTest : TurbidityTest {
+        subject plant = waterSupply.plant;
+    }
+}

@@ -1,0 +1,207 @@
+=== file: TicketGateStructure.sysml ===
+package TicketGateStructure {
+    private import ScalarValues::*;
+    private import ISQ::*;
+    private import SI::*;
+
+    item def CardData {
+        attribute cardId : String;
+        attribute balance : Integer;
+    }
+    item def FareQuery {
+        attribute cardId : String;
+    }
+    item def FareReply {
+        attribute fare : Integer;
+        attribute balance : Integer;
+        attribute isValid : Boolean;
+    }
+    item def DoorCommand {
+        attribute isOpenRequest : Boolean;
+    }
+    item def PassageSignal {
+        attribute personDetected : Boolean;
+    }
+    item def DisplayMessage {
+        attribute text : String;
+    }
+
+    port def CardDataPort {
+        out item cardData : CardData;
+    }
+    port def FareQueryPort {
+        out item query : FareQuery;
+        in item reply : FareReply;
+    }
+    port def DoorCommandPort {
+        out item command : DoorCommand;
+    }
+    port def PassagePort {
+        out item passage : PassageSignal;
+    }
+    port def DisplayPort {
+        out item message : DisplayMessage;
+    }
+
+    interface def CardDataInterface {
+        end port source : CardDataPort;
+        end port target : ~CardDataPort;
+        flow of CardData from source.cardData to target.cardData;
+    }
+    interface def FareQueryInterface {
+        end port client : FareQueryPort;
+        end port server : ~FareQueryPort;
+        flow of FareQuery from client.query to server.query;
+        flow of FareReply from server.reply to client.reply;
+    }
+    interface def DoorCommandInterface {
+        end port source : DoorCommandPort;
+        end port target : ~DoorCommandPort;
+        flow of DoorCommand from source.command to target.command;
+    }
+    interface def PassageInterface {
+        end port source : PassagePort;
+        end port target : ~PassagePort;
+        flow of PassageSignal from source.passage to target.passage;
+    }
+    interface def DisplayInterface {
+        end port source : DisplayPort;
+        end port target : ~DisplayPort;
+        flow of DisplayMessage from source.message to target.message;
+    }
+
+    part def IcCardReader {
+        port cardOut : CardDataPort;
+    }
+    part def Controller {
+        port cardIn : ~CardDataPort;
+        port farePort : FareQueryPort;
+        port doorOut : DoorCommandPort;
+        port passageIn : ~PassagePort;
+        port displayOut : DisplayPort;
+    }
+    part def Door {
+        attribute closingTime : DurationValue;
+        port commandIn : ~DoorCommandPort;
+    }
+    part def PassageSensor {
+        port passageOut : PassagePort;
+    }
+    part def Display {
+        port messageIn : ~DisplayPort;
+    }
+
+    part def TicketGate {
+        attribute passageTime : DurationValue;
+        attribute judgementTime : DurationValue;
+
+        part reader : IcCardReader;
+        part controller : Controller;
+        part door : Door;
+        part sensor : PassageSensor;
+        part display : Display;
+
+        interface cardLink : CardDataInterface connect reader.cardOut to controller.cardIn;
+        interface doorLink : DoorCommandInterface connect controller.doorOut to door.commandIn;
+        interface passageLink : PassageInterface connect sensor.passageOut to controller.passageIn;
+        interface displayLink : DisplayInterface connect controller.displayOut to display.messageIn;
+    }
+
+    part def Passenger;
+    part def StationServer {
+        port farePort : ~FareQueryPort;
+    }
+
+    part def StationContext {
+        part gate : TicketGate;
+        part passenger : Passenger;
+        part server : StationServer;
+
+        interface fareLink : FareQueryInterface connect gate.controller.farePort to server.farePort;
+    }
+}
+
+=== file: TicketGateBehavior.sysml ===
+package TicketGateBehavior {
+    private import ScalarValues::*;
+    private import ISQ::*;
+    private import SI::*;
+    private import VerificationCases::*;
+    private import TicketGateStructure::*;
+
+    attribute def InsufficientBalance;
+    attribute def InvalidCard;
+    attribute def PassageConfirmed;
+    attribute def IntrusionWithoutCard;
+
+    state def DoorStates {
+        entry; then open;
+
+        state open;
+        state closed;
+        state warning;
+
+        transition openToClosedByBalance
+            first open
+            accept InsufficientBalance
+            then closed;
+        transition openToClosedByInvalidCard
+            first open
+            accept InvalidCard
+            then closed;
+        transition closedToOpen
+            first closed
+            accept PassageConfirmed
+            then open;
+        transition openToWarning
+            first open
+            accept IntrusionWithoutCard
+            then warning;
+        transition warningToOpen
+            first warning
+            accept PassageConfirmed
+            then open;
+    }
+
+    part station : StationContext {
+        part :>> gate {
+            attribute :>> passageTime = 0.8 [s];
+            attribute :>> judgementTime = 0.15 [s];
+
+            part :>> door {
+                attribute :>> closingTime = 0.3 [s];
+                exhibit state doorStates : DoorStates;
+            }
+        }
+    }
+
+    requirement def <'REQ-001'> JudgementTimeRequirement {
+        doc /* カードをかざしてから判定まで 0.2 s 以内であること。 */
+        subject gate : TicketGate;
+        require constraint { gate.judgementTime <= 0.2 [s] }
+    }
+
+    requirement def <'REQ-002'> ThroughputRequirement {
+        doc /* 1 分に 60 人以上通せること（1 人あたりの通過時間が 1 s 以下）。 */
+        subject gate : TicketGate;
+        require constraint { gate.passageTime * 60 <= 60 [s] }
+    }
+
+    requirement judgementTimeReq : JudgementTimeRequirement;
+    requirement throughputReq : ThroughputRequirement;
+
+    satisfy judgementTimeReq by station.gate;
+    satisfy throughputReq by station.gate;
+
+    verification def JudgementTimeTest {
+        subject gate : TicketGate;
+        objective {
+            verify judgementTimeReq;
+        }
+        return verdict : VerdictKind = PassIf(gate.judgementTime <= 0.2 [s]);
+    }
+
+    verification judgementTimeTest : JudgementTimeTest {
+        subject gate = station.gate;
+    }
+}

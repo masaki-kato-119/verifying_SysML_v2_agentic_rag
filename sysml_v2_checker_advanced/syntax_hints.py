@@ -32,7 +32,9 @@ _KW = "|".join(sorted(RESERVED_WORDS, key=len, reverse=True))
 _RESERVED_DECL = re.compile(
     r"^\s*(?:(?:abstract|ref|in|out|inout|private|public|protected|then)\s+)*"
     r"(?:part|attribute|item|port|action|occurrence|state|connection|interface|ref|in|out|inout|calc|constraint|requirement)\s+"
-    r"(?:(?:item|part|attribute|port|action)\s+)?(?P<word>" + _KW + r")\s*(?:[:;{=\[]|:>|$)")
+    # `in attribute :>> x = 1.0;`（名前の無い再定義）の attribute は名前ではない
+    r"(?:(?:item|part|attribute|port|action)\s+)?(?!(?:item|part|attribute|port|action)\s*:>)"
+    r"(?P<word>" + _KW + r")\s*(?:[:;{=\[]|:>|$)")
 # 参照の中に予約語（`perform x.decide;`、`flow decide.y to z;`、`then decide;`）
 _RESERVED_REF = re.compile(r"(?:\.(?P<a>" + _KW + r")\b(?!\s*\()|\b(?P<b>" + _KW + r")\.\w)")
 _RESERVED_THEN = re.compile(r"^\s*then\s+(?P<word>decide|merge|fork|join|frame|message|flow)\s*;")
@@ -113,7 +115,26 @@ HINTS: List[Tuple[re.Pattern, str]] = [
     (re.compile(r"^\s*(?:attribute|part|port|item|ref)\s+[\w']+(?:::|\.)[\w'.:]+\s*(?:=|:=|:)"),
      "宣言の名前に `::` や `.` は使えない。既存の feature に値を与えるなら、持ち主の中で再定義する"
      "（`part :>> gate { attribute :>> length = 6.0[m]; }`）"),
+    (re.compile(r"^\s*return\s*[(\d]"),
+     "`return 式;` は無い。calc の結果は `return : Real = 式;` と書く"),
 ]
+
+# 文（`;`・`{`・`}` の間。複数行でもよい）に当てる案内
+_STATEMENT_HINTS: List[Tuple[re.Pattern, str]] = [
+    (re.compile(r"^\s*transition\b.*\bthen\s+[\w.']+\s+(?:accept|if|do)\b", re.S),
+     "遷移の句の順は `transition t first A accept e if cond do effect then B;`。`then` は最後に書く"),
+]
+
+
+def _statement(lines: List[str], line_no: int) -> str:
+    """line_no の行を含む文（前の `;`・`{`・`}` の後ろから、次の `;`・`{`・`}` まで）。"""
+    first = line_no - 1
+    while first > 0 and not _strip_comment(lines[first - 1]).rstrip().endswith((";", "{", "}")):
+        first -= 1
+    last = line_no - 1
+    while last < len(lines) - 1 and not _strip_comment(lines[last]).rstrip().endswith((";", "{", "}")):
+        last += 1
+    return "\n".join(_strip_comment(x) for x in lines[first:last + 1])
 
 
 def _strip_comment(line: str) -> str:
@@ -150,5 +171,9 @@ def hint_for_error(lines: List[str], line_no: Optional[int]) -> Optional[str]:
         return hint
     for i in range(line_no - 2, max(line_no - 4, -1), -1):
         if lines[i].strip():
-            return hint_for_line(lines[i]) if not lines[i].rstrip().endswith((";", "{", "}")) else None
-    return None
+            hint = hint_for_line(lines[i]) if not lines[i].rstrip().endswith((";", "{", "}")) else None
+            break
+    if hint is None:
+        statement = _statement(lines, line_no)
+        hint = next((h for pattern, h in _STATEMENT_HINTS if pattern.search(statement)), None)
+    return hint

@@ -1,0 +1,312 @@
+{
+ "task": "evcharger",
+ "files": 4,
+ "checker": {
+  "errors": 0,
+  "warnings": 0,
+  "syntax_errors": 0,
+  "hints": 0,
+  "files": {
+   "EvBehavior.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "EvDefs.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "EvRequirements.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "EvStructure.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   }
+  }
+ },
+ "coverage": {
+  "ok": 41,
+  "total": 41,
+  "rate": 1.0,
+  "items": [
+   {
+    "group": "parts",
+    "item": "充電制御器",
+    "ok": true,
+    "by": "ChargeController"
+   },
+   {
+    "group": "parts",
+    "item": "電力変換器",
+    "ok": true,
+    "by": "PowerConverter"
+   },
+   {
+    "group": "parts",
+    "item": "充電ケーブル",
+    "ok": true,
+    "by": "CableConnector"
+   },
+   {
+    "group": "parts",
+    "item": "冷却装置",
+    "ok": true,
+    "by": "CoolingUnit"
+   },
+   {
+    "group": "parts",
+    "item": "絶縁監視装置",
+    "ok": true,
+    "by": "InsulationMonitor"
+   },
+   {
+    "group": "parts",
+    "item": "課金端末",
+    "ok": true,
+    "by": "PaymentTerminal"
+   },
+   {
+    "group": "parts",
+    "item": "表示器",
+    "ok": true,
+    "by": "Display"
+   },
+   {
+    "group": "external",
+    "item": "電気自動車",
+    "ok": true,
+    "by": "ElectricVehicle"
+   },
+   {
+    "group": "external",
+    "item": "電力系統",
+    "ok": true,
+    "by": "PowerGrid"
+   },
+   {
+    "group": "external",
+    "item": "利用者",
+    "ok": true,
+    "by": "User"
+   },
+   {
+    "group": "external",
+    "item": "課金サーバ",
+    "ok": true,
+    "by": "BillingServer"
+   },
+   {
+    "group": "attributes",
+    "item": "最大出力",
+    "ok": true,
+    "by": "power"
+   },
+   {
+    "group": "attributes",
+    "item": "出力電圧",
+    "ok": true,
+    "by": "minOutputVoltage"
+   },
+   {
+    "group": "attributes",
+    "item": "最大電流",
+    "ok": true,
+    "by": "requestedCurrent"
+   },
+   {
+    "group": "attributes",
+    "item": "変換効率",
+    "ok": true,
+    "by": "minEfficiencyPercent"
+   },
+   {
+    "group": "attributes",
+    "item": "ケーブルの長さ",
+    "ok": true,
+    "by": "cableLength"
+   },
+   {
+    "group": "ports",
+    "item": "受電",
+    "ok": true,
+    "by": "AcPowerPort"
+   },
+   {
+    "group": "ports",
+    "item": "直流給電",
+    "ok": true,
+    "by": "AcPowerPort"
+   },
+   {
+    "group": "ports",
+    "item": "充電通信",
+    "ok": true,
+    "by": "ChargeCommPort"
+   },
+   {
+    "group": "ports",
+    "item": "認証・課金",
+    "ok": true,
+    "by": "BillingPort"
+   },
+   {
+    "group": "actions",
+    "item": "利用者を認証する",
+    "ok": true,
+    "by": "Authenticate"
+   },
+   {
+    "group": "actions",
+    "item": "通信を確立する",
+    "ok": true,
+    "by": "EstablishCommunication"
+   },
+   {
+    "group": "actions",
+    "item": "絶縁を確認する",
+    "ok": true,
+    "by": "CheckInsulation"
+   },
+   {
+    "group": "actions",
+    "item": "給電する",
+    "ok": true,
+    "by": "SupplyControlledCurrent"
+   },
+   {
+    "group": "actions",
+    "item": "課金する",
+    "ok": true,
+    "by": "Bill"
+   },
+   {
+    "group": "states",
+    "item": "待機",
+    "ok": true,
+    "by": "idle"
+   },
+   {
+    "group": "states",
+    "item": "認証済み",
+    "ok": true,
+    "by": "authenticated"
+   },
+   {
+    "group": "states",
+    "item": "充電準備",
+    "ok": true,
+    "by": "preparing"
+   },
+   {
+    "group": "states",
+    "item": "充電中",
+    "ok": true,
+    "by": "charging"
+   },
+   {
+    "group": "states",
+    "item": "故障",
+    "ok": true,
+    "by": "fault"
+   },
+   {
+    "group": "calc",
+    "item": "充電時間",
+    "ok": true,
+    "by": "ChargingTime"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 4
+   },
+   {
+    "group": "counts",
+    "item": "interface_use >= 2",
+    "ok": true,
+    "by": 5
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 18
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 6
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 2",
+    "ok": true,
+    "by": 8
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 0,
+   "where": []
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 0
+ }
+}

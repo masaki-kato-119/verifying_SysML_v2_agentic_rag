@@ -1,0 +1,330 @@
+{
+ "task": "agv",
+ "files": 4,
+ "checker": {
+  "errors": 0,
+  "warnings": 5,
+  "syntax_errors": 0,
+  "hints": 0,
+  "files": {
+   "AgvBehavior.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "AgvDefs.sysml": {
+    "errors": 0,
+    "warnings": 5,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "warning",
+      "line": 68,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'VelocityPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 74,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'ChargePort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 77,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'ScanPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 78,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'SafetyPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 81,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'RadioPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     }
+    ]
+   },
+   "AgvRequirements.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "AgvStructure.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   }
+  }
+ },
+ "coverage": {
+  "ok": 37,
+  "total": 38,
+  "rate": 0.9736842105263158,
+  "items": [
+   {
+    "group": "parts",
+    "item": "車体",
+    "ok": true,
+    "by": "Chassis"
+   },
+   {
+    "group": "parts",
+    "item": "駆動モジュール",
+    "ok": true,
+    "by": "DriveModule"
+   },
+   {
+    "group": "parts",
+    "item": "バッテリー",
+    "ok": true,
+    "by": "Battery"
+   },
+   {
+    "group": "parts",
+    "item": "ナビゲーションコントローラ",
+    "ok": true,
+    "by": "NavigationController"
+   },
+   {
+    "group": "parts",
+    "item": "LiDAR",
+    "ok": true,
+    "by": "Lidar"
+   },
+   {
+    "group": "parts",
+    "item": "安全スキャナ",
+    "ok": true,
+    "by": "SafetyScanner"
+   },
+   {
+    "group": "external",
+    "item": "管制サーバ",
+    "ok": true,
+    "by": "FleetServer"
+   },
+   {
+    "group": "external",
+    "item": "充電ステーション",
+    "ok": true,
+    "by": "ChargingStation"
+   },
+   {
+    "group": "attributes",
+    "item": "質量",
+    "ok": true,
+    "by": "mass"
+   },
+   {
+    "group": "attributes",
+    "item": "最大積載量",
+    "ok": true,
+    "by": "maxPayload"
+   },
+   {
+    "group": "attributes",
+    "item": "最高速度",
+    "ok": true,
+    "by": "velocity"
+   },
+   {
+    "group": "attributes",
+    "item": "バッテリー容量",
+    "ok": true,
+    "by": "capacity"
+   },
+   {
+    "group": "attributes",
+    "item": "定格電圧",
+    "ok": true,
+    "by": "ratedVoltage"
+   },
+   {
+    "group": "ports",
+    "item": "無線指令・状態報告",
+    "ok": true,
+    "by": "RadioPort"
+   },
+   {
+    "group": "ports",
+    "item": "給電",
+    "ok": true,
+    "by": "ChargePort"
+   },
+   {
+    "group": "ports",
+    "item": "スキャンデータ",
+    "ok": true,
+    "by": "ScanPort"
+   },
+   {
+    "group": "ports",
+    "item": "速度指令",
+    "ok": true,
+    "by": "VelocityPort"
+   },
+   {
+    "group": "actions",
+    "item": "指令受信",
+    "ok": true,
+    "by": "ReceiveCommand"
+   },
+   {
+    "group": "actions",
+    "item": "経路計画",
+    "ok": true,
+    "by": "PlanRoute"
+   },
+   {
+    "group": "actions",
+    "item": "走行",
+    "ok": true,
+    "by": "Travel"
+   },
+   {
+    "group": "actions",
+    "item": "積み下ろし",
+    "ok": true,
+    "by": "TransferLoad"
+   },
+   {
+    "group": "actions",
+    "item": "完了報告",
+    "ok": true,
+    "by": "ReportCompletion"
+   },
+   {
+    "group": "states",
+    "item": "待機",
+    "ok": true,
+    "by": "idle"
+   },
+   {
+    "group": "states",
+    "item": "走行中",
+    "ok": true,
+    "by": "moving"
+   },
+   {
+    "group": "states",
+    "item": "積み下ろし中",
+    "ok": false,
+    "by": null
+   },
+   {
+    "group": "states",
+    "item": "充電中",
+    "ok": true,
+    "by": "charging"
+   },
+   {
+    "group": "states",
+    "item": "非常停止",
+    "ok": true,
+    "by": "emergencyStop"
+   },
+   {
+    "group": "calc",
+    "item": "総質量か走行可能時間",
+    "ok": true,
+    "by": "OperatingTime"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 5
+   },
+   {
+    "group": "counts",
+    "item": "interface_use >= 2",
+    "ok": true,
+    "by": 6
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 14
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 7
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 2",
+    "ok": true,
+    "by": 12
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 0,
+   "where": []
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 0
+ }
+}

@@ -1,0 +1,318 @@
+{
+ "task": "tramdoor",
+ "files": 4,
+ "checker": {
+  "errors": 0,
+  "warnings": 0,
+  "syntax_errors": 0,
+  "hints": 0,
+  "files": {
+   "DoorBehavior.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "DoorDefs.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "DoorRequirements.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "DoorStructure.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   }
+  }
+ },
+ "coverage": {
+  "ok": 42,
+  "total": 42,
+  "rate": 1.0,
+  "items": [
+   {
+    "group": "parts",
+    "item": "ドア制御器",
+    "ok": true,
+    "by": "DoorController"
+   },
+   {
+    "group": "parts",
+    "item": "ドア駆動モータ",
+    "ok": true,
+    "by": "DoorDriveMotor"
+   },
+   {
+    "group": "parts",
+    "item": "挟み込み検知センサー",
+    "ok": true,
+    "by": "PinchSensor"
+   },
+   {
+    "group": "parts",
+    "item": "開閉ボタン",
+    "ok": true,
+    "by": "OpenCloseButton"
+   },
+   {
+    "group": "parts",
+    "item": "ドア状態スイッチ",
+    "ok": true,
+    "by": "DoorStateSwitch"
+   },
+   {
+    "group": "parts",
+    "item": "ステップ照明",
+    "ok": true,
+    "by": "StepLamp"
+   },
+   {
+    "group": "parts",
+    "item": "車内放送装置",
+    "ok": true,
+    "by": "OnboardAnnouncer"
+   },
+   {
+    "group": "external",
+    "item": "運転士",
+    "ok": true,
+    "by": "Driver"
+   },
+   {
+    "group": "external",
+    "item": "乗客",
+    "ok": true,
+    "by": "Passenger"
+   },
+   {
+    "group": "external",
+    "item": "走行制御装置",
+    "ok": true,
+    "by": "VehicleDriveController"
+   },
+   {
+    "group": "attributes",
+    "item": "ドアの幅",
+    "ok": true,
+    "by": "doorWidth"
+   },
+   {
+    "group": "attributes",
+    "item": "開閉時間",
+    "ok": true,
+    "by": "timeLimit"
+   },
+   {
+    "group": "attributes",
+    "item": "検知力",
+    "ok": true,
+    "by": "forceLimit"
+   },
+   {
+    "group": "attributes",
+    "item": "モータ電圧",
+    "ok": true,
+    "by": "voltage"
+   },
+   {
+    "group": "attributes",
+    "item": "ドアの数",
+    "ok": true,
+    "by": "doorCount"
+   },
+   {
+    "group": "ports",
+    "item": "開扉・閉扉の許可",
+    "ok": true,
+    "by": "PermissionPort"
+   },
+   {
+    "group": "ports",
+    "item": "要求",
+    "ok": true,
+    "by": "PressPort"
+   },
+   {
+    "group": "ports",
+    "item": "検知",
+    "ok": true,
+    "by": "DetectionPort"
+   },
+   {
+    "group": "ports",
+    "item": "駆動指令",
+    "ok": true,
+    "by": "DrivePort"
+   },
+   {
+    "group": "ports",
+    "item": "戸閉の確認",
+    "ok": true,
+    "by": "ConfirmPort"
+   },
+   {
+    "group": "actions",
+    "item": "停車を確認する",
+    "ok": true,
+    "by": "ConfirmStop"
+   },
+   {
+    "group": "actions",
+    "item": "ドアを開く",
+    "ok": true,
+    "by": "OpenDoor"
+   },
+   {
+    "group": "actions",
+    "item": "乗降を待つ",
+    "ok": true,
+    "by": "WaitForBoarding"
+   },
+   {
+    "group": "actions",
+    "item": "閉扉を予告する",
+    "ok": true,
+    "by": "AnnounceClosing"
+   },
+   {
+    "group": "actions",
+    "item": "ドアを閉める",
+    "ok": true,
+    "by": "CloseDoor"
+   },
+   {
+    "group": "actions",
+    "item": "戸閉を通知する",
+    "ok": true,
+    "by": "ConfirmStop"
+   },
+   {
+    "group": "states",
+    "item": "閉・施錠",
+    "ok": true,
+    "by": "closedLocked"
+   },
+   {
+    "group": "states",
+    "item": "開扉中",
+    "ok": true,
+    "by": "opening"
+   },
+   {
+    "group": "states",
+    "item": "開",
+    "ok": true,
+    "by": "opening"
+   },
+   {
+    "group": "states",
+    "item": "閉扉中",
+    "ok": true,
+    "by": "closing"
+   },
+   {
+    "group": "states",
+    "item": "再開扉",
+    "ok": true,
+    "by": "reopening"
+   },
+   {
+    "group": "calc",
+    "item": "停車時間",
+    "ok": true,
+    "by": "DwellTime"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 10
+   },
+   {
+    "group": "counts",
+    "item": "interface_use >= 2",
+    "ok": true,
+    "by": 10
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 22
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 7
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 2",
+    "ok": true,
+    "by": 8
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 0,
+   "where": []
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 0
+ }
+}

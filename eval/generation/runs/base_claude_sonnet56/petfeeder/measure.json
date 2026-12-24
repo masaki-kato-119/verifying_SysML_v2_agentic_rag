@@ -1,0 +1,189 @@
+{
+ "task": "petfeeder",
+ "files": 2,
+ "checker": {
+  "errors": 0,
+  "warnings": 2,
+  "syntax_errors": 0,
+  "hints": 0,
+  "files": {
+   "PetFeederBehavior.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "PetFeederStructure.sysml": {
+    "errors": 0,
+    "warnings": 2,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": [
+     {
+      "severity": "warning",
+      "line": 47,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'AppPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     },
+     {
+      "severity": "warning",
+      "line": 48,
+      "rule": "_check_conjugated_port_typing",
+      "message": "[8.2.2.12] PortDefinition 'WeightPort' の ConjugatedPortDefinition が自動生成されていません",
+      "syntax_error": null
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "ok": 20,
+  "total": 20,
+  "rate": 1.0,
+  "items": [
+   {
+    "group": "parts",
+    "item": "フードタンク",
+    "ok": true,
+    "by": "FoodTank"
+   },
+   {
+    "group": "parts",
+    "item": "計量スクリュー",
+    "ok": true,
+    "by": "MeteringScrew"
+   },
+   {
+    "group": "parts",
+    "item": "モーター",
+    "ok": true,
+    "by": "Motor"
+   },
+   {
+    "group": "parts",
+    "item": "重量センサー",
+    "ok": true,
+    "by": "WeightSensor"
+   },
+   {
+    "group": "parts",
+    "item": "制御器",
+    "ok": true,
+    "by": "Controller"
+   },
+   {
+    "group": "parts",
+    "item": "カメラ",
+    "ok": true,
+    "by": "Camera"
+   },
+   {
+    "group": "parts",
+    "item": "スマートフォン",
+    "ok": true,
+    "by": "Smartphone"
+   },
+   {
+    "group": "attributes",
+    "item": "タンク容量",
+    "ok": true,
+    "by": "tankCapacity"
+   },
+   {
+    "group": "attributes",
+    "item": "1 回の給餌量",
+    "ok": true,
+    "by": "requestedPortion"
+   },
+   {
+    "group": "ports",
+    "item": "指示・通知",
+    "ok": true,
+    "by": "AppPort"
+   },
+   {
+    "group": "ports",
+    "item": "計測値",
+    "ok": true,
+    "by": "WeightPort"
+   },
+   {
+    "group": "actions",
+    "item": "時刻を確かめる",
+    "ok": true,
+    "by": "CheckTime"
+   },
+   {
+    "group": "actions",
+    "item": "給餌量を計る",
+    "ok": true,
+    "by": "MeasurePortion"
+   },
+   {
+    "group": "actions",
+    "item": "餌を出す",
+    "ok": true,
+    "by": "DispenseFood"
+   },
+   {
+    "group": "actions",
+    "item": "食べ残しを測る",
+    "ok": true,
+    "by": "MeasureLeftover"
+   },
+   {
+    "group": "actions",
+    "item": "通知する",
+    "ok": true,
+    "by": "MeasurePortion"
+   },
+   {
+    "group": "calc",
+    "item": "空になるまでの日数",
+    "ok": true,
+    "by": "DaysUntilEmpty"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 2
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 11
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 1,
+   "where": [
+    "ownerSmartphone.appPort / petFeeder.controller.phonePort"
+   ]
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 1
+ }
+}

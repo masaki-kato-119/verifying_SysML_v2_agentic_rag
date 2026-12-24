@@ -1,0 +1,318 @@
+{
+ "task": "waterplant",
+ "files": 4,
+ "checker": {
+  "errors": 0,
+  "warnings": 0,
+  "syntax_errors": 0,
+  "hints": 0,
+  "files": {
+   "WaterBehavior.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "WaterDefs.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "WaterRequirements.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   },
+   "WaterStructure.sysml": {
+    "errors": 0,
+    "warnings": 0,
+    "syntax_errors": 0,
+    "hints": 0,
+    "issues": []
+   }
+  }
+ },
+ "coverage": {
+  "ok": 40,
+  "total": 42,
+  "rate": 0.9523809523809523,
+  "items": [
+   {
+    "group": "parts",
+    "item": "取水ポンプ",
+    "ok": true,
+    "by": "IntakePump"
+   },
+   {
+    "group": "parts",
+    "item": "凝集沈殿槽",
+    "ok": true,
+    "by": "CoagulationBasin"
+   },
+   {
+    "group": "parts",
+    "item": "急速ろ過池",
+    "ok": true,
+    "by": "RapidFilter"
+   },
+   {
+    "group": "parts",
+    "item": "塩素注入装置",
+    "ok": true,
+    "by": "ChlorineInjector"
+   },
+   {
+    "group": "parts",
+    "item": "浄水池",
+    "ok": true,
+    "by": "ClearWaterReservoir"
+   },
+   {
+    "group": "parts",
+    "item": "濁度計",
+    "ok": true,
+    "by": "Turbidimeter"
+   },
+   {
+    "group": "parts",
+    "item": "残留塩素計",
+    "ok": true,
+    "by": "ChlorineMeter"
+   },
+   {
+    "group": "parts",
+    "item": "中央監視盤",
+    "ok": true,
+    "by": "MonitoringPanel"
+   },
+   {
+    "group": "external",
+    "item": "河川",
+    "ok": true,
+    "by": "River"
+   },
+   {
+    "group": "external",
+    "item": "配水網",
+    "ok": true,
+    "by": "DistributionNetwork"
+   },
+   {
+    "group": "external",
+    "item": "運転員",
+    "ok": true,
+    "by": "Operator"
+   },
+   {
+    "group": "attributes",
+    "item": "処理能力",
+    "ok": true,
+    "by": "minCapacity"
+   },
+   {
+    "group": "attributes",
+    "item": "ろ過速度",
+    "ok": true,
+    "by": "filtrationRate"
+   },
+   {
+    "group": "attributes",
+    "item": "塩素注入率",
+    "ok": true,
+    "by": "minChlorine"
+   },
+   {
+    "group": "attributes",
+    "item": "浄水池の容量",
+    "ok": true,
+    "by": "minCapacity"
+   },
+   {
+    "group": "attributes",
+    "item": "濁度の上限",
+    "ok": true,
+    "by": "rawTurbidity"
+   },
+   {
+    "group": "ports",
+    "item": "原水",
+    "ok": true,
+    "by": "WaterPort"
+   },
+   {
+    "group": "ports",
+    "item": "計測値",
+    "ok": true,
+    "by": "MeasurePort"
+   },
+   {
+    "group": "ports",
+    "item": "運転指令",
+    "ok": true,
+    "by": "CommandPort"
+   },
+   {
+    "group": "ports",
+    "item": "送水",
+    "ok": true,
+    "by": "WaterPort"
+   },
+   {
+    "group": "ports",
+    "item": "操作・警報",
+    "ok": true,
+    "by": "OperationPort"
+   },
+   {
+    "group": "actions",
+    "item": "取水する",
+    "ok": false,
+    "by": null
+   },
+   {
+    "group": "actions",
+    "item": "凝集・沈殿させる",
+    "ok": true,
+    "by": "Coagulate"
+   },
+   {
+    "group": "actions",
+    "item": "ろ過する",
+    "ok": false,
+    "by": null
+   },
+   {
+    "group": "actions",
+    "item": "消毒する",
+    "ok": true,
+    "by": "Disinfect"
+   },
+   {
+    "group": "actions",
+    "item": "水質を確認して送水する",
+    "ok": true,
+    "by": "CheckAndDeliver"
+   },
+   {
+    "group": "states",
+    "item": "通常運転",
+    "ok": true,
+    "by": "normalOperation"
+   },
+   {
+    "group": "states",
+    "item": "逆洗中",
+    "ok": true,
+    "by": "backwashing"
+   },
+   {
+    "group": "states",
+    "item": "高濁度運転",
+    "ok": true,
+    "by": "highTurbidityOperation"
+   },
+   {
+    "group": "states",
+    "item": "停止",
+    "ok": true,
+    "by": "stopped"
+   },
+   {
+    "group": "states",
+    "item": "異常",
+    "ok": true,
+    "by": "abnormal"
+   },
+   {
+    "group": "calc",
+    "item": "必要なろ過面積",
+    "ok": true,
+    "by": "FilterArea"
+   },
+   {
+    "group": "counts",
+    "item": "interface_def >= 1",
+    "ok": true,
+    "by": 4
+   },
+   {
+    "group": "counts",
+    "item": "interface_use >= 2",
+    "ok": true,
+    "by": 12
+   },
+   {
+    "group": "counts",
+    "item": "flow >= 1",
+    "ok": true,
+    "by": 13
+   },
+   {
+    "group": "counts",
+    "item": "perform >= 1",
+    "ok": true,
+    "by": 6
+   },
+   {
+    "group": "counts",
+    "item": "transition >= 2",
+    "ok": true,
+    "by": 14
+   },
+   {
+    "group": "counts",
+    "item": "requirement >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "requirement_id >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "constraint >= 1",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "satisfy >= 3",
+    "ok": true,
+    "by": 3
+   },
+   {
+    "group": "counts",
+    "item": "verification >= 1",
+    "ok": true,
+    "by": 1
+   }
+  ]
+ },
+ "semantic": {
+  "verify_literal": {
+   "count": 0,
+   "where": []
+  },
+  "exhibit_unbound": {
+   "count": 0,
+   "where": []
+  },
+  "boundary_bypass": {
+   "count": 0,
+   "where": []
+  },
+  "inherited_name": {
+   "count": 0,
+   "where": []
+  },
+  "total": 0
+ }
+}
