@@ -31,15 +31,13 @@ from viewer.backend.propose import propose
 from viewer.backend.rag_client import get_rag_client
 from viewer.backend.related_concepts import search_related_concepts
 from viewer.graph_ir import (
-    VIEW_TYPE_ACTIVITY,
-    VIEW_TYPE_STATE_MACHINE,
     VIEW_TYPE_STRUCTURE,
     build_graph_ir,
 )
 from viewer.impact import attach_owner_element_ids, build_impact_map
 from viewer.proposals import ProposalError, build_request, preview, read_proposals
 from viewer.svg_renderer import render_svg
-from viewer.view_ir import build_flow_view_ir, build_view_ir
+from viewer.view_ir import build_view_ir
 
 _FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 
@@ -149,7 +147,8 @@ def get_model(request: ModelRequest) -> ModelResponse:
 
     try:
         graph_ir = build_graph_ir(
-            semantic_model, view_type=request.view_type, finding_element_ids=finding_element_ids
+            semantic_model, view_type=request.view_type, finding_element_ids=finding_element_ids,
+            text=request.text,
         )
     except ValueError as e:
         return ModelResponse(view_type_error=str(e))
@@ -160,20 +159,11 @@ def get_model(request: ModelRequest) -> ModelResponse:
     # **Graph IRを組んだ後**でなければ解決できない――「描画されるノードの集合」
     # そのものが判定材料だからで、view_typeによって集合が変わるのもそのまま
     # 正しい（そのビューに出ていないノードへ寄せても意味がない）。
-    attach_owner_element_ids(findings, {node["id"] for node in graph_ir["nodes"]})
-    # 表現力強化Stage 3, Group B f4 / Group C g3: state_machine/activityは
-    # 入れ子矩形（包含関係の表現）ではなく層状（フロー）レイアウトを使う。
-    # 手動配置は2026-09-18に対応した（それまでこの2ビューだけドラッグしても
-    # 位置を覚えなかった）。**pinned_positionsの座標の意味が両者で違う**――
-    # フロー側は入れ子を作らないので絶対座標、build_view_ir側は親を持つノードが
-    # 相対オフセット（各関数のdocstring参照）。折りたたみは未対応のまま
-    # （フラットな層配置では「子を畳む」の意味が構造ビューと同じにならない）。
-    if request.view_type in (VIEW_TYPE_STATE_MACHINE, VIEW_TYPE_ACTIVITY):
-        view_ir = build_flow_view_ir(graph_ir, pinned_positions=pinned_positions)
-    else:
-        view_ir = build_view_ir(
-            graph_ir, collapsed_ids=set(request.collapsed_ids), pinned_positions=pinned_positions
-        )
+    # 親の文字の一部としてだけ出る要素（メタデータ）は、色を付ける先が無いので親へ寄せる
+    attach_owner_element_ids(findings, {node["id"] for node in graph_ir["nodes"] if node["drawn"] != "text"})
+    view_ir = build_view_ir(
+        graph_ir, collapsed_ids=set(request.collapsed_ids), pinned_positions=pinned_positions
+    )
     svg = render_svg(view_ir)
 
     return ModelResponse(

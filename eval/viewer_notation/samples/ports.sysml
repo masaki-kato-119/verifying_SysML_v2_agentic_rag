@@ -1,0 +1,1 @@
+package Occ { part def A; part x : A { part y : A { part z : A; port q; } attribute n; } interface def I { end a; end b; } part big { part l { port p1; port p2; } part r { port p1; } connect l.p1 to r.p1; flow l.p2 to r.p1; interface l.p1 to r.p1; interface i1 : I connect l.p1 to r.p1; bind l.p1 = r.p1; item it; } }

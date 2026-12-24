@@ -29,17 +29,24 @@ Stage 0〜3 ＋ h1〜h7、および構想書 Phase C・Phase D 完了時点）�
 - 描画順序は**ノード → エッジ**（Stage 0で反転）。エッジの端点はノード矩形の
   **外周（境界）**で止まる（`view_ir.py`の`_rect_boundary_point`）。以前のように
   不透明な矩形にエッジが隠れることはない。
-- 関連種別ごとの視覚表現（`svg_renderer.py`の`_KIND_MARKER`／`_KIND_DASH`）:
+- 関連種別ごとの視覚表現（`svg_renderer.py`の`_EDGE_STYLES`。Pilot の図に合わせている。F7）:
 
-  | kind | 矢印 | 線種 |
+  | kind | 終わりの印 | 線 |
   |---|---|---|
-  | `specialization`／`subsetting`／`redefinition` | 白抜き三角 | 実線 |
-  | `feature_typing` | 塗り三角 | 破線 |
-  | `satisfy`／`verify` | 開いた矢印 | 破線 |
-  | `connection` | なし（無方向） | 実線 |
-  | `transition`／`succession`／`flow` | 塗り三角（既定へフォールバック） | 実線 |
+  | `specialization`／`subsetting` | 白抜きの三角 | 実線 |
+  | `redefinition` | 白抜きの三角と縦棒 | 実線 |
+  | `feature_typing` | 白抜きの三角と 2 つの点 | 実線 |
+  | `connection` | なし | 太い実線 |
+  | `binding` | なし（ラベル `=`） | さらに太い実線 |
+  | `allocation` | 塗りの矢印 | 太い点線 |
+  | `dependency` | 開いた矢印（«depend»） | 破線 |
+  | `satisfy`／`verify` | 塗りの矢印。満たす側 → 要求（«satisfy»） | 実線 |
+  | `perform`／`exhibit`／`include` | 塗りの矢印（«perform» など） | 実線 |
+  | `transition`／`succession`／`flow` | 塗りの矢印 | 実線 |
 
-  未知の種別（将来追加分）は塗り三角＋実線にフォールバックする。
+  未知の種別（将来追加分）は塗りの矢印＋実線にフォールバックする。
+- 図の関連は、意味モデルのエッジを `viewer/notation.py` が直したもの。`then` の並びの順序、開始・終了、
+  `perform`・`dependency`・`allocation` などを足し、接続の端は名前の範囲をたどって決める。
 - 未解決（typoや外部型など解決できない参照）のエッジは、宙に浮いた矢印を避けるため
   意図的に描画しない（`sysml_v2_checker_advanced`側で参照解決できないケースが多い場合、
   図には現れない関連が実はある、という状態になりうる）。インスペクタでは要素を選択すると
@@ -68,14 +75,18 @@ Stage 0〜3 ＋ h1〜h7、および構想書 Phase C・Phase D 完了時点）�
   `subject_usage`, `actor_usage`, `stakeholder_usage`, `objective_usage`
 - `package`
 
-**対象外**（矩形として描画されない）: 式（`binary_expr`等）・文（`if_stmt`/`assignment_stmt`等）・
-`connector_end`。これらはモデル構造そのものではなく式/制御構文なので、実装仕様書3.2節の
-判断により最初から除外されている。
+**対象外**: 式（`binary_expr`等）と`connector_end`。モデル構造そのものではないので出さない
+（値や条件は、行・ラベルの文字として出る）。動作の文（if・loop・for・代入・terminate）と
+fork・join・decide・merge は出す（F7）。
+
+要素の描き方は 4 つある（Graph IR の `drawn`）: 箱、親の**区画の行**（属性・enum・接続・制約など）、
+**線**（`satisfy r by v;`・`perform a;` など）、親の文字の一部（メタデータ）。行と線も、選択・指摘・影響範囲・
+変更の差分の対象になる。行と線はドラッグできない。中身（本体）のある属性などは箱のまま。
 
 加えて、**2項かつ本体を持たない単純なconnector**（`connect_usage`／`connection_usage`／
 `binding_connector`）は、h7により**矩形として描画されない**。両端を直接結ぶ1本の
-`connection`エッジに畳まれ、名前/型名と両端の多重度がそのエッジのラベルになる
-（例: `[1] Powers [1..*]`）。3項以上（n-ary）や本体`{ ... }`を持つconnectorは、
+線に畳まれ、名前と両端の多重度がそのエッジのラベルになる
+（例: `[1] Powers [1..*]`）。持ち主が箱なら、その区画の行にも出る。3項以上（n-ary）や本体`{ ... }`を持つconnectorは、
 1本の線で表せないため従来通り矩形＋複数エッジで描く。
 
 ## 3. 対応しているビュー（`view_type`）
@@ -85,24 +96,17 @@ Stage 0〜3 ＋ h1〜h7、および構想書 Phase C・Phase D 完了時点）�
 | `structure`（既定） | 上記の全要素種別＋解決済みエッジ全種 | 入れ子矩形 |
 | `requirement_traceability` | `requirement_def`/`satisfy_requirement_usage`/`verify_requirement_usage`と、そのsatisfy/verify先の要素のみ | 入れ子矩形 |
 | `verification` | Findingが付いた要素を起点に、解決済みエッジをBFSで2次まで辿った範囲のみ | 入れ子矩形 |
-| `state_machine` | `state_def`/`state_usage`ノードと`transition`エッジのみ | **層別フローレイアウト** |
-| `activity` | `action_def`/`action_usage`ノードと`succession`/`flow`エッジのみ | **層別フローレイアウト** |
+| `state_machine` | `state_def`/`state_usage`ノードと`transition`エッジのみ | 入れ子＋順序の並び |
+| `activity` | 動作とその文・制御ノード・引数と、`succession`/`flow`/`binding`エッジのみ | 入れ子＋順序の並び |
 
-`state_machine`／`activity`の2ビューは、入れ子矩形ではなく`view_ir.py`の
-`build_flow_view_ir`（`_assign_layers`によるエッジ方向に沿った層割り当て＋層ごとの
-横並び配置）を使う。フロー方向に流れる配置になる。
+レイアウトはどのビューも`view_ir.py`の`build_view_ir`で、親の枠の中に子を置く。動作・状態の枠の中は、
+順序の線に沿って上から下へ層に並べ（`_assign_layers`）、開始の黒丸と終了の二重丸も枠の中に置く。
+ほかの枠の中は縦に積む。2026-12-25（F7）までは、2ビューだけ入れ子を作らない別のレイアウトだった。
 
 型/重要度でのチェックボックスフィルタ（Group2 b9）、階層の折りたたみ（b10）、
 手動ドラッグ配置（b11/b12）は、全ビューに横断的にかかる表示制御であって
-新しい`view_type`ではない。ただし**フローレイアウトの2ビューでの対応状況は
-一様ではない**:
-
-| 表示制御 | `structure`／`requirement_traceability`／`verification` | `state_machine`／`activity` |
-|---|---|---|
-| フィルタ（b9） | ○ | ○（描画済みSVGの表示/非表示なのでレイアウトに依存しない） |
-| 折りたたみ（b10） | ○ | **×**（フラットな層配置では「子を畳む」が構造ビューと同じ意味にならない） |
-| 手動ドラッグ配置（b11/b12） | ○ | ○（2026-09-18対応） |
-| 拡大/縮小 | ○ | ○（2026-09-25追加。SVGのwidth/heightだけを倍率分変える表示倍率で、レイアウトには影響しない。ドラッグ量は倍率で割ってSVG座標へ戻す） |
+新しい`view_type`ではない。どれも全ビューで使える。拡大/縮小（2026-09-25追加）はSVGのwidth/heightだけを
+倍率分変える表示倍率で、レイアウトには影響しない。ドラッグ量は倍率で割ってSVG座標へ戻す。
 
 **フィルタはノードだけでなく、端点が隠れたエッジも隠す**（2026-09-18対応。
 `app.js`の`applyEdgeFilters`）。それまでは`.sysml-node`の表示/非表示しか
@@ -117,33 +121,34 @@ h3の多重度）も同じ`data-edge-id`を持たせてあり、線と一緒に�
 ブラウザの`localStorage`。§5.6と同じ割り切り）、タブを切り替えても、
 ページを読み込み直しても、そのビューで置いた位置が復元される。
 
-**座標の意味が2系統ある**点に注意すること。`build_view_ir`（入れ子矩形）では、
-親を持つノードの値は親の内容領域を基準にした**相対オフセット**である。
-一方`build_flow_view_ir`では全ノードが同じ平面に並び相対化の基準となる親が
-存在しないため、値は**絶対座標**である。フロントエンドの`toPinnedPosition`が
-`currentViewType`を見てどちらで送るかを決めている。どちらの経路でも、
-ピン留めしたノード以外は動かない。
+値は、親を持つ要素では親の中身の起点（View IR の`content_origin`）からの**相対オフセット**、親を持たない要素では
+**絶対座標**である。フロントエンドの`toPinnedPosition`が直す。F7 より前に保存した状態遷移図・アクティビティ図の
+位置は意味が違うので、読み込むときに捨てる（`PINNED_POSITIONS_VERSION`）。
 
-## 4. 記法として対応しているもの（表現力強化 h1〜h7）
+## 4. 記法として対応しているもの（表現力強化 h1〜h7、F7）
+
+**表記は Pilot（OMG の参照実装）の図に合わせている（F7）。** 見本のモデルで Pilot の図と比べており、
+わざと変えているものと理由は `eval/viewer_notation/README.md` にある。
 
 - **種別キーワードのステレオタイプ表示（h1）**: 各ノードに`«part def»`のように
   ギユメで囲んだ型キーワードを名前とは別の行で表示する。`_def`は`"part def"`、
   `_usage`/`_instance`は接尾辞を落として`"part"`と表示し、**定義と使用を区別**できる。
-- **状態遷移のラベル（h2）**: `transition`エッジに`trigger [guard] / effect`形式の
-  ラベルをエッジ中点付近へ描く（`semantic_model.py`の`_format_transition_label`が
-  組み立て、レンダラーは描くだけ）。ラベルのトリガーは `first X accept T then Y` の
+- **区画（F7）**: doc・属性・接続・制約・enum などを、箱の中の区画に 1 行ずつ出す。
+- **開始・終了と制御の記号（F7）**: 開始の黒丸、終了の二重丸、fork・join の棒、decide・merge のひし形、
+  送信・受信の形、アクターの人の印。引数などを持つ制御ノードは箱で描く。
+- **状態遷移のラベル（h2）**: `transition`エッジに`trigger [guard]/effect`形式の
+  ラベルを描く（`notation.py`の`_transition_label`が元のテキストから組み立てる）。ラベルのトリガーは `first X accept T then Y` の
   位置のものだけで、遷移の本体（`transition ... then Y { accept t : Tick; }`。
   2026-09-24から公式どおりパースできる）の中のアクションはトリガーではなく、
   遷移の子要素（無名ノード）として図に出る。
-- **多重度ラベル（h3）**: `feature_typing`エッジと、h7で畳まれた2項connectorの
-  エッジにラベルとして多重度を載せる（`[1]`／`[1..*]`等）。
+- **多重度（h3）**: 使用の多重度は名前の後ろ（`tank: Tank[1..2]`）、接続の端の多重度は線のラベルに出す。
 - **ポートの境界表示（h5）**: `port_def`/`port_usage`は通常の矩形ではなく、親要素の
   **境界上に置かれる小さな正方形**として描画される（`svg_renderer.py`の
   `_render_port_node`）。ラベルは外側へ出す。各ポートの左右どちらに付くかは、
   接続線が短くなる側をView IR側が選ぶ（`port_side`）。
 
   判定に票を持つのは**配線されるエッジだけ**（`_PORT_SIDE_EDGE_KINDS` =
-  `connection`／`flow`）。型付け・継承・要求トレース・振る舞いの順序は、
+  `connection`／`flow`／`binding`／`allocation`。動作の引数は、入力が左、出力が右で決まり）。型付け・継承・要求トレース・振る舞いの順序は、
   モデル上の関係であってポートに刺さる線ではないので数えない。
   **2026-09-18までは全エッジを数えており**、ポートの型（`port po : Pw;`の
   `feature_typing`）が判定に票を投じていた。`port def`は普通パッケージ直下に
@@ -319,17 +324,10 @@ Open／Accepted／Resolved／False-Positive の状態遷移と履歴を持つが
 - **合成／共有集約の菱形記法**: `end`ごとのaggregation kindがそもそもパースされて
   いないため、区別に必要な情報がAST側に無い（h6で明示的に見送り。新たなパーサー
   拡張が必要になった時点で改めて起票する）。
-- **コンパートメント表記（h4、保留）**: attribute等を親矩形内の区画に文字列として
-  畳む表記。attributeのクリック選択性を壊し、他のノード種別との視覚的一貫性も
-  損なうため保留中（コストではなく設計判断）。
 - **シーケンス図（相互作用図）**: ライフライン、メッセージ矢印、活性区間の表記なし
-  （`message_usage`は他の要素と同じ矩形として並ぶ）。
-- **ユースケース図**: 楕円・アクター（棒人間）等の専用アイコンなし。
-- **パラメトリック/計算図**: 拘束パラメータのバインディング専用表記なし
-  （`connection`エッジとして他の関連と同じ直線で描かれる）。
-- **アクティビティ図の制御ノード**: fork/join、decision/mergeの専用記法なし
-  （`activity`ビューでフロー方向の矢印と層配置までは対応済み）。
-- **状態遷移図の疑似状態**: 初期状態の黒丸、終了状態の二重丸等の専用記号なし。
+  （`message_usage`は、送り手から受け手への矢印になる）。
+- **ユースケース図**: 楕円の専用アイコンなし（Pilot にも無い）。
+- **継承した要素**は出さない（Pilot は `^mass` のように出す）。
 - エッジの交差回避・経路最適化は行わない（直線で結び、交差は許容する）。
 - **ポートの左右は最短にならないことがある**（構造的な限界、2026-09-18に確認）。
   `port_side`は**ポートごとに独立して**決まり、判定材料は相手の親ボックスの中心x
@@ -404,15 +402,16 @@ Open／Accepted／Resolved／False-Positive の状態遷移と履歴を持つが
 
 ## 8. 拡張する場合の入り口
 
-- 新しい関連種別の視覚表現を追加する場合: `svg_renderer.py`の`_KIND_MARKER`／
-  `_KIND_DASH`にキーを足す（未知の種別は既定へフォールバックするため、
+- 新しい関連種別の視覚表現を追加する場合: `svg_renderer.py`の`_EDGE_STYLES`に
+  キーを足す（未知の種別は既定へフォールバックするため、
   エッジ抽出だけ追加しても描画は壊れない）。
-- エッジにラベルを載せる場合: `semantic_model.py`側で`edge["label"]`を組み立てる
-  （h2で確立した配管。レンダラーは`label`があれば中点付近に描く）。
+- エッジにラベルを載せる場合: `viewer/notation.py`側で`edge["label"]`を組み立てる
+  （レンダラーは`label`があれば中点付近に描く）。
 - 新しいダイアグラム種別を追加する場合: `graph_ir.py`の`_VIEW_SELECTORS`に
-  view_typeとセレクタ関数を登録し、入れ子矩形とフローのどちらでも足りなければ
-  `view_ir.py`に専用レイアウトを追加する（現在は`build_view_ir`（入れ子矩形）と
-  `build_flow_view_ir`（層別フロー）の2アルゴリズムがある）。
+  view_typeとセレクタ関数を登録する。中を順序で並べる枠の種類は`view_ir.py`の
+  `_FLOW_FRAME_TYPES`。
+- 表記を変える・増やす場合: `viewer/notation.py`。見本を足して Pilot の図を記録し、
+  `eval/viewer_notation/compare.py`で比べる。
 - ノードの形状を種別ごとに変える場合: `svg_renderer.py`の`_is_usage_type`
   （def/usageで角の形を分ける）や`_render_port_node`（ポート）が先例。
   出力を変えると`tests/fixtures/viewer/vehicle_sample.svg`のゴールデン比較が

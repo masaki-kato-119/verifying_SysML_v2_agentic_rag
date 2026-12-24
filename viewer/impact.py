@@ -35,6 +35,13 @@ IMPACT_DIRECTION = {
     # コネクタはどちらが上流と言えない（`c connect a to b`のエッジは c→a と
     # c→b で、a と b の間に上下は無い）。無向のまま扱う。
     "connection": "both",
+    "binding": "both",
+    "allocation": "both",
+    # `perform a;`・`exhibit s;`・`include u;`・`dependency from A to B` は、書いた側が相手に依存する
+    "perform": "reverse",
+    "exhibit": "reverse",
+    "include": "reverse",
+    "dependency": "reverse",
 }
 
 # 未知の種別（将来エッジ種別が増えたとき）は無向として扱う。取りこぼすより

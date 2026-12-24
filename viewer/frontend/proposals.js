@@ -353,6 +353,7 @@ function markDiff(container, diagram) {
     if (!status) return;
     g.classList.add(`diff-${status}`);
     const rect = g.querySelector("rect");
+    if (!rect) return; // 線で描く要素（色は線に付く）
     const [mark, color] = DIFF_MARKS[status];
     const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
     text.setAttribute("x", parseFloat(rect.getAttribute("x")) + parseFloat(rect.getAttribute("width")) - 14);

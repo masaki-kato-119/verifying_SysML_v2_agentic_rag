@@ -8,7 +8,9 @@ semantic_model（sysml_v2_checker_advanced.semantic_model.build_semantic_model()
 一切手を入れない（実装仕様書3.4節、構想書§12原則3「View is a projection」）。
 """
 
-from typing import Dict, List, Set
+from typing import Dict, List, Optional, Set
+
+from viewer.notation import CONNECTOR_TYPES, CONTROL_NODES, Notation, is_typing
 
 # 実装時に判明した設計変更（当初案からの訂正）:
 # 実装仕様書3.2節の当初案は「constants.pyのELEMENT_REFERENCE_ONLY_USAGE_TYPES
@@ -37,6 +39,10 @@ _EXPLICIT_GRAPH_NODE_TYPES = {
     # 始まる名前付きアクション。flow文の参照先（from/to）になりうるため、
     # ボックスとして含めないとそのflowエッジ自体が描画対象外になる。
     "accept_action",
+    # F7: Pilot が図に出すもの。区画の行（enum・引数）、端、動作の制御の記号など
+    "enum_literal", "param", "calc_parameter", "connection_end_member",
+    "send_action", "if_stmt", "loop_stmt", "for_loop_stmt", "assignment_stmt", "terminate_stmt",
+    *CONTROL_NODES,
 }
 
 _GRAPH_NODE_SUFFIXES = ("_def", "_usage", "_instance")
@@ -67,8 +73,11 @@ _STATE_MACHINE_EDGE_KINDS = {"transition"}
 # ノードとsuccession/flowエッジのみに絞る。succession/flowも常に2つの
 # アクション（またはそのポート、e3のフォールバックによりownerアクションへ
 # 解決される）を結ぶため、state_machineと同様に相手側の追加取り込みは不要。
-_ACTIVITY_NODE_TYPES = {"action_def", "action_usage"}
-_ACTIVITY_EDGE_KINDS = {"succession", "flow"}
+_ACTIVITY_NODE_TYPES = {
+    "action_def", "action_usage", "perform_action", "accept_action", "send_action", "if_stmt", "loop_stmt",
+    "for_loop_stmt", "assignment_stmt", "terminate_stmt", "param", *CONTROL_NODES,
+}
+_ACTIVITY_EDGE_KINDS = {"succession", "flow", "binding"}
 
 # Group2 b8(V2): 検証ビュー。Findingが付いた要素を起点に、構造ビュー候補ノード
 # 集合上をBFSで既定2次まで辿る。
@@ -85,23 +94,13 @@ _ACTIVITY_EDGE_KINDS = {"succession", "flow"}
 _VERIFICATION_VIEW_DEPTH = 2
 
 
-_CONNECTION_NODE_TYPES = {"connect_usage", "connection_usage", "binding_connector"}
-
-
 def _is_collapsed_binary_connector(entry: Dict) -> bool:
-    """表現力強化: 2項（end2つ）かつ本体（`{ ... }`）を持たないconnectorは、
-    Semantic Model側（sysml_v2_checker_advanced.semantic_model）で自身を
-    起点にするのではなく両端を直接結ぶ1本のconnectionエッジとして表現される
-    （h2/h3で確立した`_make_reference_pair_edge`パターンをconnectionにも
-    適用したもの）。そのため、ここでも自身をボックスとして描画対象に含める
-    必要が無い（含めても、どのエッジからも参照されない孤立した空箱になる
-    だけのため）。n-ary（3項以上）や本体を持つconnectorは、両端を1本の線で
-    表現できない／中の要素を消さないため、従来通りボックスのまま扱う。
+    """2 つの端を直接結ぶ 1 本の線で描くコネクター（本体も 3 つ目の端も無い）。
+
+    線が引けたときだけ、線（か、持ち主の区画の行）として図に出す（build_graph_ir）。
     """
     node = entry["node"]
-    if node.get("type") not in _CONNECTION_NODE_TYPES:
-        return False
-    return not node.get("ends") and not node.get("children")
+    return node.get("type") in CONNECTOR_TYPES and not node.get("ends") and not node.get("children")
 
 
 def _is_graph_node_type(entry: Dict) -> bool:
@@ -117,15 +116,24 @@ def _is_graph_node_type(entry: Dict) -> bool:
         return True
     if node_type in _EXPLICIT_GRAPH_NODE_TYPES:
         return True
-    return node_type.endswith(_GRAPH_NODE_SUFFIXES)
+    # `new Msg()` は式なので、図の要素ではない（名前が `_instance` で終わるだけ）
+    return node_type.endswith(_GRAPH_NODE_SUFFIXES) and node_type != "new_instance"
+
+
+def _structure_node_ids(semantic_model: Dict) -> Set[str]:
+    """構造ビューに出す要素。1 本の線で描くコネクターは、線が引けるものだけ。"""
+    nodes_in = semantic_model["nodes"]
+    ids = {stable_id for stable_id, entry in nodes_in.items() if _is_graph_node_type(entry)}
+    for edge in semantic_model["edges"]:
+        element = edge.get("element")
+        if element is not None and _is_collapsed_binary_connector(nodes_in[element]) \
+                and edge["from_id"] in ids and edge["to_id"] in ids:
+            ids.add(element)
+    return ids
 
 
 def _select_structure_view(semantic_model: Dict, finding_element_ids=None):
-    nodes_in = semantic_model["nodes"]
-    node_ids = {
-        stable_id for stable_id, entry in nodes_in.items() if _is_graph_node_type(entry)
-    }
-    return node_ids, semantic_model["edges"]
+    return _structure_node_ids(semantic_model), semantic_model["edges"]
 
 
 def _select_requirement_traceability_view(semantic_model: Dict, finding_element_ids=None):
@@ -180,10 +188,7 @@ def _select_verification_view(semantic_model: Dict, finding_element_ids):
     起点は`_owning_graph_node_ids`で「描画対象の所有要素」へ寄せる。深さと
     向きの扱いはフロントエンドの影響範囲とは独立（`_VERIFICATION_VIEW_DEPTH`
     のコメント参照）。"""
-    nodes_in = semantic_model["nodes"]
-    candidate_ids = {
-        stable_id for stable_id, entry in nodes_in.items() if _is_graph_node_type(entry)
-    }
+    candidate_ids = _structure_node_ids(semantic_model)
     resolved_edges = [
         edge for edge in semantic_model["edges"]
         if edge["resolved"] and edge["from_id"] in candidate_ids and edge["to_id"] in candidate_ids
@@ -210,6 +215,8 @@ def _select_verification_view(semantic_model: Dict, finding_element_ids):
     selected_edges = [
         edge for edge in resolved_edges if edge["from_id"] in visited and edge["to_id"] in visited
     ]
+    # 線で描く要素（connect など）は、線と一緒に出す
+    visited.update(e["element"] for e in selected_edges if e.get("element") in candidate_ids)
     return visited, selected_edges
 
 
@@ -248,6 +255,8 @@ def build_graph_ir(
     semantic_model: Dict,
     view_type: str = VIEW_TYPE_STRUCTURE,
     finding_element_ids=None,
+    text: Optional[str] = None,
+    notation: Optional[Notation] = None,
 ) -> Dict:
     """semantic_modelからGraph IRを構築する。
 
@@ -261,17 +270,21 @@ def build_graph_ir(
             "verification"（Group2 b8、finding_element_idsを起点に
             resolvedエッジ上をBFSで既定2次まで辿った要素に絞ったビュー）、または
             "state_machine"（表現力強化Stage 3 Group B f2、state_def/
-            state_usage系ノードとtransitionエッジのみに絞ったビュー。
-            `viewer.view_ir.build_flow_view_ir`と組み合わせて使う想定）、または
+            state_usage系ノードとtransitionエッジのみに絞ったビュー）、または
             "activity"（表現力強化Stage 3 Group C g1、action_def/
-            action_usage系ノードとsuccession/flowエッジのみに絞ったビュー。
-            同じく`build_flow_view_ir`と組み合わせて使う）
+            action_usage系ノードとsuccession/flowエッジのみに絞ったビュー）
         finding_element_ids: view_type="verification"の起点となる要素id集合
             （Findingが付いた要素のelement_id）。他のview_typeでは無視される。
+        text: 元のテキスト。式を図に出すのに使う（無ければ式は出ない）。
+        notation: 同じモデルから作った Notation（複数のビューを作るときの使い回し）。
 
     Returns:
-        {"view_type", "nodes": [{"id", "type", "label", "group_id", "source_range"}, ...],
-         "edges": [{"id", "from", "to", "kind"}, ...]}
+        {"view_type", "nodes": [{"id", "type", "label", "group_id", "source_range", ...}, ...],
+         "edges": [{"id", "from", "to", "kind", ...}, ...]}
+        nodes には、図の表記（viewer/notation.py）も入る。`drawn` は描き方で、"box"（箱）、
+        "row"（親の区画の行。`compartment`・`text`）、"edge"（関連の線）、"text"（親のキーワードや行の
+        文字の一部。値の無いメタデータと、メタデータの中身）。
+        edges の `element`・`draw_from`・`draw_to`・`start`・`end` は Notation._build_edges のとおり
         （実装仕様書3.3節。view_typeはview_ir.pyがView IRに引き継ぐために持たせる
         （b7デバッグで発覚: view_ir.py側が"structure"を決め打ちしていたバグの修正）。
         source_rangeは5章のSVGレンダラーがトレーサビリティ
@@ -285,6 +298,8 @@ def build_graph_ir(
         raise ValueError(f"未知のview_typeです: {view_type!r}")
 
     nodes_in = semantic_model["nodes"]
+    notation = notation or Notation(semantic_model, text)
+    semantic_model = {**semantic_model, "edges": notation.edges}
     graph_node_ids, edges_source = _VIEW_SELECTORS[view_type](semantic_model, finding_element_ids)
 
     def _effective_parent(stable_id: str):
@@ -325,6 +340,46 @@ def build_graph_ir(
             "source_range": entry["source_range"],
         })
 
+    has_children = {n["group_id"] for n in nodes_out}
+    # 線で描く要素: その線が、このビューに実際に出るもの
+    on_edges = {
+        e["element"] for e in edges_source
+        if e.get("element") in graph_node_ids and e["resolved"]
+        and e["from_id"] in graph_node_ids and e["to_id"] in graph_node_ids
+        and e.get("draw_from", e["from_id"]) in graph_node_ids and e.get("draw_to", e["to_id"]) in graph_node_ids
+    }
+    on_edges -= has_children
+    for node_id in [n["id"] for n in nodes_out if n["id"] in on_edges]:
+        # 端が、線で描く要素（`perform s.someFlow;` の someFlow）なら線を引けないので、箱にする
+        ends = [(e.get("draw_from", e["from_id"]), e.get("draw_to", e["to_id"]))
+                for e in edges_source if e.get("element") == node_id]
+        if all(a in on_edges or b in on_edges for a, b in ends):
+            on_edges.discard(node_id)
+    drawn_as: Dict[str, str] = {}
+    for item in nodes_out:
+        node_id, owner = item["id"], item["group_id"]
+        is_metadata = item["type"] == "metadata_usage" and owner is not None and nodes_in[owner]["type"] != "package"
+        row = notation.row(node_id, owner) if owner is not None and (is_metadata or node_id not in has_children) else None
+        if drawn_as.get(owner) in ("row", "text") or is_metadata and row is None:
+            item["drawn"] = "text"
+        elif row is not None:
+            item.update(drawn="row", compartment=row[0], text=row[1])
+        elif node_id in on_edges:
+            item["drawn"] = "edge"
+        else:
+            item["drawn"] = "box"
+            item["keywords"] = notation.keywords(node_id)
+            item["title"] = notation.title(node_id)
+            item["notes"] = notation.notes(node_id)
+            if notation.is_abstract(node_id):
+                item["abstract"] = True
+            if notation.icon(node_id):
+                item["icon"] = notation.icon(node_id)
+            if notation.is_boundary_parameter(node_id, owner):
+                item["direction"] = nodes_in[node_id]["node"].get("direction") or "in"
+                item["title"] = notation.name(node_id) or "result"
+        drawn_as[node_id] = item["drawn"]
+
     edges_out: List[Dict] = []
     for index, edge in enumerate(edges_source):
         if not edge["resolved"]:
@@ -340,8 +395,29 @@ def build_graph_ir(
             "to": edge["to_id"],
             "kind": edge["kind"],
         }
-        if "label" in edge:
-            edge_out["label"] = edge["label"]
+        for field in ("label", "start", "end"):
+            if edge.get(field):
+                edge_out[field] = edge[field]
+        if edge.get("element") in graph_node_ids:
+            edge_out["element"] = edge["element"]
+        for field, own in (("draw_from", "from_id"), ("draw_to", "to_id")):
+            # 端を付け替える先が図に無ければ、付け替えない
+            target = edge.get(field)
+            if target is not None and target != edge[own] and drawn_as.get(target) in ("box", "row"):
+                edge_out[field] = target
+        # satisfy・verify は「満たす側 → 要求」の向きに描く。要求が図に無ければ、satisfy の箱を要求の代わりにする
+        if edge["kind"] in ("satisfy", "verify"):
+            edge_out["draw_from"] = edge["to_id"]
+            edge_out.setdefault("draw_to", edge["from_id"])
+        ends = [edge_out.get("draw_from", edge["from_id"]), edge_out.get("draw_to", edge["to_id"])]
+        if any(drawn_as[i] not in ("box", "row") for i in ends) or (
+            edge["kind"] == "binding" and drawn_as.get(edge.get("element")) == "row"
+        ) or (
+            is_typing(edge["kind"])
+            and (any(drawn_as[i] == "row" for i in ends)
+                 or notation.is_boundary_parameter(edge["from_id"], _effective_parent(edge["from_id"])))
+        ):
+            edge_out["hidden"] = True  # 関連はあるが、図には線を引かない（行の型などは、文字で示している）
         edges_out.append(edge_out)
 
     return {"view_type": view_type, "nodes": nodes_out, "edges": edges_out}

@@ -76,8 +76,7 @@ const collapsedIds = new Set();
 // （viewer/view_ir.pyのbuild_view_irのpinned_positions引数、b11で追加済み）。
 // ビュー種別ごとに独立させて保持する（構造/要求トレーサビリティ/検証/
 // 状態遷移/アクティビティの間では、同じ要素idでも「オフセットの基準となる
-// 親」が全く異なる――状態遷移/アクティビティが使うbuild_flow_view_irは
-// pinned_positions自体を受け付けない。1つのオブジェクトを共有したままだと、
+// 親」が異なることがある。1つのオブジェクトを共有したままだと、
 // あるビューでのドラッグが別のビューのレイアウトを汚染してしまう不具合が
 // あったため、この設計にした。ユーザー報告により発見・修正）。
 const pinnedPositionsByView = {};
@@ -92,6 +91,8 @@ function getPinnedPositionsForView(viewType) {
 // （Group1 b4と同じ「複数人でのレビュー共有が必要になった時点でサーバー側
 // 永続化を再検討する」割り切り、作業計画書8章のリスク欄）。
 const VIEW_STATE_STORAGE_KEY = "sysmlViewerViewState";
+// 手動配置の座標の意味が変わったら上げる。2: 状態遷移図・アクティビティ図も、枠の中の相対位置になった。
+const PINNED_POSITIONS_VERSION = 2;
 
 function saveViewState() {
   try {
@@ -102,6 +103,7 @@ function saveViewState() {
         severityFilterState,
         collapsedIds: [...collapsedIds],
         pinnedPositionsByView,
+        pinnedPositionsVersion: PINNED_POSITIONS_VERSION,
       })
     );
   } catch (e) {
@@ -118,7 +120,12 @@ function loadViewState() {
     Object.assign(typeFilterState, stored.typeFilterState || {});
     Object.assign(severityFilterState, stored.severityFilterState || {});
     for (const id of stored.collapsedIds || []) collapsedIds.add(id);
-    Object.assign(pinnedPositionsByView, stored.pinnedPositionsByView || {});
+    const pinned = { ...stored.pinnedPositionsByView };
+    if (stored.pinnedPositionsVersion !== PINNED_POSITIONS_VERSION) {
+      delete pinned.state_machine; // 前の座標（絶対位置）のままでは、枠の外へ飛ぶ
+      delete pinned.activity;
+    }
+    Object.assign(pinnedPositionsByView, pinned);
   } catch (e) {
     // 壊れた保存データは無視し、既定状態のまま続行する。
   }
@@ -179,43 +186,21 @@ function startNodeDrag(startEvent, g, elementId) {
   document.addEventListener("mouseup", onMouseUp);
 }
 
-// viewer/view_ir.pyの_PADDING/_LABEL_HEIGHTと一致させる（表現力強化「手動
-// レイアウトの階層整合性」案B）。バックエンドはpinned_positionsを、親を持つ
-// 要素については「親の内容領域の起点（親の描画位置 + パディング/ラベル高さ）
-// からの相対オフセット」として解釈し、親要素はその分だけ自身のサイズを
-// 拡張して子を包含する（子が親の矩形からはみ出す不整合を解消するため）。
+// バックエンドはpinned_positionsを、親を持つ要素については「親の中身の起点からの
+// 相対オフセット」として解釈し、親要素はその分だけ自身のサイズを拡張して子を包含する
+// （子が親の矩形からはみ出す不整合を解消するため）。起点は、キーワードの行数や区画の
+// 大きさで変わるので、View IR が返す content_origin を使う。
 // ここでは、既に他のピン留め要素がある場合に親自身がさらに広がっている
 // 可能性までは追跡せず、親の直近の描画位置を基準に近似する（同じ親を持つ
 // 複数要素を同時にはみ出す方向へピン留めする場合にのみ生じる既知の簡易化。
 // 手動調整の重なり自体を解消しないという既存の割り切りの範囲内とみなす）。
-const FLOW_PADDING = 8;
-const FLOW_LABEL_HEIGHT = 24;
-
-// 層状（フロー）レイアウトを使うビュー。入れ子矩形ではなく全ノードが同じ
-// 平面に並ぶので、手動配置の座標の扱いが構造ビューと違う（下記参照）。
-const FLOW_LAYOUT_VIEW_TYPES = new Set(["state_machine", "activity"]);
-
 function toPinnedPosition(elementId, absoluteX, absoluteY) {
-  // フローレイアウトのビューは入れ子を作らない。`$root::S`とその子の`idle`が
-  // 親子ではなく同じ層配置に並ぶ兄弟として描かれるため、相対化の基準になる
-  // 「親の内容領域」が存在しない。group_idを見て相対化すると、描画上どこにも
-  // 対応しない原点からのオフセットを送ることになる（2026-09-18、この2ビューへ
-  // 手動配置を通したときに顕在化した）。
-  if (FLOW_LAYOUT_VIEW_TYPES.has(currentViewType)) {
-    return { x: absoluteX, y: absoluteY };
-  }
   const node = latestModel && latestModel.graph_ir.nodes.find((n) => n.id === elementId);
-  if (!node || !node.group_id) {
+  const parent = node && node.group_id && latestModel.view_ir.nodes.find((n) => n.id === node.group_id);
+  if (!parent || !parent.content_origin) {
     return { x: absoluteX, y: absoluteY }; // ルート直下は相対化の基準となる親が無いため絶対座標のまま
   }
-  const parent = latestModel.view_ir.nodes.find((n) => n.id === node.group_id);
-  if (!parent) {
-    return { x: absoluteX, y: absoluteY };
-  }
-  return {
-    x: absoluteX - (parent.x + FLOW_PADDING),
-    y: absoluteY - (parent.y + FLOW_LABEL_HEIGHT + FLOW_PADDING),
-  };
+  return { x: absoluteX - parent.content_origin[0], y: absoluteY - parent.content_origin[1] };
 }
 
 // Diagramの表示倍率（2026-09-25）。SVGのviewBoxはそのままにwidth/height属性
@@ -296,9 +281,11 @@ function renderDiagram(svg) {
       selectElement(elementId);
     });
     // ドラッグで手動レイアウトを確定する（Group3 b12, L1-2）。
+    // 区画の行と線は、親や両端と一緒に動くので、ドラッグしない。
     g.addEventListener("mousedown", (event) => {
       if (event.button !== 0) return; // 左クリックのみ
       event.stopPropagation();
+      if (g.matches(".sysml-row, .sysml-edge-node")) return;
       startNodeDrag(event, g, elementId);
     });
     // ダブルクリックで折りたたみ/展開をトグルする（Group2 b10, V4）。
@@ -377,6 +364,13 @@ function applyNodeFilters() {
 
     el.classList.toggle("filtered-out", !(typeVisible && severityVisible));
   });
+  // 区画の行は、持ち主の箱を隠したら一緒に隠す（行だけが宙に浮いて残らないように）。
+  const ownerOf = new Map(((latestModel && latestModel.graph_ir.nodes) || []).map((n) => [n.id, n.group_id]));
+  document.querySelectorAll("#diagram-container .sysml-row").forEach((el) => {
+    const owner = ownerOf.get(el.getAttribute("data-element-id"));
+    const box = owner && document.querySelector(`#diagram-container .sysml-node[data-element-id="${CSS.escape(owner)}"]`);
+    if (box && box.classList.contains("filtered-out")) el.classList.add("filtered-out");
+  });
 
   applyEdgeFilters();
 }
@@ -407,7 +401,7 @@ function applyEdgeFilters() {
   const endpointsByEdgeId = new Map(
     ((latestModel && latestModel.graph_ir && latestModel.graph_ir.edges) || []).map((e) => [
       e.id,
-      [e.from, e.to],
+      [e.from, e.to, e.draw_from, e.draw_to], // 線を引く相手が from・to と違うことがある（satisfy など）
     ])
   );
 

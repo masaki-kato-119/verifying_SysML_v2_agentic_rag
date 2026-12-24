@@ -27,7 +27,7 @@ def sysml_text_to_svg(text: str) -> str:
     ast, semantic_model = build_semantic_model(text)
     if ast.get("type") == "error":
         raise ValueError(f"パースエラー: {ast.get('message')}")
-    graph_ir = build_graph_ir(semantic_model)
+    graph_ir = build_graph_ir(semantic_model, text=text)
     view_ir = build_view_ir(graph_ir)
     return render_svg(view_ir)
 

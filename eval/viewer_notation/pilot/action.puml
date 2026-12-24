@@ -1,0 +1,128 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+
+package "action" as E1   {
+package "Act" as E2   {
+comp def "Msg" as E3  <<(T,blue) item  def>> {
+}
+comp def "P" as E4  <<(T,blue) port  def>> {
+}
+comp def "Sys" as E5  <<(T,blue) part  def>> {
+}
+comp usage "p: P  " as E6  <<(T,blue) port>> {
+}
+comp usage "sys: Sys  " as E7  <<(T,blue) part>> {
+}
+comp usage "^p: P  " as E8  <<(T,blue) port>> {
+}
+rec def "Flowy" as E9  <<(T,blue) action  def>> {
+portin "x" as E10  
+portout "y" as E11  
+port "z" as E12  
+fork "f1" as E13  
+rec usage "a1" as E14  <<(T,blue) action>> {
+portout "o1" as E15  
+}
+
+rec usage "a2" as E16  <<(T,blue) action>> {
+portin "i1" as E17  
+}
+
+join "j1" as E18  
+choice "d1" as E19  
+rec usage "b1" as E20  <<(T,blue) action>> {
+}
+
+rec usage "b2" as E21  <<(T,blue) action>> {
+}
+
+choice "m1" as E22  
+send "s1\n new Msg()" as E23  << send action>> 
+accept "r1\nm: Msg" as E24  << accept action>> 
+rec usage "nested" as E25  <<(T,blue) action>> {
+rec usage "n1" as E26  <<(T,blue) action>> {
+}
+
+[*] --> E26 
+E26 --> [*] 
+}
+
+rec usage "<s>noname</s>" as E27  <<(T,blue) if action>> {
+rec usage "thenClause" as E28  <<(T,blue) action>> {
+rec usage "th" as E29  <<(T,blue) action>> {
+}
+
+}
+
+rec usage "elseClause" as E30  <<(T,blue) action>> {
+rec usage "el" as E31  <<(T,blue) action>> {
+}
+
+}
+
+}
+
+rec usage "<s>noname</s>" as E32  <<(T,blue) while loop action>> {
+rec usage "body" as E33  <<(T,blue) action>> {
+rec usage "bd" as E34  <<(T,blue) action>> {
+}
+
+}
+
+}
+
+rec usage "<s>noname</s>" as E35  <<(T,blue) for loop action>> {
+portin "seq" as E36  
+rec usage "body" as E37  <<(T,blue) action>> {
+rec usage "lp" as E38  <<(T,blue) action>> {
+}
+
+}
+
+}
+
+rec usage "pa" as E39  << perform action>> {
+}
+
+rec usage "<s>noname</s>" as E40  <<(T,blue) terminate action>> {
+}
+
+[*] --> E13 
+}
+
+rec def "Other" as E41  <<(T,blue) action  def>> {
+}
+
+rec usage "inst" as E42  <<(T,blue) action>> {
+}
+
+}
+}
+E5 o-- E6 
+E6 --:|> E4 
+E7 --:|> E5 
+E7 o-- E8 
+E8 --:|> E4 
+E13 --> E14 
+E13 --> E16 
+E14 --> E18 
+E16 --> E18 
+E18 --> E19 
+E19  --> E20 : [x > 1.0]
+E19  --> E21 
+E20 --> E22 
+E21 --> E22 
+E22 --> E23 
+E23 ..>> E8 : <<send via>>
+E23 --> E24 
+E24 <<.. E8 : <<receive via>>
+E15 --> E17 
+E15 --> E17 : : Real
+E11 -[thickness=5]- E10 : =
+E39 --:|> E41 
+E20 --> E21 : named
+E42 --:|> E9 
+@enduml

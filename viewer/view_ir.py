@@ -6,6 +6,8 @@ Graph IRから、決定的（乱数・現在時刻を一切使わない）な入
 
 from typing import Dict, List, Optional, Tuple
 
+from viewer.notation import CONTROL_NODES, compartment_rank
+
 # レイアウト定数（実装仕様書4.2節：力学モデル等の非決定的手法を避け、
 # 固定パラメータによる決定的な再帰配置にする）。
 _PADDING = 8
@@ -16,6 +18,24 @@ _LABEL_HEIGHT = 30
 _MIN_WIDTH = 90
 _MIN_HEIGHT = 40
 _CHAR_WIDTH = 8  # ラベル長からの概算幅（フォントメトリクスは使わない簡易推定）
+_WIDE_CHAR_WIDTH = 13  # 全角の文字
+_EXTRA_LINE_HEIGHT = 12  # キーワードの 2 行目から（«variation» など）
+_ROW_CHAR_WIDTH = 7  # 区画の行（文字が小さい）
+_ROW_HEIGHT = 14
+_COMPARTMENT_TITLE_HEIGHT = 13
+_ICON_WIDTH = 18
+_BAR_SIZE = (60, 6)  # fork・join
+_DIAMOND_SIZE = (24, 24)  # decide・merge
+_SYMBOL_SIZE = 16  # 開始・終了の丸
+_CHILD_GAP = 28  # 上から順に積む箱の間隔（線の印が、隣の箱の文字に重ならない広さ）
+_PARALLEL_EDGE_GAP = 14  # 同じ 2 つの箱を結ぶ線の間隔
+
+# 中の並びを順序の線（transition・succession・flow）で決める枠。ほかは上から順に積む
+_FLOW_FRAME_TYPES = {
+    "action_def", "action_usage", "perform_action", "if_stmt", "loop_stmt", "for_loop_stmt",
+    "state_def", "state_usage", "exhibit_state_usage",
+}
+_FLOW_EDGE_KINDS = {"transition", "succession", "flow"}
 
 # 表現力強化h5: ポート(port_usage/port_def)は、通常の子要素のように親の
 # 中に入れ子矩形として並べるのではなく、SysML標準のポート表記に合わせ、
@@ -33,12 +53,21 @@ _PORT_GAP = 6
 # （`satisfy`/`verify`）・振る舞いの順序（`transition`/`succession`）は
 # モデル上の関係であって配線ではないので数えない（詳しい経緯は
 # `port_edge_partners`を組み立てている箇所のコメント）。
-_PORT_SIDE_EDGE_KINDS = frozenset({"connection", "flow"})
+_PORT_SIDE_EDGE_KINDS = frozenset({"connection", "flow", "binding", "allocation"})
 
 
-def _leaf_size(label: str) -> Tuple[int, int]:
-    width = max(_MIN_WIDTH, len(label) * _CHAR_WIDTH + 2 * _PADDING)
-    return width, _MIN_HEIGHT
+def _text_width(text: str, char_width: int = _CHAR_WIDTH) -> int:
+    return sum(_WIDE_CHAR_WIDTH if ord(c) >= 0x2E80 else char_width for c in text)
+
+
+def _compartments(notes: List[Dict], rows: List[Dict]) -> List[Tuple[str, List[Dict]]]:
+    """区画の名前 → 行。名前の順は Pilot と同じ。中は名前順で、名前の無いもの（上書き）が先。enum は書かれた順。"""
+    groups: Dict[str, List[Dict]] = {}
+    for line in notes:
+        groups.setdefault(line["compartment"], []).append({"text": line["text"]})
+    for row in sorted(rows, key=lambda r: "" if r["compartment"] == "enums" else r["text"]):
+        groups.setdefault(row["compartment"], []).append({"text": row["text"], "id": row["id"]})
+    return [(title, groups[title]) for title in sorted(groups, key=lambda t: (compartment_rank(t), t))]
 
 
 def _rect_boundary_point(
@@ -47,8 +76,7 @@ def _rect_boundary_point(
     """矩形の中心(cx, cy)から方向(dx, dy)へ進んだときに矩形の縁と交わる点を
     返す（表現力強化 Stage 0）。中心同士を直線で結ぶと矩形の内部を必ず貫通し、
     ノードを後から重ねて描く限りその区間が隠れて見えなくなるため、エッジの
-    両端をあらかじめ矩形の縁で止める。`build_view_ir`（入れ子矩形）と
-    `build_flow_view_ir`（層状レイアウト）の両方で共有する純粋な幾何計算。"""
+    両端をあらかじめ矩形の縁で止める。"""
     if dx == 0 and dy == 0:
         return cx, cy
     candidates = []
@@ -99,7 +127,15 @@ def build_view_ir(graph_ir: Dict, collapsed_ids=None, pinned_positions=None) -> 
     nodes_by_id = {n["id"]: n for n in graph_ir["nodes"]}
 
     children_by_parent: Dict[Optional[str], List[str]] = {}
+    rows_by_parent: Dict[str, List[Dict]] = {}
+    inline_ids: set = set()  # 箱を持たないもの（区画の行、線・キーワードで描くもの）
     for node in graph_ir["nodes"]:
+        drawn = node.get("drawn", "box")
+        if drawn == "row" and node["group_id"] is not None:
+            rows_by_parent.setdefault(node["group_id"], []).append(node)
+        if drawn != "box":
+            inline_ids.add(node["id"])
+            continue
         children_by_parent.setdefault(node["group_id"], []).append(node["id"])
     # 同一入力に対し常に同じ配置になるよう、子の並びをstable_idの辞書順に固定する。
     for parent_id in children_by_parent:
@@ -127,8 +163,126 @@ def build_view_ir(graph_ir: Dict, collapsed_ids=None, pinned_positions=None) -> 
     def _is_boundary_port(node_id) -> bool:
         """表現力強化h5: 自身の子を持たない単純なポートだけを境界表示の
         対象にする（flow property等のbodyを持つポートは、内容を消さない
-        よう通常の入れ子矩形のまま扱う）。"""
-        return nodes_by_id[node_id]["type"] in _PORT_NODE_TYPES and not _children_of(node_id)
+        よう通常の入れ子矩形のまま扱う）。動作の引数（`direction`を持つ）も境界に描く。"""
+        node = nodes_by_id[node_id]
+        if node["group_id"] is None and node["type"] not in _PORT_NODE_TYPES:
+            return False
+        return (node["type"] in _PORT_NODE_TYPES or bool(node.get("direction"))) \
+            and not _children_of(node_id) and not rows_by_parent.get(node_id)
+
+    def _header(node_id) -> Tuple[int, int, List[Dict], int]:
+        """枠の上の部分: (幅, 名前までの高さ, 区画, 中身が始まるまでの高さ)。区画の y は枠の上からの位置。"""
+        node = nodes_by_id[node_id]
+        lines = max(1, len(node.get("keywords", ())))
+        title_height = _LABEL_HEIGHT + (lines - 1) * _EXTRA_LINE_HEIGHT
+        width = _text_width(node.get("title", node["label"])) + (_ICON_WIDTH if node.get("icon") else 0)
+        width = max([width, *(_text_width(k, 6) + 12 for k in node.get("keywords", ()))])
+        y = title_height
+        blocks = []
+        if node_id not in collapsed_ids:
+            for title, entries in _compartments(node.get("notes", ()), rows_by_parent.get(node_id, ())):
+                block = {"title": title, "y": y, "rows": []}
+                y += _COMPARTMENT_TITLE_HEIGHT if title else 4
+                width = max(width, _text_width(title, _ROW_CHAR_WIDTH))
+                for entry in entries:
+                    text_lines = entry["text"].split("\n")
+                    height = _ROW_HEIGHT * len(text_lines)
+                    block["rows"].append({**entry, "y": y, "height": height})
+                    width = max([width, *(_text_width(t, _ROW_CHAR_WIDTH) for t in text_lines)])
+                    y += height
+                y += 4
+                blocks.append(block)
+        return width + 2 * _PADDING, title_height, blocks, y
+
+    def _control_shape(node_id) -> Optional[str]:
+        """fork・join は棒、decide・merge はひし形。引数などを持つものは、描く場所が要るので普通の箱。"""
+        if _children_of(node_id) or rows_by_parent.get(node_id):
+            return None
+        return CONTROL_NODES.get(nodes_by_id[node_id]["type"])
+
+    headers = {n["id"]: _header(n["id"]) for n in graph_ir["nodes"] if n["id"] not in inline_ids}
+
+    # 枠ごとの、中の順序の線（子から子へ。None は開始・終了の記号）。枠の None は、親が図に無い要素の並び
+    frame_links: Dict[Optional[str], List[Tuple[Optional[str], Optional[str]]]] = {}
+    flow_links: Dict[Optional[str], List[Tuple[Optional[str], Optional[str]]]] = {}  # 物の流れ。順序の線が無い枠でだけ使う
+    is_flow_view = graph_ir.get("view_type") in ("state_machine", "activity")
+    declared_at = {n["id"]: i for i, n in enumerate(graph_ir["nodes"])}
+
+    def _child_in(frame: Optional[str], node_id: Optional[str]) -> Optional[str]:
+        while node_id is not None and nodes_by_id[node_id]["group_id"] != frame:
+            node_id = nodes_by_id[node_id]["group_id"]
+        return node_id
+
+    for edge in graph_ir["edges"]:
+        if edge.get("kind") not in _FLOW_EDGE_KINDS or edge["from"] not in nodes_by_id or edge["to"] not in nodes_by_id:
+            continue
+        if edge.get("start") and edge.get("end"):
+            continue
+        if edge.get("start"):
+            frame_links.setdefault(edge["from"], []).append((None, _child_in(edge["from"], edge["to"])))
+        elif edge.get("end"):
+            frame_links.setdefault(edge["to"], []).append((_child_in(edge["to"], edge["from"]), None))
+        else:
+            frame = nodes_by_id[edge["from"]]["group_id"]
+            while True:
+                a, b = _child_in(frame, edge["from"]), _child_in(frame, edge["to"])
+                if a is not None and b is not None:
+                    if a != b:
+                        (flow_links if edge["kind"] == "flow" else frame_links).setdefault(frame, []).append((a, b))
+                    break
+                if frame is None:
+                    break
+                frame = nodes_by_id[frame]["group_id"]
+
+    def _slots(node_id: Optional[str], children: List[str]) -> Tuple[Dict[str, Tuple[int, int]], Dict[str, Tuple[int, int]]]:
+        """枠の中の並び（中身の起点からの位置）と、開始・終了の記号の位置。大きさは決まっていること。"""
+        slots: Dict[str, Tuple[int, int]] = {}
+        symbols: Dict[str, Tuple[int, int]] = {}
+        links = frame_links.get(node_id) or flow_links.get(node_id, [])
+        in_order = is_flow_view if node_id is None else (
+            nodes_by_id[node_id]["type"] in _FLOW_FRAME_TYPES or node_id in frame_links)
+        if not in_order or not (links or len(children) > 1):
+            y = 0
+            for child_id in children:
+                slots[child_id] = (0, y)
+                y += sizes[child_id][1] + _CHILD_GAP
+            return slots, symbols
+        ordered = sorted(children, key=declared_at.__getitem__)
+        linked = {i for link in links for i in link if i is not None}
+        layer_of = _assign_layers([c for c in ordered if c in linked], [(a, b) for a, b in links if b is not None])
+        layers: Dict[int, List[str]] = {}
+        for child_id in ordered:
+            if child_id in linked:
+                layers.setdefault(layer_of[child_id], []).append(child_id)
+        rows = [layers[k] for k in sorted(layers)]
+        alone = [c for c in ordered if c not in linked]  # 順序の線が無いものは、一番下に並べる
+
+        def row_width(row: List[str]) -> int:
+            return sum(sizes[c][0] for c in row) + _FLOW_NODE_GAP * (len(row) - 1)
+
+        full = max([_SYMBOL_SIZE, *(row_width(row) for row in rows)])
+        y = 0
+
+        def put(row: List[str], x: int) -> None:
+            for child_id in row:
+                slots[child_id] = (x, y)
+                x += sizes[child_id][0] + _FLOW_NODE_GAP
+
+        if any(a is None for a, _ in links):
+            symbols["start"] = ((full - _SYMBOL_SIZE) // 2, y)
+            y += _SYMBOL_SIZE + _FLOW_SYMBOL_GAP
+        for i, row in enumerate(rows):
+            put(row, (full - row_width(row)) // 2)
+            y += max(sizes[c][1] for c in row) + (_FLOW_LAYER_GAP if i + 1 < len(rows) else _FLOW_SYMBOL_GAP)
+        if any(b is None for _, b in links):
+            symbols["end"] = ((full - _SYMBOL_SIZE) // 2, y)
+            y += _SYMBOL_SIZE + _FLOW_SYMBOL_GAP
+        if alone:
+            put(alone, 0)
+        return slots, symbols
+
+    symbols_of: Dict[str, Dict[str, Tuple[int, int]]] = {}
+    slots_of: Dict[str, Dict[str, Tuple[int, int]]] = {}
 
     def _split_children(node_id) -> Tuple[List[str], List[str]]:
         children = _children_of(node_id)
@@ -149,11 +303,19 @@ def build_view_ir(graph_ir: Dict, collapsed_ids=None, pinned_positions=None) -> 
     # 最終配置を行わず、(親id, ポートid一覧)だけを記録しておき、全ノードの
     # 配置が確定した後（全rootのplace()完了後）にまとめて解決する。
     pending_ports: List[Tuple[str, List[str]]] = []
+    # 中身（子・開始と終了の記号）の位置の起点。ピン留めの座標もここから測る
+    content_origin: Dict[str, Tuple[int, int]] = {}
 
     def compute_size(node_id: str) -> Tuple[int, int]:
         children = _children_of(node_id)
+        header_width, _, _, header_height = headers[node_id]
+        control = _control_shape(node_id)
+        if control is not None:
+            sizes[node_id] = _BAR_SIZE if control == "bar" else _DIAMOND_SIZE
+            content_offset[node_id] = (0, 0)
+            return sizes[node_id]
         if not children:
-            size = _leaf_size(nodes_by_id[node_id]["label"])
+            size = (max(_MIN_WIDTH, header_width), max(_MIN_HEIGHT, header_height))
             sizes[node_id] = size
             content_offset[node_id] = (0, 0)
             return size
@@ -174,19 +336,18 @@ def build_view_ir(graph_ir: Dict, collapsed_ids=None, pinned_positions=None) -> 
         # コンパクトに動かしても親が縮まらなくなる（ユーザー報告のバグ）。
         # 未ピン留めの子だけを対象に「実際に描画される位置」の外接を取ることで、
         # 全ての子をピン留めして詰めれば親も縮むようにする。
-        if regular_children:
-            child_sizes = [compute_size(c) for c in regular_children]
-            cursor_y = 0
-            flow_width = 0
-            flow_height = 0
-            for child_id, (child_w, child_h) in zip(regular_children, child_sizes):
-                flow_y = cursor_y
-                cursor_y += child_h + _PADDING  # スロットはピン留めの有無に関わらず必ず進める
-                if pinned_positions.get(child_id) is None:
-                    flow_width = max(flow_width, child_w)
-                    flow_height = max(flow_height, flow_y + child_h)
-        else:
-            flow_width, flow_height = 0, 0
+        for child_id in regular_children:
+            compute_size(child_id)
+        slots, symbols = _slots(node_id, regular_children)
+        slots_of[node_id], symbols_of[node_id] = slots, symbols
+        flow_width, flow_height = 0, 0
+        for child_id, (slot_x, slot_y) in slots.items():
+            if pinned_positions.get(child_id) is None:
+                flow_width = max(flow_width, slot_x + sizes[child_id][0])
+                flow_height = max(flow_height, slot_y + sizes[child_id][1])
+        for symbol_x, symbol_y in symbols.values():
+            flow_width = max(flow_width, symbol_x + _SYMBOL_SIZE)
+            flow_height = max(flow_height, symbol_y + _SYMBOL_SIZE)
 
         # ポートは親の左辺に均等間隔で並ぶため、その縦方向の必要量
         # （境界表示の対象がポートしか無い場合など）で高さの下限を確保する。
@@ -210,8 +371,8 @@ def build_view_ir(graph_ir: Dict, collapsed_ids=None, pinned_positions=None) -> 
             content_right = max(content_right, pinned["x"] + child_w)
             content_bottom = max(content_bottom, pinned["y"] + child_h)
 
-        width = max(_MIN_WIDTH, (content_right - content_left) + 2 * _PADDING)
-        height = _LABEL_HEIGHT + (content_bottom - content_top) + 2 * _PADDING
+        width = max(_MIN_WIDTH, header_width, (content_right - content_left) + 2 * _PADDING)
+        height = header_height + (content_bottom - content_top) + 2 * _PADDING
         size = (width, height)
         sizes[node_id] = size
         content_offset[node_id] = (content_left, content_top)
@@ -229,16 +390,15 @@ def build_view_ir(graph_ir: Dict, collapsed_ids=None, pinned_positions=None) -> 
             return
         regular_children, port_children = _split_children(node_id)
         origin_x = anchor_x + _PADDING
-        origin_y = anchor_y + _LABEL_HEIGHT + _PADDING
-        cursor_y = origin_y
+        origin_y = anchor_y + headers[node_id][3] + _PADDING
+        content_origin[node_id] = (origin_x, origin_y)
         for child_id in regular_children:
-            flow_y = cursor_y
-            cursor_y += sizes[child_id][1] + _PADDING  # ピン留めの有無に関わらず必ず進める
+            slot_x, slot_y = slots_of[node_id][child_id]
             pinned = pinned_positions.get(child_id)
             if pinned is not None:
                 place(child_id, origin_x + pinned["x"], origin_y + pinned["y"])
             else:
-                place(child_id, origin_x, flow_y)
+                place(child_id, origin_x + slot_x, origin_y + slot_y)
 
         if port_children:
             # ポート自身の最終座標は、全ノードの配置が確定した後の
@@ -253,14 +413,18 @@ def build_view_ir(graph_ir: Dict, collapsed_ids=None, pinned_positions=None) -> 
     cursor_x = _PADDING
     for root_id in roots:
         compute_size(root_id)
-        flow_x = cursor_x
+    root_slots = _slots(None, roots)[0] if is_flow_view else {}
+    for root_id in roots:
+        flow_x, flow_y = cursor_x, _PADDING
+        if root_id in root_slots:
+            flow_x, flow_y = (_PADDING + v for v in root_slots[root_id])
         cursor_x += sizes[root_id][0] + _PADDING
         pinned = pinned_positions.get(root_id)
         if pinned is not None:
             offset_x, offset_y = content_offset[root_id]
             place(root_id, pinned["x"] - offset_x, pinned["y"] - offset_y)
         else:
-            place(root_id, flow_x, _PADDING)
+            place(root_id, flow_x, flow_y)
 
     # 表現力強化: ポートの左右配置は、接続先ノードの確定済み座標との
     # 距離で個々のポートごとに決める（辺の中央付近を基準に、接続線が
@@ -314,6 +478,9 @@ def build_view_ir(graph_ir: Dict, collapsed_ids=None, pinned_positions=None) -> 
     # あって、片方ずつ貪欲に決める形では表現できない。ここは独立判断のままにし、
     # 限界はCOVERAGE.md §6に記録してある。
     def _preferred_side(port_id: str, parent_x: float, parent_width: float) -> str:
+        direction = nodes_by_id[port_id].get("direction")
+        if direction:  # 動作の引数は、入力が左、出力が右
+            return "right" if direction in ("out", "return") else "left"
         partner_rects = [
             rect
             for rect in (_approx_rect(pid) for pid in port_edge_partners.get(port_id, []))
@@ -358,13 +525,18 @@ def build_view_ir(graph_ir: Dict, collapsed_ids=None, pinned_positions=None) -> 
     # type/label/source_rangeはGraph IRからそのまま引き継ぐ（5章のSVG
     # レンダラーがレイアウト結果に加えてこれらを必要とするため。View IRは
     # 「幾何情報だけ」ではなく、レンダラーへの唯一の入力として自己完結させる）。
-    nodes_out = [
-        {
+    nodes_out = []
+    for nid in sorted(headers):
+        if nid in excluded_ids:
+            continue
+        node = nodes_by_id[nid]
+        x, y = positions[nid]
+        out = {
             "id": nid,
-            "type": nodes_by_id[nid]["type"],
-            "label": nodes_by_id[nid]["label"],
-            "source_range": nodes_by_id[nid]["source_range"],
-            "x": positions[nid][0], "y": positions[nid][1],
+            "type": node["type"],
+            "label": node["label"],
+            "source_range": node["source_range"],
+            "x": x, "y": y,
             "width": sizes[nid][0], "height": sizes[nid][1],
             # 表現力強化h5: SVGレンダラーが「境界線をまたぐ小さな正方形」として
             # 描くべきポートかどうかを、幅・高さの偶然の一致に頼らず明示的に
@@ -376,20 +548,46 @@ def build_view_ir(graph_ir: Dict, collapsed_ids=None, pinned_positions=None) -> 
             # ラベルテキストを正方形のどちら側に置くかをこのフラグだけで
             # 判断できるようにする（幾何情報からの再推測を避ける）。
             "port_side": port_sides.get(nid),
+            **{k: node[k] for k in ("keywords", "title", "abstract", "icon") if k in node},
         }
-        for nid in sorted(nodes_by_id)
-        if nid not in excluded_ids
-    ]
+        if _control_shape(nid) is not None:
+            out["control"] = _control_shape(nid)
+        elif nid not in port_sides:
+            out["title_height"] = headers[nid][1]
+            blocks = [{**b, "y": y + b["y"], "rows": [{**r, "y": y + r["y"]} for r in b["rows"]]}
+                      for b in headers[nid][2]]
+            if blocks:
+                out["compartments"] = blocks
+        if nid in content_origin:
+            origin = content_origin[nid]
+            out["content_origin"] = list(origin)
+            symbols = {k: [origin[0] + sx, origin[1] + sy] for k, (sx, sy) in symbols_of[nid].items()}
+            if symbols:
+                out["symbols"] = symbols
+        nodes_out.append(out)
+        # 区画の行も、選択・指摘・差分の対象になる要素なので、1 つのノードとして出す
+        for block in out.get("compartments", ()):
+            for row in block["rows"]:
+                if "id" in row:
+                    rect = (x, row["y"], sizes[nid][0], row["height"])
+                    positions[row["id"]], sizes[row["id"]] = rect[:2], rect[2:]
+                    source = nodes_by_id[row["id"]]
+                    nodes_out.append({
+                        "id": row["id"], "type": source["type"], "label": source["label"],
+                        "source_range": source["source_range"],
+                        "x": rect[0], "y": rect[1], "width": rect[2], "height": rect[3],
+                        "is_boundary_port": False, "port_side": None, "row": row["text"],
+                    })
 
-    def _center(node_id: str) -> Tuple[float, float]:
-        x, y = positions[node_id]
-        w, h = sizes[node_id]
-        return x + w / 2, y + h / 2
-
-    def _boundary_point(node_id: str, dx: float, dy: float) -> Tuple[float, float]:
-        cx, cy = _center(node_id)
-        w, h = sizes[node_id]
-        return _rect_boundary_point(cx, cy, w / 2, h / 2, dx, dy)
+    def _symbol_or_center(node_id: str, symbol: Optional[str]) -> Tuple[float, float, float, float]:
+        """線の端の (中心 x, 中心 y, 幅の半分, 高さの半分)。"""
+        if symbol is not None:
+            ox, oy = content_origin[node_id]
+            sx, sy = symbols_of[node_id][symbol]
+            half = _SYMBOL_SIZE / 2
+            return ox + sx + half, oy + sy + half, half, half
+        (x, y), (w, h) = positions[node_id], sizes[node_id]
+        return x + w / 2, y + h / 2, w / 2, h / 2
 
     # 非包含エッジ（specialization/feature_typing/connection等）は、ボックス
     # 配置が確定した後に両端を結ぶ直線として後処理する（実装仕様書4.2節：
@@ -398,173 +596,105 @@ def build_view_ir(graph_ir: Dict, collapsed_ids=None, pinned_positions=None) -> 
     # 折りたたみで除外された子孫を指すエッジは、両端の位置が存在しないため
     # 描画対象から除く（3.3節の「宙に浮いた矢印を避ける」設計と同じ考え方）。
     edges_out = []
+    drawn_pairs: Dict[Tuple, int] = {}
+    pair_total: Dict[Tuple, int] = {}
+    drawable = []
     for edge in graph_ir["edges"]:
-        if edge["from"] in excluded_ids or edge["to"] in excluded_ids:
+        if edge.get("hidden"):
             continue
-        from_center = _center(edge["from"])
-        to_center = _center(edge["to"])
-        dx = to_center[0] - from_center[0]
-        dy = to_center[1] - from_center[1]
-        from_point = _boundary_point(edge["from"], dx, dy)
-        to_point = _boundary_point(edge["to"], -dx, -dy)
+        start, to = edge.get("draw_from", edge["from"]), edge.get("draw_to", edge["to"])
+        if start not in positions or to not in positions:
+            continue  # 折りたたんだ枠の中
+        first, last = ("start" if edge.get("start") else None), ("end" if edge.get("end") else None)
+        if (first and first not in symbols_of.get(start, ())) or (last and last not in symbols_of.get(to, ())):
+            continue
+        pair = tuple(sorted(((start, first or ""), (to, last or ""))))
+        pair_total[pair] = pair_total.get(pair, 0) + 1
+        drawable.append((edge, start, first, to, last, pair))
+    for edge, start, first, to, last, pair in drawable:
+        from_x, from_y, from_w, from_h = _symbol_or_center(start, first)
+        to_x, to_y, to_w, to_h = _symbol_or_center(to, last)
+        dx, dy = to_x - from_x, to_y - from_y
+        from_point = _rect_boundary_point(from_x, from_y, from_w, from_h, dx, dy)
+        to_point = _rect_boundary_point(to_x, to_y, to_w, to_h, -dx, -dy)
+        # 同じ 2 つを結ぶ線（行きと帰りの遷移など）は、重ならないよう横にずらす
+        index = drawn_pairs.get(pair, 0)
+        drawn_pairs[pair] = index + 1
+        total = pair_total[pair]
+        # 小さな箱（ポートなど）では、箱からはみ出さない間隔にする
+        gap = min(_PARALLEL_EDGE_GAP, 2 * min(from_w, from_h, to_w, to_h) / total)
+        shift = (index - (total - 1) / 2) * gap
+        length = (dx * dx + dy * dy) ** 0.5
+        if shift and length:
+            sign = 1 if (start, first or "") == pair[0] else -1  # 向きによらず同じ側へ数える
+            ox, oy = -dy / length * shift * sign, dx / length * shift * sign
+            from_point = (from_point[0] + ox, from_point[1] + oy)
+            to_point = (to_point[0] + ox, to_point[1] + oy)
         edge_out = {
             "id": edge["id"],
-            "kind": edge["kind"],  # 表現力強化Stage 1: SVGレンダラーが種別ごとに矢印・線種を描き分けるために保持する。
+            "kind": edge.get("kind"),  # 表現力強化Stage 1: SVGレンダラーが種別ごとに矢印・線種を描き分けるために保持する。
+            "from": start, "to": to,
             "points": [list(from_point), list(to_point)],
         }
-        if "label" in edge:
-            edge_out["label"] = edge["label"]  # 表現力強化h2: transitionのtrigger/guard/effectラベル。
+        if total > 1 and edge.get("label"):  # 並んだ線の文字が重ならないよう、線の上でずらす
+            t = (index + 1) / (total + 1)
+            t = t if (start, first or "") == pair[0] else 1 - t
+            edge_out["label_at"] = [from_point[0] + (to_point[0] - from_point[0]) * t,
+                                    from_point[1] + (to_point[1] - from_point[1]) * t]
+        for field in ("label", "element", "start", "end"):
+            if edge.get(field):
+                edge_out[field] = edge[field]
         edges_out.append(edge_out)
 
-    return {"view_type": graph_ir.get("view_type", "structure"), "nodes": nodes_out, "edges": edges_out}
+    # 線で描く要素（connect・satisfy など）。線を選べるようにするために渡す
+    edge_elements = {e["element"]: {k: nodes_by_id[e["element"]][k] for k in ("id", "type", "source_range")}
+                     for e in edges_out
+                     if "element" in e and nodes_by_id[e["element"]].get("drawn") == "edge"}
+    return {"view_type": graph_ir.get("view_type", "structure"), "nodes": nodes_out, "edges": edges_out,
+            "edge_elements": edge_elements}
 
 
-# --- 層状（フロー）レイアウト（表現力強化 Stage 3, Group B f1） -----------
-# 状態遷移図・アクティビティ図向け。build_view_ir（入れ子矩形、包含関係の
-# 表現）とは根本的に異なる用途のため、独立した新規関数として追加する
-# （既存のbuild_view_irには一切手を入れない）。ここでは有向グラフの
-# トポロジー（transition/succession/flowエッジ）だけを見て、ノードを
-# 層（レイヤー）ごとに上から下へ並べる簡易Sugiyama系アルゴリズムを使う。
-# 対象ノードの入れ子構造（group_id）はこのビューでは考慮しない――複合状態
-# 等のネストは、最小限の対応としてこの段階ではスコープ外とする。
+# --- 動作・状態の枠の中の並び ------------------------------------------------
+# 有向グラフの順序（transition・succession・flow）だけを見て、上から下へ層に並べる。
 
-_FLOW_LAYER_GAP = 60  # 層と層の間の縦方向の間隔
-_FLOW_NODE_GAP = 16  # 同じ層内でのノード間の横方向の間隔
+_FLOW_LAYER_GAP = 44  # 層と層の間の縦方向の間隔
+_FLOW_SYMBOL_GAP = 28  # 開始・終了の記号との間隔
+_FLOW_NODE_GAP = 24  # 同じ層内でのノード間の横方向の間隔
 
 
-def _assign_layers(node_ids: List[str], edges: List[Dict]) -> Dict[str, int]:
-    """各ノードへ層番号（0始まり、入力が無いノードが0）を割り当てる。
+def _assign_layers(node_ids: List[str], links: List[Tuple[Optional[str], str]]) -> Dict[str, int]:
+    """順序の線（前, 後）から層の番号（0 が一番上）を決める。前が None なら、後は開始の記号の次。
 
-    「全ての直接の先行ノードの層+1の最大値」という素朴な最長路レイヤリング。
-    循環参照（A→B→A等）がある場合、DFSの再帰スタック上にある祖先への
-    エッジ（back edge）を検出したら、そのエッジは無いものとして扱う
-    （層0として扱うことで無限再帰を避ける。作業計画書のリスク欄で明示した
-    安全側フォールバック）。決定的にするため、開始順序をstable_id順で固定する。
+    深さ優先でたどって、たどっている途中の要素へ戻る線（ループ）を除き、残りの線で最長の道のりを層にする。
+    開始の次の要素、それ以外は node_ids の順にたどるので、同じ入力なら同じ結果になる。
     """
-    node_id_set = set(node_ids)
-    predecessors: Dict[str, List[str]] = {nid: [] for nid in node_ids}
-    for edge in edges:
-        if edge["from"] in node_id_set and edge["to"] in node_id_set:
-            predecessors[edge["to"]].append(edge["from"])
-    for nid in predecessors:
-        predecessors[nid].sort()  # 決定的な走査順
-
+    after: Dict[str, List[str]] = {i: [] for i in node_ids}
+    before: Dict[str, List[str]] = {i: [] for i in node_ids}
+    firsts = [b for a, b in links if a is None and b in after]
+    order: List[str] = []  # 後から着くものが先に入る（帰りがけ順）
+    state: Dict[str, int] = {}  # 1 = たどっている途中、2 = 済み
+    for a, b in links:
+        if a in after and b in after and b not in after[a]:
+            after[a].append(b)
+    has_before = {b for bs in after.values() for b in bs}
+    for root in [*firsts, *(i for i in node_ids if i not in has_before), *node_ids]:
+        if root in state:
+            continue
+        state[root] = 1
+        stack = [(root, iter(after[root]))]
+        while stack:
+            node, rest = stack[-1]
+            child = next(rest, None)
+            if child is None:
+                state[node] = 2
+                order.append(node)
+                stack.pop()
+            elif state.get(child) != 1:
+                before[child].append(node)
+                if child not in state:
+                    state[child] = 1
+                    stack.append((child, iter(after[child])))
     layer: Dict[str, int] = {}
-    visiting: set = set()
-
-    def compute(nid: str) -> int:
-        if nid in layer:
-            return layer[nid]
-        if nid in visiting:
-            return 0  # 循環検出: back edgeを無視する安全側フォールバック
-        visiting.add(nid)
-        preds = predecessors[nid]
-        result = 0 if not preds else 1 + max(compute(p) for p in preds)
-        visiting.discard(nid)
-        layer[nid] = result
-        return result
-
-    for nid in sorted(node_ids):
-        compute(nid)
+    for node in reversed(order):
+        layer[node] = max((layer[p] + 1 for p in before[node]), default=0)
     return layer
-
-
-def build_flow_view_ir(graph_ir: Dict, pinned_positions=None) -> Dict:
-    """Graph IRから層状（フロー）レイアウトのView IRを構築する
-    （状態遷移図・アクティビティ図向け、表現力強化Stage 3）。
-
-    Args:
-        graph_ir: build_view_irと同じ形。`view_type`は`"state_machine"`
-            または`"activity"`を想定するが、この関数自体はどちらにも依存しない
-            （ノードの集合とエッジのトポロジーだけを見る）。
-        pinned_positions: 手動配置を尊重するノードid→{"x","y"}の辞書
-            （2026-09-18追加。それまで状態遷移図・アクティビティ図だけが
-            ドラッグしても位置を覚えず、ユーザーから指摘された）。
-
-            **値は絶対座標である。** `build_view_ir`では親を持つノードの値を
-            親の内容領域からの相対オフセットとして解釈するが、フローレイアウトは
-            入れ子を作らない――`$root::S`もその子の`idle`も、同じ層配置の中に
-            並ぶ兄弟のノードとして扱われる――ため、相対化の基準になる「親の
-            内容領域」がそもそも存在しない。呼び出し側（フロントエンド）も
-            ビュー種別を見て絶対座標のまま送ること。
-
-            ピン留めは層配置を**計算した後に上書きする**。したがって
-            `build_view_ir`と同じく、ピン留めしても他のノードの位置は動かない。
-            エッジの端点は`positions`から引き直すので、ピン留めしたノードに
-            繋がる線は追従する。重なりの解消までは行わない（build_view_irと
-            同じ割り切り）。
-
-    Returns:
-        build_view_irと同じ形の辞書（"view_type","nodes","edges"）。
-        乱数・現在時刻を使わない決定的な純粋関数（同一入力→常に同一出力）。
-    """
-    nodes_by_id = {n["id"]: n for n in graph_ir["nodes"]}
-    node_ids = list(nodes_by_id.keys())
-
-    layer_of = _assign_layers(node_ids, graph_ir["edges"])
-
-    nodes_by_layer: Dict[int, List[str]] = {}
-    for nid in sorted(node_ids):
-        nodes_by_layer.setdefault(layer_of[nid], []).append(nid)
-
-    sizes = {nid: _leaf_size(nodes_by_id[nid]["label"]) for nid in node_ids}
-    positions: Dict[str, Tuple[int, int]] = {}
-
-    y = _PADDING
-    for layer_index in sorted(nodes_by_layer):
-        ids_in_layer = nodes_by_layer[layer_index]
-        layer_height = max(sizes[nid][1] for nid in ids_in_layer)
-        x = _PADDING
-        for nid in ids_in_layer:
-            width, _height = sizes[nid]
-            positions[nid] = (x, y)
-            x += width + _FLOW_NODE_GAP
-        y += layer_height + _FLOW_LAYER_GAP
-
-    # 層配置を上書きする形でピン留めを当てる。この順序が「ピン留めしても
-    # 他のノードは動かない」を保証している（層のcursorは通常どおり進んだ後）。
-    for nid, position in (pinned_positions or {}).items():
-        if nid not in positions:
-            continue  # 別ビューや古いモデルに由来するidは黙って捨てる
-        positions[nid] = (position["x"], position["y"])
-
-    nodes_out = [
-        {
-            "id": nid,
-            "type": nodes_by_id[nid]["type"],
-            "label": nodes_by_id[nid]["label"],
-            "source_range": nodes_by_id[nid]["source_range"],
-            "x": positions[nid][0], "y": positions[nid][1],
-            "width": sizes[nid][0], "height": sizes[nid][1],
-        }
-        for nid in sorted(node_ids)
-    ]
-
-    def _center(nid: str) -> Tuple[float, float]:
-        x, y = positions[nid]
-        w, h = sizes[nid]
-        return x + w / 2, y + h / 2
-
-    edges_out = []
-    for edge in graph_ir["edges"]:
-        if edge["from"] not in positions or edge["to"] not in positions:
-            continue
-        from_c = _center(edge["from"])
-        to_c = _center(edge["to"])
-        dx, dy = to_c[0] - from_c[0], to_c[1] - from_c[1]
-        from_cx, from_cy = from_c
-        to_cx, to_cy = to_c
-        from_w, from_h = sizes[edge["from"]]
-        to_w, to_h = sizes[edge["to"]]
-        from_point = _rect_boundary_point(from_cx, from_cy, from_w / 2, from_h / 2, dx, dy)
-        to_point = _rect_boundary_point(to_cx, to_cy, to_w / 2, to_h / 2, -dx, -dy)
-        edge_out = {
-            "id": edge["id"],
-            "kind": edge.get("kind"),
-            "points": [list(from_point), list(to_point)],
-        }
-        if "label" in edge:
-            edge_out["label"] = edge["label"]  # 表現力強化h2: transitionのtrigger/guard/effectラベル。
-        edges_out.append(edge_out)
-
-    return {"view_type": graph_ir.get("view_type", "flow"), "nodes": nodes_out, "edges": edges_out}

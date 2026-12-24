@@ -1,0 +1,68 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+
+package "ports" as E1   {
+package "Occ" as E2   {
+comp def "A" as E3  <<(T,blue) part  def>> {
+}
+comp usage "x: A  " as E4  <<(T,blue) part>> {
+##//attributes//##
+n
+}
+comp usage "y: A  " as E5  <<(T,blue) part>> {
+}
+comp usage "z: A  " as E6  <<(T,blue) part>> {
+}
+comp usage "q  " as E7  <<(T,blue) port>> {
+}
+comp def "I" as E8  <<(T,blue) interface  def>> {
+}
+comp usage "a  " as E9  <<(T,blue) port>> {
+}
+comp usage "b  " as E10  <<(T,blue) port>> {
+}
+comp usage "big  " as E11  <<(T,blue) part>> {
+##//connections//##
+noname connect l.p1 to r.p1
+--
+##//interfaces//##
+noname connect l.p1 to r.p1
+i1: I connect l.p1 to r.p1
+}
+comp usage "l  " as E12  <<(T,blue) part>> {
+}
+comp usage "p1  " as E13  <<(T,blue) port>> {
+}
+comp usage "p2  " as E14  <<(T,blue) port>> {
+}
+comp usage "r  " as E15  <<(T,blue) part>> {
+}
+comp usage "p1  " as E16  <<(T,blue) port>> {
+}
+comp usage "it  " as E17  <<(T,blue) item>> {
+}
+}
+}
+E4 --:|> E3 
+E4 *-- E5 
+E5 --:|> E3 
+E5 *-- E6 
+E6 --:|> E3 
+E5 o-- E7 
+E8 o-- E9 
+E8 o-- E10 
+E11 *-- E12 
+E12 o-- E13 
+E12 o-- E14 
+E11 *-- E15 
+E15 o-- E16 
+E13 -[thickness=3]- E16 
+E14 --> E16 
+E13 -[thickness=3]- E16 
+E13 -[thickness=3]- E16 
+E13 -[thickness=5]- E16 : =
+E11 *-- E17 
+@enduml

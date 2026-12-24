@@ -31,20 +31,18 @@ from sysml_v2_checker_advanced.text_edit import (
     tokenize,
 )
 from viewer.graph_ir import (
-    _CONNECTION_NODE_TYPES,
-    VIEW_TYPE_ACTIVITY,
-    VIEW_TYPE_STATE_MACHINE,
     build_graph_ir,
 )
+from viewer.notation import CONNECTOR_TYPES, Notation
 from viewer.svg_renderer import render_svg
-from viewer.view_ir import build_flow_view_ir, build_view_ir
+from viewer.view_ir import build_view_ir
 
 _FILE = "model.sysml"
 _WRITING_GUIDE = Path(sysml_v2_checker_advanced.__file__).parent / "writing_guide.md"
 # 差分の図で、消えた要素・関連の id の前に付ける（変更後の同じ id と区別する）
 REMOVED_PREFIX = "-"
 # 図に線で出るので、変わっても「囲む要素が変わった」とは数えないもの
-_LINE_TYPES = _CONNECTION_NODE_TYPES | {"transition", "succession", "flow_stmt", "flow_usage", "message"}
+_LINE_TYPES = CONNECTOR_TYPES | {"transition", "succession", "flow_stmt", "flow_usage", "message"}
 
 
 class ProposalError(Exception):
@@ -171,13 +169,14 @@ class _Model:
         ast, self.semantic = build_semantic_model(text)
         self.error = ast.get("message") if ast.get("type") == "error" else None
         self.nodes: Dict[str, Dict] = {} if self.error is not None else self.semantic["nodes"]
+        self.notation = None if self.error is not None else Notation(self.semantic, text)
         self.findings: List[Dict] = []
         if self.error is None:
             index = build_element_index(self.nodes)
             self.findings = [issue.to_dict(index) for issue in lint_sysml(ast)]
 
     def graph(self, view_type: str) -> Dict:
-        return build_graph_ir(self.semantic, view_type=view_type,
+        return build_graph_ir(self.semantic, view_type=view_type, notation=self.notation,
                               finding_element_ids={f["element_id"] for f in self.findings if f["element_id"]})
 
 
@@ -276,8 +275,8 @@ def _diagram(before: _Model, after: _Model, pairs: Dict[str, str], view_type: st
     def key(start: str, end: str, e: Dict) -> Tuple:
         return (start, e["kind"], end, e.get("label"))
 
-    had = Counter(key(union_id(e["from_id"]), union_id(e["to_id"]), e) for e in before.semantic["edges"] if e["resolved"])
-    has = Counter(key(e["from_id"], e["to_id"], e) for e in after.semantic["edges"] if e["resolved"])
+    had = Counter(key(union_id(e["from_id"]), union_id(e["to_id"]), e) for e in before.notation.edges if e["resolved"])
+    has = Counter(key(e["from_id"], e["to_id"], e) for e in after.notation.edges if e["resolved"])
     gone, kept = had - has, Counter(had)
     edges, edge_status = list(new["edges"]), {}
     drawn = {key(e["from"], e["to"], e) for e in edges}
@@ -288,7 +287,8 @@ def _diagram(before: _Model, after: _Model, pairs: Dict[str, str], view_type: st
         else:
             edge_status[e["id"]] = "added"
     for e in old["edges"]:
-        moved = {**e, "id": REMOVED_PREFIX + e["id"], "from": union_id(e["from"]), "to": union_id(e["to"])}
+        moved = {**e, "id": REMOVED_PREFIX + e["id"], "from": union_id(e["from"]), "to": union_id(e["to"]),
+                 **{f: union_id(e[f]) for f in ("draw_from", "draw_to", "element") if f in e}}
         k = key(moved["from"], moved["to"], e)
         if gone[k] > 0:
             gone[k] -= 1
@@ -300,8 +300,7 @@ def _diagram(before: _Model, after: _Model, pairs: Dict[str, str], view_type: st
     graph = {"view_type": view_type, "nodes": nodes, "edges": edges}
     ids = {n["id"] for n in nodes}
     pinned = {union_id(i): p for i, p in pinned_positions.items() if i in before.nodes and union_id(i) in ids}
-    layout = build_flow_view_ir if view_type in (VIEW_TYPE_STATE_MACHINE, VIEW_TYPE_ACTIVITY) else build_view_ir
-    return {"svg": render_svg(layout(graph, pinned_positions=pinned)), "nodes": status, "edges": edge_status,
+    return {"svg": render_svg(build_view_ir(graph, pinned_positions=pinned)), "nodes": status, "edges": edge_status,
             "before_ids": {n["id"]: back[n["id"]] for n in nodes if n["id"] in back}}
 
 

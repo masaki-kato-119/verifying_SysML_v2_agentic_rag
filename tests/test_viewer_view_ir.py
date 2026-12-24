@@ -304,7 +304,7 @@ def test_edge_kind_is_carried_through_to_view_ir():
 
 def test_empty_graph_ir_produces_empty_view_ir():
     vir = build_view_ir({"nodes": [], "edges": []})
-    assert vir == {"view_type": "structure", "nodes": [], "edges": []}
+    assert vir == {"view_type": "structure", "nodes": [], "edges": [], "edge_elements": {}}
 
 
 # --- collapsed_ids（Group2 b10, V4） --------------------------------------

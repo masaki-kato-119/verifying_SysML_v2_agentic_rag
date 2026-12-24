@@ -1,0 +1,267 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+
+package "relations" as E1   {
+package "Rel" as E2   {
+comp def "Wheel" as E3  <<(T,blue) part  def>> {
+##//attributes//##
+size: Real
+}
+comp def "BigWheel" as E4  <<(T,blue) part  def>> {
+}
+comp def "Car" as E5  <<(T,blue) part  def>> {
+##//attributes//##
+list: Real
+w: Real
+}
+comp usage "wheels: Wheel  " as E6  <<(T,blue) part>> {
+}
+comp usage "spare: Wheel  " as E7  <<(T,blue) part>> {
+}
+comp usage "driver: Person  " as E8  <<(T,blue) part>> {
+}
+comp def "Person" as E9  <<(T,blue) part  def>> {
+}
+comp def "Truck" as E10  <<(T,blue) part  def>> {
+##//attributes//##
+w <U+003D> 3.0\n//:>>Car::w// 
+w2:>w
+}
+comp usage "wheels: BigWheel  " as E11  <<(T,blue) part>> {
+}
+comp usage "mainWheel :>wheels " as E12  <<(T,blue) part>> {
+}
+comp usage "other  " as E13  <<(T,blue) part>> {
+}
+comp def "Car1" as E14  <<(T,blue) individual part  def>> {
+}
+comp usage "car: Car  " as E15  <<(T,blue) part>> {
+##//attributes//##
+^w: Real
+--
+##//enums//##
+e: Color
+}
+rec usage "go" as E16  <<(T,blue) action>> {
+}
+
+rec usage "mode" as E17  <<(T,blue) state>> {
+}
+
+rec usage "m2" as E18  << exhibit state>> {
+}
+
+comp usage "cargo  " as E19  <<(T,blue) item>> {
+}
+comp usage "occ  " as E20  <<(T,blue) occurrence>> {
+}
+comp usage "c1  " as E21  <<(T,blue) calculation>> {
+}
+comp usage "k1  " as E22  <<(T,blue) constraint>> {
+##//operator expressions//##
+ { w > 0 }
+}
+comp usage "<s>noname</s>  " as E23  << assert constraint>> {
+##//operator expressions//##
+ { w > 1 }
+}
+comp def "<i>Color</i>" as E24  <<(T,blue) enum  def>> {
+##//enums//##
+red
+green
+}
+comp def "Link" as E25  <<(T,blue) connection  def>> {
+}
+comp usage "a: Car  " as E26  <<(T,blue) part>> {
+}
+comp usage "b: Person  " as E27  <<(T,blue) part>> {
+}
+comp usage "person: Person  " as E28  <<(T,blue) part>> {
+}
+comp def "Alloc" as E29  <<(T,blue) allocation  def>> {
+}
+comp def "Tag" as E30  <<(T,blue) metadata  def>> {
+}
+comp usage "tagged  " as E31 <<#Tag>> {
+}
+comp usage "<i>unnamedless</i>  " as E32  <<(T,blue) part>> {
+}
+comp def "<i>Choice</i>" as E33  <<variation>>\n <<(T,blue) part  def>> {
+}
+comp usage "one: Wheel  " as E34 <<variant>>\n <<(T,blue) part>> {
+}
+comp usage "two: Wheel  " as E35 <<variant>>\n <<(T,blue) part>> {
+}
+comp def "Car" as E36  <<(T,blue) part  def>> {
+##//attributes//##
+list: Real
+w: Real
+}
+comp usage "wheels: Wheel  " as E37  <<(T,blue) part>> {
+}
+comp usage "spare: Wheel  " as E38  <<(T,blue) part>> {
+}
+comp usage "driver: Person  " as E39  <<(T,blue) part>> {
+}
+comp def "V" as E41  <<(T,blue) view  def>> {
+}
+comp def "VP" as E42  <<(T,blue) viewpoint  def>> {
+}
+comp def "C1" as E43  <<(T,blue) concern  def>> {
+}
+comp def "R1" as E44  <<(T,blue) rendering  def>> {
+}
+comp usage "p2: Car, Person  " as E45  <<(T,blue) part>> {
+}
+comp usage "de: Real  " as E46  <<(T,blue) attribute>> {
+##//values//##
+ <U+003D> 1.0
+}
+comp def "An" as E47  << analysis def>> {
+}
+comp usage "s" as E48 <<subject>> {
+}
+comp usage "o  " as E49  <<(T,blue) requirement>> {
+##//doc//##
+minimize
+}
+rec usage "an1: An  " as E50  << analysis>> {
+}
+comp usage "s" as E51 <<subject>> {
+}
+comp usage "calc1  " as E52  <<(T,blue) calculation>> {
+}
+comp def "~<R1> Req1" as E53  <<(T,blue) requirement  def>> {
+##//doc//##
+text
+--
+##//attributes//##
+lim: Real
+--
+##//constraints//##
+<b>assume</b> { lim > 0 }
+}
+comp usage "c" as E54 <<subject>> {
+}
+comp usage "sub1: Req2  " as E55  <<(T,blue) requirement>> {
+}
+comp usage "c" as E56 <<subject>> {
+}
+comp def "Req2" as E57  <<(T,blue) requirement  def>> {
+}
+comp usage "c" as E58 <<subject>> {
+}
+comp usage "<size:30><&people></size> st: Person  " as E59  <<(T,blue) part>> {
+}
+comp usage "<size:30><&person></size> ac: Person  " as E60  <<(T,blue) part>> {
+}
+comp usage "r1: Req1  " as E61  <<(T,blue) requirement>> {
+}
+comp usage "sat  " as E62  <<(T,blue) part>> {
+}
+comp usage "r2: Req1  " as E63  << satisfy requirement>> {
+}
+rec usage "ver1  " as E65  << verification>> {
+comp usage " <U+00AB>objective<U+00BB> " as E67 {
+##//requirements//##
+<b>require</b> r1::> Rel::r1
+}
+}
+comp usage "x" as E66 <<subject>> {
+}
+rec usage "uc1  " as E68  <<(T,blue) use case>> {
+rec usage "uc2  " as E71  << include use case>> {
+}
+}
+comp usage "sy" as E69 <<subject>> {
+}
+comp usage "<size:30><&person></size> a1: Person  " as E70  <<(T,blue) part>> {
+}
+rec usage "uc2  " as E72  <<(T,blue) use case>> {
+}
+comp usage "sy" as E73 <<subject>> {
+}
+note as E40
+a comment on car
+end note 
+}
+}
+E4 --|> E3 
+E5 *-- "4"E6 
+E6 --:|> E3 
+E5 *-- E7 
+E7 --:|> E3 
+E5 o-- E8 
+E8 --:|> E9 
+E10 --|> E5 
+E10 *-- "6"E11 
+E11 --||> E6 
+E11 --:|> E4 
+E10 *-- E12 
+E12 --|> E11 
+E10 *-- E13 
+E13 --||> E7 
+E14 --|> E5 
+E15 --:|> E5 
+E15 *-- E16 
+E15 *-- E17 
+E15 o-- E18 
+E15 *-- E19 
+E15 *-- E20 
+E15 *-- E21 
+E15 *-- E22 
+E15 *-- E23 
+E25 o-- E26 
+E26 --:|> E5 
+E25 o-- E27 
+E27 --:|> E9 
+E15 -[thickness=3]- E28 
+E28 --:|> E9 
+E15 -[thickness=5,dotted]-> E28 
+E5 ..>> E9 : <<depend>>
+E33 +--- E34 
+E33 +--- E35 
+E36 *-- "4"E6 
+E37 --:|> E3 
+E36 *-- E7 
+E38 --:|> E3 
+E36 o-- E39 
+E39 --:|> E9 
+E40 .. E36 
+E15 -[thickness=5,dotted]-> E28 
+E45 --:|> E36 
+E45 --:|> E9 
+E47 o-- E48 
+E48 --:|> E36 
+E47 -->> E49 : <<objective>>
+E50 --:|> E47 
+E50 o-- E51 
+E51 --:|> E36 
+E53 o-- E54 
+E54 --:|> E36 
+E53 *-- E55 
+E55 o-- E56 
+E56 --:|> E36 
+E55 --:|> E57 
+E57 o-- E58 
+E58 --:|> E36 
+E57 -- E59 
+E59 --:|> E9 
+E57 -- E60 
+E60 --:|> E9 
+E61 --:|> E53 
+E62 *-- E63 
+E63 --:|> E53 
+E62 --> E61 : <<satisfy>>
+E65 o-- E66 
+E66 --:|> E36 
+E68 o-- E69 
+E69 --:|> E36 
+E68 -- E70 
+E70 --:|> E9 
+E72 o-- E73 
+E73 --:|> E36 
+@enduml

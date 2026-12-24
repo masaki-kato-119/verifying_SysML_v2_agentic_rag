@@ -69,8 +69,8 @@ def test_unresolved_edges_are_excluded():
 
 
 def test_expressions_and_statements_are_excluded():
-    """式(binary_expr等)・文(if_stmt/assignment_stmt等)は"_def"/"_usage"/
-    "_instance"のいずれの接尾辞も持たないため対象外になる。
+    """式(binary_expr等)は"_def"/"_usage"/"_instance"のいずれの接尾辞も持たない
+    ため対象外になる。動作の文（if・代入）は、Pilot と同じく箱で描く（F7）。
     assert_constraint_usageは"_usage"接尾辞を持つ正当なSysML要素のため
     対象に含まれる（除外対象は生の式・文のみ）。"""
     text = """
@@ -82,8 +82,8 @@ def test_expressions_and_statements_are_excluded():
     gir = _build(text)
     types = {n["type"] for n in gir["nodes"]}
     assert "assert_constraint_usage" in types
-    assert "if_stmt" not in types
-    assert "assignment_stmt" not in types
+    assert "if_stmt" in types
+    assert "assignment_stmt" in types
     assert "binary_expr" not in types
 
 
@@ -105,9 +105,7 @@ def test_binding_connector_with_body_is_included_as_explicit_exception():
 
 
 def test_simple_binary_connector_collapses_into_a_single_edge_instead_of_a_box():
-    """表現力強化: 2項かつ本体を持たないconnectorは、自身をボックスとして
-    描画対象に含めない（両端を直接結ぶ1本のconnectionエッジとして
-    Semantic Model側で既に表現されているため）。"""
+    """2項かつ本体を持たないconnectorは、箱ではなく、両端を直接結ぶ1本の線で描く。"""
     text = """
     package P {
         part a;
@@ -116,9 +114,10 @@ def test_simple_binary_connector_collapses_into_a_single_edge_instead_of_a_box()
     }
     """
     gir = _build(text)
-    types = {n["type"] for n in gir["nodes"]}
-    assert "binding_connector" not in types
-    connection_edges = [e for e in gir["edges"] if e["kind"] == "connection"]
+    connector = next(n for n in gir["nodes"] if n["type"] == "binding_connector")
+    assert connector["drawn"] == "edge"
+    connection_edges = [e for e in gir["edges"] if e["kind"] == "binding"]
+    assert connection_edges[0]["element"] == connector["id"]
     assert len(connection_edges) == 1
     assert connection_edges[0]["from"] == "$root::a"
     assert connection_edges[0]["to"] == "$root::b"

@@ -142,7 +142,8 @@ def _node(start, end):
 
 def test_new_text_for_a_connection_changes_the_line_only():
     nodes, edges, _ = _status({"op": "insert", "parent": "$root::plant", "text": "connect tank.inlet to pump.outlet;"})
-    assert nodes == {} and list(edges.values()) == ["added"]
+    # 足した接続そのもの（区画の行）と線だけ。囲む plant は変わったことにしない
+    assert nodes == {"$root::plant/connect_usage#1": "added"} and list(edges.values()) == ["added"]
 
 
 def test_comments_and_format_are_not_changes():

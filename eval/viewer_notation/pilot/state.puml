@@ -1,0 +1,106 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+
+package "state" as E1   {
+package "Sta" as E2   {
+comp def "Sig" as E3  <<(T,blue) attribute  def>> {
+}
+comp def "Sig2" as E4  <<(T,blue) attribute  def>> {
+##//attributes//##
+v: Real
+}
+rec def "Do" as E5  <<(T,blue) action  def>> {
+}
+
+rec usage "warm" as E6  <<(T,blue) action>> {
+}
+
+rec usage "cool" as E7  <<(T,blue) action>> {
+}
+
+comp def "P" as E8  <<(T,blue) port  def>> {
+}
+comp def "M" as E9  <<(T,blue) part  def>> {
+##//attributes//##
+t: Real
+}
+comp usage "p: P  " as E10  <<(T,blue) port>> {
+}
+rec def "S" as E11  <<(T,blue) state  def>> {
+rec usage "idle" as E12  <<(T,blue) state>> {
+desc "idle" as E12  : **entry** warm 
+desc "idle" as E12  : **do** cool 
+desc "idle" as E12  : **exit** warm 
+}
+
+rec usage "work" as E13  <<(T,blue) state>> {
+rec usage "w1" as E14  <<(T,blue) state>> {
+}
+
+rec usage "w2" as E15  <<(T,blue) state>> {
+}
+
+desc "work" as E13  : **entry** 
+[*] --> E14 
+E15 --> [*] 
+}
+
+rec usage "par\n<b>parallel</b>" as E16  <<(T,blue) state>> {
+rec usage "q1" as E17  <<(T,blue) state>> {
+}
+
+rec usage "q2" as E18  <<(T,blue) state>> {
+}
+
+}
+
+rec usage "typed" as E19  <<(T,blue) state>> {
+}
+
+rec usage "last" as E20  <<(T,blue) state>> {
+}
+
+desc "S" as E11  : **do** run
+desc "S" as E11  : **exit** fin
+desc "S" as E11  : **entry** init
+[*] --> E12 
+E20 --> [*] 
+}
+
+rec def "Sub" as E21  <<(T,blue) state  def>> {
+}
+
+comp usage "m0: M  " as E22  <<(T,blue) part>> {
+}
+rec usage "top" as E23  <<(T,blue) state>> {
+}
+
+comp usage "m: M  " as E24  <<(T,blue) part>> {
+}
+rec usage "es" as E25  << exhibit state>> {
+}
+
+}
+}
+E6 --:|> E5 
+E7 --:|> E5 
+E9 o-- E10 
+E10 --:|> E8 
+E14  --> E15 : Sig 
+E12  --> E13 : Sig 
+E13  --> E12 : s: Sig2 [s.v > 1.0]/action eff
+E13  --> E16 : after 5 [SI::s] 
+E16  --> E12 : when m0.t > 0.0 
+E12  --> E16 : [true]
+E12  --> E16 : /warm
+E19 --:|> E21 
+E22 --:|> E9 
+E23 --:|> E11 
+E24 --:|> E9 
+E25 --:|> E11 
+E24 o-- E25 
+E24 --> E23 : <<exhibit>>
+@enduml

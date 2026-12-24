@@ -1,0 +1,37 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+
+package "metadata" as E1   {
+package "Meta" as E2   {
+comp def "Tag" as E3  <<(T,blue) metadata  def>> {
+##//attributes//##
+s: String
+w: Integer
+}
+comp def "Safe" as E4  <<(T,blue) metadata  def>> {
+}
+comp def "Wheel" as E5  <<(T,blue) part  def>> {
+##//metadata//##
+""Tag""
+""  ""w =  3
+""  ""s =  "a"
+}
+comp usage "one: Wheel  " as E6 <<#Safe>> {
+##//attributes//##
+z: Real
+--
+##//metadata//##
+""Tag""
+""  ""w =  4
+}
+comp def "A" as E7  <<(T,blue) attribute  def>> {
+##//attributes//##
+q: Real
+}
+}
+}
+E6 --:|> E5 
+@enduml

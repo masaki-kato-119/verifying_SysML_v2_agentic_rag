@@ -86,49 +86,32 @@ def _render_single_edge(kind):
     return render_svg(view_ir)
 
 
-def test_specialization_uses_hollow_arrow():
-    svg = _render_single_edge("specialization")
-    assert 'marker-end="url(#sysml-arrow-hollow)"' in svg
-
-
-def test_subsetting_and_redefinition_use_hollow_arrow_too():
-    assert 'marker-end="url(#sysml-arrow-hollow)"' in _render_single_edge("subsetting")
-    assert 'marker-end="url(#sysml-arrow-hollow)"' in _render_single_edge("redefinition")
-
-
-def test_feature_typing_uses_filled_arrow():
-    svg = _render_single_edge("feature_typing")
-    assert 'marker-end="url(#sysml-arrow-filled)"' in svg
-
-
-def test_feature_typing_is_dashed_to_distinguish_from_default_fallback():
-    """表現力強化h6: feature_typingは塗り矢印のまま破線にすることで、
-    実線＋塗り矢印になる既定フォールバック（transition等）と見分けが付く
-    ようにする。矢印の形自体（塗り）はsatisfy/verify（開いた矢印）とも
-    見分けが付くため、破線+塗り矢印という組み合わせで一意になる。"""
-    svg = _render_single_edge("feature_typing")
-    assert 'stroke-dasharray="4 2"' in svg
-    assert 'marker-end="url(#sysml-arrow-filled)"' in svg
+# 線の形は Pilot の図に合わせる（F7）: (終わりの印, 太さ, 破線)
+@pytest.mark.parametrize("kind, marker, width, dash", [
+    ("specialization", "sysml-specialization", 1, None),
+    ("subsetting", "sysml-specialization", 1, None),
+    ("redefinition", "sysml-redefinition", 1, None),
+    ("feature_typing", "sysml-typing", 1, None),
+    ("satisfy", "sysml-arrow", 1, None),
+    ("verify", "sysml-arrow", 1, None),
+    ("transition", "sysml-arrow", 1, None),
+    ("flow", "sysml-arrow", 1, None),
+    ("allocation", "sysml-arrow", 5, "2 6"),
+    ("dependency", "sysml-open", 1, "7 5"),
+    ("connection", None, 3, None),
+    ("binding", None, 5, None),
+])
+def test_line_style_of_each_kind(kind, marker, width, dash):
+    line = _render_single_edge(kind).split('<line class="sysml-edge"')[1]
+    assert (f'marker-end="url(#{marker})"' in line) if marker else ("marker-end=" not in line)
+    assert f'stroke-width="{width}"' in line
+    assert (f'stroke-dasharray="{dash}"' in line) if dash else ("stroke-dasharray" not in line)
 
 
 def test_unknown_edge_kind_fallback_stays_solid():
-    """既定フォールバック（未知の種別）は実線のまま。feature_typingの破線化
-    がフォールバック全体に影響していないことを確認する。"""
+    """既定フォールバック（未知の種別）は実線。"""
     svg = _render_single_edge("some_future_kind")
     assert "stroke-dasharray=" not in svg
-
-
-def test_connection_has_no_arrow_marker():
-    """connectionは無方向として扱う（矢印マーカーを付けない）。"""
-    svg = _render_single_edge("connection")
-    assert "marker-end=" not in svg
-
-
-def test_satisfy_and_verify_use_open_arrow_and_dashed_line():
-    for kind in ("satisfy", "verify"):
-        svg = _render_single_edge(kind)
-        assert 'marker-end="url(#sysml-arrow-open)"' in svg
-        assert 'stroke-dasharray="4 2"' in svg
 
 
 def test_edge_carries_kind_as_data_attribute():
@@ -139,7 +122,7 @@ def test_edge_carries_kind_as_data_attribute():
 def test_unknown_edge_kind_falls_back_to_filled_arrow():
     """将来エッジ種別が追加されても描画がクラッシュせず、既定の矢印にフォールバックする。"""
     svg = _render_single_edge("some_future_kind")
-    assert 'marker-end="url(#sysml-arrow-filled)"' in svg
+    assert 'marker-end="url(#sysml-arrow)"' in svg
 
 
 # --- 状態遷移図（表現力強化 Stage 3, Group B f3） -------------------------
@@ -185,20 +168,19 @@ def test_definition_and_its_usage_are_told_apart_by_shape():
 
 
 def test_transition_edge_gets_a_directional_arrow():
-    """transitionはStage 1の_KIND_MARKERに個別エントリが無いため、既定の
+    """transitionは_EDGE_STYLESに個別エントリが無いため、既定の
     塗り矢印にフォールバックする（それでも「方向のある矢印」という
     f3の要件は満たす）。"""
     svg = _render_single_edge("transition")
-    assert 'marker-end="url(#sysml-arrow-filled)"' in svg
+    assert 'marker-end="url(#sysml-arrow)"' in svg
     assert 'data-kind="transition"' in svg
 
 
 def test_end_to_end_activity_renders_rounded_actions_with_arrows():
-    """Semantic Model→Graph IR(activity)→build_flow_view_ir→render_svg
+    """Semantic Model→Graph IR(activity)→build_view_ir→render_svg
     の全経路を、実際にパースしたアクション連鎖で通しで確認する。"""
     from sysml_v2_checker_advanced.semantic_model import build_semantic_model
     from viewer.graph_ir import VIEW_TYPE_ACTIVITY, build_graph_ir
-    from viewer.view_ir import build_flow_view_ir
 
     text = """
     action def Act {
@@ -209,7 +191,7 @@ def test_end_to_end_activity_renders_rounded_actions_with_arrows():
     """
     _, model = build_semantic_model(text.strip())
     gir = build_graph_ir(model, view_type=VIEW_TYPE_ACTIVITY)
-    vir = build_flow_view_ir(gir)
+    vir = build_view_ir(gir)
     svg = render_svg(vir)
 
     # step1 + step2 のみ。Act は action **def** なので直角（2026-09-18の規則変更）。
@@ -219,11 +201,10 @@ def test_end_to_end_activity_renders_rounded_actions_with_arrows():
 
 
 def test_end_to_end_state_machine_renders_rounded_states_with_arrows():
-    """Semantic Model→Graph IR(state_machine)→build_flow_view_ir→render_svg
+    """Semantic Model→Graph IR(state_machine)→build_view_ir→render_svg
     の全経路を、実際にパースした状態機械で通しで確認する。"""
     from sysml_v2_checker_advanced.semantic_model import build_semantic_model
     from viewer.graph_ir import VIEW_TYPE_STATE_MACHINE, build_graph_ir
-    from viewer.view_ir import build_flow_view_ir
 
     text = """
     state def AdvancedSwitch {
@@ -236,7 +217,7 @@ def test_end_to_end_state_machine_renders_rounded_states_with_arrows():
     """
     _, model = build_semantic_model(text.strip())
     gir = build_graph_ir(model, view_type=VIEW_TYPE_STATE_MACHINE)
-    vir = build_flow_view_ir(gir)
+    vir = build_view_ir(gir)
     svg = render_svg(vir)
 
     # Off + On のみ。AdvancedSwitch は state **def** なので直角。
@@ -251,8 +232,8 @@ def test_node_shows_dimmed_type_keyword_above_label():
     SysML v2の慣習に合わせ、定義（_def）は"part def"のように"def"を残し、
     使用（_usage）は接尾辞を落として"part"のみ表示する。"""
     svg = _render(_SAMPLE)
-    assert '<tspan x="22" fill="#888888" font-size="9">«part def»</tspan>' in svg
-    assert '<tspan x="22" dy="14">Engine</tspan>' in svg
+    assert '<tspan class="sysml-keyword" x="22" fill="#666666" font-size="9" font-style="italic">«part def»</tspan>' in svg
+    assert '<tspan class="sysml-title" x="22" dy="14">Engine</tspan>' in svg
     assert "«part»" in svg  # myEngine (part_usage、defを含まないキーワード)
 
 
@@ -268,10 +249,9 @@ def test_type_keyword_distinguishes_def_from_usage():
 
 def test_transition_edge_with_trigger_guard_effect_renders_label():
     """表現力強化 h2: transitionのtrigger/guard/effectを
-    「trigger [guard] / effect」形のラベルとしてエッジ中点付近に描画する。"""
+    「trigger [guard]/effect」形のラベルとしてエッジ中点付近に描画する。"""
     from sysml_v2_checker_advanced.semantic_model import build_semantic_model
     from viewer.graph_ir import VIEW_TYPE_STATE_MACHINE, build_graph_ir
-    from viewer.view_ir import build_flow_view_ir
 
     text = """
     state def PowerState {
@@ -281,12 +261,12 @@ def test_transition_edge_with_trigger_guard_effect_renders_label():
     }
     """
     _, model = build_semantic_model(text.strip())
-    gir = build_graph_ir(model, view_type=VIEW_TYPE_STATE_MACHINE)
-    vir = build_flow_view_ir(gir)
+    gir = build_graph_ir(model, view_type=VIEW_TYPE_STATE_MACHINE, text=text.strip())
+    vir = build_view_ir(gir)
     svg = render_svg(vir)
 
     assert 'class="sysml-edge-label"' in svg
-    assert "TurnOn [powerLevel &gt; 0.0] / logStart" in svg
+    assert "TurnOn [powerLevel &gt; 0.0]/action logStart" in svg
     # ラベルは線と同じdata-edge-idを持つ。フィルタで線を隠すときに、
     # ラベルだけ宙に浮いて残らないようにするため（app.jsのapplyEdgeFilters）。
     edge_id = vir["edges"][0]["id"]
@@ -340,7 +320,7 @@ def test_right_side_port_places_its_label_on_the_right():
     }
     svg = render_svg(view_ir)
     assert 'text-anchor="start">dataPort</text>' in svg
-    assert '<text x="133' in svg  # x(115) + width(14) + 4
+    assert '<text class="sysml-title" x="133"' in svg  # x(115) + width(14) + 4
 
 
 def test_no_marker_defs_when_there_are_no_edges():

@@ -436,6 +436,12 @@ html, body {
   stroke-dasharray: 3 2;
 }
 
+/* 線で描く要素（connect・satisfy など。F7）。枠が無いので、線の色で示す。 */
+.sysml-edge-node.selected line { stroke: #1a73e8; }
+.sysml-edge-node.finding-error line { stroke: #d93025; }
+.sysml-edge-node.finding-warning line { stroke: #e37400; }
+.sysml-edge-node.finding-info line { stroke: #1a73e8; }
+
 .finding-row {
   font-size: 12px;
 }

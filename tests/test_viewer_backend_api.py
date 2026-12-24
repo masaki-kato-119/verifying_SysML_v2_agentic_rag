@@ -133,9 +133,8 @@ def test_model_endpoint_accepts_requirement_traceability_view_type():
 
 
 def test_model_endpoint_state_machine_view_uses_flow_layout():
-    """表現力強化Stage 3, Group B f4: view_type="state_machine"は
-    build_flow_view_ir（層状レイアウト）を使う。build_view_ir（入れ子矩形）
-    とは異なり、ノードのx,yは親子の包含関係ではなく遷移の層に基づく。"""
+    """表現力強化Stage 3, Group B f4: view_type="state_machine"では、
+    枠の中の状態が遷移の順に上から並ぶ。"""
     text = """
     state def AdvancedSwitch {
         entry; then Off;
@@ -157,7 +156,7 @@ def test_model_endpoint_state_machine_view_uses_flow_layout():
 
 def test_model_endpoint_activity_view_uses_flow_layout():
     """表現力強化Stage 3, Group C g3: view_type="activity"もstate_machineと
-    同じくbuild_flow_view_ir（層状レイアウト）を使う。"""
+    同じく、順序に沿って並ぶ。"""
     text = """
     action def Act {
         action step1;
@@ -265,3 +264,12 @@ def test_model_endpoint_reports_unknown_view_type_without_crashing():
     data = response.json()
     assert data["view_type_error"] is not None
     assert data["graph_ir"] is None
+
+
+def test_finding_inside_metadata_is_shown_on_the_owner():
+    """メタデータは箱の文字の一部なので、その中の指摘は持ち主の箱に付ける（F7）。"""
+    text = "package P { metadata def T { attribute w; } part b { @T { w = nothingHere; } } }"
+    data = client.post("/api/model", json={"text": text}).json()
+    drawn = {n["id"] for n in data["graph_ir"]["nodes"] if n["drawn"] != "text"}
+    owners = {f["owner_element_id"] for f in data["findings"] if (f["element_id"] or "").startswith("$root::b")}
+    assert owners and owners <= drawn
