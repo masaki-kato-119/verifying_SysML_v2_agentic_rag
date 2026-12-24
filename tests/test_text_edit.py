@@ -134,6 +134,13 @@ def test_delete_takes_the_comments_of_the_element():
     assert "    }\n\n    part plant {" in new
 
 
+def test_delete_the_last_element_of_a_file_without_a_final_newline():
+    assert edit("part a;\npart b;", {"op": "delete", "target": "b"}) == "part a;"
+    assert edit("part a;\r\npart b;", {"op": "delete", "target": "b"}) == "part a;"
+    # 改行の種類が混ざっていても、改行だけを消す
+    assert edit("part c;\r\npart a; // 日本\npart b;", {"op": "delete", "target": "b"}) == "part c;\r\npart a; // 日本"
+
+
 def test_delete_includes_the_prefix():
     text = "action def A {\n    action a;\n    then action b;\n    then action c;\n}\n"
     assert edit(text, {"op": "delete", "target": "A::b"}) == "action def A {\n    action a;\n    then action c;\n}\n"
@@ -244,6 +251,7 @@ def test_rename_inside_a_moved_or_deleted_element():
     ({"op": "insert", "parent": "Plant", "text": "part def ;;"}, "構文エラー"),
     ({"op": "insert", "parent": "Plant"}, "text が要ります"),
     ({"op": "explode"}, "op は"),
+    ({"op": ["delete"]}, "op は"),
     ({"op": "delete", "target": "Plant", "x": "1"}, "使えません"),
     ({"op": "delete", "target": 1}, "文字列"),
     ({"op": "delete", "target": "Plant", "file": "N.sysml"}, "N.sysml"),

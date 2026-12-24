@@ -555,11 +555,16 @@ class ModelText:
             if not line.strip():
                 break
             start -= len(line) + 1
-        if end < len(self.text):
-            end = self.text.index("\n", end) + 1
-        elif start and self.text[start - 1] == "\n":  # 改行で終わらないファイルの最後の要素
-            start -= len(self.newline)
-        return start, end
+        newline = self.text.find("\n", end)
+        if newline >= 0:
+            return start, newline + 1
+        # 改行で終わらないファイルの最後の要素（改行の種類が混ざったファイルもある）
+        above = self.text[:start]
+        for ending in ("\r\n", "\n"):
+            if above.endswith(ending):
+                start -= len(ending)
+                break
+        return start, len(self.text)
 
     def body(self, node_id: str) -> Tuple[Optional[int], int]:
         """本体の (`{` の番号, `}` の番号)。本体が無ければ (None, 終わりの `;` の番号)。"""
@@ -595,9 +600,6 @@ class ModelText:
         """トークンが行の最初にあれば、その行頭の空白。"""
         line = self.text[:self.tokens[i].start].rsplit("\n", 1)[-1]
         return line if not line.strip() else None
-
-    def depth(self, i: int) -> int:
-        return sum(1 for a, b in self.braces.items() if a < i < b)
 
 
 # ---------------------------------------------------------------- 足す要素の書式
@@ -1045,7 +1047,7 @@ _OPS = {
 def _checked(change: Dict, number: int, files: Dict[str, str]) -> str:
     """変更の形を確かめ、対象のファイルの名前を返す。"""
     where = f"変更 {number + 1}"
-    if not isinstance(change, dict) or change.get("op") not in _OPS:
+    if not isinstance(change, dict) or not isinstance(change.get("op"), str) or change["op"] not in _OPS:
         raise EditError(f"{where}: op は {'・'.join(_OPS)} のどれかにしてください")
     required, optional = _OPS[change["op"]]
     for key, value in change.items():
