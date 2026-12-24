@@ -27,6 +27,7 @@ from sysml_v2_checker_advanced.semantic_model import (
 )
 from viewer.apply_fix import FixApplicationError, apply_fix_candidate
 from viewer.backend.explain import explain_element
+from viewer.backend.propose import propose
 from viewer.backend.rag_client import get_rag_client
 from viewer.backend.related_concepts import search_related_concepts
 from viewer.graph_ir import (
@@ -36,6 +37,7 @@ from viewer.graph_ir import (
     build_graph_ir,
 )
 from viewer.impact import attach_owner_element_ids, build_impact_map
+from viewer.proposals import ProposalError, build_request, preview, read_proposals
 from viewer.svg_renderer import render_svg
 from viewer.view_ir import build_flow_view_ir, build_view_ir
 
@@ -231,6 +233,67 @@ def post_apply_fix(request: ApplyFixRequest) -> Dict[str, Any]:
         # view_typeを受け取ってGraph IRを組むところから足すこと。
         "findings": [issue.to_dict(element_index) for issue in issues],
     }
+
+
+class ProposalPreviewRequest(BaseModel):
+    text: str
+    # 変更（text_edit.apply_changes の形）。形の誤りは、当てられない理由として返す
+    changes: List[Dict[str, Any]]
+    selected: List[int]
+    view_type: Optional[str] = None
+    pinned_positions: Dict[str, PinnedPosition] = {}
+    element_ids: List[str] = []
+
+
+@app.post("/api/proposal/preview")
+def post_proposal_preview(request: ProposalPreviewRequest) -> Dict[str, Any]:
+    """提案の変更のうち、選んだものを当てた**プレビュー**（F6、構想書§11 Phase E）。
+
+    確定はしない。新しいテキスト・指摘の増減・差分の図を返すだけで、エディタに入れるかは利用者が決める。
+    """
+    if any(not 0 <= n < len(request.changes) for n in request.selected):
+        return {"error": "selected に、無い変更の番号があります"}
+    pinned = {node_id: {"x": p.x, "y": p.y} for node_id, p in request.pinned_positions.items()}
+    try:
+        return preview(request.text, request.changes, request.selected, request.view_type, pinned, request.element_ids)
+    except ValueError as e:  # 未知の view_type
+        return {"error": str(e)}
+
+
+class ProposalReadRequest(BaseModel):
+    answer: str
+
+
+@app.post("/api/proposal/read")
+def post_proposal_read(request: ProposalReadRequest) -> Dict[str, Any]:
+    """外の LLM の答え（貼り付けたテキスト）から提案を読む。"""
+    try:
+        return {"error": None, "proposals": read_proposals(request.answer)}
+    except ProposalError as e:
+        return {"error": str(e), "proposals": []}
+
+
+class ProposeRequest(BaseModel):
+    text: str
+    intent: str
+    element_ids: List[str] = []
+    avoid: List[str] = []
+
+
+@app.post("/api/proposal/request")
+def post_proposal_request(request: ProposeRequest) -> Dict[str, Any]:
+    """外の LLM に貼り付ける依頼文。viewer が API に送るものと同じ。"""
+    try:
+        return {"error": None,
+                "request": build_request(request.text, request.intent, request.element_ids, request.avoid)}
+    except ProposalError as e:
+        return {"error": str(e), "request": None}
+
+
+@app.post("/api/propose")
+def post_propose(request: ProposeRequest) -> Dict[str, Any]:
+    """LLM に提案を 1 つ作らせる（費用がかかる。押したときだけ呼ぶ）。`def` なので、待つ間もほかの API は動く。"""
+    return propose(request.text, request.intent, request.element_ids, request.avoid)
 
 
 @app.get("/api/related-concepts")

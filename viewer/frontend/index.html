@@ -15,6 +15,7 @@
     <div id="text-editor" class="pane">
       <h2>SysML v2 Text</h2>
       <div id="monaco-container"></div>
+      <div id="monaco-diff-container" hidden></div>
     </div>
     <div id="col-splitter-2" class="splitter col-splitter" data-left-index="2"></div>
     <div id="diagram" class="pane">
@@ -34,17 +35,24 @@
         </div>
       </div>
       <div id="stale-banner" role="status" hidden></div>
+      <div id="review-banner" role="status" hidden></div>
       <div id="filter-controls"></div>
       <div id="diagram-container"></div>
     </div>
     <div id="row-splitter" class="splitter row-splitter"></div>
     <div id="inspector" class="pane">
-      <h2>Inspector</h2>
+      <div id="bottom-tabs" role="tablist" aria-label="下のペイン">
+        <button type="button" role="tab" class="bottom-tab" data-panel="inspector-content" aria-selected="true">Inspector</button>
+        <button type="button" role="tab" class="bottom-tab" data-panel="proposal-panel" aria-selected="false">変更の提案</button>
+      </div>
       <div id="inspector-content">要素を選択してください</div>
+      <div id="proposal-panel" hidden></div>
     </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.0/min/vs/loader.js"></script>
+  <dialog id="proposal-compare" aria-label="案を比べる"></dialog>
+  <script src="/static/proposals.js"></script>
   <script src="/static/app.js"></script>
 </body>
 </html>

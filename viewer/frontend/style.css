@@ -555,3 +555,223 @@ html, body {
   color: #ff6b6b;
   margin-bottom: 4px;
 }
+
+/* ---- 変更の提案（F6、proposals.js） ---- */
+
+/* [hidden] は display の指定に負けるので、ここで効かせる */
+#monaco-container[hidden],
+#monaco-diff-container[hidden] {
+  display: none;
+}
+
+#monaco-diff-container {
+  flex: 1;
+  min-height: 0;
+}
+
+/* 提案の一覧は Inspector より縦に長い。スプリッターを動かした後は、その高さ（inline の指定）が勝つ */
+#layout:has(#proposal-panel:not([hidden])) {
+  grid-template-rows: 1fr 6px 360px;
+}
+
+#bottom-tabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #ccc;
+}
+
+.bottom-tab {
+  font-size: 12px;
+  padding: 4px 10px;
+  cursor: pointer;
+  background: transparent;
+  color: #555;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.bottom-tab[aria-selected="true"] {
+  color: #1a73e8;
+  border-bottom-color: #1a73e8;
+}
+
+.bottom-tab:focus-visible {
+  outline: 2px solid #1a73e8;
+  outline-offset: -2px;
+}
+
+#review-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 4px 8px;
+  margin-bottom: 4px;
+  background: #eef3fc;
+  border: 1px solid #9db8e8;
+  border-radius: 3px;
+  color: #1f3a68;
+}
+
+#review-banner[hidden] {
+  display: none;
+}
+
+#proposal-panel {
+  font-size: 12px;
+  color: #222;
+}
+
+#proposal-panel button,
+#proposal-compare button,
+#review-banner button {
+  font-size: 12px;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+
+.proposal-columns {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.proposal-ask {
+  flex: 0 0 300px;
+}
+
+.proposal-review {
+  flex: 1;
+  min-width: 0;
+}
+
+.proposal-ask textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  resize: vertical;
+}
+
+.proposal-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0;
+}
+
+.proposal-note {
+  color: #666;
+}
+
+.proposal-problem {
+  color: #b3261e;
+}
+
+.proposal-good {
+  color: #1e6b32;
+}
+
+.proposal-changes {
+  list-style: none;
+  margin: 6px 0;
+  padding: 0;
+}
+
+.proposal-change {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  padding: 6px 8px;
+  border-top: 1px solid #ddd;
+}
+
+.proposal-change.focused {
+  background: #eef3fc;
+}
+
+.proposal-change pre {
+  margin: 2px 0;
+  max-height: 120px;
+  overflow: auto;
+  font-family: ui-monospace, "Consolas", monospace;
+  white-space: pre-wrap;
+}
+
+.proposal-change.rejected .proposal-what {
+  text-decoration: line-through;
+  color: #666;
+}
+
+.proposal-decision button[aria-pressed="true"] {
+  background: #1a73e8;
+  color: #fff;
+  border: 1px solid #1a73e8;
+}
+
+/* 差分の図。色だけに頼らず、足した・消した・変えたを左上の印でも示す */
+.diff-legend-added,
+.diff-legend-removed,
+.diff-legend-changed {
+  padding: 0 6px;
+  border: 2px solid;
+  border-radius: 3px;
+  background: #fff;
+}
+
+.diff-legend-added { color: #1e6b32; border-color: #2e9e4f; }
+.diff-legend-removed { color: #b3261e; border-color: #d93025; border-style: dashed; }
+.diff-legend-changed { color: #7a4a00; border-color: #e37400; }
+
+.sysml-node.diff-added > rect { stroke: #2e9e4f; stroke-width: 3; fill: #e8f6ec; }
+.sysml-node.diff-removed > rect { stroke: #d93025; stroke-width: 2; stroke-dasharray: 5 3; fill: #fdecea; }
+.sysml-node.diff-removed > text { text-decoration: line-through; }
+.sysml-node.diff-changed > rect { stroke: #e37400; stroke-width: 3; fill: #fff4e0; }
+.sysml-edge.diff-added { stroke: #2e9e4f; stroke-width: 3; }
+.sysml-edge.diff-removed { stroke: #d93025; stroke-width: 2; stroke-dasharray: 5 3; }
+.diff-mark { font: bold 13px system-ui, sans-serif; pointer-events: none; }
+
+.sysml-node.proposal-scope > rect { stroke: #7048e8; stroke-width: 3; }
+
+#proposal-compare {
+  width: 94vw;
+  height: 90vh;
+  max-width: none;
+  max-height: none;
+  box-sizing: border-box;
+  border: 1px solid #888;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.compare-columns {
+  display: flex;
+  gap: 12px;
+  height: calc(100% - 40px);
+}
+
+.compare-column {
+  flex: 1 0 300px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #ccc;
+  padding: 8px;
+}
+
+.compare-column h3 {
+  font-size: 13px;
+  margin: 0 0 4px;
+}
+
+.compare-diagram {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  border-top: 1px solid #ddd;
+  margin-top: 6px;
+}

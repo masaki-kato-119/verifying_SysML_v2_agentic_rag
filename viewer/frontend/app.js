@@ -289,6 +289,10 @@ function renderDiagram(svg) {
       // 既存バグ。Group1 b4の動作確認中に発見し、影響が大きく修正も
       // 一行で済むためその場で修正した）。
       event.stopPropagation();
+      if (event.ctrlKey || event.metaKey) {
+        toggleProposalScope(elementId); // 変更の提案の範囲に足す・外す（proposals.js）
+        return;
+      }
       selectElement(elementId);
     });
     // ドラッグで手動レイアウトを確定する（Group3 b12, L1-2）。
@@ -995,7 +999,7 @@ function renderFixPreviewResult(data, container, finding) {
     applyButton.className = "fix-apply-button";
     applyButton.textContent = "エディタへ適用";
     applyButton.addEventListener("click", () => {
-      editor.setValue(data.text);
+      replaceEditorText(data.text);
       container.textContent = "適用しました（Ctrl+Z で戻せます）";
     });
     container.appendChild(applyButton);
@@ -1112,6 +1116,7 @@ function selectElement(elementId, { fromEditor = false } = {}) {
 
   const node = latestModel && latestModel.graph_ir.nodes.find((n) => n.id === elementId);
   renderInspector(node);
+  onElementSelected();
 
   if (node && !fromEditor) {
     revealInEditor(node);
@@ -1207,6 +1212,14 @@ function onModelUpdated(data) {
     const node = latestModel.graph_ir.nodes.find((n) => n.id === selectedElementId);
     renderInspector(node || null);
   }
+  onModelRefreshed(); // 変更の提案（proposals.js）: 見ている案があれば、差分の図を描き直す
+}
+
+// テキスト全体を入れ替える。setValue は元に戻す履歴を消すので、編集として入れる（Ctrl+Z で戻せる）。
+function replaceEditorText(text) {
+  editor.pushUndoStop();
+  editor.executeEdits("viewer", [{ range: editor.getModel().getFullModelRange(), text }]);
+  editor.pushUndoStop();
 }
 
 function scheduleModelUpdate() {
@@ -1395,6 +1408,7 @@ require(["vs/editor/editor.main"], function () {
 
   setupViewTypeTabs();
   setupZoomControls();
+  setupProposals();
 
   // 初回表示。
   scheduleModelUpdate();
