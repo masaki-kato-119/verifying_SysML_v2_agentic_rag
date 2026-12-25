@@ -1610,6 +1610,97 @@ def test_accept_port_must_be_accessible(accept, accessible):
     assert [e.split(" (")[0] for e in errors] == ([] if accessible else ["Must be an accessible feature"])
 
 
+_SEND_ENDS = ["", " via p", " to t", " via p to t", " via pt.p", " via Ctl::p", " via 'a.b'.p", " via self", " to t.tp"]
+
+
+def _send_errors(owner, body):
+    """`Ctl` の中に `owner { body }` を置いたモデルの error。"""
+    ast = parse_sysml_antlr("""package P {
+    private import ScalarValues::*;
+    item def Sig { attribute on : Boolean; }
+    port def PD { out item s : Sig; }
+    port def Outer { port p : PD; }
+    part def T { port tp : PD; }
+    part def Ctl {
+        port p : PD;
+        port pt : Outer;
+        port 'a.b' : Outer;
+        part t : T;
+        item sg : Sig;
+        %s { %s }
+    }
+}""" % (owner, body))
+    assert ast["type"] != "error", ast
+    return [i.message for i in lint_ast(ast) if i.severity == "error"]
+
+
+@pytest.mark.parametrize("ends", _SEND_ENDS)
+def test_send_forms_of_the_reference_implementation(ends):
+    """送るもの・`via`・`to` は省ける。両方書くときは `via`、`to` の順（2026-12-25 に参照実装で確認）。"""
+    for payload in ("", " sg", " P::Ctl::sg", " new P::Sig()", ' "x"'):
+        for name in ("", "action s "):
+            for end in (";", " { doc /* x */ }"):
+                body = f"{name}send{payload}{ends}{end}"
+                assert _send_errors("action a", body) == [], body
+    for payload in (" sg", " new P::Sig()"):
+        for body in (f"entry send{payload}{ends};", f"do send{payload}{ends};", f"exit send{payload}{ends};",
+                     f"entry; then a; state a; state b; transition first a do send{payload}{ends} then b;"):
+            assert _send_errors("state s", body) == [], body
+
+
+@pytest.mark.parametrize("send, kind, name", [
+    ("send sg via nope", "Element", "nope"),
+    ("send sg via pt.nope", "Element", "nope"),
+    ("send sg via pt.p.nope", "Feature", "nope"),
+    ("send sg via Ctl::nope", "Element", "Ctl::nope"),
+    ("send sg to nope", "Element", "nope"),
+    ("send sg to t.tp.nope", "Feature", "nope"),
+    ("send sg via nope to t", "Element", "nope"),
+    ("send sg via p to nope", "Element", "nope"),
+    ("send nope via p", "Element", "nope"),
+    ("send sg.nope via p", "Element", "nope"),
+])
+def test_send_with_an_unknown_name(send, kind, name):
+    states = "entry; then a; state a; state b;"
+    for owner, body in (("action x", f"{send};"), ("action x", f"action s1 {send};"), ("state s", f"do {send};"),
+                        ("state s", f"{states} transition first a do {send} then b;")):
+        [message] = _send_errors(owner, body)
+        assert message.startswith(f"Couldn't resolve reference to {kind} '{name}'."), body
+
+
+@pytest.mark.parametrize("owner, body, inaccessible", [
+    ("action def A", "send new Sig() via p;", 1),  # 入れ子の定義から、外側の part def の feature
+    ("action def A", "send new Sig() to pt.p;", 1),
+    ("action def A", "action s1 send via p to t;", 1),
+    ("state def S", "entry send new Sig() via p; do send new Sig() via p; exit send new Sig() to t;", 3),
+    ("state def S", "state a; state b; transition first a do send new Sig() to t then b;", 1),
+    ("action a", "send sg via pt::p;", 1),  # usage の中を `::` でたどる
+    ("action a", "send pt::p via p;", 1),
+])
+def test_send_ends_must_be_accessible(owner, body, inaccessible):
+    errors = [e for e in _send_errors(owner, body) if "ステート" not in e]
+    assert [e.split(" (")[0] for e in errors] == ["Must be an accessible feature"] * inaccessible
+
+
+def test_send_what_a_transition_receives():
+    """遷移の accept が受け取るものは遷移のメンバー。外側に同名の feature（sg）があっても、そちらではない。"""
+    states = "entry; then a; state a; state b; transition first a accept"
+    assert _send_errors("state def S", f"{states} sg : Sig if sg.on do send sg to sg then b;") == []
+    [message] = _send_errors("state def S", f"{states} sg : Sig do send new Sig() to sg.nope then b;")
+    assert message.startswith("Couldn't resolve reference to Element 'nope'.")
+    [message] = _send_errors("state def S", f"{states} sg : Sig if sg.nope then b;")
+    assert message.startswith("Couldn't resolve reference to Element 'nope'.")
+
+
+def test_send_action_with_via_and_to():
+    ast = parse_sysml_antlr("action a { send x via p.q to t; action s send new P::Sig() via P::p; send; }")
+    both, named, bare = ast["children"][0]["children"]
+    assert both == {"type": "send_action", "name": None, "payload": "x", "target": "t", "target_type": "to",
+                    "via": "p.q", "params": [], "children": []}
+    assert (named["payload"]["name"], named["receiver"], named["receiver_type"]) == ("P::Sig", "P::p", "via")
+    assert (bare["payload"], bare["target"], bare["target_type"]) == (None, None, None)
+
+
 def test_transition_trigger_with_a_payload_and_a_condition():
     ast = parse_sysml_antlr("state def S { state a; state b;"
                             " transition first a accept s : Sig when s.on via pt.p if s.on then b; }")

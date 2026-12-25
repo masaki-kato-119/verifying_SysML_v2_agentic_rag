@@ -971,16 +971,35 @@ def _names_payload(trigger: object) -> bool:
         and bool(trigger.get("type_name") or trigger.get("trigger_kind"))
 
 
-def _accept_port(node: dict) -> Tuple[List[Tuple[Optional[str], str]], dict]:
-    """accept の `via` のポートの (前の区切り, 名前) の列と、指摘を付けるノード（無ければ空の列）。"""
+def _received_names(node: dict) -> Dict[str, Optional[str]]:
+    """accept が受け取るものの {名前: 型}。遷移の accept なら guard・effect から、state の本体の
+    `accept cl : T via p do action { ... cl.itms ... }` なら do の action（AST では accept の子）から見える。
+    参照実装では遷移のメンバー（Arrowhead_Framework_Example の AHFNorwayTopics）。"""
     trigger = node.get("trigger")
-    if node.get("type") == "accept_action":
-        text, at = _normalized_text(node, "port"), node
-    elif node.get("type") == "transition" and isinstance(trigger, dict):
-        text, at = _normalized_text(trigger, "via"), trigger
-    else:
-        text, at = None, node
-    return _path_segments(text or ""), at
+    if node.get("type") == "accept_action" and isinstance(node.get("message"), str) \
+            and (node.get("message_type") or _waits_for_event(node)):
+        return {node["message"]: node.get("message_type")}
+    if _names_payload(trigger):
+        return {trigger["reference"]: trigger.get("type_name")}  # `accept sig : Sig if sig.on` の sig
+    return {}
+
+
+def _signal_paths(node: dict) -> List[Tuple[str, dict]]:
+    """accept のポートと、send の送るもの・`via`・`to` の (キー, そのキーを持ち指摘を付けるノード)。
+
+    entry・do・exit・遷移の effect に直接書いた send の送るものは式なので、式の検査に任せる。
+    """
+    node_type = node.get("type")
+    if node_type == "accept_action":
+        return [("port", node)]
+    if node_type == "send_action":
+        return [("payload", node), ("via", node), ("receiver", node), ("target", node)]
+    out: List[Tuple[str, dict]] = []
+    if node_type == "transition" and isinstance(node.get("trigger"), dict):
+        out.append(("via", node["trigger"]))
+    if isinstance(node.get("send"), dict):
+        out += [("via", node["send"]), ("to", node["send"])]
+    return out
 
 
 def references_of(node: dict) -> List[Reference]:
@@ -1265,8 +1284,8 @@ def inaccessible_features(ast: dict, external_names: Optional[Iterable[str]] = N
       `::` の左が型（定義でも usage でも）、右が feature（`a::engine`、`Vehicle::engine`）。
     - 特化・部分集合の先で、`::` の左が usage（`part x :> vehicle::engine;`）。再定義（`:>>`）と、
       左が定義のもの（`:> Vehicle::wheel`）は通る。
-    - accept の `via` の先頭は値の式と同じ（囲む定義の外側の型の feature は不可）。`::` の左が usage も不可
-      （2026-12-25）。
+    - accept の `via` と、send の送るもの・`via`・`to` の先頭は値の式と同じ（囲む定義の外側の型の feature は
+      不可）。`::` の左が usage も不可（2026-12-25）。
     - 接続の端の単純名が、接続を持つ型ではなく、それを囲む外側の型の feature
       （`part sub { connect a to b; }` の a・b）。値の式（`part a2 = a;`）は通る。
 
@@ -1345,24 +1364,26 @@ def inaccessible_features(ast: dict, external_names: Optional[Iterable[str]] = N
             scope = scope.parent
         return False
 
-    def visit(node, owner: Scope):
+    def visit(node, owner: Scope, received: frozenset = frozenset()):
         if isinstance(node, list):
             for item in node:
-                visit(item, owner)
+                visit(item, owner, received)
             return
         if not isinstance(node, dict):
             return
         element = resolver.element_of.get(id(node))
         if node.get("type") == "name_ref" and isinstance(node.get("reference"), str):
             head = _path_segments(_chain_head(node["reference"]))
-            if len(head) == 1 and head[0][1] not in _FLOW_CONTEXT_NAMES | _EXPRESSION_KEYWORDS \
+            if len(head) == 1 and head[0][1] not in _FLOW_CONTEXT_NAMES | _EXPRESSION_KEYWORDS | received \
                     and across_definition(head[0][1], owner):
                 out.append((node, head[0][1]))
-        via, via_node = _accept_port(node)
-        if via and (across_definition(via[0][1], owner)
-                    or colon_violation(_normalized_text(via_node, "port" if via_node is node else "via"), owner,
-                                       end=False) == "usage"):
-            out.append((via_node, via[0][1]))
+        for key, at in _signal_paths(node):
+            text = _normalized_text(at, key) or ""
+            segments = _path_segments(text)
+            if segments and segments[0][1] not in _FLOW_CONTEXT_NAMES | _SEND_MEMBERS | received \
+                    and (across_definition(segments[0][1], element or owner)
+                         or colon_violation(text, element or owner, end=False) == "usage"):
+                out.append((at, segments[0][1]))
         # interface_part / connector_part の端は、それを持つ interface / allocation（の所有者の文脈）で扱う
         own_ends = [] if node.get("type") in ("binary_interface_part", "binary_connector_part") else _end_paths(node)
         found: List[Tuple[str, object]] = []
@@ -1397,9 +1418,10 @@ def inaccessible_features(ast: dict, external_names: Optional[Iterable[str]] = N
                 and colon_violation(name_source, owner, end=False) == "usage":
             out.append((node, name_source))
         inner = element or owner
+        received = received | _received_names(node).keys()  # 遷移のメンバーなので、外側の同名の feature ではない
         for key, value in node.items():
             if key != "type" and isinstance(value, (dict, list)):
-                visit(value, inner)
+                visit(value, inner, received)
 
     visit(ast, resolver.root)
     return out
@@ -1407,6 +1429,8 @@ def inaccessible_features(ast: dict, external_names: Optional[Iterable[str]] = N
 
 # 端の先頭に来うる文脈の名前（`this.x`）。どこを指すかを確かめない
 _FLOW_CONTEXT_NAMES = frozenset({"this", "that", "self"})
+# send の中から見える、ライブラリの SendAction の引数（`action s send payload via p;`）
+_SEND_MEMBERS = frozenset({"payload", "sender", "receiver"})
 
 
 # --- 段階 C: 解決結果を使う種類の判定 ---------------------------------------------------
@@ -1848,15 +1872,6 @@ def unresolved_references(ast: dict, external_names: Optional[Iterable[str]] = N
         if node.get("type") == "arrow_lambda":
             # 本体の中で宣言した名前（`{in i; private thisSample : T = ...; ... thisSample.t ...}`）
             local_names = local_names | _declared_names([node.get("body"), node.get("children")])
-        trigger = node.get("trigger")
-        if _names_payload(trigger):
-            local_names = local_names | {trigger["reference"]}  # `accept sig : Sig if sig.on` の sig
-        if node.get("type") == "accept_action" and isinstance(node.get("message"), str) \
-                and (node.get("message_type") or _waits_for_event(node)):
-            # state の本体の `accept cl : T via p do action { ... cl.itms ... }` は、AST では do の action が
-            # accept の子になる。受け取るもの cl を子から見えるようにする（参照実装では遷移のメンバー。
-            # Arrowhead_Framework_Example の AHFNorwayTopics）
-            local_names = local_names | {node["message"]}
         if node.get("type") in ("function_call", "new_instance", "arrow_call", "arrow_lambda") \
                 and isinstance(node.get("name"), str):
             # 式の中の呼び出し・インスタンス生成の名前（`Velocity(dt, v)`、`new Publish(t, p)`、
@@ -1898,21 +1913,26 @@ def unresolved_references(ast: dict, external_names: Optional[Iterable[str]] = N
                     missing = resolver.missing_chain_member(found, _chain_tail(target))
                     if missing:
                         out.append((node, missing, _expression_chain_kind(target)))
-        via, via_node = _accept_port(node)
-        if via:
-            # `accept s : Sig via pt.p` のポート。式の中の名前と同じく、先頭が無ければ `Element`、連鎖の先は
-            # 2 つで `Element`・3 つ以上で `Feature`（参照実装で確認、2026-12-25）
-            head = [name for _sep, name in itertools.takewhile(lambda s: s[0] != ".", via)]
-            tail = [name for _sep, name in via[len(head):]]
-            status, found = resolver.resolve("::".join(f"'{name}'" for name in head), owner, feature=True)
-            if any("." in name for name in head):
-                status = UNKNOWN  # `.` を含む名前（`port 'a.b'`）は、要素の表に名前が入らない
-            if status == NOT_FOUND:
-                out.append((via_node, "::".join(head), "Element"))
-            elif status == FOUND:
-                missing = resolver.missing_chain_member(found, tail)
-                if missing:
-                    out.append((via_node, missing, "Element" if len(tail) == 1 else "Feature"))
+        for key, at in _signal_paths(node):
+            # `accept s : Sig via pt.p` のポート、`send x via p to t` の x・p・t。式の中の名前と同じく、先頭が
+            # 無ければ `Element`、連鎖の先は 2 つで `Element`・3 つ以上で `Feature`（参照実装で確認、2026-12-25）
+            segments = _path_segments(_normalized_text(at, key) or "")
+            head = [name for _sep, name in itertools.takewhile(lambda s: s[0] != ".", segments)]
+            tail = [name for _sep, name in segments[len(head):]]
+            if not head or head[0] in _FLOW_CONTEXT_NAMES | _SEND_MEMBERS or any("." in name for name in head):
+                continue  # `.` を含む名前（`port 'a.b'`）は、要素の表に名前が入らない
+            if head[0] in local_types:
+                status, found = resolver.resolve(local_types[head[0]], owner)
+            elif head[0] in local_names:
+                continue
+            else:
+                status, found = resolver.resolve("::".join(f"'{name}'" for name in head), element or owner,
+                                                 feature=True)
+                if status == NOT_FOUND:
+                    out.append((at, "::".join(head), "Element"))
+            missing = resolver.missing_chain_member(found, tail) if status == FOUND else None
+            if missing:
+                out.append((at, missing, "Element" if len(tail) == 1 else "Feature"))
         if node.get("type") not in ("binary_interface_part", "binary_connector_part"):
             # 接続・allocate・satisfy の by などの端の連鎖（`a.b.c`）。`::` を含む端はアクセス範囲の
             # 判定（inaccessible_features）に任せ、ここでは `.` だけの連鎖を確かめる
@@ -1980,6 +2000,9 @@ def unresolved_references(ast: dict, external_names: Optional[Iterable[str]] = N
                 if status == NOT_FOUND:
                     out.append((ref_node, reference, kind))
         inner = element or owner
+        received = _received_names(node)
+        local_names = local_names | received.keys()
+        local_types = {**local_types, **{name: type_name for name, type_name in received.items() if type_name}}
         for key, value in node.items():
             if key not in ("type",) and isinstance(value, (dict, list)):
                 visit(value, inner, local_names, local_types)

@@ -1226,67 +1226,61 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             **({"assignKeyword": True} if ctx.isAssign is not None else {}),
         }
 
-    def _send_action_payload(self, ctx) -> Dict | str:
-        """sendActionStmtの`payload`は既存の`namespacePath`（文字列）形が
-        大半だが、`new Type(args)`というオブジェクト生成式のこともある
-        （2026-08-28、730件パース失敗の要因分析で発見。ServerSequence
-        OutsideRealization-2.sysml参照）。`payload=namespacePath`を丸ごと
-        `expression`へ置換すると既存の文字列ベースpayloadに依存する呼び
-        出し元・テストが壊れるため、`new`式のときだけ`new_instance`辞書
-        （visitNewExprと同型）を返す2択にする。"""
+    def _send_action_payload(self, ctx) -> Dict | str | None:
+        """送るもの。名前は文字列、`new Type(args)` は visitNewExpr と同じ形の辞書、省略なら None。
+
+        名前を辞書の式にすると、文字列に依存する呼び出し元・テストが壊れるため、2 通りのままにする。"""
+        if ctx is None:
+            return None
         if ctx.payload is not None:
             return _namespace_path_text(ctx.payload)
-        if getattr(ctx, "payloadLiteral", None) is not None:
+        if ctx.payloadLiteral is not None:
             # `send "Command" via p;`（文字列を送る。3 つ目の held-out、Bruce Douglass の書籍の例）
             return self.visit(ctx.payloadLiteral)
         return {
             "type": "new_instance",
-            "name": _qualified_name_text(ctx.newPayloadType),
+            "name": _namespace_path_text(ctx.newPayloadType),
             "arguments": [self.visit(a) for a in ctx.newPayloadArgs],
             "children": [],
         }
 
-    def visitSendActionNamed(self, ctx: SysMLMinParser.SendActionNamedContext) -> Dict:
-        # `action publish send new Publish(...) via publicationPort;`の
-        # ように`via`節も持ちうる（従来は`to`のみだった。2026-08-28、
-        # 730件パース失敗の要因分析で発見）。既存の`receiver`キー
-        # （常に`to`だった旧仕様）との互換のため、`to`/`via`どちらでも
-        # `receiver`に値を入れ、`receiver_type`で種別を追加で示す。
-        if ctx.receiver is not None:
-            receiver, receiver_type = ctx.receiver, "to"
-        else:
-            receiver, receiver_type = ctx.receiverVia, "via"
-        # payload・to/via をインラインで書いたうえで本体も持つ形（Annex A
-        # SimpleVehicleModel.sysml:755,765。2026-09-04、レポートv2 §v2-6 G2）。
-        # 本体が無い`;`形では両方とも空リストになる。
+    def _send_action(self, ctx, name: str | None, key: str) -> Dict:
+        """send アクションのノード。送り先は `to`、無ければ `via` を `key`（名前付きは "receiver"、匿名は
+        "target"）に入れ、`<key>_type` で種別を示す。両方あれば `via` は "via" に入れる。"""
+        payload_ctx = ctx.sendPayload()
+        end = ctx.to if ctx.to is not None else ctx.via
+        both = ctx.to is not None and ctx.via is not None
         params, children = self._split_send_action_body(ctx)
         return {
             "type": "send_action",
-            "name": _simple_name_text(ctx.name),
-            "payload": self._send_action_payload(ctx),
-            "receiver": _qualified_name_text(receiver),
-            "receiver_type": receiver_type,
+            "name": name,
+            "payload": self._send_action_payload(payload_ctx),
+            **_path_source("payload", payload_ctx.payload if payload_ctx is not None else None),
+            key: _path_text(end) if end is not None else None,
+            f"{key}_type": ("to" if ctx.to is not None else "via") if end is not None else None,
+            **_path_source(key, end),
+            **({"via": _path_text(ctx.via), **_path_source("via", ctx.via)} if both else {}),
             "params": params,
             "children": children,
             **({"isThen": True} if ctx.isThen is not None else {}),
         }
 
-    def visitSendActionNamedBody(self, ctx: SysMLMinParser.SendActionNamedBodyContext) -> Dict:
-        # `action snd send { in :>> payload = s; }`（ActionTest.sysml）の
-        # ように、payload/target（to/via）をインラインではなく、
-        # actionParameter形の宣言を並べたbodyで表すことがある（2026-08-29、
-        # 730件ベースライン154件エラー要因分析で発見）。
-        params, children = self._split_send_action_body(ctx)
-        return {
-            "type": "send_action",
-            "name": _simple_name_text(ctx.name),
-            "payload": None,
-            "receiver": None,
-            "receiver_type": None,
-            "params": params,
-            "children": children,
-            **({"isThen": True} if ctx.isThen is not None else {}),
-        }
+    def visitSendActionNamed(self, ctx: SysMLMinParser.SendActionNamedContext) -> Dict:
+        return self._send_action(ctx, _simple_name_text(ctx.name), "receiver")
+
+    def visitSendActionAnonymous(self, ctx: SysMLMinParser.SendActionAnonymousContext) -> Dict:
+        return self._send_action(ctx, None, "target")
+
+    def _inline_send(self, ctx) -> Dict:
+        """entry・do・exit・遷移の `do` に直接書いた send（`do send new Sig() via p to t;`）。"""
+        return _with_extra(
+            {
+                "payload": self.visit(ctx.payload),
+                "to": _namespace_path_text(ctx.sendTarget) if ctx.sendTarget is not None else None,
+                "via": _namespace_path_text(ctx.sendVia) if ctx.sendVia is not None else None,
+            },
+            {"line": ctx.start.line, **_path_source("to", ctx.sendTarget), **_path_source("via", ctx.sendVia)},
+        )
 
     def _split_send_action_body(self, ctx) -> tuple:
         """send action本体の要素を、actionParameter形（`in :>> payload = s;`）と
@@ -1301,40 +1295,6 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             else:
                 children.append(node)
         return params, children
-
-    def visitSendActionNamedViaTo(self, ctx: SysMLMinParser.SendActionNamedViaToContext) -> Dict:
-        # `action snd2 send via this to aa.target;`（ActionTest.sysml）の
-        # ように、payloadを省略し、`via <port>`と`to <target>`を併記する
-        # 形もある（2026-08-29、730件ベースライン154件エラー要因分析で
-        # 発見）。
-        return {
-            "type": "send_action",
-            "name": _simple_name_text(ctx.name),
-            "payload": None,
-            "receiver": _qualified_name_text(ctx.viaToReceiver),
-            "receiver_type": "to",
-            "via": _qualified_name_text(ctx.viaPort),
-            **dict(zip(("params", "children"), self._split_send_action_body(ctx))),
-            **({"isThen": True} if ctx.isThen is not None else {}),
-        }
-
-    def visitSendActionAnonymous(self, ctx: SysMLMinParser.SendActionAnonymousContext) -> Dict:
-        if ctx.toTarget is not None:
-            target, target_type = ctx.toTarget, "to"
-        else:
-            target, target_type = ctx.viaTarget, "via"
-        return {
-            "type": "send_action",
-            "name": None,
-            "payload": self._send_action_payload(ctx),
-            "target": _qualified_name_text(target),
-            "target_type": target_type,
-            **dict(zip(("params", "children"), self._split_send_action_body(ctx))),
-            # `then send new Show(shoot.picture) to screen;`（Messaging
-            # Example.sysml）のように、named形と同じ先頭の裸`then`を持ちうる
-            # （2026-08-29、730件ベースライン154件エラー要因分析で発見）。
-            **({"isThen": True} if ctx.isThen is not None else {}),
-        }
 
     def visitAcceptActionStmt(self, ctx: SysMLMinParser.AcceptActionStmtContext) -> Dict:
         visibility_ctx = ctx.visibilityIndicator()
@@ -2110,11 +2070,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
                 "action_reference": None,
                 "type_name": None,
                 "redefines": [],
-                "send": {
-                    "payload": self.visit(ctx.payload),
-                    "to": _namespace_path_text(ctx.sendTarget) if ctx.sendTarget is not None else None,
-                    "via": _namespace_path_text(ctx.sendVia) if ctx.sendVia is not None else None,
-                },
+                "send": self._inline_send(ctx),
                 "assign": None,
                 "children": [],
             }
@@ -2152,11 +2108,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
                 "action_reference": None,
                 "type_name": None,
                 "redefines": [],
-                "send": {
-                    "payload": self.visit(ctx.payload),
-                    "to": _namespace_path_text(ctx.sendTarget) if ctx.sendTarget is not None else None,
-                    "via": _namespace_path_text(ctx.sendVia) if ctx.sendVia is not None else None,
-                },
+                "send": self._inline_send(ctx),
                 "assign": None,
                 "children": [],
             }
@@ -2199,11 +2151,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
                 "action_reference": None,
                 "type_name": None,
                 "redefines": [],
-                "send": {
-                    "payload": self.visit(ctx.payload),
-                    "to": _namespace_path_text(ctx.sendTarget) if ctx.sendTarget is not None else None,
-                    "via": _namespace_path_text(ctx.sendVia) if ctx.sendVia is not None else None,
-                },
+                "send": self._inline_send(ctx),
                 "children": [],
             }
         id_ctx = ctx.ID()
@@ -2267,15 +2215,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
                 # レポートP0-5で発見。
                 effect = {
                     "kind": "effect",
-                    "send": {
-                        "payload": self.visit(effect_ctx.payload),
-                        "to": _namespace_path_text(effect_ctx.sendTarget)
-                        if effect_ctx.sendTarget is not None
-                        else None,
-                        "via": _namespace_path_text(effect_ctx.sendVia)
-                        if effect_ctx.sendVia is not None
-                        else None,
-                    },
+                    "send": self._inline_send(effect_ctx),
                 }
             elif effect_ctx.effect is not None:
                 # `do action undockFromStation : UndockFromStation

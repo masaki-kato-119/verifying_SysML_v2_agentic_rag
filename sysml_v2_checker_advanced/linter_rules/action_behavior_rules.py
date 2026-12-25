@@ -176,27 +176,10 @@ class ActionBehaviorRulesMixin:
             send_node: sendアクションノード
             action_name: 親アクション名
         """
-        payload = send_node.get("payload")
-        receiver = send_node.get("receiver")
-        target = send_node.get("target")
+        # 送るもの・送り先は省ける（`send;`、`action s send { in :>> payload = x; }`）。書いてある名前が
+        # あるかどうかはスコープの検査（_check_scoped_references）が調べる（参照実装で確認、2026-12-25）
         target_type = send_node.get("target_type")
-        
-        # payload の存在チェック
-        if not payload:
-            self.issues.append(LintIssue(
-                SEVERITY_ERROR,
-                "[8.2.2.17] SendAction でペイロードが指定されていません",
-                send_node
-            ))
-        
-        # receiver/target の存在チェック
-        if not receiver and not target:
-            self.issues.append(LintIssue(
-                SEVERITY_ERROR,
-                "[8.2.2.17] SendAction で受信者またはターゲットが指定されていません",
-                send_node
-            ))
-        
+
         # target_type の妥当性チェック
         if target_type and target_type not in ["to", "via"]:
             self.issues.append(LintIssue(
@@ -204,18 +187,7 @@ class ActionBehaviorRulesMixin:
                 f"[8.2.2.17] SendAction のターゲットタイプ '{target_type}' が無効です（'to' または 'via' である必要があります）",
                 send_node
             ))
-        
-        # payload の型チェック（名前で書いたときだけ）。
-        # `send new X(...)` の payload は式のノード（dict、type が "new_instance"）で、名前として
-        # 探すと `_find_element_in_symbols` の split で AttributeError になり、lint 全体が落ちていた。
-        # 式の中の名前（X）はスコープの検査（_check_scoped_references）が未解決を error にするので、
-        # ここでは調べない（調べると同じ問題に warning が重なる）。
-        if isinstance(payload, str) and payload and not self._find_element_in_symbols(payload):
-            self.issues.append(LintIssue(
-                SEVERITY_WARNING,
-                f"[8.2.2.17] SendAction のペイロード '{payload}' が見つかりません",
-                send_node
-            ))
+
     def _check_accept_action_structure(self, accept_node: Dict, action_name: str) -> None:
         """
         AcceptNode の構造チェック (8.2.2.17)

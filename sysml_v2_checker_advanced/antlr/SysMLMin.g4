@@ -2648,55 +2648,28 @@ assignmentStmt
     ;
 
 // --- send action (Section 7.17 SendActionUsage) ------------------------------
-// 名前付き・匿名(to/via)の両方に対応する。
-// `send FCW::'FCWの作動を判定する'.'警報' via '警報出力';`
-// （adas-sysmlv2-main、実モデル、1件）のように、payload参照が`::`と`.`を
-// 混在させる場合もあるため、payloadのみ`qualifiedName`ではなく
-// `namespacePath`を使う（receiver/toTarget/viaTargetは実コーパスで
-// `::`混在の使用例が無いため`qualifiedName`のまま）。
-// `action publish send new Publish(someTopic, somePublication) via
-// publicationPort;`（ServerSequenceOutsideRealization-2.sysml）のように、
-// payloadが`new Type(args)`というオブジェクト生成式のこともある
-// （2026-08-28、730件パース失敗の要因分析で発見）。`payload=namespacePath`
-// を`expression`へ全面置換すると既存の文字列ベースの`payload`フィールド
-// （多数のテスト・呼び出し元が依存）が壊れるため、`new`式専用の代替節
-// `newPayload`を別ラベルで追加する形に留める（named形には`via`節も無かった
-// ため、anonymous形と同じ`to`/`via`両対応にする）。
-// `then action sendFuelCommand send new FuelCommand() to engine_a;`
-// （Interaction Realization-1.sysml）のように、named形は先頭の裸`then`
-// （直前ノードとの暗黙の連鎖、assignmentStmt/flowControlNodeと同じ設計）
-// も持ちうる（2026-08-28、730件パース失敗の要因分析で発見）。
+// 公式文法の SendNode と同じく、送るもの・`via`・`to` はどれも省ける（`send;` も可）。両方書くときは
+// `via`、`to` の順（逆は構文エラー。参照実装で確認、2026-12-25）。先頭に裸の`then`（直前ノードとの
+// 暗黙の連鎖）を持ちうる。
+//   send FCW::'FCWの作動を判定する'.'警報' via '警報出力';       （adas-sysmlv2-main）
+//   action publish send new Publish(someTopic, somePublication) via publicationPort;
+//   action turnVehicleOn send ignitionCmd via driver.p1 { in ignitionCmd : IgnitionCmd; }
+//   action snd send { in :>> payload = s; }      （ActionTest.sysml。送るものを本体で決める）
+//   action snd2 send via this to aa.target;      （ActionTest.sysml）
+//   then send new Show(shoot.picture) to screen;
+// `payload=namespacePath` を `expression` へ置き換えると、文字列の `payload` に依存する呼び出し元が
+// 壊れるため、`new` 式と文字列などのリテラルは別のラベルで受ける。
 sendActionStmt
-    : isThen='then'? 'action' name=simpleName 'send'
-      ( payload=namespacePath | payloadLiteral=literal | 'new' newPayloadType=qualifiedName '(' (newPayloadArgs+=newArgument (',' newPayloadArgs+=newArgument)*)? ')' )
-      // `action turnVehicleOn send ignitionCmd via driver.p1{ in ignitionCmd:IgnitionCmd; }`
-      // （SysML v2 Spec Annex A SimpleVehicleModel.sysml:755,765）のように、
-      // payload・to/via をインラインで書いたうえで本体も持つ形がある
-      // （2026-09-04、比較レポートv2 §v2-6 G2）。参照実装に問い合わせ、
-      // named+via・named+to・named+via+to・匿名の4形すべてで本体を受理する
-      // ことを確認したので、`;`だけだった3つの代替すべてを揃えて広げる
-      // （過去にexhibit/itemDefで同種の非対称性が繰り返し問題になっている）。
-      ( 'to' receiver=qualifiedName | 'via' receiverVia=qualifiedName )
+    : isThen='then'? 'action' name=simpleName 'send' sendPayload? ( 'via' via=namespacePath )? ( 'to' to=namespacePath )?
       ( '{' actionBodyElement* '}' | ';' )                                          # sendActionNamed
-    // `action snd send { in :>> payload = s; }`（ActionTest.sysml）のように、
-    // payload/target（to/via）をインラインではなく、actionParameter形の
-    // redefine+値代入（`in :>> payload = s;`）を並べたbodyで表すことも
-    // ある（2026-08-29、730件ベースライン154件エラー要因分析で発見）。
-    | isThen='then'? 'action' name=simpleName 'send' '{' actionBodyElement* '}'      # sendActionNamedBody
-    // `action snd2 send via this to aa.target;`（ActionTest.sysml）のように、
-    // payloadを省略し、`via <port>`と`to <target>`を併記する形もある
-    // （現行は`to`/`via`が排他選択かつpayload必須。2026-08-29、730件
-    // ベースライン154件エラー要因分析で発見）。
-    | isThen='then'? 'action' name=simpleName 'send' 'via' viaPort=qualifiedName 'to' viaToReceiver=qualifiedName
-      ( '{' actionBodyElement* '}' | ';' )                                          # sendActionNamedViaTo
-    // `then send new Show(shoot.picture) to screen;`（Messaging Example.sysml、
-    // Messaging with Ports.sysml、ActionTest.sysml）のように、匿名形にも
-    // named形と同じ先頭の裸`then`（直前ノードとの暗黙の連鎖）を持ちうる
-    // （2026-08-29、730件ベースライン154件エラー要因分析で発見）。
-    | isThen='then'? 'send'
-      ( payload=namespacePath | payloadLiteral=literal | 'new' newPayloadType=qualifiedName '(' (newPayloadArgs+=newArgument (',' newPayloadArgs+=newArgument)*)? ')' )
-      ( 'to' toTarget=qualifiedName | 'via' viaTarget=qualifiedName )
-      ( '{' actionBodyElement* '}' | ';' )                              # sendActionAnonymous
+    | isThen='then'? 'send' sendPayload? ( 'via' via=namespacePath )? ( 'to' to=namespacePath )?
+      ( '{' actionBodyElement* '}' | ';' )                                          # sendActionAnonymous
+    ;
+
+sendPayload
+    : payload=namespacePath
+    | payloadLiteral=literal
+    | 'new' newPayloadType=namespacePath '(' (newPayloadArgs+=newArgument (',' newPayloadArgs+=newArgument)*)? ')'
     ;
 
 // --- accept action (Section 7.17 AcceptActionUsage) --------------------------
@@ -3312,7 +3285,7 @@ entryActionMember
     // （AHFNorwayTopics.sysml）のように、doActionMemberの`do send ...`と
     // 同型のインラインsendアクションを、単独のentry-actionメンバーとしても
     // 書ける（2026-08-29、add_ahfnorwaytopics_composite_gaps対応中に発見）。
-    | 'entry' 'send' payload=expression ( 'to' sendTarget=namespacePath | 'via' sendVia=namespacePath )? ';'
+    | 'entry' 'send' payload=expression ( 'via' sendVia=namespacePath )? ( 'to' sendTarget=namespacePath )? ';'
     ;
 
 // `do send new Sig(T.s.x) to p;`（StateTest.sysml、公式xpectテスト）のように、
@@ -3329,7 +3302,7 @@ doActionMember
     : 'do' isAction='action'? qualifiedName? (':' ID)?
       (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
       ( '{' actionBodyElement* '}' | ';' )
-    | 'do' 'send' payload=expression ( 'to' sendTarget=namespacePath | 'via' sendVia=namespacePath )? ';'
+    | 'do' 'send' payload=expression ( 'via' sendVia=namespacePath )? ( 'to' sendTarget=namespacePath )? ';'
     | 'do' assign=assignmentStmt
     ;
 
@@ -3341,7 +3314,7 @@ exitActionMember
       (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
       ( '{' actionBodyElement* '}' | ';' )
     // `exit send new Status("recharged") via hmi;`（do と同じインラインの send。advent-of-sysml-v2 lesson18）
-    | 'exit' 'send' payload=expression ( 'to' sendTarget=namespacePath | 'via' sendVia=namespacePath )? ';'
+    | 'exit' 'send' payload=expression ( 'via' sendVia=namespacePath )? ( 'to' sendTarget=namespacePath )? ';'
     ;
 
 // --- transition (8.2.2.18) -------------------------------------------------------
@@ -3391,7 +3364,7 @@ transitionTrigger
 // 持つ名前付きアクション定義も取りうる（2026-09、参照実装比較レポートで
 // 発見）。
 transitionEffect
-    : 'send' payload=expression ( 'to' sendTarget=namespacePath | 'via' sendVia=namespacePath )?
+    : 'send' payload=expression ( 'via' sendVia=namespacePath )? ( 'to' sendTarget=namespacePath )?
     | ('action')? effect=namespacePath (':' typeRef=namespacePath)? ('{' actionBodyElement* '}')?
     ;
 

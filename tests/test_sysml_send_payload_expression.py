@@ -31,11 +31,8 @@ def test_unknown_type_in_new_expression_is_reported_once_by_scope_check():
 
 def test_named_payload_is_still_checked():
     issues = _issues("package P { port p; action def A { action publish send Missing via p; } }")
-    assert (
-        "warning",
-        "[8.2.2.17] SendAction のペイロード 'Missing' が見つかりません",
-        "_check_send_action_structure",
-    ) in issues
+    # 名前解決の error になる（以前は別の規則の warning。2026-12-25 に参照実装へ合わせた）
+    assert ("error", "Couldn't resolve reference to Element 'Missing'.", "_check_scoped_references") in issues
 
 
 def test_embedded_pipeline_input_lints():
