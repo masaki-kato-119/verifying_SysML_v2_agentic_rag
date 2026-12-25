@@ -184,6 +184,18 @@ def test_design_findings_get_one_round_then_stop(tmp_path):
     assert review(folder)["stop_reason"] == "design_only"
 
 
+def test_syntax_error_in_an_exhibited_state_def_is_reported(tmp_path):
+    # The recovered body holds an empty child; the design checks used to fail on it.
+    folder = write(tmp_path, M="""package P {
+    state def Life { entry; then a; state a; final b; }
+    part def Order { exhibit state life : Life; }
+}
+""")
+    r = review(folder)
+    assert r["success"] and r["status"] == "continue"
+    assert any(p["kind"] == "syntax" and p["places"][0]["line"] == 2 for p in r["problems"])
+
+
 def test_broken_record_is_ignored(tmp_path):
     (tmp_path / model_review.RECORD_NAME).write_text("{", encoding="utf-8")
     assert review(write(tmp_path, M=GOOD))["round"] == 1

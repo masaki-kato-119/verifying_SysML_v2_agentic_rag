@@ -97,17 +97,22 @@ def _declares(node: dict) -> bool:
     return kind in DECLARING or (kind.endswith("_usage") and kind not in REFERRING)
 
 
+def _children(node: dict) -> List[dict]:
+    """子要素。構文エラーから復旧した本体には None が残るので除く。"""
+    return [c for c in node.get("children") or [] if isinstance(c, dict)]
+
+
 def _unbound_inputs(exhibit: dict, target: dict) -> List[str]:
     # ガードが使う、状態定義の入力と、値も既定値も無い属性（`= 式`・`default 値` の属性はしきい値などの
     # 定数として除く）
     used = {ref.get("reference", "").replace("::", ".").split(".")[0]
             for tr in _nodes(target.get("children", [])) if tr["type"] == "transition" and tr.get("guard")
             for ref in _nodes(tr["guard"]) if ref["type"] == "name_ref"}
-    inputs = [c.get("name") for c in target.get("children", [])
+    inputs = [c.get("name") for c in _children(target)
               if c.get("type") in ("param", "attribute_usage") and c.get("name") in used
               and (c.get("type") == "param" or (c.get("value") is None and c.get("defaultValue") is None))]
     bound = set()
-    for c in exhibit.get("children", []):
+    for c in _children(exhibit):
         if c.get("value") is None and c.get("defaultValue") is None:
             continue
         bound.update(r.get("target") for r in c.get("redefines") or [])
