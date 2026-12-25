@@ -1333,8 +1333,8 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             "message_type": _namespace_path_text(ctx.messageType) if ctx.messageType is not None else None,
             "port": _qualified_name_text(ctx.port) if ctx.port is not None else None,
             # `then accept at new Time::Iso8601DateTime(...);`・`then accept
-            # when b.f;`（ActionTest.sysml）のように、`transitionTrigger`と
-            # 同型の`at`/`when`トリガー節（式ベースの時刻/変化トリガー）を
+            # when b.f;`（ActionTest.sysml）・`accept after 5 [SI::s];`のように、
+            # `transitionTrigger`と同型の`at`/`when`/`after`トリガー節を
             # 持つこともある（`message`単純参照形とは排他）。2026-08-29、
             # add_acceptactionstmt_trigger_clause対応中に発見。
             **(

@@ -1518,6 +1518,35 @@ def test_antlr_acceptactionstmt_trigger_clause():
     assert "trigger" not in plain_node
 
 
+@pytest.mark.parametrize("statement, kind, port", [
+    ("accept after 5 [SI::s];", "after", None),
+    ("then accept after 5 [SI::s];", "after", None),
+    ("action wait accept after 5 [SI::s];", "after", None),
+    ("accept after 5 [SI::s] { doc /* wait */ }", "after", None),
+    ("accept after 5 [SI::s] via pt.p;", "after", "pt.p"),
+    ("accept when flag via pt.p;", "when", "pt.p"),
+])
+def test_antlr_accept_action_waits_for_time_or_change(statement, kind, port):
+    """動作の中の`accept after 5 [SI::s];`（参照実装は受け付ける）。待つのは時間や条件なので、
+    メッセージやポートが無いことを指摘しない。"""
+    ast = parse_sysml_antlr(f"action def A {{ action b; {statement} }}")
+    node = ast["children"][0]["children"][1]
+    assert (node["type"], node["trigger"]["trigger_kind"], node["port"], node["message"], node["after"]) \
+        == ("accept_action", kind, port, None, None)
+    if port is None:
+        assert not [i for i in lint_ast(ast) if "AcceptAction" in i.message]
+
+
+def test_antlr_accept_after_in_a_state_is_still_a_transition_with_then():
+    ast = parse_sysml_antlr("state def S { state a; accept after 5 [SI::s] then a; }")
+    assert ast["children"][0]["children"][1]["type"] == "transition"
+
+
+def test_accept_of_a_message_still_needs_a_port():
+    messages = [i.message for i in lint_ast(parse_sysml_antlr("action def A { accept s : Sig; }"))]
+    assert "[8.2.2.17] AcceptAction でポートが指定されていません" in messages
+
+
 def test_antlr_perform_action():
     ast = parse_sysml_antlr("action def Act { perform logFailure; }")
     assert ast["children"][0]["children"][0] == {

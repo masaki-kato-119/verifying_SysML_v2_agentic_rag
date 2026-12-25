@@ -227,9 +227,12 @@ class ActionBehaviorRulesMixin:
         message = accept_node.get("message")
         message_type = accept_node.get("message_type")
         port = accept_node.get("port")
+        # `accept after 5 [SI::s];`・`accept when x > 1;`・`accept at t;` は時間や条件を待つので、
+        # 受け取るメッセージもポートも要らない（参照実装もエラーにしない）
+        waits_for_event = bool(accept_node.get("trigger") or accept_node.get("after"))
         
         # message の存在チェック
-        if not message:
+        if not message and not waits_for_event:
             self.issues.append(LintIssue(
                 SEVERITY_ERROR,
                 "[8.2.2.17] AcceptAction でメッセージが指定されていません",
@@ -237,7 +240,7 @@ class ActionBehaviorRulesMixin:
             ))
         
         # port の存在チェック
-        if not port:
+        if not port and not waits_for_event:
             self.issues.append(LintIssue(
                 SEVERITY_ERROR,
                 "[8.2.2.17] AcceptAction でポートが指定されていません",

@@ -2732,13 +2732,14 @@ sendActionStmt
 // `at`/`when`トリガー節（式ベースの時刻/変化トリガー）を、acceptアクション
 // 自身のトリガーとして直接持つこともある（従来の`message=qualifiedName`
 // 単純参照形とは別代替。2026-08-29、add_acceptactionstmt_trigger_clause
-// 対応中に発見）。
+// 対応中に発見）。`accept after 5 [SI::s];`（継続時間トリガー）と、
+// これらの後ろの`via`節も同じ（参照実装で確認。2026-12-25）。
 acceptActionStmt
     : isThen='then'? visibilityIndicator? ('action' actionName=simpleName?)?
       'accept'
       ( message=qualifiedName ( ':' messageType=namespacePath )?
         ( 'via' port=qualifiedName | 'after' afterDuration=expression )?
-      | triggerKind=('at' | 'when') triggerExpr=expression
+      | triggerKind=('at' | 'when' | 'after') triggerExpr=expression ( 'via' port=qualifiedName )?
       )
       ( ';' | hasDoAction='do' 'action' '{' actionBodyElement* '}' | hasBareBody='{' actionBodyElement* '}' )
     ;
