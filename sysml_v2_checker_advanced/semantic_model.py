@@ -296,10 +296,10 @@ def _format_trigger(trigger: Optional[Dict]) -> Optional[str]:
     """h2: transitionの`trigger`（accept節）をラベル用文字列へ変換する。"""
     if not isinstance(trigger, dict):
         return None
+    if "trigger_kind" in trigger:  # `accept s : Sig when flag` も、参照実装の図と同じく条件のほうを書く
+        return str(trigger["trigger_kind"])
     if "reference" in trigger:
         return str(trigger["reference"])
-    if "trigger_kind" in trigger:
-        return str(trigger["trigger_kind"])
     return None
 
 

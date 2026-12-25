@@ -226,9 +226,9 @@ class ActionBehaviorRulesMixin:
         """
         message = accept_node.get("message")
         message_type = accept_node.get("message_type")
-        port = accept_node.get("port")
         # `accept after 5 [SI::s];`・`accept when x > 1;`・`accept at t;` は時間や条件を待つので、
-        # 受け取るメッセージもポートも要らない（参照実装もエラーにしない）
+        # 受け取るメッセージは要らない。`via` はどの形でも省ける（参照実装もエラーにしない）。
+        # ポートの名前は名前解決（scope_resolver）が確かめる
         waits_for_event = bool(accept_node.get("trigger") or accept_node.get("after"))
         
         # message の存在チェック
@@ -239,27 +239,11 @@ class ActionBehaviorRulesMixin:
                 accept_node
             ))
         
-        # port の存在チェック
-        if not port and not waits_for_event:
-            self.issues.append(LintIssue(
-                SEVERITY_ERROR,
-                "[8.2.2.17] AcceptAction でポートが指定されていません",
-                accept_node
-            ))
-        
         # message_type の型チェック
         if message_type and not self._find_type_in_symbols(message_type):
             self.issues.append(LintIssue(
                 SEVERITY_WARNING,
                 f"[8.2.2.17] AcceptAction のメッセージ型 '{message_type}' が見つかりません",
-                accept_node
-            ))
-        
-        # port の存在チェック
-        if port and not self._find_element_in_symbols(port):
-            self.issues.append(LintIssue(
-                SEVERITY_WARNING,
-                f"[8.2.2.17] AcceptAction のポート '{port}' が見つかりません",
                 accept_node
             ))
     def _check_assignment_actions_in_action(self, action_node: Dict, action_name: str) -> None:

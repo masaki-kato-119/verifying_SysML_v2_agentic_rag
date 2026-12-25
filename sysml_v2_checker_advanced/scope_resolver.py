@@ -21,6 +21,7 @@ AST から作った名前空間の木の上で行う。
 
 from __future__ import annotations
 
+import itertools
 import json
 import re
 from dataclasses import dataclass, field
@@ -424,10 +425,10 @@ class ScopeResolver:
         owner.members.append(element)
         self.element_of[id(node)] = element
         trigger = node.get("trigger")
-        if isinstance(trigger, dict) and trigger.get("type_name") and isinstance(trigger.get("reference"), str):
+        if _names_payload(trigger):
             # `transition T ... accept s : Sig` の s は遷移のメンバー（`T.s.x` で参照される）
             element.members.append(Scope(node=trigger, name=_unquote(trigger["reference"]), parent=element,
-                                         supertypes=[trigger["type_name"]]))
+                                         supertypes=[trigger["type_name"]] if trigger.get("type_name") else []))
         for end_name, path in _named_ends(node):
             # `interface i : I connect x ::> a.p to ...` の x は接続のメンバー。型の端 x を再定義し、
             # a.p を部分集合にする（中の `connect y ::> x.q` の x.q は a.p のメンバー。held-out の
@@ -956,6 +957,32 @@ def kind_matches(scope: Scope, kind: str) -> Optional[bool]:
     return True
 
 
+def _waits_for_event(accept_action: dict) -> bool:
+    """`accept after 5 [SI::s];`・`accept s : Sig when x > 1;` のように、時間や条件を待つ accept か。"""
+    return bool(accept_action.get("trigger") or accept_action.get("after"))
+
+
+def _names_payload(trigger: object) -> bool:
+    """遷移の accept が受け取るものに名前を付けているか（`accept s : Sig`、`accept s when x > 1`）。
+
+    `accept Sig` の Sig は名前ではなく型。
+    """
+    return isinstance(trigger, dict) and isinstance(trigger.get("reference"), str) \
+        and bool(trigger.get("type_name") or trigger.get("trigger_kind"))
+
+
+def _accept_port(node: dict) -> Tuple[List[Tuple[Optional[str], str]], dict]:
+    """accept の `via` のポートの (前の区切り, 名前) の列と、指摘を付けるノード（無ければ空の列）。"""
+    trigger = node.get("trigger")
+    if node.get("type") == "accept_action":
+        text, at = _normalized_text(node, "port"), node
+    elif node.get("type") == "transition" and isinstance(trigger, dict):
+        text, at = _normalized_text(trigger, "via"), trigger
+    else:
+        text, at = None, node
+    return _path_segments(text or ""), at
+
+
 def references_of(node: dict) -> List[Reference]:
     """宣言ノードが持つ、名前空間で解決する参照（型付け・特化・再定義・alias）。"""
     refs: List[Reference] = []
@@ -1011,9 +1038,10 @@ def references_of(node: dict) -> List[Reference]:
             accepted = trigger.get("reference")
             if isinstance(accepted, str) and accepted and _chain_head(accepted) == accepted:
                 refs.append((accepted, "Type", trigger, False))
-    if node_type == "accept_action" and not node.get("after"):
-        # `action r accept Sig via p;` の Sig、`accept s : Sig via p` の Sig（受け取るものの型）
-        accepted = node.get("message_type") or node.get("message")
+    if node_type == "accept_action":
+        # `action r accept Sig via p;` の Sig、`accept s : Sig via p` の Sig（受け取るものの型）。
+        # 時間や条件を待つ `accept s after 5 [SI::s];` の s は型ではなく名前
+        accepted = node.get("message_type") or (None if _waits_for_event(node) else node.get("message"))
         if isinstance(accepted, str) and accepted and _chain_head(accepted) == accepted:
             refs.append((accepted, "Type", node, False))
     if node_type == "flow_usage" and isinstance(node.get("item_type"), str) and node["item_type"]:
@@ -1237,6 +1265,8 @@ def inaccessible_features(ast: dict, external_names: Optional[Iterable[str]] = N
       `::` の左が型（定義でも usage でも）、右が feature（`a::engine`、`Vehicle::engine`）。
     - 特化・部分集合の先で、`::` の左が usage（`part x :> vehicle::engine;`）。再定義（`:>>`）と、
       左が定義のもの（`:> Vehicle::wheel`）は通る。
+    - accept の `via` の先頭は値の式と同じ（囲む定義の外側の型の feature は不可）。`::` の左が usage も不可
+      （2026-12-25）。
     - 接続の端の単純名が、接続を持つ型ではなく、それを囲む外側の型の feature
       （`part sub { connect a to b; }` の a・b）。値の式（`part a2 = a;`）は通る。
 
@@ -1328,6 +1358,11 @@ def inaccessible_features(ast: dict, external_names: Optional[Iterable[str]] = N
             if len(head) == 1 and head[0][1] not in _FLOW_CONTEXT_NAMES | _EXPRESSION_KEYWORDS \
                     and across_definition(head[0][1], owner):
                 out.append((node, head[0][1]))
+        via, via_node = _accept_port(node)
+        if via and (across_definition(via[0][1], owner)
+                    or colon_violation(_normalized_text(via_node, "port" if via_node is node else "via"), owner,
+                                       end=False) == "usage"):
+            out.append((via_node, via[0][1]))
         # interface_part / connector_part の端は、それを持つ interface / allocation（の所有者の文脈）で扱う
         own_ends = [] if node.get("type") in ("binary_interface_part", "binary_connector_part") else _end_paths(node)
         found: List[Tuple[str, object]] = []
@@ -1814,9 +1849,10 @@ def unresolved_references(ast: dict, external_names: Optional[Iterable[str]] = N
             # 本体の中で宣言した名前（`{in i; private thisSample : T = ...; ... thisSample.t ...}`）
             local_names = local_names | _declared_names([node.get("body"), node.get("children")])
         trigger = node.get("trigger")
-        if isinstance(trigger, dict) and trigger.get("type_name") and isinstance(trigger.get("reference"), str):
+        if _names_payload(trigger):
             local_names = local_names | {trigger["reference"]}  # `accept sig : Sig if sig.on` の sig
-        if node.get("type") == "accept_action" and isinstance(node.get("message"), str) and node.get("message_type"):
+        if node.get("type") == "accept_action" and isinstance(node.get("message"), str) \
+                and (node.get("message_type") or _waits_for_event(node)):
             # state の本体の `accept cl : T via p do action { ... cl.itms ... }` は、AST では do の action が
             # accept の子になる。受け取るもの cl を子から見えるようにする（参照実装では遷移のメンバー。
             # Arrowhead_Framework_Example の AHFNorwayTopics）
@@ -1862,6 +1898,21 @@ def unresolved_references(ast: dict, external_names: Optional[Iterable[str]] = N
                     missing = resolver.missing_chain_member(found, _chain_tail(target))
                     if missing:
                         out.append((node, missing, _expression_chain_kind(target)))
+        via, via_node = _accept_port(node)
+        if via:
+            # `accept s : Sig via pt.p` のポート。式の中の名前と同じく、先頭が無ければ `Element`、連鎖の先は
+            # 2 つで `Element`・3 つ以上で `Feature`（参照実装で確認、2026-12-25）
+            head = [name for _sep, name in itertools.takewhile(lambda s: s[0] != ".", via)]
+            tail = [name for _sep, name in via[len(head):]]
+            status, found = resolver.resolve("::".join(f"'{name}'" for name in head), owner, feature=True)
+            if any("." in name for name in head):
+                status = UNKNOWN  # `.` を含む名前（`port 'a.b'`）は、要素の表に名前が入らない
+            if status == NOT_FOUND:
+                out.append((via_node, "::".join(head), "Element"))
+            elif status == FOUND:
+                missing = resolver.missing_chain_member(found, tail)
+                if missing:
+                    out.append((via_node, missing, "Element" if len(tail) == 1 else "Feature"))
         if node.get("type") not in ("binary_interface_part", "binary_connector_part"):
             # 接続・allocate・satisfy の by などの端の連鎖（`a.b.c`）。`::` を含む端はアクセス範囲の
             # 判定（inaccessible_features）に任せ、ここでは `.` だけの連鎖を確かめる

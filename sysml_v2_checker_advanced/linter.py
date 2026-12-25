@@ -390,7 +390,8 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
             root = scope_resolver.split_qualified(reference)[0] if reference else ""
             if "::" in reference and library_index.is_library_package(root):
                 message += self._library_suggestion_suffix(reference)
-            elif isinstance(node, dict) and node.get("kind") == "trigger" and not node.get("type_name"):
+            elif kind == "Type" and isinstance(node, dict) and node.get("kind") == "trigger" \
+                    and not node.get("type_name"):
                 message += (" accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を"
                             f"宣言しない（例: `item def {reference};` を定義して `accept {reference}` とする）")
             # 接続の端・accept のトリガーは、要素の先頭ではなく自分の行を持つ
@@ -458,6 +459,7 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
                 "メンバーにだけ使う。外側の要素の feature は、それを持つ要素の中に移すか、"
                 "自分の feature からたどる",
                 node,
+                line=extra_of(node, "line"),
             ))
 
     def _collect_symbols(self, node: Dict, namespace: str = "") -> None:

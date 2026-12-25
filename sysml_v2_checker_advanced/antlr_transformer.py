@@ -66,6 +66,11 @@ def _namespace_path_text(ctx) -> str:
     return "::".join(parts)
 
 
+def _path_text(ctx) -> str:
+    """NamespacePathContext を、`.` だけなら 'a.b'、`::` があれば 'a::b' の形にする。"""
+    return ("::" if "::" in ctx.getText() else ".").join(name for name, _sep in _namespace_path_segments(ctx))
+
+
 def _namespace_path_segments(ctx) -> list:
     """namespacePathの各セグメントを`(セグメント名, 直前の区切り文字)`の
     リストにする（先頭セグメントの区切りは`None`）。`_namespace_path_text`は
@@ -187,6 +192,12 @@ def _colon_source(key: str, ctx) -> Dict:
     """
     text = ctx.getText() if ctx is not None else ""
     return {f"{key}_source": text} if "::" in text else {}
+
+
+def _path_source(key: str, ctx) -> Dict:
+    """`_colon_source` と同じ。引用符のある名前（`via 'a.b'.c`）も、区切りを取り違えないよう元の文字列を残す。"""
+    text = ctx.getText() if ctx is not None else ""
+    return {f"{key}_source": text} if "::" in text or "'" in text else {}
 
 
 def _end_line(key: str, ctx) -> Dict:
@@ -1329,13 +1340,15 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         visibility_ctx = ctx.visibilityIndicator()
         return {
             "type": "accept_action",
-            "message": _qualified_name_text(ctx.message) if ctx.message is not None else None,
+            "message": _path_text(ctx.message) if ctx.message is not None else None,
             "message_type": _namespace_path_text(ctx.messageType) if ctx.messageType is not None else None,
-            "port": _qualified_name_text(ctx.port) if ctx.port is not None else None,
+            "port": _path_text(ctx.port) if ctx.port is not None else None,
+            **_path_source("port", ctx.port),
             # `then accept at new Time::Iso8601DateTime(...);`・`then accept
             # when b.f;`（ActionTest.sysml）・`accept after 5 [SI::s];`のように、
             # `transitionTrigger`と同型の`at`/`when`/`after`トリガー節を
-            # 持つこともある（`message`単純参照形とは排他）。2026-08-29、
+            # 持つこともある（`accept x : Sig when b.f;` のように`message`と
+            # 両方のこともある。`message`の後の`after`は下の"after"に入る）。2026-08-29、
             # add_acceptactionstmt_trigger_clause対応中に発見。
             **(
                 {
@@ -2227,16 +2240,19 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
                     "trigger_kind": trigger_ctx.triggerKind.text,
                     "expression": self.visit(trigger_ctx.triggerExpr),
                 }
+                # `accept x : Sig when flag`のように、受け取るものの名前もあるとき
+                if trigger_ctx.trigger is not None:
+                    trigger["reference"] = _namespace_path_text(trigger_ctx.trigger)
             else:
                 trigger = {"kind": "trigger", "reference": _namespace_path_text(trigger_ctx.trigger)}
-                # `accept apayload: Anything via receiver`のように、型節・
-                # via節を伴うことがある（Actions.sysml）。
-                if trigger_ctx.triggerType is not None:
-                    trigger["type_name"] = _namespace_path_text(trigger_ctx.triggerType)
-                if trigger_ctx.via is not None:
-                    trigger["via"] = _namespace_path_text(trigger_ctx.via)
-                # accept の行（参照実装は transition の先頭ではなく accept の行に指摘を出す）
-                trigger = _with_extra(trigger, {"line": trigger_ctx.start.line})
+            # `accept apayload: Anything via receiver`のように、型節・
+            # via節を伴うことがある（Actions.sysml）。
+            if trigger_ctx.triggerType is not None:
+                trigger["type_name"] = _namespace_path_text(trigger_ctx.triggerType)
+            if trigger_ctx.via is not None:
+                trigger["via"] = _namespace_path_text(trigger_ctx.via)
+            # accept の行（参照実装は transition の先頭ではなく accept の行に指摘を出す）
+            trigger = _with_extra(trigger, {"line": trigger_ctx.start.line, **_path_source("via", trigger_ctx.via)})
 
         guard = None
         if ctx.guard is not None:

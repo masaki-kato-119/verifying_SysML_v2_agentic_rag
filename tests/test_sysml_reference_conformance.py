@@ -236,10 +236,6 @@ PENDING = {
     # だと、その feature が何を持つか確かめられないので判定しない
     # （action_behavior_rules._check_flow_ends 参照）
     "f15_typed_by_library_or_unknown.sysml": "近似: ライブラリの型の feature は確かめない",
-    # 未対応: accept の `via p` のポートは、遷移を持つ状態定義から見える名前で
-    # なければならない（参照実装は `Couldn't resolve reference to Element 'p'.`）。
-    # via の解決は実装していない
-    "t07_accept_via_port.sysml": "未対応: accept の via のポートを解決しない",
     # 段階 B（scope_resolver）: 式の中の名前は、所有する feature の型がライブラリの型
     # （`v : SpeedValue`）だと、その型が持つかもしれないので判定しない。ライブラリの型ごとの
     # メンバー表が無い（eval/pilot_parity/ROADMAP.md の段階 B）

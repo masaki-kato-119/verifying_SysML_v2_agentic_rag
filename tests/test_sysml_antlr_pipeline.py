@@ -1542,9 +1542,81 @@ def test_antlr_accept_after_in_a_state_is_still_a_transition_with_then():
     assert ast["children"][0]["children"][1]["type"] == "transition"
 
 
-def test_accept_of_a_message_still_needs_a_port():
-    messages = [i.message for i in lint_ast(parse_sysml_antlr("action def A { accept s : Sig; }"))]
-    assert "[8.2.2.17] AcceptAction でポートが指定されていません" in messages
+_ACCEPT_MODEL = """package P {
+    private import ScalarValues::*;
+    item def Sig { attribute on : Boolean; }
+    port def PD { in item s : Sig; }
+    port def Outer { port p : PD; }
+    %s {
+        attribute flag : Boolean;
+        port p : PD;
+        port pt : Outer;
+        port 'a.b' : Outer;
+        %s
+    }
+}"""
+
+
+def _accept_errors(owner, body):
+    ast = parse_sysml_antlr(_ACCEPT_MODEL % (owner, body))
+    assert ast["type"] != "error", ast
+    return [i.message for i in lint_ast(ast) if i.severity == "error"]
+
+
+@pytest.mark.parametrize("accept", [
+    "accept Sig", "accept P::Sig", "accept P::Sig via p", "accept s : Sig", "accept s : Sig via p", "accept s : Sig via pt.p", "accept s : Sig via 'a.b'.p",
+    "accept s : Sig when flag", "accept s : Sig when flag via p", "accept s : Sig after 5 [SI::s] via pt.p",
+    "accept s when flag", "accept s after 5 [SI::s]", "accept when flag via pt.p", "accept after 5 [SI::s] via p",
+])
+def test_accept_forms_of_the_reference_implementation(accept):
+    """参照実装が受け付ける形（2026-12-25 に確認）。`via` は省ける。時間や条件を待つ accept の
+    型の無い名前は、受け取るものの名前で、型ではない。"""
+    assert _accept_errors("part def Ctl", f"action a {{ {accept}; }}") == []
+    assert _accept_errors("action def A", f"{accept};") == []
+    states = "entry; then a; state a; state b;"
+    assert _accept_errors("state def S", f"{states} transition first a {accept} then b;") == []
+    assert _accept_errors("state def S", f"entry; then a; state a; {accept} then b; state b;") == []
+
+
+@pytest.mark.parametrize("accept, kind, name", [
+    ("accept Nope", "Type", "Nope"),
+    ("accept s : Nope when flag", "Type", "Nope"),
+    ("accept s : Nope after 5 [SI::s]", "Type", "Nope"),
+    ("accept s : Sig when nope via p", "Element", "nope"),
+    ("accept s : Sig via nope", "Element", "nope"),
+    ("accept s : Sig when flag via pt.nope", "Element", "nope"),
+    ("accept after 5 [SI::s] via nope", "Element", "nope"),
+    ("accept s : Sig via pt.p.nope", "Feature", "nope"),
+])
+def test_accept_with_an_unknown_name(accept, kind, name):
+    states = "entry; then a; state a; state b;"
+    for owner, body in (("part def Ctl", f"action x {{ {accept}; }}"),
+                        ("state def S", f"{states} transition first a {accept} then b;")):
+        [message] = _accept_errors(owner, body)
+        assert message.startswith(f"Couldn't resolve reference to {kind} '{name}'.")
+
+
+@pytest.mark.parametrize("accept, accessible", [
+    ("action def A { accept s : Sig via p; }", False),  # 入れ子の定義から、外側の part def の feature
+    ("action def A { accept s : Sig via pt.p; }", False),
+    ("action a { accept s : Sig via Ctl::p; }", True),
+    ("action a { accept s : Sig via pt::p; }", False),  # usage の中を `::` でたどる
+    ("state def S { entry; then a; state a; state b; transition first a accept s : Sig via p then b; }", False),
+    ("state s { entry; then a; state a; state b; transition first a accept s : Sig via p then b; }", True),
+    ("state s { entry; then a; state a; state b; transition first a accept s : Sig via pt::p then b; }", False),
+])
+def test_accept_port_must_be_accessible(accept, accessible):
+    errors = _accept_errors("part def Ctl", accept)
+    assert [e.split(" (")[0] for e in errors] == ([] if accessible else ["Must be an accessible feature"])
+
+
+def test_transition_trigger_with_a_payload_and_a_condition():
+    ast = parse_sysml_antlr("state def S { state a; state b;"
+                            " transition first a accept s : Sig when s.on via pt.p if s.on then b; }")
+    trigger = ast["children"][0]["children"][2]["trigger"]
+    assert {k: v for k, v in trigger.items() if k != "expression"} == {
+        "kind": "trigger", "trigger_kind": "when", "reference": "s", "type_name": "Sig", "via": "pt::p"}
+    assert not [i for i in lint_ast(ast) if "'s'" in i.message]
 
 
 def test_antlr_perform_action():

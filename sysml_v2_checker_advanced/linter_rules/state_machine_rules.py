@@ -152,12 +152,13 @@ class StateMachineRulesMixin:
         返す。`event TimerEvent;` のような event の usage を指しても型ではないので
         同じくエラー（`A usage must be typed by definitions.`）。item def・
         attribute def・part def・ライブラリの型（import 済みの Boolean 等）は可。
-        `accept after ...` / `accept when ...`（時間・変化のトリガー）は型を
-        持たないので見ない。判定は他の型参照と同じ _find_type_in_symbols で、
+        `accept after ...` / `accept when ...`（時間・変化のトリガー）は、
+        `accept t : Tick when ...` のように型を書いたときだけ見る（型の無い
+        `accept t when ...` の t は受け取るものの名前）。判定は他の型参照と同じ _find_type_in_symbols で、
         検証不能な参照は通す。
         """
         trigger = node.get("trigger")
-        if not isinstance(trigger, dict) or trigger.get("trigger_kind"):
+        if not isinstance(trigger, dict) or (trigger.get("trigger_kind") and not trigger.get("type_name")):
             return
         # `accept t : Tick` なら型は Tick、`accept Tick` なら参照そのものが型
         type_name = trigger.get("type_name") or trigger.get("reference")

@@ -2737,9 +2737,11 @@ sendActionStmt
 acceptActionStmt
     : isThen='then'? visibilityIndicator? ('action' actionName=simpleName?)?
       'accept'
-      ( message=qualifiedName ( ':' messageType=namespacePath )?
-        ( 'via' port=qualifiedName | 'after' afterDuration=expression )?
-      | triggerKind=('at' | 'when' | 'after') triggerExpr=expression ( 'via' port=qualifiedName )?
+      // 受け取るものの型もポートも `Pkg::Sig`・`Ctl::p` のように修飾名で書ける（参照実装で確認、2026-12-25）
+      ( message=namespacePath ( ':' messageType=namespacePath )?
+        ( 'after' afterDuration=expression | triggerKind=('at' | 'when') triggerExpr=expression )?
+        ( 'via' port=namespacePath )?
+      | triggerKind=('at' | 'when' | 'after') triggerExpr=expression ( 'via' port=namespacePath )?
       )
       ( ';' | hasDoAction='do' 'action' '{' actionBodyElement* '}' | hasBareBody='{' actionBodyElement* '}' )
     ;
@@ -3368,7 +3370,10 @@ exitActionMember
 // `when`/`at`と同型の代替として持つ（2026-08-29、235件パース失敗の
 // 要因分析で発見）。
 transitionTrigger
-    : triggerKind=('when' | 'at' | 'after') triggerExpr=expression
+    // `accept x : Sig when flag via p`（受け取るものの名前・型と時間や条件の両方）と、時間や条件の
+    // 後の `via` も公式文法の AcceptParameterPart にある（参照実装で確認、2026-12-25）
+    : ( trigger=namespacePath (':' triggerType=namespacePath)? )?
+      triggerKind=('when' | 'at' | 'after') triggerExpr=expression ('via' via=namespacePath)?
     | trigger=namespacePath (':' triggerType=namespacePath)? ('via' via=namespacePath)?
     ;
 
