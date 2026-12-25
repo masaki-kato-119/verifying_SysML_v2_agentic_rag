@@ -549,6 +549,31 @@ class SysMLMinVisitor(ParseTreeVisitor):
         return self.visitChildren(ctx)
 
 
+    # Visit a parse tree produced by SysMLMinParser#nodeSpecialization.
+    def visitNodeSpecialization(self, ctx:SysMLMinParser.NodeSpecializationContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SysMLMinParser#acceptPayload.
+    def visitAcceptPayload(self, ctx:SysMLMinParser.AcceptPayloadContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SysMLMinParser#payloadValue.
+    def visitPayloadValue(self, ctx:SysMLMinParser.PayloadValueContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SysMLMinParser#inlineSendOrAccept.
+    def visitInlineSendOrAccept(self, ctx:SysMLMinParser.InlineSendOrAcceptContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SysMLMinParser#acceptParameter.
+    def visitAcceptParameter(self, ctx:SysMLMinParser.AcceptParameterContext):
+        return self.visitChildren(ctx)
+
+
     # Visit a parse tree produced by SysMLMinParser#acceptActionStmt.
     def visitAcceptActionStmt(self, ctx:SysMLMinParser.AcceptActionStmtContext):
         return self.visitChildren(ctx)

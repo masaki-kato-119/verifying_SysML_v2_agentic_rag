@@ -298,8 +298,9 @@ def _format_trigger(trigger: Optional[Dict]) -> Optional[str]:
         return None
     if "trigger_kind" in trigger:  # `accept s : Sig when flag` も、参照実装の図と同じく条件のほうを書く
         return str(trigger["trigger_kind"])
-    if "reference" in trigger:
-        return str(trigger["reference"])
+    reference = trigger.get("reference") or trigger.get("type_name")  # `accept : Sig` は型だけ
+    if reference:
+        return str(reference)
     return None
 
 
@@ -313,6 +314,8 @@ def _format_effect(effect: Optional[Dict]) -> Optional[str]:
     if isinstance(send, dict):
         to = send.get("to")
         return f"send to {to}" if to else "send"
+    if isinstance(effect.get("accept"), dict):  # `do accept x : Sig`
+        return "accept"
     return None
 
 

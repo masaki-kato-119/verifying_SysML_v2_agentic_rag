@@ -147,7 +147,7 @@ def test_referencing_forms_and_end_chains(text, expected):
 def _inaccessible(text: str) -> list:
     ast, _model, errors = parse_sysml_with_semantic_model_recovering(text)
     assert errors == []
-    return sorted(reference for _node, reference in inaccessible_features(ast))
+    return sorted(reference for _node, reference, _kind in inaccessible_features(ast))
 
 
 @pytest.mark.parametrize("text, expected", [

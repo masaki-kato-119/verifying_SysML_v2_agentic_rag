@@ -204,7 +204,7 @@ class ActionBehaviorRulesMixin:
         waits_for_event = bool(accept_node.get("trigger") or accept_node.get("after"))
         
         # message の存在チェック
-        if not message and not waits_for_event:
+        if not (message or message_type or accept_node.get("payload_spec") or waits_for_event):
             self.issues.append(LintIssue(
                 SEVERITY_ERROR,
                 "[8.2.2.17] AcceptAction でメッセージが指定されていません",

@@ -447,8 +447,17 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
         """
         already = {id(issue.node) for issue in self.issues
                    if issue.severity == SEVERITY_ERROR and issue.node and "accessible" in issue.message}
-        for node, reference in scope_resolver.inaccessible_features(ast, external_names=known_external_types,
-                                                                    other_asts=self.other_asts):
+        for node, reference, kind in scope_resolver.inaccessible_features(ast, external_names=known_external_types,
+                                                                          other_asts=self.other_asts):
+            if kind == "valid":
+                self.issues.append(LintIssue(
+                    SEVERITY_ERROR,
+                    f"Must be a valid feature: '{reference}'。ここには定義やパッケージではなく、feature"
+                    "（part・item・attribute などの usage）を書く。型の値を送るなら `new T()` と書く",
+                    node,
+                    line=extra_of(node, "line"),
+                ))
+                continue
             if id(node) in already:
                 continue
             already.add(id(node))

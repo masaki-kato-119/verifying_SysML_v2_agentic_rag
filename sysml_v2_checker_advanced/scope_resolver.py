@@ -27,7 +27,7 @@ import re
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 from . import library_index
 from .antlr_transformer import _with_extra, extra_of
@@ -48,6 +48,7 @@ _NON_MEMBER_KEYS = {
     "redefines", "inheritance", "bases", "type_names", "type_spec", "multiplicity", "value",
     "defaultValue", "expression", "guard", "untilGuard", "arguments", "receiver", "body",
     "result_expression", "prefixMetadata", "filter", "about", "segments", "extra_types", "extraTypeRefs",
+    "payload_spec",
 }
 _DEFAULT_VISIBILITY = "public"
 # 中身を確かめられない継承元の印（意味的メタデータ `#g1` は基底型を加える）
@@ -387,7 +388,9 @@ class ScopeResolver:
         supertypes = list(_supertype_references(node))
         if referenced and referenced not in supertypes:
             supertypes.append(referenced)
-        if not name and not short and not supertypes and node_type != "objective_usage":
+        # 名前の無い send の本体で宣言した名前（`do send x { item x : Sig; }`）は、その send の中だけで見える
+        holds_body = bool(node.get("children")) and (node_type == "send_action" or isinstance(node.get("send"), dict))
+        if not name and not short and not supertypes and node_type != "objective_usage" and not holds_body:
             # 名前の無い objective（`objective { verify requirement r : R; }`）は透過しない。中の r は case の本体から
             # 見えない（参照実装で確認、P12_ObjectiveLocalReq）
             self._build_children(node, owner)  # 透過
@@ -410,10 +413,12 @@ class ScopeResolver:
             # `message m of fc : F` の fc は message のメンバー（`m.fc`）
             element.members.append(Scope(node=node, name=_unquote(node["payload_name"]), parent=element,
                                          supertypes=[node["type_name"]] if isinstance(node.get("type_name"), str) else []))
-        if node_type == "accept_action" and isinstance(node.get("message"), str):
-            # 受け取るもの（`accept incomingInquiry : M`）は accept のメンバー（`triggerResponse.incomingInquiry`）
-            payload = Scope(node=node, name=_unquote(node["message"]), parent=element,
-                            supertypes=[node["message_type"]] if isinstance(node.get("message_type"), str) else [])
+        accept = node if node_type == "accept_action" else node.get("accept")
+        if isinstance(accept, dict) and isinstance(accept.get("message"), str):
+            # 受け取るもの（`accept incomingInquiry : M`）は accept のメンバー（`triggerResponse.incomingInquiry`、
+            # `do action q accept x : Sig;` の `q.x`）
+            payload = Scope(node=accept, name=_unquote(accept["message"]), parent=element,
+                            supertypes=_payload_supertypes(accept.get("message_type"), accept.get("payload_spec")))
             element.members.append(payload)
         if node_type == "objective_usage" and owner.supertypes:
             # 自分の objective は継承した objective を暗黙に再定義する（中で継承した objective の
@@ -428,7 +433,8 @@ class ScopeResolver:
         if _names_payload(trigger):
             # `transition T ... accept s : Sig` の s は遷移のメンバー（`T.s.x` で参照される）
             element.members.append(Scope(node=trigger, name=_unquote(trigger["reference"]), parent=element,
-                                         supertypes=[trigger["type_name"]] if trigger.get("type_name") else []))
+                                         supertypes=_payload_supertypes(trigger.get("type_name"),
+                                                                        trigger.get("payload_spec"))))
         for end_name, path in _named_ends(node):
             # `interface i : I connect x ::> a.p to ...` の x は接続のメンバー。型の端 x を再定義し、
             # a.p を部分集合にする（中の `connect y ::> x.q` の x.q は a.p のメンバー。held-out の
@@ -968,7 +974,25 @@ def _names_payload(trigger: object) -> bool:
     `accept Sig` の Sig は名前ではなく型。
     """
     return isinstance(trigger, dict) and isinstance(trigger.get("reference"), str) \
-        and bool(trigger.get("type_name") or trigger.get("trigger_kind"))
+        and bool(trigger.get("type_name") or trigger.get("trigger_kind") or _spec_names_payload(trigger))
+
+
+def _spec_names_payload(node: dict) -> bool:
+    """`accept x :> f`・`accept x = v`・`accept <s> x` の x は名前。`accept Sig[1]` の Sig は型（2026-12-26）。"""
+    spec = node.get("payload_spec")
+    return isinstance(spec, dict) and any(spec.get(key) for key in ("redefines", "value", "shortName"))
+
+
+def _payload_supertypes(type_name: object, spec: object) -> List[str]:
+    """accept が受け取るものの型と、部分集合・再定義の先（`accept x : Sig :> f`）。"""
+    types = [type_name] if isinstance(type_name, str) else []
+    return types + (list(_supertype_references(spec)) if isinstance(spec, dict) else [])
+
+
+def _payload_type(type_name: object, spec: object) -> Optional[str]:
+    """受け取るものの中身を探す先。型が無ければ部分集合の先（`accept x :> f if x.on` の f）。連鎖は確かめない。"""
+    first = next(iter(_payload_supertypes(type_name, spec)), None)
+    return first if first is not None and _chain_head(first) == first else None
 
 
 def _received_names(node: dict) -> Dict[str, Optional[str]]:
@@ -977,10 +1001,10 @@ def _received_names(node: dict) -> Dict[str, Optional[str]]:
     参照実装では遷移のメンバー（Arrowhead_Framework_Example の AHFNorwayTopics）。"""
     trigger = node.get("trigger")
     if node.get("type") == "accept_action" and isinstance(node.get("message"), str) \
-            and (node.get("message_type") or _waits_for_event(node)):
-        return {node["message"]: node.get("message_type")}
+            and (node.get("message_type") or _waits_for_event(node) or _spec_names_payload(node)):
+        return {node["message"]: _payload_type(node.get("message_type"), node.get("payload_spec"))}
     if _names_payload(trigger):
-        return {trigger["reference"]: trigger.get("type_name")}  # `accept sig : Sig if sig.on` の sig
+        return {trigger["reference"]: _payload_type(trigger.get("type_name"), trigger.get("payload_spec"))}  # `accept sig : Sig if sig.on` の sig
     return {}
 
 
@@ -1051,7 +1075,8 @@ def references_of(node: dict) -> List[Reference]:
             if isinstance(node.get(key), str) and node[key]:
                 refs.append((node[key], "Element", node, True))
         trigger = node.get("trigger")
-        if isinstance(trigger, dict) and not trigger.get("trigger_kind") and not trigger.get("type_name"):
+        if isinstance(trigger, dict) and not trigger.get("trigger_kind") and not trigger.get("type_name") \
+                and not _spec_names_payload(trigger):
             # `accept TaskAssigned` の型（after / when / at は型を持たない。`accept s : Sig` の Sig は
             # trigger のノードの type_name として確かめる）
             accepted = trigger.get("reference")
@@ -1060,7 +1085,8 @@ def references_of(node: dict) -> List[Reference]:
     if node_type == "accept_action":
         # `action r accept Sig via p;` の Sig、`accept s : Sig via p` の Sig（受け取るものの型）。
         # 時間や条件を待つ `accept s after 5 [SI::s];` の s は型ではなく名前
-        accepted = node.get("message_type") or (None if _waits_for_event(node) else node.get("message"))
+        named = _waits_for_event(node) or _spec_names_payload(node)
+        accepted = node.get("message_type") or (None if named else node.get("message"))
         if isinstance(accepted, str) and accepted and _chain_head(accepted) == accepted:
             refs.append((accepted, "Type", node, False))
     if node_type == "flow_usage" and isinstance(node.get("item_type"), str) and node["item_type"]:
@@ -1275,8 +1301,9 @@ _SUCCESSION_STATEMENTS = frozenset({"then_stmt", "first_stmt"})
 
 
 def inaccessible_features(ast: dict, external_names: Optional[Iterable[str]] = None,
-                          other_asts: Sequence[dict] = ()) -> List[Tuple[dict, str]]:
-    """参照実装の `Must be an accessible feature (use dot notation for nesting)` に当たる参照。
+                          other_asts: Sequence[dict] = ()) -> List[Tuple[dict, str, str]]:
+    """参照実装の `Must be an accessible feature (use dot notation for nesting)`（"accessible"）と、
+    `Must be a valid feature`（"valid"）に当たる参照。
 
     2026-10-16 に参照実装で境界を確かめた規則:
 
@@ -1286,13 +1313,17 @@ def inaccessible_features(ast: dict, external_names: Optional[Iterable[str]] = N
       左が定義のもの（`:> Vehicle::wheel`）は通る。
     - accept の `via` と、send の送るもの・`via`・`to` の先頭は値の式と同じ（囲む定義の外側の型の feature は
       不可）。`::` の左が usage も不可（2026-12-25）。
+    - accept・send・値の式の `A::b`: b を持つ型 A（かその特化）の中からだけ指せる。あいだに別の定義を
+      はさむと、A の中でも不可（`part def A { attribute b; part def I { attribute c = A::b; } }`。2026-12-26）。
+    - accept・send・値の式の名前（連鎖なら先頭）が、定義かパッケージ（`send Sig via p;`・`attribute a = Sig;`）は
+      "valid"。`x istype Sig`・`Sig meta ...`・`Sig.metadata` の Sig は通る（2026-12-26）。
     - 接続の端の単純名が、接続を持つ型ではなく、それを囲む外側の型の feature
       （`part sub { connect a to b; }` の a・b）。値の式（`part a2 = a;`）は通る。
 
-    戻り値: (ノード, 問題の参照)。解決できない参照は扱わない（unresolved_references が出す）。
+    戻り値: (ノード, 問題の参照, "accessible" か "valid")。解決できない参照は扱わない（unresolved_references が出す）。
     """
     resolver = ScopeResolver(ast, external_names, other_asts)
-    out: List[Tuple[dict, str]] = []
+    out: List[Tuple[dict, str, str]] = []
 
     def is_type(scope: Scope) -> bool:
         return scope.library is None and not _is_package(scope) and (scope.node or {}).get("type") != "root"
@@ -1364,6 +1395,51 @@ def inaccessible_features(ast: dict, external_names: Optional[Iterable[str]] = N
             scope = scope.parent
         return False
 
+    def head_of(text: str) -> List[str]:
+        """連鎖の先頭（`A::b.c` の A・b）。`.` を含む名前（`port 'a.b'`）は、要素の表に名前が入らないので扱わない。"""
+        head = [name for _sep, name in itertools.takewhile(lambda s: s[0] != ".", _path_segments(text))]
+        return [] if any("." in name for name in head) else head
+
+    def may_conform(scope: Scope, holder: Scope, seen: Set[int]) -> bool:
+        """scope が holder 自身か、その特化か。継承元が分からないときも True（指摘しない）。"""
+        if scope is holder or scope.super_scopes:
+            return True
+        if id(scope) in seen or scope.library is not None:
+            return False
+        seen.add(id(scope))
+        for reference in scope.supertypes:
+            if reference == _OPAQUE_SUPERTYPE:
+                return True
+            status, found = resolver.resolve(reference, scope.parent or resolver.root, exclude=scope)
+            if status != FOUND or any(may_conform(resolver._dealias(f), holder, seen) for f in found):
+                return True
+        return False
+
+    def value_violation(text: str, context: Scope) -> Optional[str]:
+        """accept・send・値の式の参照の先頭が、feature でないか（"valid"）、届かない型の feature か（"accessible"）。"""
+        head = head_of(text)
+        if not head:
+            return None
+        status, found = resolver.resolve("::".join(f"'{name}'" for name in head), context, feature=True)
+        if status != FOUND or len(found) != 1:
+            return None
+        target = resolver._dealias(found[0])
+        if _is_package(target) or _is_definition(target):
+            return "valid"
+        holder = target.parent
+        if len(head) < 2 or target.library is not None or not is_feature(target) or holder is None \
+                or not is_type(holder) or (target.node or {}).get("type") == "enum_literal" \
+                or (holder.node or {}).get("variability"):
+            return None
+        scope: Optional[Scope] = context
+        while scope is not None and is_type(scope):
+            if may_conform(scope, holder, set()):
+                return None
+            if _is_definition(scope):
+                break
+            scope = scope.parent
+        return "accessible"
+
     def visit(node, owner: Scope, received: frozenset = frozenset()):
         if isinstance(node, list):
             for item in node:
@@ -1373,17 +1449,25 @@ def inaccessible_features(ast: dict, external_names: Optional[Iterable[str]] = N
             return
         element = resolver.element_of.get(id(node))
         if node.get("type") == "name_ref" and isinstance(node.get("reference"), str):
-            head = _path_segments(_chain_head(node["reference"]))
-            if len(head) == 1 and head[0][1] not in _FLOW_CONTEXT_NAMES | _EXPRESSION_KEYWORDS | received \
-                    and across_definition(head[0][1], owner):
-                out.append((node, head[0][1]))
+            # reference は区切りがすべて `::` なので、`A::b.c` の `.` は segments から
+            written = _segments_text(node.get("segments")) or node["reference"]
+            head = _path_segments(_chain_head(written))
+            if head and head[0][1] not in _FLOW_CONTEXT_NAMES | _EXPRESSION_KEYWORDS | received:
+                violation = "accessible" if len(head) == 1 and across_definition(head[0][1], owner) \
+                    else value_violation(written, owner)
+                if violation:
+                    out.append((node, "::".join(name for _sep, name in head), violation))
         for key, at in _signal_paths(node):
             text = _normalized_text(at, key) or ""
             segments = _path_segments(text)
-            if segments and segments[0][1] not in _FLOW_CONTEXT_NAMES | _SEND_MEMBERS | received \
-                    and (across_definition(segments[0][1], element or owner)
-                         or colon_violation(text, element or owner, end=False) == "usage"):
-                out.append((at, segments[0][1]))
+            if segments and segments[0][1] not in _FLOW_CONTEXT_NAMES | _SEND_MEMBERS | received:
+                context = element or owner
+                if across_definition(segments[0][1], context) or colon_violation(text, context, end=False) == "usage":
+                    out.append((at, segments[0][1], "accessible"))
+                else:
+                    violation = value_violation(text, context)
+                    if violation:
+                        out.append((at, "::".join(head_of(text)), violation))
         # interface_part / connector_part の端は、それを持つ interface / allocation（の所有者の文脈）で扱う
         own_ends = [] if node.get("type") in ("binary_interface_part", "binary_connector_part") else _end_paths(node)
         found: List[Tuple[str, object]] = []
@@ -1406,21 +1490,24 @@ def inaccessible_features(ast: dict, external_names: Optional[Iterable[str]] = N
         if len(found) == len(own_ends) >= 2 and len(qualifiers) == 1 \
                 and all(isinstance(v, Scope) for _t, v in found):
             found = []
-        out.extend((node, text) for text, _v in found)
+        out.extend((node, text, "accessible") for text, _v in found)
         for entry in node.get("redefines") or []:
             if isinstance(entry, dict) and entry.get("kind") in ("subsets", "references") \
                     and isinstance(entry.get("target"), str):
                 source = _normalized_text(entry, "target")
                 if source and colon_violation(source, owner, end=False) == "usage":
-                    out.append((node, source))
+                    out.append((node, source, "accessible"))
         name_source = extra_of(node, "name_source")
         if isinstance(name_source, str) and node.get("type") == "satisfy_requirement_usage" \
                 and colon_violation(name_source, owner, end=False) == "usage":
-            out.append((node, name_source))
+            out.append((node, name_source, "accessible"))
         inner = element or owner
         received = received | _received_names(node).keys()  # 遷移のメンバーなので、外側の同名の feature ではない
+        # `Sig meta SysML::Usage`・`Sig.metadata` の Sig は、値ではなく要素そのものを指す
+        element_reference = node.get("base") if node.get("type") in ("meta_expr", "metadata_access") else None
         for key, value in node.items():
-            if key != "type" and isinstance(value, (dict, list)):
+            if key != "type" and isinstance(value, (dict, list)) \
+                    and not (value is element_reference and value.get("type") == "name_ref"):
                 visit(value, inner, received)
 
     visit(ast, resolver.root)

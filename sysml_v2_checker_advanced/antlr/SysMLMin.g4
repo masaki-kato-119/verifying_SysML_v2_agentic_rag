@@ -2660,9 +2660,9 @@ assignmentStmt
 // `payload=namespacePath` を `expression` へ置き換えると、文字列の `payload` に依存する呼び出し元が
 // 壊れるため、`new` 式と文字列などのリテラルは別のラベルで受ける。
 sendActionStmt
-    : isThen='then'? 'action' name=simpleName 'send' sendPayload? ( 'via' via=namespacePath )? ( 'to' to=namespacePath )?
+    : isThen='then'? 'action' ('<' shortName=(ID | QUOTED_NAME) '>')? name=simpleName nodeSpecialization? 'send' sendPayload? ( 'via' via=namespacePath )? ( 'to' to=namespacePath )?
       ( '{' actionBodyElement* '}' | ';' )                                          # sendActionNamed
-    | isThen='then'? 'send' sendPayload? ( 'via' via=namespacePath )? ( 'to' to=namespacePath )?
+    | isThen='then'? ('action' nodeSpecialization?)? 'send' sendPayload? ( 'via' via=namespacePath )? ( 'to' to=namespacePath )?
       ( '{' actionBodyElement* '}' | ';' )                                          # sendActionAnonymous
     ;
 
@@ -2670,6 +2670,43 @@ sendPayload
     : payload=namespacePath
     | payloadLiteral=literal
     | 'new' newPayloadType=namespacePath '(' (newPayloadArgs+=newArgument (',' newPayloadArgs+=newArgument)*)? ')'
+    ;
+
+// `action s : Act send ...` の型・特化・多重度と、accept が受け取るものの `: Sig`・`:> f`・`[1]`（公式文法の
+// UsageDeclaration・PayloadFeatureSpecializationPart。順序は問わない。参照実装で確認、2026-12-26）
+nodeSpecialization
+    : ( (':' | 'defined' 'by') types+=namespacePath (',' types+=namespacePath)*
+      | mult+=multiplicitySpec
+      | kind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') target+=namespacePathList
+      )+
+    ;
+
+// accept が受け取るもの。名前だけなら型（`accept Sig`）、`:`・`:>`・`=` などが続けば名前。名前は省ける
+// （`accept : Sig`・`accept :>> sg`。参照実装で確認、2026-12-26）
+acceptPayload
+    : ('<' shortName=(ID | QUOTED_NAME) '>')? message=namespacePath nodeSpecialization? payloadValue?
+    | nodeSpecialization payloadValue?
+    | leadingMult=multiplicitySpec message=namespacePath                              // `accept [1] Sig`
+    ;
+
+payloadValue
+    : ( 'default' ('=' | ':=')? | '=' | ':=' ) value=expression
+    ;
+
+// entry・do・exit と遷移の `do` に直接書く send・accept（`do action q send x via p { ... }`）。送るものは
+// アクションの中の send と違って省けない。式も書ける
+inlineSendOrAccept
+    : ( hasAction='action' ('<' shortName=(ID | QUOTED_NAME) '>')? name=simpleName? nodeSpecialization? )?
+      ( 'send' payload=expression ( 'via' sendVia=namespacePath )? ( 'to' sendTarget=namespacePath )?
+      | 'accept' acceptParameter
+      )
+    ;
+
+// accept の受け取るもの・時間や条件・ポート（acceptActionStmt の説明を参照）
+acceptParameter
+    : acceptPayload ( 'after' afterDuration=expression | triggerKind=('at' | 'when') triggerExpr=expression )?
+      ( 'via' port=namespacePath )?
+    | triggerKind=('at' | 'when' | 'after') triggerExpr=expression ( 'via' port=namespacePath )?
     ;
 
 // --- accept action (Section 7.17 AcceptActionUsage) --------------------------
@@ -2708,14 +2745,9 @@ sendPayload
 // 対応中に発見）。`accept after 5 [SI::s];`（継続時間トリガー）と、
 // これらの後ろの`via`節も同じ（参照実装で確認。2026-12-25）。
 acceptActionStmt
-    : isThen='then'? visibilityIndicator? ('action' actionName=simpleName?)?
-      'accept'
+    : isThen='then'? visibilityIndicator? ('action' ('<' shortName=(ID | QUOTED_NAME) '>')? actionName=simpleName? nodeSpecialization?)?
       // 受け取るものの型もポートも `Pkg::Sig`・`Ctl::p` のように修飾名で書ける（参照実装で確認、2026-12-25）
-      ( message=namespacePath ( ':' messageType=namespacePath )?
-        ( 'after' afterDuration=expression | triggerKind=('at' | 'when') triggerExpr=expression )?
-        ( 'via' port=namespacePath )?
-      | triggerKind=('at' | 'when' | 'after') triggerExpr=expression ( 'via' port=namespacePath )?
-      )
+      'accept' acceptParameter
       ( ';' | hasDoAction='do' 'action' '{' actionBodyElement* '}' | hasBareBody='{' actionBodyElement* '}' )
     ;
 
@@ -3285,7 +3317,7 @@ entryActionMember
     // （AHFNorwayTopics.sysml）のように、doActionMemberの`do send ...`と
     // 同型のインラインsendアクションを、単独のentry-actionメンバーとしても
     // 書ける（2026-08-29、add_ahfnorwaytopics_composite_gaps対応中に発見）。
-    | 'entry' 'send' payload=expression ( 'via' sendVia=namespacePath )? ( 'to' sendTarget=namespacePath )? ';'
+    | 'entry' inlineSendOrAccept ( '{' actionBodyElement* '}' | ';' )
     ;
 
 // `do send new Sig(T.s.x) to p;`（StateTest.sysml、公式xpectテスト）のように、
@@ -3302,7 +3334,7 @@ doActionMember
     : 'do' isAction='action'? qualifiedName? (':' ID)?
       (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
       ( '{' actionBodyElement* '}' | ';' )
-    | 'do' 'send' payload=expression ( 'via' sendVia=namespacePath )? ( 'to' sendTarget=namespacePath )? ';'
+    | 'do' inlineSendOrAccept ( '{' actionBodyElement* '}' | ';' )
     | 'do' assign=assignmentStmt
     ;
 
@@ -3314,7 +3346,7 @@ exitActionMember
       (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
       ( '{' actionBodyElement* '}' | ';' )
     // `exit send new Status("recharged") via hmi;`（do と同じインラインの send。advent-of-sysml-v2 lesson18）
-    | 'exit' 'send' payload=expression ( 'via' sendVia=namespacePath )? ( 'to' sendTarget=namespacePath )? ';'
+    | 'exit' inlineSendOrAccept ( '{' actionBodyElement* '}' | ';' )
     ;
 
 // --- transition (8.2.2.18) -------------------------------------------------------
@@ -3345,9 +3377,8 @@ exitActionMember
 transitionTrigger
     // `accept x : Sig when flag via p`（受け取るものの名前・型と時間や条件の両方）と、時間や条件の
     // 後の `via` も公式文法の AcceptParameterPart にある（参照実装で確認、2026-12-25）
-    : ( trigger=namespacePath (':' triggerType=namespacePath)? )?
-      triggerKind=('when' | 'at' | 'after') triggerExpr=expression ('via' via=namespacePath)?
-    | trigger=namespacePath (':' triggerType=namespacePath)? ('via' via=namespacePath)?
+    : acceptPayload? triggerKind=('when' | 'at' | 'after') triggerExpr=expression ('via' via=namespacePath)?
+    | acceptPayload ('via' via=namespacePath)?
     ;
 
 // `do send new 'Start Signal'() to vehicle1_c1.vehicleController`のように、
@@ -3364,7 +3395,7 @@ transitionTrigger
 // 持つ名前付きアクション定義も取りうる（2026-09、参照実装比較レポートで
 // 発見）。
 transitionEffect
-    : 'send' payload=expression ( 'via' sendVia=namespacePath )? ( 'to' sendTarget=namespacePath )?
+    : inlineSendOrAccept ( hasBody='{' actionBodyElement* '}' )?
     | ('action')? effect=namespacePath (':' typeRef=namespacePath)? ('{' actionBodyElement* '}')?
     ;
 

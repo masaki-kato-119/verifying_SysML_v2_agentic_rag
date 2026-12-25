@@ -1254,6 +1254,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         return {
             "type": "send_action",
             "name": name,
+            **self._node_specialization(ctx.nodeSpecialization(), getattr(ctx, "shortName", None)),
             "payload": self._send_action_payload(payload_ctx),
             **_path_source("payload", payload_ctx.payload if payload_ctx is not None else None),
             key: _path_text(end) if end is not None else None,
@@ -1265,43 +1266,46 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             **({"isThen": True} if ctx.isThen is not None else {}),
         }
 
-    def visitSendActionNamed(self, ctx: SysMLMinParser.SendActionNamedContext) -> Dict:
-        return self._send_action(ctx, _simple_name_text(ctx.name), "receiver")
+    def _node_specialization(self, ctx, short_name=None) -> Dict:
+        """`action s : Act :> t [1] send ...` の型・特化・多重度。書いてあるものだけを入れる。"""
+        types = [_namespace_path_text(t) for t in ctx.types] if ctx is not None else []
+        redefines = self._redefine_list_namespace(ctx.kind, ctx.target) if ctx is not None else []
+        return {
+            **({"shortName": short_name.text} if short_name is not None else {}),
+            **({"type_name": types[0]} if types else {}),
+            **({"type_names": types} if len(types) > 1 else {}),
+            **({"redefines": redefines} if redefines else {}),
+            **({"multiplicity": self._multiplicity_dict(ctx.mult[0])} if ctx is not None and ctx.mult else {}),
+        }
 
-    def visitSendActionAnonymous(self, ctx: SysMLMinParser.SendActionAnonymousContext) -> Dict:
-        return self._send_action(ctx, None, "target")
+    def _accept_payload(self, ctx) -> tuple:
+        """accept が受け取るものの (名前か型の節, 型の節, 残り)。
 
-    def _inline_send(self, ctx) -> Dict:
-        """entry・do・exit・遷移の `do` に直接書いた send（`do send new Sig() via p to t;`）。"""
-        return _with_extra(
-            {
-                "payload": self.visit(ctx.payload),
-                "to": _namespace_path_text(ctx.sendTarget) if ctx.sendTarget is not None else None,
-                "via": _namespace_path_text(ctx.sendVia) if ctx.sendVia is not None else None,
-            },
-            {"line": ctx.start.line, **_path_source("to", ctx.sendTarget), **_path_source("via", ctx.sendVia)},
-        )
+        残り（`:> f`・`[1]`・`= v`・`<x>`・2 つ目以降の型）は、書いてあるときだけ "payload_spec" に入れる。
+        `accept [1] Sig` の Sig は型なので、`accept Sig[1]` と同じ形にする。"""
+        if ctx is None:
+            return None, None, {}
+        spec = ctx.nodeSpecialization()
+        types = list(spec.types) if spec is not None else []
+        rest = self._node_specialization(spec, ctx.shortName)
+        rest.pop("type_name", None)
+        if len(types) > 1:
+            rest["type_names"] = rest["type_names"][1:]
+        if ctx.leadingMult is not None:
+            rest["multiplicity"] = self._multiplicity_dict(ctx.leadingMult)
+        if ctx.payloadValue() is not None:
+            rest["value"] = self.visit(ctx.payloadValue().value)
+        return (ctx.message, types[0] if types else None,
+                {"payload_spec": _with_extra(rest, {"line": ctx.start.line})} if rest else {})
 
-    def _split_send_action_body(self, ctx) -> tuple:
-        """send action本体の要素を、actionParameter形（`in :>> payload = s;`）と
-        それ以外の子要素に振り分ける。本体が無い（`;`で終わる）代替でも
-        `actionBodyElement()`は空リストを返すので、そのまま呼べる。"""
-        params = []
-        children = []
-        for el in ctx.actionBodyElement():
-            node = self.visit(el)
-            if isinstance(node, dict) and node.get("type") == "param":
-                params.append(node)
-            else:
-                children.append(node)
-        return params, children
-
-    def visitAcceptActionStmt(self, ctx: SysMLMinParser.AcceptActionStmtContext) -> Dict:
-        visibility_ctx = ctx.visibilityIndicator()
+    def _accept_action(self, ctx) -> Dict:
+        """acceptParameter（受け取るもの・時間や条件・ポート）を持つ accept_action のノード。"""
+        message, message_type, spec = self._accept_payload(ctx.acceptPayload())
         return {
             "type": "accept_action",
-            "message": _path_text(ctx.message) if ctx.message is not None else None,
-            "message_type": _namespace_path_text(ctx.messageType) if ctx.messageType is not None else None,
+            "message": _path_text(message) if message is not None else None,
+            "message_type": _namespace_path_text(message_type) if message_type is not None else None,
+            **spec,
             "port": _path_text(ctx.port) if ctx.port is not None else None,
             **_path_source("port", ctx.port),
             # `then accept at new Time::Iso8601DateTime(...);`・`then accept
@@ -1327,6 +1331,71 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             # 節全体を任意化した。2026-08-29、235件パース失敗の要因分析で
             # 発見）。
             "after": self.visit(ctx.afterDuration) if ctx.afterDuration is not None else None,
+        }
+
+    def visitSendActionNamed(self, ctx: SysMLMinParser.SendActionNamedContext) -> Dict:
+        return self._send_action(ctx, _simple_name_text(ctx.name), "receiver")
+
+    def visitSendActionAnonymous(self, ctx: SysMLMinParser.SendActionAnonymousContext) -> Dict:
+        return self._send_action(ctx, None, "target")
+
+    def _inline_send(self, ctx) -> Dict:
+        """entry・do・exit・遷移の `do` に直接書いた send（`do send new Sig() via p to t;`）。"""
+        return _with_extra(
+            {
+                "payload": self.visit(ctx.payload),
+                "to": _namespace_path_text(ctx.sendTarget) if ctx.sendTarget is not None else None,
+                "via": _namespace_path_text(ctx.sendVia) if ctx.sendVia is not None else None,
+            },
+            {"line": ctx.start.line, **_path_source("to", ctx.sendTarget), **_path_source("via", ctx.sendVia)},
+        )
+
+    def _inline_action(self, node_type: str, member_ctx) -> Dict:
+        """`entry`・`do`・`exit` に直接書いた send・accept（`do action q : Act send x via p { ... }`）。"""
+        ctx = member_ctx.inlineSendOrAccept()
+        body = [self.visit(el) for el in member_ctx.actionBodyElement()]
+        declared = self._node_specialization(ctx.nodeSpecialization(), ctx.shortName)
+        accepts = ctx.acceptParameter() is not None
+        return {
+            "type": node_type,
+            "kind": node_type.split("_")[0],
+            "action_reference": _simple_name_text(ctx.name) if ctx.name is not None else None,
+            **({"declaresAction": True} if ctx.name is not None else {}),
+            "type_name": None,
+            "redefines": [],
+            **declared,
+            **({"accept": self._inline_accept(ctx, body)} if accepts else {"send": self._inline_send(ctx)}),
+            **({} if node_type == "exit_action" else {"assign": None}),
+            "children": [] if accepts else body,
+        }
+
+    def _inline_accept(self, ctx, body: list) -> Dict:
+        node = self._accept_action(ctx.acceptParameter())
+        if body:
+            node["children"] = body
+        node = _move_extra(node)
+        self._register(ctx.acceptParameter(), node)
+        return node
+
+    def _split_send_action_body(self, ctx) -> tuple:
+        """send action本体の要素を、actionParameter形（`in :>> payload = s;`）と
+        それ以外の子要素に振り分ける。本体が無い（`;`で終わる）代替でも
+        `actionBodyElement()`は空リストを返すので、そのまま呼べる。"""
+        params = []
+        children = []
+        for el in ctx.actionBodyElement():
+            node = self.visit(el)
+            if isinstance(node, dict) and node.get("type") == "param":
+                params.append(node)
+            else:
+                children.append(node)
+        return params, children
+
+    def visitAcceptActionStmt(self, ctx: SysMLMinParser.AcceptActionStmtContext) -> Dict:
+        visibility_ctx = ctx.visibilityIndicator()
+        return {
+            **self._accept_action(ctx.acceptParameter()),
+            **self._node_specialization(ctx.nodeSpecialization(), ctx.shortName),
             **({"isThen": True} if ctx.isThen is not None else {}),
             **({"visibility": visibility_ctx.getText()} if visibility_ctx is not None else {}),
             **({"actionName": _simple_name_text(ctx.actionName)} if ctx.actionName is not None else {}),
@@ -2063,17 +2132,8 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         # `entry send new CallGiveItems("All the items") via apisp.APIS_HTTP;`
         # というインラインsendアクション（doActionMemberの`do send ...`と
         # 同型、2026-08-29、add_ahfnorwaytopics_composite_gaps対応中に発見）。
-        if ctx.payload is not None:
-            return {
-                "type": "entry_action",
-                "kind": "entry",
-                "action_reference": None,
-                "type_name": None,
-                "redefines": [],
-                "send": self._inline_send(ctx),
-                "assign": None,
-                "children": [],
-            }
+        if ctx.inlineSendOrAccept() is not None:
+            return self._inline_action("entry_action", ctx)
         # `entry action entryAction :>> 'entry';`（States.sysml）のように
         # 型節・redefine節も持つ（対象は`entry`自体が予約語のためQUOTED_NAME
         # で囲む）。`entry performSelfTest{ in vehicle = operatingVehicle; }`
@@ -2101,17 +2161,8 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
     def visitDoActionMember(self, ctx: SysMLMinParser.DoActionMemberContext) -> Dict:
         # `do send new Sig(...) to p;`というインラインsendアクション
         # （transitionStmtのdo節と同型、2026-08-28、730件回帰チェックで発見）。
-        if ctx.payload is not None:
-            return {
-                "type": "do_action",
-                "kind": "do",
-                "action_reference": None,
-                "type_name": None,
-                "redefines": [],
-                "send": self._inline_send(ctx),
-                "assign": None,
-                "children": [],
-            }
+        if ctx.inlineSendOrAccept() is not None:
+            return self._inline_action("do_action", ctx)
         # `do assign counter.count := counter.count + 1;`という
         # インライン代入アクション（entryActionMemberと同型、2026-08-29、
         # 235件パース失敗の要因分析で発見）。
@@ -2143,17 +2194,8 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         }
 
     def visitExitActionMember(self, ctx: SysMLMinParser.ExitActionMemberContext) -> Dict:
-        if ctx.payload is not None:
-            # `exit send new Status("recharged") via hmi;`（do と同じインラインの send）
-            return {
-                "type": "exit_action",
-                "kind": "exit",
-                "action_reference": None,
-                "type_name": None,
-                "redefines": [],
-                "send": self._inline_send(ctx),
-                "children": [],
-            }
+        if ctx.inlineSendOrAccept() is not None:
+            return self._inline_action("exit_action", ctx)
         id_ctx = ctx.ID()
         return {
             "type": "exit_action",
@@ -2180,23 +2222,21 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         trigger = None
         trigger_ctx = ctx.transitionTrigger()
         if trigger_ctx is not None:
+            message, message_type, spec = self._accept_payload(trigger_ctx.acceptPayload())
+            trigger = {"kind": "trigger"}
             if trigger_ctx.triggerKind is not None:
                 # `accept when EXPR`（変化トリガー）/`accept at EXPR`
                 # （時刻トリガー）。2026-08-28、参照実装比較レポートP0-5で発見。
-                trigger = {
-                    "kind": "trigger",
-                    "trigger_kind": trigger_ctx.triggerKind.text,
-                    "expression": self.visit(trigger_ctx.triggerExpr),
-                }
-                # `accept x : Sig when flag`のように、受け取るものの名前もあるとき
-                if trigger_ctx.trigger is not None:
-                    trigger["reference"] = _namespace_path_text(trigger_ctx.trigger)
-            else:
-                trigger = {"kind": "trigger", "reference": _namespace_path_text(trigger_ctx.trigger)}
+                trigger["trigger_kind"] = trigger_ctx.triggerKind.text
+                trigger["expression"] = self.visit(trigger_ctx.triggerExpr)
+            # `accept x : Sig when flag`のように、時間や条件と、受け取るものの名前の両方があることもある
+            if message is not None:
+                trigger["reference"] = _namespace_path_text(message)
             # `accept apayload: Anything via receiver`のように、型節・
             # via節を伴うことがある（Actions.sysml）。
-            if trigger_ctx.triggerType is not None:
-                trigger["type_name"] = _namespace_path_text(trigger_ctx.triggerType)
+            if message_type is not None:
+                trigger["type_name"] = _namespace_path_text(message_type)
+            trigger.update(spec)
             if trigger_ctx.via is not None:
                 trigger["via"] = _namespace_path_text(trigger_ctx.via)
             # accept の行（参照実装は transition の先頭ではなく accept の行に指摘を出す）
@@ -2209,13 +2249,21 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         effect = None
         effect_ctx = ctx.transitionEffect()
         if effect_ctx is not None:
-            if effect_ctx.payload is not None:
+            inline_ctx = effect_ctx.inlineSendOrAccept()
+            if inline_ctx is not None:
                 # `do send new 'Start Signal'() to vehicle1_c1.vehicleController`
                 # というインラインsendアクション。2026-08-28、参照実装比較
-                # レポートP0-5で発見。
+                # レポートP0-5で発見。`do action q send x { ... }`・`do accept x : Sig` も
+                # 書ける（参照実装で確認、2026-12-26）。
+                body = [self.visit(el) for el in effect_ctx.actionBodyElement()]
+                accepts = inline_ctx.acceptParameter() is not None
                 effect = {
                     "kind": "effect",
-                    "send": self._inline_send(effect_ctx),
+                    **({"action_reference": _simple_name_text(inline_ctx.name)} if inline_ctx.name is not None else {}),
+                    **self._node_specialization(inline_ctx.nodeSpecialization(), inline_ctx.shortName),
+                    **({"accept": self._inline_accept(inline_ctx, body)} if accepts
+                       else {"send": self._inline_send(inline_ctx)}),
+                    **({"children": body} if body and not accepts else {}),
                 }
             elif effect_ctx.effect is not None:
                 # `do action undockFromStation : UndockFromStation

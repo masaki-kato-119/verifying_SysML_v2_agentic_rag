@@ -160,8 +160,10 @@ class StateMachineRulesMixin:
         trigger = node.get("trigger")
         if not isinstance(trigger, dict) or (trigger.get("trigger_kind") and not trigger.get("type_name")):
             return
-        # `accept t : Tick` なら型は Tick、`accept Tick` なら参照そのものが型
-        type_name = trigger.get("type_name") or trigger.get("reference")
+        spec = trigger.get("payload_spec") or {}
+        # `accept t : Tick` なら型は Tick、`accept Tick` なら参照そのものが型。`accept t :> f`・`accept t = v` の t は名前
+        named = any(spec.get(key) for key in ("redefines", "value", "shortName"))
+        type_name = trigger.get("type_name") or (None if named else trigger.get("reference"))
         if not isinstance(type_name, str) or not type_name:
             return
         if self._find_type_in_symbols(type_name):
