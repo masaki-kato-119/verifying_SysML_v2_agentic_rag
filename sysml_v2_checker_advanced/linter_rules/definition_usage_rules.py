@@ -579,7 +579,7 @@ class DefinitionUsageRulesMixin:
             node: action_defノード
             namespace: 現在の名前空間
         """
-        name = node.get("name")
+        name = node.get("name") or "(無名)"
         params = node.get("params", [])
         
         # パラメータの型チェック
@@ -906,14 +906,7 @@ class DefinitionUsageRulesMixin:
             node: interface_defノード
             namespace: 現在の名前空間
         """
-        name = node.get("name")
-        if not name:
-            self.issues.append(LintIssue(
-                SEVERITY_ERROR,
-                "[8.2.2.14] Interface definition には名前が必要です",
-                node
-            ))
-            return
+        name = node.get("name") or "(無名)"  # 参照実装は名前の無い定義（`calc def :> E;`）も受け付ける
         
         # 継承チェック
         if "inheritance" in node and node["inheritance"]:
@@ -1151,14 +1144,7 @@ class DefinitionUsageRulesMixin:
             node: allocation_defノード
             namespace: 現在の名前空間
         """
-        name = node.get("name")
-        if not name:
-            self.issues.append(LintIssue(
-                SEVERITY_ERROR,
-                "[8.2.2.15] Allocation definition には名前が必要です",
-                node
-            ))
-            return
+        name = node.get("name") or "(無名)"  # 参照実装は名前の無い定義（`calc def :> E;`）も受け付ける
         
         # 継承チェック
         if "inheritance" in node and node["inheritance"]:
@@ -1232,14 +1218,7 @@ class DefinitionUsageRulesMixin:
             node: calculation_defノード
             namespace: 現在の名前空間
         """
-        name = node.get("name")
-        if not name:
-            self.issues.append(LintIssue(
-                SEVERITY_ERROR,
-                "[8.2.2.19] Calculation definition には名前が必要です",
-                node
-            ))
-            return
+        name = node.get("name") or "(無名)"  # 参照実装は名前の無い定義（`calc def :> E;`）も受け付ける
         
         # 継承チェック
         if "inheritance" in node and node["inheritance"]:
@@ -1314,14 +1293,7 @@ class DefinitionUsageRulesMixin:
             node: constraint_defノード
             namespace: 現在の名前空間
         """
-        name = node.get("name")
-        if not name:
-            self.issues.append(LintIssue(
-                SEVERITY_ERROR,
-                "[8.2.2.20] Constraint definition には名前が必要です",
-                node
-            ))
-            return
+        name = node.get("name") or "(無名)"  # 参照実装は名前の無い定義（`calc def :> E;`）も受け付ける
         
         # 継承チェック
         if "inheritance" in node and node["inheritance"]:

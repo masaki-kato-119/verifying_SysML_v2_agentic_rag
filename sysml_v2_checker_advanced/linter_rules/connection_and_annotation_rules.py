@@ -74,7 +74,7 @@ class ConnectionAndAnnotationRulesMixin:
         **abstract でなく、継承節も型指定も持たないノードだけ**を対象にする
         （検出漏れは許容し、偽陽性は出さない。他の実装済み意味ルールと同じ方針）。
         """
-        if node.get("isAbstract"):
+        if node.get("isAbstract") or node.get("variability") == "variation":  # variation も抽象として扱われる
             return
         # 継承・型指定があると端点を外から得ている可能性がある。解決せずに
         # 判断できないので、そういうノードには触れない。

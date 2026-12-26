@@ -254,7 +254,7 @@ def test_rename_inside_a_moved_or_deleted_element():
 
 @pytest.mark.parametrize("change, message", [
     ({"op": "delete", "target": "Plant::Nope"}, "ありません"),
-    ({"op": "insert", "parent": "Plant", "text": "part def ;;"}, "構文エラー"),
+    ({"op": "insert", "parent": "Plant", "text": "part def {"}, "構文エラー"),
     ({"op": "insert", "parent": "Plant"}, "text が要ります"),
     ({"op": "explode"}, "op は"),
     ({"op": ["delete"]}, "op は"),

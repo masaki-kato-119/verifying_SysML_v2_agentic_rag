@@ -11,7 +11,7 @@ from sysml_v2_checker_advanced.semantic_model import lint_text_with_locations
 D_EARLY_CLOSE = """package D {
     import ScalarValues::*;
 
-    enum definition E {
+    enum def E {
         item a;
         item b;
     }

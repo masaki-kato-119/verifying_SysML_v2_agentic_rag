@@ -397,15 +397,6 @@ class CaseAndViewRulesMixin:
 
         walk(ast, None, None)
 
-    def _check_case_def(self, node: Dict, namespace: str) -> None:
-        """case定義のチェック (8.2.2.22)"""
-        name = node.get("name")
-        if not name:
-            self.issues.append(LintIssue(
-                SEVERITY_ERROR,
-                "[8.2.2.22] Case definition には名前が必要です",
-                node
-            ))
     def _check_case_usage(self, node: Dict, namespace: str) -> None:
         """case使用のチェック (8.2.2.22)"""
         name = node.get("name")
@@ -413,15 +404,6 @@ class CaseAndViewRulesMixin:
             self.issues.append(LintIssue(
                 SEVERITY_WARNING,
                 "[8.2.2.22] Case usage には名前を指定することが推奨されます",
-                node
-            ))
-    def _check_analysis_case_def(self, node: Dict, namespace: str) -> None:
-        """analysis case定義のチェック (8.2.2.23)"""
-        name = node.get("name")
-        if not name:
-            self.issues.append(LintIssue(
-                SEVERITY_ERROR,
-                "[8.2.2.23] Analysis case definition には名前が必要です",
                 node
             ))
     def _check_analysis_case_usage(self, node: Dict, namespace: str) -> None:
@@ -433,15 +415,6 @@ class CaseAndViewRulesMixin:
                 "[8.2.2.23] Analysis case usage には名前を指定することが推奨されます",
                 node
             ))
-    def _check_verification_case_def(self, node: Dict, namespace: str) -> None:
-        """verification case定義のチェック (8.2.2.24)"""
-        name = node.get("name")
-        if not name:
-            self.issues.append(LintIssue(
-                SEVERITY_ERROR,
-                "[8.2.2.24] Verification case definition には名前が必要です",
-                node
-            ))
     def _check_verification_case_usage(self, node: Dict, namespace: str) -> None:
         """verification case使用のチェック (8.2.2.24)"""
         name = node.get("name")
@@ -449,15 +422,6 @@ class CaseAndViewRulesMixin:
             self.issues.append(LintIssue(
                 SEVERITY_WARNING,
                 "[8.2.2.24] Verification case usage には名前を指定することが推奨されます",
-                node
-            ))
-    def _check_use_case_def(self, node: Dict, namespace: str) -> None:
-        """use case定義のチェック (8.2.2.25)"""
-        name = node.get("name")
-        if not name:
-            self.issues.append(LintIssue(
-                SEVERITY_ERROR,
-                "[8.2.2.25] Use case definition には名前が必要です",
                 node
             ))
     def _check_use_case_usage(self, node: Dict, namespace: str) -> None:
@@ -478,15 +442,6 @@ class CaseAndViewRulesMixin:
                 "[8.2.2.25] Include use case usage には名前を指定することが推奨されます",
                 node
             ))
-    def _check_view_def(self, node: Dict, namespace: str) -> None:
-        """view定義のチェック (8.2.2.26.1)"""
-        name = node.get("name")
-        if not name:
-            self.issues.append(LintIssue(
-                SEVERITY_ERROR,
-                "[8.2.2.26.1] View definition には名前が必要です",
-                node
-            ))
     def _check_view_usage(self, node: Dict, namespace: str) -> None:
         """view使用のチェック (8.2.2.26.2)"""
         name = node.get("name")
@@ -494,15 +449,6 @@ class CaseAndViewRulesMixin:
             self.issues.append(LintIssue(
                 SEVERITY_WARNING,
                 "[8.2.2.26.2] View usage には名前を指定することが推奨されます",
-                node
-            ))
-    def _check_viewpoint_def(self, node: Dict, namespace: str) -> None:
-        """viewpoint定義のチェック (8.2.2.26.3)"""
-        name = node.get("name")
-        if not name:
-            self.issues.append(LintIssue(
-                SEVERITY_ERROR,
-                "[8.2.2.26.3] Viewpoint definition には名前が必要です",
                 node
             ))
     def _check_viewpoint_usage(self, node: Dict, namespace: str) -> None:
@@ -514,15 +460,6 @@ class CaseAndViewRulesMixin:
                 "[8.2.2.26.3] Viewpoint usage には名前を指定することが推奨されます",
                 node
             ))
-    def _check_rendering_def(self, node: Dict, namespace: str) -> None:
-        """rendering定義のチェック (8.2.2.26.4)"""
-        name = node.get("name")
-        if not name:
-            self.issues.append(LintIssue(
-                SEVERITY_ERROR,
-                "[8.2.2.26.4] Rendering definition には名前が必要です",
-                node
-            ))
     def _check_rendering_usage(self, node: Dict, namespace: str) -> None:
         """rendering使用のチェック (8.2.2.26.4)"""
         name = node.get("name")
@@ -530,15 +467,6 @@ class CaseAndViewRulesMixin:
             self.issues.append(LintIssue(
                 SEVERITY_WARNING,
                 "[8.2.2.26.4] Rendering usage には名前を指定することが推奨されます",
-                node
-            ))
-    def _check_metadata_def(self, node: Dict, namespace: str) -> None:
-        """metadata定義のチェック (8.2.2.27)"""
-        name = node.get("name")
-        if not name:
-            self.issues.append(LintIssue(
-                SEVERITY_ERROR,
-                "[8.2.2.27] Metadata definition には名前が必要です",
                 node
             ))
     def _check_metadata_usage(self, node: Dict, namespace: str) -> None:

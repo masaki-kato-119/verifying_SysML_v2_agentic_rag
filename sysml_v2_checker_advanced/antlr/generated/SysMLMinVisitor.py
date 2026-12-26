@@ -29,6 +29,21 @@ class SysMLMinVisitor(ParseTreeVisitor):
         return self.visitChildren(ctx)
 
 
+    # Visit a parse tree produced by SysMLMinParser#featureTail.
+    def visitFeatureTail(self, ctx:SysMLMinParser.FeatureTailContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SysMLMinParser#caseTail.
+    def visitCaseTail(self, ctx:SysMLMinParser.CaseTailContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SysMLMinParser#allocationTail.
+    def visitAllocationTail(self, ctx:SysMLMinParser.AllocationTailContext):
+        return self.visitChildren(ctx)
+
+
     # Visit a parse tree produced by SysMLMinParser#prefixMetadataAnnotation.
     def visitPrefixMetadataAnnotation(self, ctx:SysMLMinParser.PrefixMetadataAnnotationContext):
         return self.visitChildren(ctx)
@@ -126,6 +141,16 @@ class SysMLMinVisitor(ParseTreeVisitor):
 
     # Visit a parse tree produced by SysMLMinParser#caseDef.
     def visitCaseDef(self, ctx:SysMLMinParser.CaseDefContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SysMLMinParser#caseBody.
+    def visitCaseBody(self, ctx:SysMLMinParser.CaseBodyContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SysMLMinParser#caseBodyElement.
+    def visitCaseBodyElement(self, ctx:SysMLMinParser.CaseBodyElementContext):
         return self.visitChildren(ctx)
 
 
@@ -231,6 +256,11 @@ class SysMLMinVisitor(ParseTreeVisitor):
 
     # Visit a parse tree produced by SysMLMinParser#constraintDef.
     def visitConstraintDef(self, ctx:SysMLMinParser.ConstraintDefContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SysMLMinParser#calcBody.
+    def visitCalcBody(self, ctx:SysMLMinParser.CalcBodyContext):
         return self.visitChildren(ctx)
 
 
@@ -379,6 +409,11 @@ class SysMLMinVisitor(ParseTreeVisitor):
         return self.visitChildren(ctx)
 
 
+    # Visit a parse tree produced by SysMLMinParser#enumBody.
+    def visitEnumBody(self, ctx:SysMLMinParser.EnumBodyContext):
+        return self.visitChildren(ctx)
+
+
     # Visit a parse tree produced by SysMLMinParser#enumBodyElement.
     def visitEnumBodyElement(self, ctx:SysMLMinParser.EnumBodyElementContext):
         return self.visitChildren(ctx)
@@ -401,6 +436,11 @@ class SysMLMinVisitor(ParseTreeVisitor):
 
     # Visit a parse tree produced by SysMLMinParser#attributeDef.
     def visitAttributeDef(self, ctx:SysMLMinParser.AttributeDefContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SysMLMinParser#partBody.
+    def visitPartBody(self, ctx:SysMLMinParser.PartBodyContext):
         return self.visitChildren(ctx)
 
 
@@ -491,6 +531,16 @@ class SysMLMinVisitor(ParseTreeVisitor):
 
     # Visit a parse tree produced by SysMLMinParser#actionDef.
     def visitActionDef(self, ctx:SysMLMinParser.ActionDefContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SysMLMinParser#actionBody.
+    def visitActionBody(self, ctx:SysMLMinParser.ActionBodyContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SysMLMinParser#useCaseBody.
+    def visitUseCaseBody(self, ctx:SysMLMinParser.UseCaseBodyContext):
         return self.visitChildren(ctx)
 
 
@@ -631,6 +681,11 @@ class SysMLMinVisitor(ParseTreeVisitor):
 
     # Visit a parse tree produced by SysMLMinParser#stateDef.
     def visitStateDef(self, ctx:SysMLMinParser.StateDefContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SysMLMinParser#stateBody.
+    def visitStateBody(self, ctx:SysMLMinParser.StateBodyContext):
         return self.visitChildren(ctx)
 
 
@@ -784,6 +839,11 @@ class SysMLMinVisitor(ParseTreeVisitor):
         return self.visitChildren(ctx)
 
 
+    # Visit a parse tree produced by SysMLMinParser#logicalXorExpr.
+    def visitLogicalXorExpr(self, ctx:SysMLMinParser.LogicalXorExprContext):
+        return self.visitChildren(ctx)
+
+
     # Visit a parse tree produced by SysMLMinParser#arrowCallExpr.
     def visitArrowCallExpr(self, ctx:SysMLMinParser.ArrowCallExprContext):
         return self.visitChildren(ctx)
@@ -896,6 +956,11 @@ class SysMLMinVisitor(ParseTreeVisitor):
 
     # Visit a parse tree produced by SysMLMinParser#arrowReferenceExpr.
     def visitArrowReferenceExpr(self, ctx:SysMLMinParser.ArrowReferenceExprContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SysMLMinParser#unaryPlusExpr.
+    def visitUnaryPlusExpr(self, ctx:SysMLMinParser.UnaryPlusExprContext):
         return self.visitChildren(ctx)
 
 

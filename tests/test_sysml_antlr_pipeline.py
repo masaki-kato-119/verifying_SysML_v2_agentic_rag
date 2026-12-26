@@ -2512,12 +2512,10 @@ def test_antlr_item_usage_ref_before_individual_order():
     assert node["isRef"] is True
     assert node["isIndividual"] is True
 
-    reversed_ast = parse_sysml_antlr(
+    # 逆の `individual ref` は参照実装が受け付けない（"no viable alternative at input 'ref'"、2026-12-27）。
+    assert parse_sysml_antlr(
         "part def Alice; part def P { individual ref item :>> operator : Alice; }"
-    )
-    reversed_node = reversed_ast["children"][-1]["children"][-1]
-    assert reversed_node["isRef"] is True
-    assert reversed_node["isIndividual"] is True
+    )["type"] == "error"
 
 
 def test_antlr_itemusage_prefix_metadata():

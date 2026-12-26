@@ -644,24 +644,16 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
             "assert_constraint_usage": self._check_assert_constraint_usage,
             "satisfy_requirement_usage": self._check_satisfy_requirement_usage,
             # Cases (8.2.2.22-25)
-            "case_def": self._check_case_def,
             "case_usage": self._check_case_usage,
-            "analysis_case_def": self._check_analysis_case_def,
             "analysis_case_usage": self._check_analysis_case_usage,
-            "verification_case_def": self._check_verification_case_def,
             "verification_case_usage": self._check_verification_case_usage,
-            "use_case_def": self._check_use_case_def,
             "use_case_usage": self._check_use_case_usage,
             "include_use_case_usage": self._check_include_use_case_usage,
             # Views and Viewpoints (8.2.2.26)
-            "view_def": self._check_view_def,
             "view_usage": self._check_view_usage,
-            "viewpoint_def": self._check_viewpoint_def,
             "viewpoint_usage": self._check_viewpoint_usage,
-            "rendering_def": self._check_rendering_def,
             "rendering_usage": self._check_rendering_usage,
             # Metadata (8.2.2.27)
-            "metadata_def": self._check_metadata_def,
             "metadata_usage": self._check_metadata_usage,
             # Phase 2: 8.2.2.4 Annotations (SysML v2.0 完全準拠)
             "annotation": self._check_annotation_stmt,

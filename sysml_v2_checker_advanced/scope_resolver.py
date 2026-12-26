@@ -1696,7 +1696,9 @@ def inaccessible_features(ast: dict, external_names: Optional[Iterable[str]] = N
         inner = element or owner
         received = received | _received_names(node).keys()  # 遷移のメンバーなので、外側の同名の feature ではない
         # `Sig meta SysML::Usage`・`Sig.metadata` の Sig は、値ではなく要素そのものを指す
-        element_reference = node.get("base") if node.get("type") in ("meta_expr", "metadata_access") else None
+        # `x meta M`・`x.metadata`・`x @@ M` の `x` は値でなく要素そのものを指す
+        element_reference = node.get("base") if node.get("type") in ("meta_expr", "metadata_access") \
+            or node.get("op") == "@@" else None
         for key, value in node.items():
             if key != "type" and isinstance(value, (dict, list)) \
                     and not (value is element_reference and value.get("type") == "name_ref"):

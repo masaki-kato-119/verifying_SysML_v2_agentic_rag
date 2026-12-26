@@ -150,6 +150,49 @@ packageBodyElement
     // 本体（partBodyElement経由）だけでなく、パッケージ本体直下にも単独で
     // 書ける（2026-08-29、730件ベースライン154件エラー要因分析で発見）。
     | filterStmt
+    | actionParameter
+    | connectionEndMember
+    | successionUsage
+    | bareIncludeStmt
+    ;
+
+// 宣言の、名前より後ろの部分（KerML.xtext の FeatureSpecializationPart と ValuePart）。参照実装では、どの種類の
+// 宣言にも同じ書き方ができる: 多重度（名前・型・`:>` のどれの後ろでもよい）、`:>` など、型、値（`= x`・`:= x`・
+// `default x`）。以前は種類ごとに書いていて、一部の種類で正しい書き方を構文エラーにしていた（2026-12-27）。
+// 1 つの規則にまとめるのは、そろえるためと、速さのため（種類ごとに写すと、名前の後に来うる場所が増え、
+// 予測の計算が増える。初回のパースが約 2 倍遅くなった）。ラベルは visit() が宣言の文脈へ写す。
+featureTail
+    : preMult=multiplicitySpec?
+      (preKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
+      midMult=multiplicitySpec?
+      ((':' | 'defined' 'by') conjugated='~'? typeRef=namespacePath (',' extraTypeRefs+=namespacePath)*)?
+      postMult=multiplicitySpec?
+      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
+      lateMult=multiplicitySpec?
+      ( 'default' ('=' | ':=')? defaultValue=expression | ('=' | ':=') value=expression )?
+    ;
+
+// featureTail と同じで、`specializes` も書ける（case・use case・view など）。
+caseTail
+    : preMult=multiplicitySpec?
+      (preKind+=('specializes' | ':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
+      midMult=multiplicitySpec?
+      ((':' | 'defined' 'by') conjugated='~'? typeRef=namespacePath (',' extraTypeRefs+=namespacePath)*)?
+      postMult=multiplicitySpec?
+      (postKind+=('specializes' | ':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
+      lateMult=multiplicitySpec?
+      ( 'default' ('=' | ':=')? defaultValue=expression | ('=' | ':=') value=expression )?
+    ;
+
+// featureTail から値を除いたもの（参照実装は `allocation a = x;` を受け付けない）。
+allocationTail
+    : preMult=multiplicitySpec?
+      (preKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
+      midMult=multiplicitySpec?
+      ((':' | 'defined' 'by') conjugated='~'? typeRef=namespacePath (',' extraTypeRefs+=namespacePath)*)?
+      postMult=multiplicitySpec?
+      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
+      lateMult=multiplicitySpec?
     ;
 
 // --- dependency (8.2.2.3) ------------------------------------------------------
@@ -179,7 +222,7 @@ prefixMetadataAnnotation
 // `;`単一ではなく他の多くの規則と同様の`{ ... }`本体形も取りうる
 // （2026-09、参照実装比較レポートで発見）。
 dependencyStmt
-    : prefixMetadataAnnotation* 'dependency' simpleName? 'from'? clients=namespacePathList 'to' suppliers=namespacePathList ( '{' partBodyElement* '}' | ';' )
+    : prefixMetadataAnnotation* 'dependency' simpleName? 'from'? clients=namespacePathList 'to' suppliers=namespacePathList ( partBody | ';' )
     ;
 
 // --- event occurrence usage (8.2.2.9) -------------------------------------------
@@ -219,12 +262,9 @@ dependencyStmt
 // `namespacePath`に置き換え、型節と衝突しないよう専用ラベルを付ける。
 // 2026-09、参照実装比較レポートで発見）。
 eventOccurrenceUsageStmt
-    : isThen='then'? direction? 'event' 'occurrence'? name=namespacePath?
-      multiplicitySpec?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      (':' typeRef=namespacePath)?
-      ( 'default' ('=' | ':=')? defaultValue=expression | ('=' | ':=') value=expression )?
-      ( '{' partBodyElement* '}' | ';' )
+    : isThen='then'? visibilityIndicator? direction? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'event' ('occurrence' ('<' shortName=(ID | QUOTED_NAME) '>')?)? name=namespacePath?
+      featureTail
+      ( partBody | ';' )
     ;
 
 // --- exhibit state usage (8.2.2.18) ---------------------------------------------
@@ -250,13 +290,13 @@ eventOccurrenceUsageStmt
 // （2026-09-04、比較レポートv2 §v2-4 E1。参照実装は該当4ファイルすべてで
 // 構文エラー0件＝この構文を受理することを確認済み）。
 exhibitStateUsageStmt
-    : 'exhibit' 'state' simpleName (':' typeRef=namespacePath)?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      isParallel='parallel'? ( '{' stateBodyElement* '}' | ';' )
-    | 'exhibit' ref=namespacePath
+    : isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'exhibit' 'state' simpleName?
+      featureTail
+      isParallel='parallel'? ( stateBody | ';' )
+    | isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'exhibit' ref=namespacePath
       (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
       isParallel='parallel'?
-      ( '{' stateBodyElement* '}' | ';' )
+      ( stateBody | ';' )
     ;
 
 // --- portion usage: snapshot/timeslice (8.2.2.9) --------------------------------
@@ -281,29 +321,24 @@ portionUsageStmt
     // （OccurrenceTest.sysml）のように、`individual`先頭修飾子も持ちうる
     // （occurrenceDef/partDef等と同じ設計。2026-08-29、730件ベースライン
     // 154件エラー要因分析で発見）。
-    : isThen='then'? isIndividual='individual'? kind=('snapshot' | 'timeslice') subKind=('item' | 'part' | 'action' | 'attribute' | 'state' | 'port')? simpleName?
-      preMult=multiplicitySpec?
+    : isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? kind=('snapshot' | 'timeslice') prefixMetadataAnnotation* ( subLead=('perform' | 'exhibit' | 'assert' | 'event')? subKind=('item' | 'part' | 'action' | 'attribute' | 'state' | 'port' | 'constraint' | 'requirement' | 'concern' | 'calc' | 'case' | 'analysis' | 'verification' | 'view' | 'viewpoint' | 'rendering' | 'connection' | 'interface' | 'allocation' | 'occurrence' | 'flow' | 'message') | subLead='include'? kindUse='use' 'case' )? simpleName?
       // `snapshot missionSystemAtIngress :> apollo11MissionSystem { ... }`
       // （Apollo11MissionExecutionPackage.sysml）のように、occurrenceUsage
       // と同様のredefine節（`:>`/`:>>`/subsets/redefines）を持ちうる。
       // P0-2対応時に本体・多重度・値代入・then連鎖は追加したがこの節を
       // 見落としていた（2026-08-28、730件回帰チェックで発見）。
-      (preKind+=(':>' | ':>>' | 'subsets' | 'redefines') preTarget+=namespacePathList)*
       // `snapshot groundSystemAtIngress :> context : Apollo11MissionContext
       // { ... }`のように、redefine節の後に型節も持ちうる。
-      (':' typeRef=namespacePath)?
       // `timeslice asPresident : Person [0..*] { ... }`
       // （JohnIndividualExample.sysml）のように、型節の後にも多重度が
       // 付きうる（partUsage/actionUsageStmtと同型のpreMult/postMult順序、
       // 2026-08-28、730件パース失敗の要因分析で発見）。
-      postMult=multiplicitySpec?
       // `snapshot leftFrontWheel_t0 : Wheel_1 :>> leftFrontWheel;`
       // （Individuals and Roles-1.sysml）のように、型節・多重度の後にも
       // redefine節を持ちうる（従来型節の前(preKind、旧postKindラベル)
       // にしか無かった。2026-09、参照実装比較レポートで発見）。
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines') postTarget+=namespacePathList)*
-      (('=' | ':=') value=expression)?
-      ( '{' partBodyElement* '}' | ';' )
+      featureTail
+      ( partBody | ';' )
     ;
 
 // --- occurrence def / occurrence usage / individual def / individual usage (8.2.2.9) --
@@ -323,8 +358,8 @@ portionUsageStmt
 // （2026-08-28、参照実装比較レポートP0-3で発見）。
 occurrenceDef
     // `#project occurrence def <PRJ> 'Delivery Drone Project' { ... }`（フォルダ単位のコーパスの sysmod・advent-of-sysml-v2。参照実装は構文エラーを出さない。2026-10-23）
-    : prefixMetadataAnnotation* isIndividual='individual'? isAbstract='abstract'? prefixMetadataAnnotation* 'occurrence' 'def'
-      ('<' shortName=(ID | QUOTED_NAME) '>')? simpleName inheritanceClause? ( '{' partBodyElement* '}' | ';' )
+    : visibilityIndicator? (variability='variation' | isAbstract='abstract')? isIndividual='individual'? prefixMetadataAnnotation* 'occurrence' 'def'
+      ('<' shortName=(ID | QUOTED_NAME) '>')? simpleName? inheritanceClause? ( partBody | ';' )
     ;
 
 // `abstract constant ref occurrence causes[1..*] :>> causes :> participant
@@ -353,15 +388,9 @@ occurrenceDef
 // （2026-08-29、add_occurrenceusage_itemdef_prefix_metadata対応中に発見）。
 occurrenceUsage
     // `ref occurrence project :>> this : Project;`（型の前の再定義）・`occurrence xs[*] : X;`（フォルダ単位のコーパスの sysmod・advent-of-sysml-v2。参照実装は構文エラーを出さない。2026-10-23）
-    : prefixMetadataAnnotation* direction? isIndividual='individual'? isAbstract='abstract'? isConstant='constant'? isRef='ref'? prefixMetadataAnnotation* 'occurrence' simpleName?
-      preMult=multiplicitySpec?
-      (preKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
-      (':' typeRef=namespacePath (',' extraTypeRefs+=namespacePath)*)?
-      postMult=multiplicitySpec?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      (('=' | ':=') value=expression)?
-      ('default' ('=' | ':=')? defaultValue=expression)?
-      ( '{' partBodyElement* '}' | ';' )
+    : isThen='then'? visibilityIndicator? direction? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'occurrence' simpleName?
+      featureTail
+      ( partBody | ';' )
     ;
 
 // IndividualDefinitionのEmptyMultiplicityMember（`[]`、上下限を持たない
@@ -379,7 +408,7 @@ occurrenceUsage
 // `_check_individual_definition`（「多重度が無ければLintIssue」）は、
 // まさにその唯一の正しい形を落としていたため削除した。
 individualDef
-    : isAbstract='abstract'? prefixMetadataAnnotation* 'individual' 'def' simpleName inheritanceClause? (emptyMult='[' ']')? ( '{' partBodyElement* '}' | ';' )
+    : visibilityIndicator? (variability='variation' | isAbstract='abstract')? prefixMetadataAnnotation* 'individual' 'def' simpleName? inheritanceClause? (emptyMult='[' ']')? ( partBody | ';' )
     ;
 
 // `individual two_types : A_1, B_1;`（IndividualUsage_Invalid.sysml）の
@@ -398,11 +427,9 @@ individualDef
 // `:>>`/subsets/redefines）一式を欠いていた（2026-08-29、730件
 // ベースライン154件エラー要因分析で発見）。
 individualUsage
-    : isAbstract='abstract'? isRef='ref'? prefixMetadataAnnotation* 'individual' simpleName?
-      (preKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
-      ( ':' typeRef=(ID | QUOTED_NAME) (',' extraTypeRefs+=(ID | QUOTED_NAME))* )?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      ( '{' partBodyElement* '}' | ';' )
+    : isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? 'individual' prefixMetadataAnnotation* simpleName?
+      featureTail
+      ( partBody | ';' )
     ;
 
 // --- interaction / sequence diagram notation ---------------------------------
@@ -515,7 +542,7 @@ bareDocComment
 // のため、他規則との曖昧性は生じない。2026-08-29、235件パース失敗の
 // 要因分析で発見）。
 aliasStmt
-    : visibilityIndicator? 'alias' simpleName 'for' target=namespacePath ( '{' partBodyElement* '}' | ';' )
+    : visibilityIndicator? 'alias' simpleName 'for' target=namespacePath ( partBody | ';' )
     ;
 
 // --- case / analysis case / verification case / use case (8.2.2.22-25) --------
@@ -528,7 +555,21 @@ aliasStmt
 // この17構文は全て`inheritanceClause?`を持つ（_def/_usage問わず。共有
 // ヘルパー`_named_simple_node`側で一括対応する）。
 caseDef
-    : isAbstract='abstract'? prefixMetadataAnnotation* 'case' 'def' simpleName inheritanceClause? ( '{' partBodyElement* '}' | ';' )
+    : visibilityIndicator? (variability='variation' | isAbstract='abstract')? isIndividual='individual'? prefixMetadataAnnotation* 'case' 'def' simpleName? inheritanceClause? ( caseBody | ';' )
+    ;
+
+caseBody
+    : '{' caseBodyElement* resultExpressionMember? '}'
+    ;
+
+// case の本体。参照実装（CaseBody）と同じく、アクションの本体の文も書ける（2026-12-27）。
+caseBodyElement
+    : partBodyElement
+    | flowControlNode
+    | terminateActionStmt
+    | assignmentStmt
+    | sendActionStmt
+    | acceptActionStmt
     ;
 
 // `ref analysis self : AnalysisCase :>> Case::self;`（AnalysisCases.sysml）
@@ -544,12 +585,9 @@ caseDef
 // の複数型を取ることがある（calculationUsageと同じ理由。2026-08-28、
 // 730件パース失敗の要因分析で発見）。
 caseUsage
-    : variability=('variation' | 'variant')? visibilityIndicator? isAbstract='abstract'? isRef='ref'? prefixMetadataAnnotation* 'case' simpleName?
-      (preKind+=('specializes' | ':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
-      (':' ID (',' extraTypeRefs+=ID)*)?
-      multiplicitySpec?
-      (postKind+=('specializes' | ':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      ( '{' partBodyElement* '}' | ';' )
+    : isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'case' simpleName?
+      caseTail
+      ( caseBody | ';' )
     ;
 
 // `individual analysis def FuelEconomyAnalysis_1 :> FuelEconomyAnalysis;`
@@ -563,7 +601,7 @@ caseUsage
 // bodyの要素種別をcalcBodyElementへ差し替える（2026-08-29、730件
 // ベースライン154件エラー要因分析で発見）。
 analysisCaseDef
-    : isIndividual='individual'? isAbstract='abstract'? prefixMetadataAnnotation* 'analysis' 'def' simpleName inheritanceClause? ( '{' calcBodyElement* '}' | ';' )
+    : visibilityIndicator? (variability='variation' | isAbstract='abstract')? isIndividual='individual'? prefixMetadataAnnotation* 'analysis' 'def' simpleName? inheritanceClause? ( calcBody | ';' )
     ;
 
 // `variation analysis a1;`（VariabilityTest.sysml）のように、Variability
@@ -580,12 +618,9 @@ analysisCaseDef
 // を持ちうるため、bodyの要素種別をcalcBodyElementへ差し替える
 // （2026-08-29、730件ベースライン154件エラー要因分析で発見）。
 analysisCaseUsage
-    : variability=('variation' | 'variant')? visibilityIndicator? isIndividual='individual'? isAbstract='abstract'? isRef='ref'? prefixMetadataAnnotation* 'analysis' simpleName?
-      (preKind+=('specializes' | ':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
-      (':' ID (',' extraTypeRefs+=ID)*)?
-      multiplicitySpec?
-      (postKind+=('specializes' | ':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      ( '{' calcBodyElement* '}' | ';' )
+    : isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'analysis' simpleName?
+      caseTail
+      ( calcBody | ';' )
     ;
 
 // `verification def VerificationCase { ... VerificationCases::PassIf(v.m
@@ -594,19 +629,16 @@ analysisCaseUsage
 // bodyの要素種別をcalcBodyElementへ差し替える（2026-08-29、730件
 // ベースライン154件エラー要因分析で発見）。
 verificationCaseDef
-    : isAbstract='abstract'? prefixMetadataAnnotation* 'verification' 'def' simpleName inheritanceClause? ( '{' calcBodyElement* '}' | ';' )
+    : visibilityIndicator? (variability='variation' | isAbstract='abstract')? isIndividual='individual'? prefixMetadataAnnotation* 'verification' 'def' simpleName? inheritanceClause? ( calcBody | ';' )
     ;
 
 // `variation verification v1;`（VariabilityTest.sysml）のように、
 // Variability機能の先頭修飾子がここにも付く（2026-08-28、730件パース
 // 失敗の要因分析で発見）。
 verificationCaseUsage
-    : variability=('variation' | 'variant')? visibilityIndicator? isAbstract='abstract'? isRef='ref'? prefixMetadataAnnotation* 'verification' simpleName?
-      (preKind+=('specializes' | ':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
-      (':' ID)?
-      multiplicitySpec?
-      (postKind+=('specializes' | ':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      ( '{' calcBodyElement* '}' | ';' )
+    : isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'verification' simpleName?
+      caseTail
+      ( calcBody | ';' )
     ;
 
 useCaseDef
@@ -623,8 +655,8 @@ useCaseDef
     // パースできており、実際には「use case 本体が制御フローを受け付けない」
     // という単一の原因だった。
     // `#systemUseCase use case def DeliverPackage { ... }`（フォルダ単位のコーパスの sysmod・advent-of-sysml-v2。参照実装は構文エラーを出さない。2026-10-23）
-    : prefixMetadataAnnotation* isAbstract='abstract'? prefixMetadataAnnotation* 'use' 'case' 'def' ('<' shortName=(ID | QUOTED_NAME) '>')?
-      simpleName inheritanceClause? ( '{' actionBodyElement* '}' | ';' )
+    : visibilityIndicator? (variability='variation' | isAbstract='abstract')? isIndividual='individual'? prefixMetadataAnnotation* 'use' 'case' 'def' ('<' shortName=(ID | QUOTED_NAME) '>')?
+      simpleName? inheritanceClause? ( useCaseBody | ';' )
     ;
 
 // `variation use case uc1 { variant use case uc11; variant use case
@@ -646,13 +678,9 @@ useCaseDef
 useCaseUsage
     // `use case :>> deliverPackage : UseCases::DeliverPackage { ... }`（修飾名の型）・
     // `use case useCases [0..*] : SystemUseCase { ... }`（名前の後の多重度）（フォルダ単位のコーパスの sysmod・advent-of-sysml-v2。参照実装は構文エラーを出さない。2026-10-23）
-    : variability=('variation' | 'variant')? isThen='then'? visibilityIndicator? isAbstract='abstract'? isRef='ref'? prefixMetadataAnnotation* 'use' 'case' simpleName?
-      preMult=multiplicitySpec?
-      (preKind+=('specializes' | ':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
-      (':' typeRef=namespacePath (',' extraTypeRefs+=namespacePath)*)?
-      postMult=multiplicitySpec?
-      (postKind+=('specializes' | ':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      ( '{' actionBodyElement* '}' | ';' )
+    : isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'use' 'case' simpleName?
+      caseTail
+      ( useCaseBody | ';' )
     ;
 
 // `then include use case detectThreat : DetectThreat { ... }`
@@ -663,12 +691,9 @@ useCaseUsage
 // もあるため、useCaseUsageと同じredefinition機能一式を持たせる
 // （2026-08-29、235件パース失敗の要因分析で発見）。
 includeUseCaseUsage
-    : isThen='then'? 'include' 'use' 'case' simpleName?
-      (preKind+=('specializes' | ':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
-      (':' typeRef=(ID | QUOTED_NAME))?
-      multiplicitySpec?
-      (postKind+=('specializes' | ':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      ( '{' partBodyElement* '}' | ';' )
+    : isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'include' 'use' 'case' simpleName?
+      caseTail
+      ( useCaseBody | ';' )
     ;
 
 // `include uc2;`・`include system.uc1;`（UseCaseTest.sysml）・
@@ -680,14 +705,14 @@ includeUseCaseUsage
 // includeUseCaseUsageと同様`then`前置も持ちうる（2026-08-29、235件パース
 // 失敗の要因分析で発見）。
 bareIncludeStmt
-    : isThen='then'? 'include' ref=namespacePath multiplicitySpec? ( '{' partBodyElement* '}' | ';' )
+    : isThen='then'? 'include' ref=namespacePath multiplicitySpec? ( partBody | ';' )
     ;
 
 // --- view / viewpoint / rendering (8.2.2.26) -----------------------------------
 // `view def <gv> GeneralView { ... }`のように、view defもShortName注釈を
 // 取りうる（公式コーパスで8件、`StandardViewDefinitions.sysml`）。
 viewDef
-    : isAbstract='abstract'? prefixMetadataAnnotation* 'view' 'def' ('<' shortName=(ID | QUOTED_NAME) '>')? simpleName inheritanceClause? ( '{' partBodyElement* '}' | ';' )
+    : visibilityIndicator? (variability='variation' | isAbstract='abstract')? isIndividual='individual'? prefixMetadataAnnotation* 'view' 'def' ('<' shortName=(ID | QUOTED_NAME) '>')? simpleName? inheritanceClause? ( partBody | ';' )
     ;
 
 // `ref view :>> self : View;`・`abstract ref view subviews : View[0..*] :>
@@ -702,44 +727,34 @@ viewDef
 // 既に行っているID→QUOTED_NAME許容拡張と同型。2026-08-31、
 // add_viewusage_quoted_type_ref対応中に発見）。
 viewUsage
-    : visibilityIndicator? isAbstract='abstract'? isRef='ref'? prefixMetadataAnnotation* 'view' simpleName?
-      (preKind+=('specializes' | ':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
+    : isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'view' simpleName?
       // `view v : StandardViewDefinitions::GeneralView`・`: DS_Views::SymbolicViews::gv`（3 つ目の held-out。
       // 修飾名の型。2026-11-05）
-      (':' typeRef=namespacePath)?
-      multiplicitySpec?
-      (postKind+=('specializes' | ':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      ( '{' partBodyElement* '}' | ';' )
+      caseTail
+      ( partBody | ';' )
     ;
 
 viewpointDef
-    : isAbstract='abstract'? prefixMetadataAnnotation* 'viewpoint' 'def' simpleName inheritanceClause? ( '{' partBodyElement* '}' | ';' )
+    : visibilityIndicator? (variability='variation' | isAbstract='abstract')? isIndividual='individual'? prefixMetadataAnnotation* 'viewpoint' 'def' simpleName? inheritanceClause? ( partBody | ';' )
     ;
 
 viewpointUsage
-    : visibilityIndicator? isAbstract='abstract'? isRef='ref'? prefixMetadataAnnotation* 'viewpoint' simpleName?
-      (preKind+=('specializes' | ':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
-      (':' ID)?
-      multiplicitySpec?
-      (postKind+=('specializes' | ':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      ( '{' partBodyElement* '}' | ';' )
+    : isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'viewpoint' simpleName?
+      caseTail
+      ( partBody | ';' )
     ;
 
 renderingDef
-    : isAbstract='abstract'? prefixMetadataAnnotation* 'rendering' 'def' simpleName inheritanceClause? ( '{' partBodyElement* '}' | ';' )
+    : visibilityIndicator? (variability='variation' | isAbstract='abstract')? isIndividual='individual'? prefixMetadataAnnotation* 'rendering' 'def' simpleName? inheritanceClause? ( partBody | ';' )
     ;
 
 // `rendering :>> subrenderings[0..*] = columnView.viewRendering;`
 // （Views.sysml）のように、redefine対象へ`default`ではなく`=`で直接式を
 // 代入する形もある（他のusage規則(attribute/item/ref等)と同じ`=`値代入）。
 renderingUsage
-    : visibilityIndicator? isAbstract='abstract'? isRef='ref'? prefixMetadataAnnotation* 'rendering' simpleName?
-      (preKind+=('specializes' | ':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
-      (':' ID)?
-      multiplicitySpec?
-      (postKind+=('specializes' | ':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      (('=' | ':=') value=expression)?
-      ( '{' partBodyElement* '}' | ';' )
+    : isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'rendering' simpleName?
+      caseTail
+      ( partBody | ';' )
     ;
 
 // `render rendering r1: R[0..1];`・`render r;`・`render r [0..*];`・
@@ -756,7 +771,7 @@ renderStmt
     // rendering、修飾名の型、特化）（3 つ目の held-out。参照実装は構文エラーを出さない。2026-11-05）
     : 'render' isRendering='rendering'? ref=namespacePath? (':' typeRef=namespacePath)? multiplicitySpec?
       (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      ( '{' partBodyElement* '}' | ';' )
+      ( partBody | ';' )
     ;
 
 // --- metadata (8.2.2.27) --------------------------------------------------------
@@ -766,7 +781,7 @@ renderStmt
 // metadata defもShortName注釈を取りうる（公式コーパスで10件、最頻出）。
 // `#MetaOnly metadata def MD;`（前置メタデータ注釈。参照実装は受理する、2026-10-23）
 metadataDef
-    : prefixMetadataAnnotation* isAbstract='abstract'? prefixMetadataAnnotation* 'metadata' 'def' ('<' shortName=(ID | QUOTED_NAME) '>')? simpleName inheritanceClause? ( '{' partBodyElement* '}' | ';' )
+    : visibilityIndicator? isAbstract='abstract'? prefixMetadataAnnotation* 'metadata' 'def' ('<' shortName=(ID | QUOTED_NAME) '>')? simpleName? inheritanceClause? ( partBody | ';' )
     ;
 
 // `@Classified { classificationLevel = ...; }`/`@Security;`
@@ -787,7 +802,7 @@ metadataDef
 metadataUsage
     : prefixMetadataAnnotation* isAbstract='abstract'? prefixMetadataAnnotation* 'metadata' simpleName (':' typeRef=namespacePath)? inheritanceClause?
       ('about' aboutTargets+=namespacePath (',' aboutTargets+=namespacePath)*)?
-      ( '{' partBodyElement* '}' | ';' )  # metadataUsageKeyword
+      ( partBody | ';' )  # metadataUsageKeyword
     // `@Rationale about engineTradeOffAnalysis::vehicle_b_engine4cyl{ ... }`・
     // `@Risk about X::y::z { ... }`（SysML v2 Spec Annex A SimpleVehicleModel.sysml:
     // 1121,1128,1134）のように、`@`短縮形も`about`節を持ちうる。`metadata`
@@ -797,7 +812,7 @@ metadataUsage
     // `@tag1 : TwoColumnTag { }`（名前の付いた短縮形）（3 つ目の held-out。参照実装は構文エラーを出さない。2026-11-05）
     | '@' (declaredName=simpleName ':')? typeRef=namespacePath
       ('about' aboutTargets+=namespacePath (',' aboutTargets+=namespacePath)*)?
-      ( '{' partBodyElement* '}' | ';' )                                                                 # metadataUsageShorthand
+      ( partBody | ';' )                                                                 # metadataUsageShorthand
     ;
 
 // --- calculation def / constraint def (8.2.2.19, 8.2.2.20) --------------------
@@ -810,17 +825,28 @@ metadataUsage
 // protected）が付く形がある（公式コーパス全体で3件のみ、attributeUsage等と
 // 同じ順序でabstractより前）。
 calculationDef
-    : visibilityIndicator? isAbstract='abstract'? prefixMetadataAnnotation* 'calc' 'def' simpleName inheritanceClause? ( '{' calcBodyElement* '}' | ';' )
+    : visibilityIndicator? (variability='variation' | isAbstract='abstract')? isIndividual='individual'? prefixMetadataAnnotation* 'calc' 'def' simpleName? inheritanceClause? ( calcBody | ';' )
     ;
 
 constraintDef
-    : visibilityIndicator? isAbstract='abstract'? prefixMetadataAnnotation* 'constraint' 'def' simpleName inheritanceClause? ( '{' calcBodyElement* '}' | ';' )
+    : visibilityIndicator? (variability='variation' | isAbstract='abstract')? isIndividual='individual'? prefixMetadataAnnotation* 'constraint' 'def' simpleName? inheritanceClause? ( calcBody | ';' )
+    ;
+
+// calc・constraint・analysis・verification の本体（CalculationBody）。結果の式は最後に 1 つだけ書ける。以前は
+// 途中にも書けたため、`a + b` を「`a` で終わり、次の要素が `+b`」とも読めてしまい、式のたびに両方を先まで調べて
+// 遅かった。本体を書く規則が多いとその数だけ繰り返すので、1 つの規則にまとめる（2026-12-27）。
+calcBody
+    : '{' calcBodyElement* resultExpressionMember? '}'
     ;
 
 calcBodyElement
     : calcParameter
     | partBodyElement
-    | resultExpressionMember
+    | flowControlNode
+    | terminateActionStmt
+    | assignmentStmt
+    | sendActionStmt
+    | acceptActionStmt
     ;
 
 // `seq->excludingAt(position)`（Interfaces.sysml、calc def本体の最後の
@@ -867,7 +893,7 @@ calcParameter
       simpleName?
       (':' namespacePath multiplicitySpec?)?
       ('=' expression)?
-      ( '{' calcBodyElement* '}' | ';' )
+      ( calcBody | ';' )
     ;
 
 // --- assert constraint usage (8.2.2.20) ----------------------------------------
@@ -916,13 +942,9 @@ calcParameter
 // 失敗の要因分析で発見）。
 assertConstraintUsage
     // `assert constraint c : T [*] :> d { }`・`assert constraint :>> d [*] { }`（多重度）（3 つ目の held-out。参照実装は構文エラーを出さない。2026-11-05）
-    : visibilityIndicator? assertKind=('assert' | 'require' | 'assume') prefixMetadataAnnotation* ('not')? 'constraint' simpleName?
-      nameMult=multiplicitySpec?
-      ( ':' typeRef=namespacePath (',' extraTypeRefs+=namespacePath)* )?
-      typeMult=multiplicitySpec?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      postMult=multiplicitySpec?
-      ( '{' documentationStmt* resultExpr=expression '}' | '{' calcBodyElement* '}' | ';' )
+    : isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* assertKind=('assert' | 'require' | 'assume') prefixMetadataAnnotation* ('not')? 'constraint' simpleName?
+      featureTail
+      ( '{' documentationStmt* resultExpr=expression '}' | calcBody | ';' )
     // `assert mc { in totalMass = m; ... }`・`assert not massLimitation
     // { :>> mass = vehicle3.mass; ... }`（MassConstraintExample.sysml、
     // ConstraintTest.sysml）のように、継承した制約フィーチャーを暗黙に
@@ -932,8 +954,8 @@ assertConstraintUsage
     // 存在するため、ここでは`assert`のみに限定する（`requireUsage`との
     // 曖昧な衝突を避けるため。2026-08-29、730件ベースライン154件エラー
     // 要因分析で発見）。
-    | visibilityIndicator? assertKind='assert' prefixMetadataAnnotation* ('not')? simpleName
-      ( '{' documentationStmt* resultExpr=expression '}' | '{' calcBodyElement* '}' | ';' )
+    | isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* assertKind='assert' prefixMetadataAnnotation* ('not')? simpleName
+      ( '{' documentationStmt* resultExpr=expression '}' | calcBody | ';' )
     ;
 
 // --- calculation usage / constraint usage (8.2.2.19, 8.2.2.20) -----------------
@@ -957,8 +979,7 @@ assertConstraintUsage
 // 共通する一般的なKerMLのFeatureTyping機構。2026-08-28、730件パース失敗の
 // 要因分析で発見）。
 calculationUsage
-    : visibilityIndicator? isAbstract='abstract'? isRef='ref'? prefixMetadataAnnotation* 'calc' ('<' shortName=(ID | QUOTED_NAME) '>')? simpleName?
-      (preKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
+    : isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'calc' ('<' shortName=(ID | QUOTED_NAME) '>')? simpleName?
       // `calc 'Solve for Pressure1' : 'Ideal Gas Law';`（Turbojet Stage
       // Analysis.sysml）のように、型節がQUOTED_NAME型参照を取ることも
       // ある（従来`ID`決め打ちだった。2026-08-29、
@@ -967,10 +988,8 @@ calculationUsage
       // '::'区切りの型参照も取りうる（従来ID/QUOTED_NAME単一セグメント
       // のみだった。requirementUsageと同じnamespacePathに拡張。2026-09、
       // 参照実装比較レポートで発見）。
-      (':' typeRef=namespacePath (',' extraTypeRefs+=namespacePath)*)?
-      multiplicitySpec?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      ( '{' calcBodyElement* '}' | ';' )
+      featureTail
+      ( calcBody | ';' )
     ;
 
 // `constraint { stateSpace.order == order }`（StateSpaceRepresentation.
@@ -984,12 +1003,9 @@ calculationUsage
 // 失敗の要因分析で発見）。
 // `#g constraint c1;`（前置メタデータ注釈。参照実装は受理する、2026-10-23）
 constraintUsage
-    : visibilityIndicator? prefixMetadataAnnotation* isAbstract='abstract'? isRef='ref'? prefixMetadataAnnotation* 'constraint' simpleName?
-      (preKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
-      (':' ID (',' extraTypeRefs+=ID)*)?
-      multiplicitySpec?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      ( '{' resultExpr=expression '}' | '{' calcBodyElement* '}' | ';' )
+    : isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'constraint' simpleName?
+      featureTail
+      ( '{' resultExpr=expression '}' | calcBody | ';' )
     ;
 
 // --- satisfy requirement usage (8.2.2.21.2) -------------------------------------
@@ -1025,9 +1041,9 @@ constraintUsage
 // ある（2026-08-29、730件ベースライン154件エラー要因分析で発見）。
 satisfyRequirementUsage
     : 'assert' ('not')? 'satisfiedBy' ( 'requirement' simpleName ':' ID | simpleName ) ';'
-    | ('assert')? ('not')? 'satisfy' 'requirement'? nameRef=namespacePath (':' typeRef=namespacePath)? ('by' by=namespacePath)? ( '{' partBodyElement* '}' | ';' )
+    | ('assert')? ('not')? 'satisfy' 'requirement'? nameRef=namespacePath (':' typeRef=namespacePath)? ('by' by=namespacePath)? ( partBody | ';' )
     // `satisfy requirement : R by x;`（名前の無い requirement usage の宣言。advent-of-sysml-v2 lesson24）
-    | ('assert')? ('not')? 'satisfy' 'requirement' ':' typeRef=namespacePath ('by' by=namespacePath)? ( '{' partBodyElement* '}' | ';' )
+    | ('assert')? ('not')? 'satisfy' 'requirement' ':' typeRef=namespacePath ('by' by=namespacePath)? ( partBody | ';' )
     ;
 
 // `verify requirement : R;`・`verify requirement massRequirement :
@@ -1043,13 +1059,13 @@ satisfyRequirementUsage
 verifyRequirementUsage
     : 'verify' 'requirement' simpleName? (':' typeRef=namespacePath)?
       (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      ( '{' partBodyElement* '}' | ';' )
+      ( partBody | ';' )
     // `verify massCheck : MassLimitRequirement;`（`requirement` 無しで型を書く LLM の誤り）。
     // 参照実装はこれを受け付け、massCheck を参照として解決する
     // （Couldn't resolve reference to Feature 'massCheck'.、2026-10-16 llm-sonnet-B1）
     | 'verify' nameRef=namespacePath (':' typeRef=namespacePath)? ('by' by=namespacePath)?
       (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      ( '{' partBodyElement* '}' | ';' )
+      ( partBody | ';' )
     ;
 
 // `require viewpointSatisfactions { ref :>> ownedPerformances::this,
@@ -1067,7 +1083,7 @@ verifyRequirementUsage
 // （従来`simpleName`決め打ちだった。2026-08-29、
 // add_requireusage_feature_chain_target対応中に発見）。
 requireUsage
-    : kind=('require' | 'assume') prefixMetadataAnnotation* target=namespacePath multiplicitySpec? ( '{' partBodyElement* '}' | ';' )
+    : kind=('require' | 'assume') prefixMetadataAnnotation* target=namespacePath multiplicitySpec? ( partBody | ';' )
     ;
 
 // --- interface usage (8.2.2.14) -----------------------------------------------
@@ -1103,7 +1119,7 @@ requireUsage
 // 単一型のみだった。2026-09、参照実装比較レポートで発見）。
 interfaceUsage
     // `interface <asis> actorSystemInterfaces[1..*] : ActorSystemInterface connect ...`（フォルダ単位のコーパスの sysmod・advent-of-sysml-v2。参照実装は構文エラーを出さない。2026-10-23）
-    : isAbstract='abstract'? prefixMetadataAnnotation* 'interface' ('<' shortName=(ID | QUOTED_NAME) '>')? simpleName namedMult=multiplicitySpec?
+    : isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'interface' ('<' shortName=(ID | QUOTED_NAME) '>')? simpleName namedMult=multiplicitySpec?
       ':' typeRef=namespacePath (',' extraTypeRefs+=namespacePath)*
       // `interface wheelToleftHalAxleInterface:WheelHubInterface
       //     connect [1] rearWheel1.lugNutCompositePort to [1] rearAxle.leftHalfAxle.shankCompositePort;`
@@ -1120,7 +1136,7 @@ interfaceUsage
         | '(' naryEnds+=connectorEndPath (',' naryEnds+=connectorEndPath)+ ')'
         )
       )?
-      ( '{' partBodyElement* '}' | ';' )
+      ( partBody | ';' )
     // `abstract interface interfaces: Interface[0..*] nonunique :>
     // connections { doc ... }`（Interfaces.sysml）のように、`connect`を
     // 伴わない裸のinterface usage形（connection/allocation/message/flow等と
@@ -1146,15 +1162,12 @@ interfaceUsage
     // usage自身の多重度は`usageMult`ラベル経由で読むこと（無ラベルの
     // `ctx.multiplicitySpec()`は参照が複数になるとリストを返すようになる）。
     // `interface :Interfaces::PositionInterface connect a.p to b.q;`（名前の無い形の修飾名の型）（フォルダ単位のコーパスの sysmod・advent-of-sysml-v2。参照実装は構文エラーを出さない。2026-10-23）
-    | isAbstract='abstract'? prefixMetadataAnnotation* 'interface' simpleName?
-      (':' bareTypeRef=namespacePath)?
-      usageMult=multiplicitySpec?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      (('=' | ':=') value=expression)?
+    | isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'interface' simpleName?
+      featureTail
       ( 'connect'? bareFromMult=multiplicitySpec? connectorEndPath 'to' bareToMult=multiplicitySpec? connectorEndPath
       | 'connect' '(' naryEnds+=connectorEndPath (',' naryEnds+=connectorEndPath)+ ')'
       )?
-      ( '{' partBodyElement* '}' | ';' )
+      ( partBody | ';' )
     ;
 
 // --- allocation usage (8.2.2.15) ------------------------------------------------
@@ -1182,23 +1195,21 @@ interfaceUsage
 // ある（他の多くのUsage規則と同様simpleNameを省略可能にする。2026-09、
 // 参照実装比較レポートで発見）。
 allocationUsage
-    : isAbstract='abstract'? prefixMetadataAnnotation* 'allocation' simpleName?
-      ( ':' ID )?
-      multiplicitySpec?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
+    : isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'allocation' simpleName?
+      allocationTail
       ( 'allocate'
         ( connectorEndPath 'to' connectorEndPath
         | '(' naryEnds+=connectorEndPath (',' naryEnds+=connectorEndPath)+ ')'
         )
       )?
-      ( '{' partBodyElement* '}' | ';' )
+      ( partBody | ';' )
     // `allocate torqueGenerator to powerTrain { allocate
     // torqueGenerator.generateTorque to powerTrain.engine.generateTorque; }`
     // （Allocation Usage Example.sysml、12b-Allocation.sysml）のように、
     // 裸形（第2alt）にもbody（ネストした裸allocate文を含む）を持ちうる
     // （従来`;`終端のみだった。2026-08-29、730件ベースライン154件エラー
     // 要因分析で発見）。
-    | 'allocate' connectorEndPath 'to' connectorEndPath ( '{' partBodyElement* '}' | ';' )
+    | 'allocate' connectorEndPath 'to' connectorEndPath ( partBody | ';' )
     ;
 
 // 本体は他の全ての_def（part_def, item_def, port_def, interface_def等）と
@@ -1209,7 +1220,7 @@ allocationUsage
 // （CauseAndEffectExample.sysml）のような`#Type`プレフィックス注釈
 // （2026-08-28、730件回帰チェックで発見）。
 connectionDef
-    : prefixMetadataAnnotation* isAbstract='abstract'? prefixMetadataAnnotation* 'connection' 'def' simpleName inheritanceClause? ( '{' connectionBodyElement* '}' | ';' )
+    : visibilityIndicator? (variability='variation' | isAbstract='abstract')? isIndividual='individual'? prefixMetadataAnnotation* 'connection' 'def' simpleName? inheritanceClause? ( '{' connectionBodyElement* '}' | ';' )
     ;
 
 connectionBodyElement
@@ -1259,18 +1270,19 @@ connectionBodyElement
 // kindキーワードは`occurrence`/`port`/`item`だけでなく`part`も取りうる
 // （leading multiplicity対応と同時に発見した同一行パターン）。
 connectionEndMember
-    : 'end' prefixMetadataAnnotation*
+    : visibilityIndicator? 'end' prefixMetadataAnnotation*
       endName=simpleName? endMult=multiplicitySpec?
       // `end #original requirement ::> credentialSecurityReq;`（3 つ目の held-out、Bruce Douglass の書籍の例。
       // requirement def の端。参照実装は構文エラーを出さない。2026-11-05）
-      kind=('occurrence' | 'port' | 'item' | 'part' | 'requirement' | 'action' | 'attribute' | 'concern')?
+      ( kindLead=('perform' | 'exhibit' | 'assert' | 'event')? kind=('occurrence' | 'port' | 'item' | 'part' | 'requirement' | 'action' | 'attribute' | 'concern' | 'calc' | 'verification' | 'state' | 'constraint' | 'case' | 'analysis' | 'view' | 'viewpoint' | 'rendering' | 'connection' | 'interface' | 'allocation' | 'flow' | 'message' | 'enum')
+      | kindLead='include'? kindUse='use' 'case' )?
       isRef='ref'?
       innerName=simpleName?
       // `end heatPortSource : Interfaces::HeatPort;`
       // （The-SysMLv2-Book-DroneSystemModel-Example.sysml）のように、
       // 型節が'::'区切りの型参照を取ることがある（従来ID単一セグメント
       // のみだった。2026-09、参照実装比較レポートで発見）。
-      (':' conjugated='~'? typeRef=namespacePath)?
+      ((':' | 'defined' 'by') conjugated='~'? typeRef=namespacePath)?
       multiplicitySpec?
       // `end item cart: ShoppingCart[1] crosses selectedProduct.inCart;`
       // （ProductSelection_UnownedEnds.sysml）のように、型節・多重度の後に
@@ -1298,19 +1310,19 @@ connectionEndMember
       // 連鎖的に発見）。同じラベルに追記するだけなので既存の前置postKind
       // と合算されて`redefines`に反映される。
       (postKind+=(':>' | ':>>' | 'subsets' | 'redefines') postTarget+=namespacePathList)*
-      ( '{' partBodyElement* '}' | ';' )
+      ( partBody | ';' )
     ;
 
 // part_defと同じ簡略形のみ実装する。`allocation_usage`
 // （`allocate x to y;`、connector_partを使う複雑な形）は未対応。
 allocationDef
-    : isAbstract='abstract'? prefixMetadataAnnotation* 'allocation' 'def' simpleName inheritanceClause? ( '{' partBodyElement* '}' | ';' )
+    : visibilityIndicator? (variability='variation' | isAbstract='abstract')? isIndividual='individual'? prefixMetadataAnnotation* 'allocation' 'def' simpleName? inheritanceClause? ( partBody | ';' )
     ;
 
 // `_check_activity_def`（linter.py:462）はaction_defと全く同じフィールド
 // （name, params[].type_spec.name）を読むため、action_defと同型で実装する。
 activityDef
-    : isAbstract='abstract'? prefixMetadataAnnotation* 'activity' 'def' simpleName inheritanceClause? ( '{' actionBodyElement* '}' | ';' )
+    : isAbstract='abstract'? prefixMetadataAnnotation* 'activity' 'def' simpleName inheritanceClause? ( actionBody | ';' )
     ;
 
 // 参照: KerML.xtext の `Type`（`TypePrefix 'type' TypeDeclaration TypeBody`）。
@@ -1318,7 +1330,7 @@ activityDef
 // 実サンプルで必要性が確認できていないため未対応）。`attributes` は常に
 // 空リスト（body の中身は `children` に入る）。
 typeDef
-    : isAbstract='abstract'? prefixMetadataAnnotation* 'type' 'def' simpleName inheritanceClause? ( '{' partBodyElement* '}' | ';' )
+    : isAbstract='abstract'? prefixMetadataAnnotation* 'type' 'def' simpleName inheritanceClause? ( partBody | ';' )
     ;
 
 // `#service def APISService { ... }`（AHFNorwayTopics.sysml）のように、
@@ -1327,7 +1339,7 @@ typeDef
 // 無しの汎用usage形）のdef版。2026-08-29、
 // add_ahfnorwaytopics_composite_gaps対応中に発見）。
 featureDef
-    : prefixMetadataAnnotation* isAbstract='abstract'? prefixMetadataAnnotation* 'def' simpleName inheritanceClause? ( '{' partBodyElement* '}' | ';' )
+    : visibilityIndicator? prefixMetadataAnnotation* (variability='variation' | isAbstract='abstract')? prefixMetadataAnnotation* 'def' simpleName? inheritanceClause? ( partBody | ';' )
     ;
 
 // `specializes`/`subsets`両キーワードと複数基底（カンマ区切り、
@@ -1377,7 +1389,7 @@ inheritanceClause
 // （calculationDef/constraintDefは既に対応済みで非対称だった。
 // 2026-08-29、235件パース失敗の要因分析で発見）。
 partDef
-    : visibilityIndicator? variability=('variation' | 'variant')? prefixMetadataAnnotation* isIndividual='individual'? isAbstract='abstract'? prefixMetadataAnnotation* 'part' 'def' ('<' shortName=(ID | QUOTED_NAME) '>')? simpleName inheritanceClause? ( '{' partBodyElement* '}' | ';' )
+    : visibilityIndicator? (variability='variation' | isAbstract='abstract')? isIndividual='individual'? prefixMetadataAnnotation* 'part' 'def' ('<' shortName=(ID | QUOTED_NAME) '>')? simpleName? inheritanceClause? ( partBody | ';' )
     ;
 
 // 参照: SysML.xtext の `ItemDefinition`（`OccurrenceDefinitionPrefix
@@ -1397,7 +1409,7 @@ partDef
 // （portDef/attributeDef等と同型。2026-08-29、
 // add_occurrenceusage_itemdef_prefix_metadata対応中に発見）。
 itemDef
-    : visibilityIndicator? prefixMetadataAnnotation* isIndividual='individual'? isAbstract='abstract'? prefixMetadataAnnotation* 'item' 'def' ('<' shortName=(ID | QUOTED_NAME) '>')? simpleName inheritanceClause? ( '{' partBodyElement* '}' | ';' )
+    : visibilityIndicator? (variability='variation' | isAbstract='abstract')? isIndividual='individual'? prefixMetadataAnnotation* 'item' 'def' ('<' shortName=(ID | QUOTED_NAME) '>')? simpleName? inheritanceClause? ( partBody | ';' )
     ;
 
 // `ref item :>> localClock : Clock[1] default Time::universalClock { ... }`
@@ -1429,11 +1441,8 @@ itemDef
 // あいまい性に負けるため。2026-08-31、add_itemusage_prefix_metadata対応中に
 // 発見）。
 itemUsage
-    : visibilityIndicator? prefixMetadataAnnotation* isRefPre='ref'? isIndividual='individual'? isDerived='derived'? isAbstract='abstract'? isRef='ref'? prefixMetadataAnnotation* 'item' simpleName?
-      preMult=multiplicitySpec?
-      (preKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
+    : isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'item' simpleName?
       // `item redefines payload [0..1] : BottomlessGiftBag;`（再定義の後ろに多重度。advent-of-sysml-v2）
-      midMult=multiplicitySpec?
       // `item boundingBox : ShapeItems::Box [1] :> boundingShapes { ... }`
       // （DontPanic-SysMLv2-Batmobile.sysml）のように、型節が`::`修飾型名を
       // 取ることがある（単一`ID`のままでは受理できない。2026-08-28、730件
@@ -1443,11 +1452,8 @@ itemUsage
       // 型節がカンマ区切りの複数型を取ることがある（従来単一型のみ
       // だった。extraTypeRefsも_usage_keyword_nodeが自動で読む。2026-09、
       // 参照実装比較レポートで発見）。
-      (':' typeRef=namespacePath (',' extraTypeRefs+=namespacePath)*)?
-      postMult=multiplicitySpec?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      ( 'default' ('=' | ':=')? defaultValue=expression | ('=' | ':=') value=expression )?
-      ( '{' partBodyElement* '}' | ';' )
+      featureTail
+      ( partBody | ';' )
     ;
 
 // `requirement`キーワードをusageとして使う形（`requirementDef`ではない）。
@@ -1471,15 +1477,13 @@ itemUsage
 // 直後に多重度、その後に型節という順序もある（partUsage/portUsageと同じ
 // preMult/postMult設計。2026-08-28、730件パース失敗の要因分析で発見）。
 requirementUsage
-    : variability=('variation' | 'variant')? prefixMetadataAnnotation* visibilityIndicator? isAbstract='abstract'? isRef='ref'? prefixMetadataAnnotation* 'requirement' ('<' shortName=(ID | QUOTED_NAME) '>')? simpleName?
+    : isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'requirement' ('<' shortName=(ID | QUOTED_NAME) '>')? simpleName?
       // `requirement references vehicleMass1 { ... }`（8-Requirements.sysml
       // L162）のように、名前無しの`requirement`直後に`references`
       // キーワード（connectionEndMemberのdirectKindと同じ記号的な同義語）+
       // 参照先が続くこともある（2026-08-29、
       // add_requirementusage_references_form対応中に発見）。
       ('references' referenceTarget=namespacePath)?
-      preMult=multiplicitySpec?
-      (preKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>') preTarget+=namespacePathList)*
       // `typeRef`という専用ラベルを使う（無ラベルの`ID`のままだと、上のshortName
       // （ID|QUOTED_NAMEの代替）と合わせて`ctx.ID()`が2件のリストを返すように
       // なり、`_usage_keyword_node`側の単純な`ctx.ID()`呼び出しと衝突するため）。
@@ -1492,25 +1496,17 @@ requirementUsage
       // Example.sysml）のように、型節が3階層以上の`::`修飾名を取ることも
       // あるため、`ID`単体ではなく`namespacePath`を使う（2026-08-29、
       // add_actorusage_namespacepath_type対応中に連鎖的に発見）。
-      (':' typeRef=namespacePath (',' extraTypeRefs+=namespacePath)*)?
-      postMult=multiplicitySpec?
       // `ref requirement requirementVerifications : RequirementCheck[0..*]
       // = obj.requirementVerifications { ... }`（VerificationCases.sysml）
       // のようにインライン値代入を伴う形も存在する（subjectUsageと同じ位置）。
-      (('=' | ':=') value=expression)?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      ('default' ('=' | ':=')? defaultValue=expression)?
-      ( '{' partBodyElement* '}' | ';' )
+      featureTail
+      ( partBody | ';' )
     ;
 
 concernUsage
-    : visibilityIndicator? isAbstract='abstract'? isRef='ref'? prefixMetadataAnnotation* 'concern' simpleName?
-      (preKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
-      (':' ID)?
-      multiplicitySpec?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      ('default' ('=' | ':=')? defaultValue=expression)?
-      ( '{' partBodyElement* '}' | ';' )
+    : isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'concern' simpleName?
+      featureTail
+      ( partBody | ';' )
     ;
 
 // `subject subj :>> Case::subj;`（AnalysisCases.sysml/UseCases.sysml/
@@ -1522,17 +1518,12 @@ concernUsage
 // attributeUsageと同じインライン`= expression`値代入も持つ。
 subjectUsage
     : visibilityIndicator? isAbstract='abstract'? isRef='ref'? prefixMetadataAnnotation* 'subject' simpleName?
-      (preKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
       // `subject miningcorporation : Domain::MiningCorporation;`
       // （MiningCorporationRequirementsDecl.sysml等）のように、型節が`::`
       // 修飾型名を取ることがある（itemUsageと同じ理由で追加。2026-08-28、
       // 730件パース失敗の要因分析で発見）。
-      (':' typeRef=namespacePath)?
-      multiplicitySpec?
-      (('=' | ':=') value=expression)?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      ('default' ('=' | ':=')? defaultValue=expression)?
-      ( '{' partBodyElement* '}' | ';' )
+      featureTail
+      ( partBody | ';' )
     ;
 
 // `stakeholder s : S;`・`stakeholder s1;`（ViewTest.sysml/
@@ -1541,13 +1532,8 @@ subjectUsage
 // 失敗の要因分析で発見）。
 stakeholderUsage
     : visibilityIndicator? isAbstract='abstract'? isRef='ref'? prefixMetadataAnnotation* 'stakeholder' simpleName?
-      (preKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
-      (':' typeRef=namespacePath)?
-      multiplicitySpec?
-      (('=' | ':=') value=expression)?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      ('default' ('=' | ':=')? defaultValue=expression)?
-      ( '{' partBodyElement* '}' | ';' )
+      featureTail
+      ( partBody | ';' )
     ;
 
 // `actor driver : RoadUser;`・`actor passengers : Person[0..4];`
@@ -1565,24 +1551,14 @@ stakeholderUsage
 // 位置。2026-08-29、add_generic_tag_def_usage_shorthand対応中に発見）。
 actorUsage
     : visibilityIndicator? isAbstract='abstract'? isRef='ref'? prefixMetadataAnnotation* 'actor' prefixMetadataAnnotation* simpleName?
-      (preKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
-      (':' typeRef=namespacePath)?
-      multiplicitySpec?
-      (('=' | ':=') value=expression)?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      ('default' ('=' | ':=')? defaultValue=expression)?
-      ( '{' partBodyElement* '}' | ';' )
+      featureTail
+      ( partBody | ';' )
     ;
 
 objectiveUsage
     : visibilityIndicator? isAbstract='abstract'? isRef='ref'? prefixMetadataAnnotation* 'objective' simpleName?
-      (preKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
-      (':' ID)?
-      multiplicitySpec?
-      (('=' | ':=') value=expression)?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      ('default' ('=' | ':=')? defaultValue=expression)?
-      ( '{' partBodyElement* '}' | ';' )
+      featureTail
+      ( partBody | ';' )
     ;
 
 // `enum def X { ... }`（4ファイルで使用: ModelingMetadata.sysml/
@@ -1593,7 +1569,11 @@ objectiveUsage
 // `#Security enum def ClassificationLevel { ... }`（MetadataTest.sysml）
 // のような`#Type`プレフィックス注釈（2026-08-28、730件回帰チェックで発見）。
 enumDef
-    : prefixMetadataAnnotation* 'enum' 'def' simpleName inheritanceClause? ( '{' enumBodyElement* '}' | ';' )
+    : visibilityIndicator? prefixMetadataAnnotation* 'enum' 'def' simpleName? inheritanceClause? ( enumBody | ';' )
+    ;
+
+enumBody
+    : '{' enumBodyElement* '}'
     ;
 
 enumBodyElement
@@ -1608,6 +1588,8 @@ enumBodyElement
     | valueBindingStmt
     // `enum def E { @M; e1; }`（列挙の定義の本体のメタデータ。参照実装は受理する、2026-10-23）
     | metadataUsage
+    | commentStmt
+    | textualRepresentationStmt
     ;
 
 // (a) `enum 'literal';`という明示的キーワード形、(b)/(c) 裸の名前に
@@ -1626,8 +1608,8 @@ enumBodyElement
 // ままとする）。
 enumLiteral
     // `enum Development = 1 { doc /* ... */ }`（値と本体）（3 つ目の held-out。参照実装は構文エラーを出さない。2026-11-05）
-    : prefixMetadataAnnotation* 'enum'? simpleName? (':' typeRef=namespacePath)? '=' value=expression ( '{' enumBodyElement* '}' | ';' )  # enumLiteralValue
-    | prefixMetadataAnnotation* 'enum'? simpleName (':' typeRef=namespacePath)? ( '{' enumBodyElement* '}' | ';' )      # enumLiteralBody
+    : visibilityIndicator? prefixMetadataAnnotation* 'enum'? simpleName? (':' typeRef=namespacePath)? '=' value=expression ( enumBody | ';' )  # enumLiteralValue
+    | visibilityIndicator? prefixMetadataAnnotation* 'enum'? simpleName (':' typeRef=namespacePath)? ( enumBody | ';' )      # enumLiteralBody
     ;
 
 // `enum color : ColorKind;`・`enum color1 = ColorKind::blue;`・
@@ -1644,12 +1626,9 @@ enumLiteral
 // 2026-09、参照実装比較レポートで発見）。
 enumUsage
     // `enum typesOfCAs [*] : TypesOfCA;`（名前の後の多重度）（3 つ目の held-out。参照実装は構文エラーを出さない。2026-11-05）
-    : prefixMetadataAnnotation* 'enum' simpleName nameMult=multiplicitySpec?
-      (':' typeRef=namespacePath (',' extraTypeRefs+=namespacePath)*)?
-      typeMult=multiplicitySpec?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      (('=' | ':=') value=expression)?
-      ( '{' enumBodyElement* '}' | ';' )
+    : visibilityIndicator? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? prefixMetadataAnnotation* 'enum' simpleName?
+      featureTail
+      ( enumBody | partBody | ';' )
     ;
 
 // --- attribute definition (8.2.2.6) ---------------------------------------------
@@ -1659,7 +1638,13 @@ enumUsage
 // （Variation Definitions.sysml）のように、Variability機能の`variation`/
 // `variant`先頭修飾子がここにも付く（partDefと同じ理由、2026-08-28）。
 attributeDef
-    : variability=('variation' | 'variant')? prefixMetadataAnnotation* isAbstract='abstract'? prefixMetadataAnnotation* 'attribute' 'def' simpleName inheritanceClause? ( '{' partBodyElement* '}' | ';' )
+    : visibilityIndicator? (variability='variation' | isAbstract='abstract')? prefixMetadataAnnotation* 'attribute' 'def' simpleName? inheritanceClause? ( partBody | ';' )
+    ;
+
+// 本体 `{ … }`。種類ごとの規則に直接書くと、`;` や `}` で要素が終わるたびに、本体を書いた規則の数（約 75）だけ
+// 「次の要素の始まり」を調べる。初回のパースの大半がこの計算だったので、本体は 1 つの規則にまとめる（2026-12-27）。
+partBody
+    : '{' partBodyElement* '}'
     ;
 
 partBodyElement
@@ -1920,7 +1905,7 @@ frameStatement
     // Bruce Douglass の書籍の例。修飾名の参照と本体。参照実装は構文エラーを出さない。2026-11-05）
     : 'frame' isConcern='concern'? name=namespacePath? multiplicitySpec? (':' typeRef=namespacePath)?
       (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      ( '{' partBodyElement* '}' | ';' )
+      ( partBody | ';' )
     ;
 
 // 公式コーパスには`ref self: Part :>> Item::self;`や`ref stateSpace:
@@ -1967,30 +1952,23 @@ frameStatement
 // （既存のfeatureUsageの裸形をそのまま使う）にもVariability機能の先頭
 // 修飾子が付く（2026-08-28）。
 featureUsage
-    : variability=('variation' | 'variant')? visibilityIndicator? isAbstract='abstract'? isConstant='constant'? isRef='ref'? prefixMetadataAnnotation*
-      prefixMetadataAnnotation*
+    : visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? prefixMetadataAnnotation*
       // `#systemObjective <'OBJ-B1'> 'Market Leader' { ... }`
       // （ForestFireDetectionSystemModel.sysml）のように、キーワード無し
       // 汎用usage形もShortName注釈を持ちうる（partDef/itemDef等の*Def
       // 規則と同型。2026-09、参照実装比較レポートで発見）。
       ('<' shortName=(ID | QUOTED_NAME) '>')?
       simpleName?
-      (preKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
       // `ref presidentOfCountry[0..1] : Person :> presidentOfCountry.asPresident;`
       // （JohnIndividualExample.sysml）のように、型節の前にも多重度が付く
       // ことがある（partUsage/actionUsageStmtと同型のpreMult/postMult順序、
       // 2026-08-28、730件パース失敗の要因分析で発見）。
-      preMult=multiplicitySpec?
       // `#servicedd serviceDiscovery:~ServiceDiscoveryDD ;`
       // （AHFNorwayTopics.sysml）のように、キーワード無しの汎用usage形でも
       // 共役（`~`）修飾型節を取ることがある（portUsageと同型。2026-08-29、
       // add_ahfnorwaytopics_composite_gaps対応中に発見）。
-      (':' conjugated='~'? typeList=namespacePathList)?
-      postMult=multiplicitySpec?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      (('=' | ':=') value=expression)?
-      ('default' ('=' | ':=')? defaultValue=expression)?
-      ( '{' partBodyElement* '}' | ';' )
+      featureTail
+      ( partBody | ';' )
     ;
 
 // KerML.xtext の Feature 系usage宣言（`part a : A;`）。part def同様、
@@ -2040,21 +2018,14 @@ featureUsage
 // 型節前のリストには`::>`だけ、connectionEndMemberは専用のdirectKindを
 // 持つので触らない。
 partUsage
-    : visibilityIndicator? variability=('variation' | 'variant')? prefixMetadataAnnotation* isIndividual='individual'? isAbstract='abstract'? isConstant='constant'? isRef='ref'? prefixMetadataAnnotation*
-      'part' ('<' shortName=(ID | QUOTED_NAME) '>')? simpleName?
-      (preKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
-      preMult=multiplicitySpec?
+    : isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'part' ('<' shortName=(ID | QUOTED_NAME) '>')? simpleName?
       // `part crew[1..*] : Astronaut, LogicalComponentsPackage::Crew :>>
       // crew;`（MissionPackage.sysml）のように、型節がカンマ区切りの複数型を
       // 取ることがある（calculationUsageと同じ理由。2026-08-28、730件
       // パース失敗の要因分析で発見）。
       // `part nnDashboard redefines dashboard defined by NaughtyNiceDashboard;`（`defined by` は `:` と同じ）（フォルダ単位のコーパスの sysmod・advent-of-sysml-v2。参照実装は構文エラーを出さない。2026-10-23）
-      ((':' | 'defined' 'by') typeRef=namespacePath (',' extraTypeRefs+=namespacePath)*)?
-      postMult=multiplicitySpec?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      (('=' | ':=') value=expression)?
-      ('default' ('=' | ':=')? defaultValue=expression)?
-      ( '{' partBodyElement* '}' | ';' )
+      featureTail
+      ( partBody | ';' )
     ;
 
 // 型参照は`::`区切りの`namespacePath`を許可する（例:
@@ -2111,30 +2082,23 @@ partUsage
 // 名前の直後に多重度、その後に型節という順序もある（partUsage/itemUsageと
 // 同じpreMult/postMult設計。2026-08-28、730件パース失敗の要因分析で発見）。
 attributeUsage
-    : variability=('variation' | 'variant')? prefixMetadataAnnotation* visibilityIndicator? isDerived='derived'? isAbstract='abstract'? isConstant='constant'? isRef='ref'? prefixMetadataAnnotation*
-      'attribute' ('<' shortName=(ID | QUOTED_NAME) '>')? simpleName?
-      preMult=multiplicitySpec?
+    : visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'attribute' ('<' shortName=(ID | QUOTED_NAME) '>')? simpleName?
       // `attribute ::> m = ms.totalMass;`（CalculationTest.sysml）のように、
       // redefineトークン一覧に`::>`（featureUsage/connectionEndMember等には
       // 既にある`references`の記号形同義語）が欠けていた（2026-08-29、
       // add_attributeusage_triple_colon_gt_redefine対応中に発見）。
-      (preKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
-      (':' (typeList=namespacePathList | typeQuoted=QUOTED_NAME))?
-      postMult=multiplicitySpec?
       // `attribute i : ScalarValues::Integer := 0;`（StructuredControlTest.sysml、
       // AssignmentTest.sysml）のように、`=`（再定義できない束縛値）とは別に
       // `:=`（初期値、下流で変更可能）という代入演算子も使われる
       // （2026-08-28、730件パース失敗の要因分析で発見）。
-      (('=' | ':=') value=expression)?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
       // `attribute m default = 10;`・`attribute mass redefines Vehicle::mass
       // default = 1750 [kg] { ... }`（DefaultValueTest.sysml、1c-Parts Tree
       // Redefinition.sysml）のように、`default`キーワードの直後に`=`を
       // 挟むことがある（従来`default`直後に式を直接置く形しか無かった。
       // 2026-08-29、730件ベースライン154件エラー要因分析で発見。`default`
       // 節を持つ規則全般に同じ`'='?`を追加した）。
-      ('default' ('=' | ':=')? defaultValue=expression)?
-      ( '{' partBodyElement* '}' | ';' )
+      featureTail
+      ( partBody | ';' )
     ;
 // 専用のattributeBodyElement規則は持たず、他のusage（part/port）と同じ
 // partBodyElementを共有する（partBodyElementはvalueBindingStmtも含むため、
@@ -2237,7 +2201,7 @@ connectUsage
       ( fromMult=multiplicitySpec? fromEnd=connectorEndPath 'to' toMult=multiplicitySpec? toEnd=connectorEndPath
       | '(' naryEnds+=connectorEndPath (',' naryEnds+=connectorEndPath)+ ')'
       )
-      ( '{' partBodyElement* '}' | ';' )
+      ( partBody | ';' )
     ;
 
 // `connection :MatesWith connect [1] be to [1] be;`（ShapeItems.sysml、
@@ -2264,7 +2228,7 @@ connectionUsage
         'to' thenMult=multiplicitySpec? thenEnd=connectorEnd
       | '(' naryEnds+=connectorEndPath (',' naryEnds+=connectorEndPath)+ ')'
       )
-      ( '{' partBodyElement* '}' | ';' )
+      ( partBody | ';' )
     // `abstract connection capabilityToGoals[*] : CapabilityToGoalDerivation;`
     // （CoSMAPackage.sysml）のように、名前の直後に多重度、その後に型節と
     // いう順序もある（partUsage/requirementUsageと同じpreMult/postMult
@@ -2280,23 +2244,20 @@ connectionUsage
     // （`namedTypeRef`）を使う（`ctx.typeRef is not None`が代替の判別に
     // 使われているため、同じラベルを再利用すると判別が壊れる）。2026-09、
     // 参照実装比較レポートで発見）。
-    | variability=('variation' | 'variant')? prefixMetadataAnnotation* isAbstract='abstract'? prefixMetadataAnnotation* 'connection' simpleName?
-      preMult=multiplicitySpec?
-      (':' namedTypeRef=namespacePath (',' namedExtraTypeRefs+=namespacePath)*)?
-      postMult=multiplicitySpec?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
+    | isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'connection' simpleName?
       // `connection link : DataLink connect tx.txPort to rx.rxPort;`
       // （dfa-coverage-advanced.sysml）のように、名前と型節の両方を持つ
       // connectionUsageにもインライン（本体`{}`なし）の`connect...to...`が
       // 続きうる（interfaceUsageの第2代替と同型の拡張。2026-08-29、235件
       // パース失敗の要因分析で発見）。
+      featureTail
       ( 'connect'
         ( firstMult=multiplicitySpec? firstEnd=connectorEnd
           'to' thenMult=multiplicitySpec? thenEnd=connectorEnd
         | '(' naryEnds+=connectorEndPath (',' naryEnds+=connectorEndPath)+ ')'
         )
       )?
-      ( '{' partBodyElement* '}' | ';' )
+      ( partBody | ';' )
     ;
 
 // ConnectorEnd の `(declaredName=Name ReferencesKeyword)? OwnedReferenceSubsetting` を
@@ -2391,36 +2352,33 @@ flowUsage
       ( 'from' fromEnd=namespacePath 'to' toEnd=namespacePath
       | fromEnd=namespacePath 'to' toEnd=namespacePath
       )?
-      ( '{' partBodyElement* '}' | ';' )
-    | isAbstract='abstract'? prefixMetadataAnnotation* 'flow' flowName=simpleName?
+      ( partBody | ';' )
+    | isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'flow' flowName=simpleName?
       // `abstract flow controlActions [*] : ControlAction;`（多重度が型節の前）（3 つ目の held-out。参照実装は構文エラーを出さない。2026-11-05）
-      nameMult=multiplicitySpec?
-      (preKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
       // `flow :>> publish_message: Transfers::MessageTransfer { ... }`の
       // ように、型節が`::`修飾名を取ることもあるため`ID`単体ではなく
       // `namespacePath`を使う（同じ行の反例のため、preKind対応と同時に
       // 発見・対応）。
-      (':' typeRef=namespacePath)?
-      typeMult=multiplicitySpec?
       // `flow : FuelFlow of Fuel from tankAssy... to eng...;`
       // （Flow Definition Example.sysml）・`flow fuelTransfer : FuelFlow
       // from system.a.outPort to system.b.inPort;`（comprehensive_data_loss.sysml）
       // のように、型節を持つこの代替も第1代替と同じ`of`ペイロード型節・
       // `from...to`端点節を併用できる（2026-09、参照実装比較レポートで
       // 発見）。
+      featureTail
       ( 'of' (ofName=simpleName ':')? ofType=ID ofMult=multiplicitySpec? )?
       ( 'from' fromEnd=namespacePath 'to' toEnd=namespacePath
       | fromEnd=namespacePath 'to' toEnd=namespacePath
       )?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      ( '{' partBodyElement* '}' | ';' )
+      (endKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') endTarget+=namespacePathList)*
+      ( partBody | ';' )
     ;
 
 // `abstract flow def MessageAction :> Action, Link { ... }`（Flows.sysml、
 // 4件）のように、`flow def`という定義形は他の`*Def`規則（partDef等）と
 // 同型（`abstract`修飾子・継承節・body）である。
 flowDef
-    : isAbstract='abstract'? prefixMetadataAnnotation* 'flow' 'def' simpleName inheritanceClause? ( '{' partBodyElement* '}' | ';' )
+    : visibilityIndicator? (variability='variation' | isAbstract='abstract')? isIndividual='individual'? prefixMetadataAnnotation* 'flow' 'def' simpleName? inheritanceClause? ( partBody | ';' )
     ;
 
 // --- フェーズ2: action の item パラメータ (8.2.2.17) ------------------------
@@ -2433,7 +2391,15 @@ flowDef
 // （VariabilityTest.sysml）のように、Variability機能の先頭修飾子がここにも
 // 付く（partDefと同じ理由、2026-08-28）。
 actionDef
-    : variability=('variation' | 'variant')? isIndividual='individual'? isAbstract='abstract'? prefixMetadataAnnotation* 'action' 'def' simpleName inheritanceClause? ( '{' actionBodyElement* '}' | ';' )
+    : visibilityIndicator? (variability='variation' | isAbstract='abstract')? isIndividual='individual'? prefixMetadataAnnotation* 'action' 'def' simpleName? inheritanceClause? ( actionBody | ';' )
+    ;
+
+actionBody
+    : '{' actionBodyElement* '}'
+    ;
+
+useCaseBody
+    : '{' actionBodyElement* resultExpressionMember? '}'
     ;
 
 // `abstract calc getNextState: GetNextState;`（StateSpaceRepresentation.
@@ -2475,11 +2441,11 @@ actionBodyElement
 
 forLoopActionStmt
     : isThen='then'? 'for' loopVar=simpleName (':' typeRef=namespacePath)? 'in' iterable=expression
-      '{' actionBodyElement* '}'
+      actionBody
     ;
 
 loopActionStmt
-    : isThen='then'? ( 'while' guard=expression | 'loop' ) '{' actionBodyElement* '}'
+    : isThen='then'? ( 'while' guard=expression | 'loop' ) actionBody
       ( 'until' untilGuard=expression ';' )?
     ;
 
@@ -2534,29 +2500,27 @@ actionParameter
       // することで、`ref`単独・`item`等単独・`ref item`複合のいずれも
       // 受理する（2026-08-29、add_actionparameter_compound_kind対応中に
       // 発見）。
-      isRef='ref'?
       // `in individual :>> testVehicle : TestVehicle1 { ... }`
       // （Verification Case Usage Example.sysml）のように、'occurrence'
       // キーワードを省略した暗黙occurrence usage形（occurrenceUsageと
       // 同じ`isIndividual`先頭修飾子）を持ちうる（2026-09、参照実装比較
       // レポートで発見）。
-      isIndividual='individual'?
       // `in port materialIn : ~MaterialPortDef;`（Fischertechnik.sysml）
       // のように、direction付きポート宣言のkindに'port'が含まれていな
       // かった（2026-09、参照実装比較レポートで発見）。
       // `in concern c : C;`・`out requirement r : R;`・`out verification v[*];`・`out use case u[*] : U;`（フォルダ単位のコーパスの sysmod・advent-of-sysml-v2。参照実装は構文エラーを出さない。2026-10-23）
-      ( kind=('item' | 'attribute' | 'part' | 'calc' | 'action' | 'port' | 'concern' | 'requirement' | 'verification' | 'occurrence')
-      | kindUse='use' 'case' )?
+      isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'?
+      isRef='ref'?
+      isIndividual='individual'?
+      portion=('snapshot' | 'timeslice')?
+      prefixMetadataAnnotation*
+      ( kindLead=('perform' | 'exhibit' | 'assert' | 'event')? kind=('item' | 'attribute' | 'part' | 'calc' | 'action' | 'port' | 'concern' | 'requirement' | 'verification' | 'occurrence' | 'state' | 'constraint' | 'case' | 'analysis' | 'view' | 'viewpoint' | 'rendering' | 'connection' | 'interface' | 'allocation' | 'flow' | 'message' | 'enum')
+      | kindLead='include'? kindUse='use' 'case' )?
       simpleName?
-      (preKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
-      preMult=multiplicitySpec?
       // `private in ref y: A, B;`（ItemTest.sysml）のように、型節が
       // カンマ区切りの複数型を取ることがある（caseUsage等と同じ
       // extraTypeRefsパターン。2026-08-29、235件パース失敗の要因分析で
       // 発見）。
-      (':' conjugated='~'? typeRef=namespacePath (',' extraTypeRefs+=namespacePath)*)?
-      postMult=multiplicitySpec?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
       // `in whileTest default {true} { doc ... }`（Actions.sysml、2件）
       // のように、`default`値が波括弧で囲まれた式（`{true}`）を取ることが
       // ある。直後のactionParameter自体のbody（同じく`{...}`）とは別物で、
@@ -2565,7 +2529,8 @@ actionParameter
       // （Assignment Example.sysml）のように、`=`とは別に`:=`という
       // 代入演算子も使われる（2026-08-28、730件パース失敗の要因分析で
       // 発見）。
-      ( 'default' ('=' | ':=')? ( '{' defaultValue=expression ';'? '}' | defaultValue=expression ) | ('=' | ':=') value=expression )?
+      featureTail
+      ( 'default' ('=' | ':=')? ( '{' braceDefault=expression ';'? '}' ) )?
       // `in dt : TimeValue { @ToolVariable { name = "deltaT"; } }`
       // （AnalysisAnnotation.sysml）のように、型節直後のbodyに
       // `@Type { ... }`ショートハンド形のインラインメタデータ注釈が
@@ -2582,7 +2547,7 @@ actionParameter
       // feedback_grammar_alt_order_ambiguityで警告された代替順
       // アンビギュイティのリスクはない。2026-08-29、
       // add_nested_packagedef_in_partbody対応中に連鎖的に発見）。
-      ( '{' partBodyElement* '}' | ';' )
+      ( partBody | ';' )
     ;
 
 direction
@@ -2609,7 +2574,7 @@ direction
 // メタデータ注釈を持つこともある（2026-08-29、
 // add_actionusagestmt_flowcontrolnode_prefix_metadata対応中に発見）。
 flowControlNode
-    : prefixMetadataAnnotation* isThen='then'? kind=('decide' | 'fork' | 'join' | 'merge') simpleName? ( '{' actionBodyElement* '}' | ';' )
+    : prefixMetadataAnnotation* isThen='then'? kind=('decide' | 'fork' | 'join' | 'merge') simpleName? ( actionBody | ';' )
     ;
 
 // --- terminate action (Section 7.17 TerminateActionUsage) --------------------
@@ -2661,9 +2626,9 @@ assignmentStmt
 // 壊れるため、`new` 式と文字列などのリテラルは別のラベルで受ける。
 sendActionStmt
     : isThen='then'? 'action' ('<' shortName=(ID | QUOTED_NAME) '>')? name=simpleName nodeSpecialization? 'send' sendPayload? ( 'via' via=namespacePath )? ( 'to' to=namespacePath )?
-      ( '{' actionBodyElement* '}' | ';' )                                          # sendActionNamed
+      ( actionBody | ';' )                                          # sendActionNamed
     | isThen='then'? ('action' nodeSpecialization?)? 'send' sendPayload? ( 'via' via=namespacePath )? ( 'to' to=namespacePath )?
-      ( '{' actionBodyElement* '}' | ';' )                                          # sendActionAnonymous
+      ( actionBody | ';' )                                          # sendActionAnonymous
     ;
 
 sendPayload
@@ -2748,7 +2713,7 @@ acceptActionStmt
     : isThen='then'? visibilityIndicator? ('action' ('<' shortName=(ID | QUOTED_NAME) '>')? actionName=simpleName? nodeSpecialization?)?
       // 受け取るものの型もポートも `Pkg::Sig`・`Ctl::p` のように修飾名で書ける（参照実装で確認、2026-12-25）
       'accept' acceptParameter
-      ( ';' | hasDoAction='do' 'action' '{' actionBodyElement* '}' | hasBareBody='{' actionBodyElement* '}' )
+      ( ';' | hasDoAction='do' 'action' actionBody | hasBareBody=actionBody )
     ;
 
 // --- perform action (Section 7.17 PerformActionUsage) -------------------------
@@ -2788,15 +2753,15 @@ performActionStmt
     // に連鎖的に発見）。
     // `perform deliver : Deliver;`（`action` 無しで型を書く LLM の書き方）。参照実装は受け付け、
     // deliver を参照として解決する（2026-10-16、perform_drop_action の変異体）
-    : variability=('variation' | 'variant')? isThen='then'? 'perform' namespacePath bareMult=multiplicitySpec? (':' bareTypeRef=namespacePath)?
+    : isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'perform' namespacePath bareMult=multiplicitySpec? ((':' | 'defined' 'by') conjugated='~'? bareTypeRef=namespacePath)?
       ( postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList
       // `perform action :>> generateThrust[1];`・`perform action redefines g : T, U;`（3 つ目の held-out、ode4hera。
       // KerML の FeatureSpecializationPart は特化・型付け・多重度をどの順にも書ける。2026-11-05）
       | ':' postTypes+=namespacePath (',' postTypes+=namespacePath)*
       | postMult=multiplicitySpec
       )*
-      (('=' | ':=') value=expression)?
-      ( '{' actionBodyElement* '}' | ';' )
+      ( 'default' ('=' | ':=')? defaultValue=expression | ('=' | ':=') value=expression )?
+      ( actionBody | ';' )
     // `perform action performLunarMission : PerformLunarMission;`
     // （MissionPackage.sysml）のように、`action`キーワード付き形にも型節が
     // 付くことがある（2026-08-28、730件パース失敗の要因分析で発見）。
@@ -2809,9 +2774,9 @@ performActionStmt
     // （camera.sysml）のように、`action`キーワード付き形にも名前直後の
     // 多重度`[...]`が付くことがある（2026-08-29、235件パース失敗の要因
     // 分析で発見）。
-    | variability=('variation' | 'variant')? isThen='then'? 'perform' hasActionKeyword='action' actionName=simpleName?
+    | isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'perform' hasActionKeyword='action' actionName=simpleName?
       mult=multiplicitySpec?
-      (':' typeRef=namespacePath)?
+      ((':' | 'defined' 'by') conjugated='~'? typeRef=namespacePath)?
       // `perform action takePhoto[*] ordered references takePicture;`
       // （Action Performance Example.sysml）のように、postKindが`::>`の
       // 記号同義語である'references'キーワード自体を欠いていた
@@ -2829,8 +2794,8 @@ performActionStmt
       // のように、attributeUsageと同様、redefine節の後に`= value`で値代入
       // できる（従来performActionStmtには移植されていなかった。2026-08-29、
       // 730件ベースライン154件エラー要因分析で発見）。
-      (('=' | ':=') value=expression)?
-      ( '{' actionBodyElement* '}' | ';' )
+      ( 'default' ('=' | ':=')? defaultValue=expression | ('=' | ':=') value=expression )?
+      ( actionBody | ';' )
     ;
 
 // --- message (Section 7.17, InvocationExpression/MessageOccurrence) ----------
@@ -2868,21 +2833,22 @@ messageUsage
     // 型節が(1)`::`修飾型参照・カンマ区切り複数型を取り、(2)`of`ペイロード
     // 型節と併用できる（従来`':' ID`と`'of' ...`が排他的代替で、`':'`側は
     // 単一IDのみだった。2026-09、参照実装比較レポートで発見）。
-    : isThen='then'? isAbstract='abstract'? prefixMetadataAnnotation* 'message' messageName=simpleName?
-      (':' typeRef=namespacePath (',' extraTypeRefs+=namespacePath)*)?
+    : isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'message' messageName=simpleName?
+      ((':' | 'defined' 'by') conjugated='~'? typeRef=namespacePath (',' extraTypeRefs+=namespacePath)*)?
       ('of' (payloadName=simpleName ':')? payloadType=namespacePath)?
-      multiplicitySpec?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines') postTarget+=namespacePathList)*
+      postMult=multiplicitySpec?
+      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
       // `message :>> publish_message: Transfers::MessageTransfer { ... }`
       // （ServerSequenceRealization-2.sysml、ServerSequenceOutsideRealization-2.sysml）
       // のように、redefine節のpostTargetの直後に修飾名の型節
       // （namespacePath、先頭の`( ':' ID | 'of' ...)`とは別の位置）が
       // 続くこともある（flowUsageの第2代替と同型。2026-08-31、
       // add_messageusage_redefine_qualified_type_clause対応中に発見）。
-      (':' postTypeRef=namespacePath)?
-      (('=' | ':=') value=expression)?
+      lateMult=multiplicitySpec?
+      ((':' | 'defined' 'by') conjugated='~'? postTypeRef=namespacePath)?
+      ( 'default' ('=' | ':=')? defaultValue=expression | ('=' | ':=') value=expression )?
       ( 'from' fromEnd=namespacePath 'to' toEnd=namespacePath )?
-      ( '{' partBodyElement* '}' | ';' )
+      ( partBody | ';' )
     ;
 
 // --- if/else (Section 7.17 IfActionUsage) -------------------------------------
@@ -2960,9 +2926,7 @@ defaultTargetSuccessionStmt
 // `#Type`前置メタデータ注釈を持つこともある（2026-08-29、
 // add_actionusagestmt_flowcontrolnode_prefix_metadata対応中に発見）。
 actionUsageStmt
-    : prefixMetadataAnnotation* variability=('variation' | 'variant')? isThen='then'? visibilityIndicator? isIndividual='individual'? isAbstract='abstract'? isRef='ref'? isLoop='loop'? prefixMetadataAnnotation* 'action' ('<' shortName=(ID | QUOTED_NAME) '>')? simpleName?
-      (preKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
-      preMult=multiplicitySpec?
+    : isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? isLoop='loop'? prefixMetadataAnnotation* 'action' ('<' shortName=(ID | QUOTED_NAME) '>')? simpleName?
       // `action 'provide power': 'Provide Power'{ ... }`（3a-Function-based
       // Behavior-1.sysml）のように、型節がQUOTED_NAMEを取ることがある
       // （2026-08-28、730件パース失敗の要因分析で発見）。
@@ -2975,12 +2939,9 @@ actionUsageStmt
       // `action b: ABlock, AnActivity;`（ActionUsage_invalid.sysml）の
       // ように、型節がカンマ区切りの複数型を取ることがある（従来単一型
       // のみだった。2026-09、参照実装比較レポートで発見）。
-      (':' typeRef=namespacePath (',' extraTypeRefs+=namespacePath)*)?
-      postMult=multiplicitySpec?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      (('=' | ':=') value=expression)?
       // `action monitoringCycle loop { ... } until drone.flying == null;`（名前の後の loop。`while` と同じ位置）
       // （フォルダ単位のコーパスの sysmod。参照実装は構文エラーを出さない。2026-10-23）
+      featureTail
       ( 'while' guard=expression | postLoop='loop' )?
       // `then action aLoop while i > 0 { ... } until b;`
       // （StructuredControlTest.sysml）のように、`while`ガード付きの
@@ -2990,7 +2951,7 @@ actionUsageStmt
       // `action stop terminate;`（Terminate Actions Example-1.sysml）の
       // ように、named action usage自体の本体が波括弧無しの`terminate;`
       // 単体であることもある（2026-08-29、連鎖的に発見）。
-      ( '{' actionBodyElement* '}' ( 'until' untilGuard=expression ';' )? | terminateActionStmt | ';' )
+      ( actionBody ( 'until' untilGuard=expression ';' )? | terminateActionStmt | ';' )
     ;
 
 // --- フェーズ2: requirement の doc (8.2.2.21) -------------------------------
@@ -3005,7 +2966,7 @@ actionUsageStmt
 // requirementUsageへは既にP1-1で追加済みだったが、requirementDefへの
 // 追加を見落としていた）。
 requirementDef
-    : prefixMetadataAnnotation* isAbstract='abstract'? prefixMetadataAnnotation* 'requirement' 'def' ('<' shortName=(ID | QUOTED_NAME) '>')? simpleName inheritanceClause? ( '{' requirementBodyElement* '}' | ';' )
+    : visibilityIndicator? (variability='variation' | isAbstract='abstract')? isIndividual='individual'? prefixMetadataAnnotation* 'requirement' 'def' ('<' shortName=(ID | QUOTED_NAME) '>')? simpleName? inheritanceClause? ( '{' requirementBodyElement* '}' | ';' )
     ;
 
 // 公式コーパスの`requirement def RequirementCheck { ... }`
@@ -3025,8 +2986,8 @@ requirementBodyElement
 // する。
 concernDef
     // `#extendedConcern concern def ReliableDelivery { ... }`（フォルダ単位のコーパスの sysmod・advent-of-sysml-v2。参照実装は構文エラーを出さない。2026-10-23）
-    : prefixMetadataAnnotation* isAbstract='abstract'? prefixMetadataAnnotation* 'concern' 'def' ('<' shortName=(ID | QUOTED_NAME) '>')?
-      simpleName inheritanceClause? ( '{' partBodyElement* '}' | ';' )
+    : visibilityIndicator? (variability='variation' | isAbstract='abstract')? isIndividual='individual'? prefixMetadataAnnotation* 'concern' 'def' ('<' shortName=(ID | QUOTED_NAME) '>')?
+      simpleName? inheritanceClause? ( partBody | ';' )
     ;
 
 // --- フェーズ2: state の entry (8.2.2.18) -----------------------------------
@@ -3037,7 +2998,11 @@ concernDef
 // 直交(orthogonal)状態を表す`parallel`修飾子が本体の直前に付きうる
 // （2026-08-28、StateTest.sysmlの調査で発見。実コーパスで10件超）。
 stateDef
-    : isAbstract='abstract'? prefixMetadataAnnotation* 'state' 'def' simpleName inheritanceClause? isParallel='parallel'? ( '{' stateBodyElement* '}' | ';' )
+    : visibilityIndicator? (variability='variation' | isAbstract='abstract')? isIndividual='individual'? prefixMetadataAnnotation* 'state' 'def' simpleName? inheritanceClause? isParallel='parallel'? ( stateBody | ';' )
+    ;
+
+stateBody
+    : '{' stateBodyElement* '}'
     ;
 
 // nested `state def Sub;`と bare形の`state Sub;`（usage）はどちらも
@@ -3118,6 +3083,66 @@ stateBodyElement
     // 2026-10-15、Pilot との差分評価（eval/pilot_parity）で発見）。
     | portUsage
     | itemUsage
+    | attributeDef
+    | importStmt
+    | flowUsage
+    | connectUsage
+    | connectionUsage
+    | portDef
+    | textualRepresentationStmt
+    | featureDef
+    | aliasStmt
+    | satisfyRequirementUsage
+    | enumDef
+    | enumUsage
+    | caseUsage
+    | analysisCaseUsage
+    | verificationCaseUsage
+    | useCaseUsage
+    | calculationUsage
+    | calculationDef
+    | constraintDef
+    | itemDef
+    | actorUsage
+    | viewUsage
+    | viewpointUsage
+    | renderingUsage
+    | requirementUsage
+    | concernDef
+    | concernUsage
+    | eventOccurrenceUsageStmt
+    | occurrenceUsage
+    | connectionEndMember
+    | allocationUsage
+    | messageUsage
+    | interfaceUsage
+    | performActionStmt
+    | dependencyStmt
+    | portionUsageStmt
+    | individualUsage
+    | metadataUsage
+    | partDef
+    | viewDef
+    | viewpointDef
+    | renderingDef
+    | metadataDef
+    | requirementDef
+    | connectionDef
+    | interfaceDef
+    | allocationDef
+    | flowDef
+    | caseDef
+    | analysisCaseDef
+    | verificationCaseDef
+    | useCaseDef
+    | occurrenceDef
+    | individualDef
+    | interactionDef
+    | exhibitStateUsageStmt
+    | commentStmt
+    | includeUseCaseUsage
+    | bareIncludeStmt
+    | packageDef
     ;
 
 // bodyにstateBodyElementの反復を許可し、`state On { entry action ...;
@@ -3137,13 +3162,10 @@ stateBodyElement
 // うる（他の多くの規則（performActionStmt等）では既に`isThen`対応済み
 // で非対称だった。2026-08-29、235件パース失敗の要因分析で発見）。
 stateUsage
-    : isThen='then'? isAbstract='abstract'? isRef='ref'? prefixMetadataAnnotation* 'state' simpleName?
-      (preKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
-      (':' typeRef=(ID | QUOTED_NAME))?
-      multiplicitySpec?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
+    : isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'state' simpleName?
+      featureTail
       isParallel='parallel'?
-      ( '{' stateBodyElement* '}' | ';' )
+      ( stateBody | ';' )
     ;
 
 // --- 初期遷移の省略形（`entry; then Off;`） ------------------------------------
@@ -3195,7 +3217,7 @@ bindingConnector
     : isRef='ref'? 'binding'? simpleName? (':' typeRef=ID)? connMult=multiplicitySpec? 'bind'
       leftMult=multiplicitySpec? leftEnd=connectorEndPath '='
       rightMult=multiplicitySpec? rightEnd=connectorEndPath
-      ( '{' partBodyElement* '}' | ';' )
+      ( partBody | ';' )
     ;
 
 // `first start then continue { doc /* ... */ }`（3a-Function-based
@@ -3237,7 +3259,7 @@ successionUsage
       'first' firstMult=multiplicitySpec? firstEnd=connectorEnd
       ('if' guard=expression)?
       'then' thenMult=multiplicitySpec? thenEnd=connectorEnd
-      ( '{' partBodyElement* '}' | ';' )                                # successionUsageFirstThen
+      ( partBody | ';' )                                # successionUsageFirstThen
     // `succession flow x.p to a1.aa.receiver;`（PartTest.sysml）のように、
     // `from`キーワードが省略され、sourceのnamespacePathが直接書かれる
     // 短縮形もある（flowUsageの`from`省略bare形と同型のギャップ。
@@ -3311,13 +3333,13 @@ entryActionMember
     // `entry action x;`（action を宣言）と `entry x;`（既存の action を参照）を区別する（isAction。2026-10-23）
     : 'entry' isAction='action'? qualifiedName? (':' ID)?
       (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      ( '{' actionBodyElement* '}' | ';' )
+      ( actionBody | ';' )
     | 'entry' assign=assignmentStmt
     // `entry send new CallGiveItems("All the items") via apisp.APIS_HTTP;`
     // （AHFNorwayTopics.sysml）のように、doActionMemberの`do send ...`と
     // 同型のインラインsendアクションを、単独のentry-actionメンバーとしても
     // 書ける（2026-08-29、add_ahfnorwaytopics_composite_gaps対応中に発見）。
-    | 'entry' inlineSendOrAccept ( '{' actionBodyElement* '}' | ';' )
+    | 'entry' inlineSendOrAccept ( actionBody | ';' )
     ;
 
 // `do send new Sig(T.s.x) to p;`（StateTest.sysml、公式xpectテスト）のように、
@@ -3333,8 +3355,8 @@ entryActionMember
 doActionMember
     : 'do' isAction='action'? qualifiedName? (':' ID)?
       (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      ( '{' actionBodyElement* '}' | ';' )
-    | 'do' inlineSendOrAccept ( '{' actionBodyElement* '}' | ';' )
+      ( actionBody | ';' )
+    | 'do' inlineSendOrAccept ( actionBody | ';' )
     | 'do' assign=assignmentStmt
     ;
 
@@ -3344,9 +3366,9 @@ doActionMember
 exitActionMember
     : 'exit' isAction='action'? qualifiedName? (':' ID)?
       (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
-      ( '{' actionBodyElement* '}' | ';' )
+      ( actionBody | ';' )
     // `exit send new Status("recharged") via hmi;`（do と同じインラインの send。advent-of-sysml-v2 lesson18）
-    | 'exit' inlineSendOrAccept ( '{' actionBodyElement* '}' | ';' )
+    | 'exit' inlineSendOrAccept ( actionBody | ';' )
     ;
 
 // --- transition (8.2.2.18) -------------------------------------------------------
@@ -3391,12 +3413,12 @@ transitionTrigger
 // transitionStmt本体には埋め込めない（終端記号が重複してしまう）。
 // `do action undockFromStation : UndockFromStation {in undockCommand = ...;}`
 // （MiningFrigate.sysml）のように、'action'代替は無名参照だけでなく、
-// 型節（':' typeRef）・インライン本体（'{' actionBodyElement* '}'）を
+// 型節（':' typeRef）・インライン本体（actionBody）を
 // 持つ名前付きアクション定義も取りうる（2026-09、参照実装比較レポートで
 // 発見）。
 transitionEffect
-    : inlineSendOrAccept ( hasBody='{' actionBodyElement* '}' )?
-    | ('action')? effect=namespacePath (':' typeRef=namespacePath)? ('{' actionBodyElement* '}')?
+    : inlineSendOrAccept ( hasBody=actionBody )?
+    | ('action')? effect=namespacePath (':' typeRef=namespacePath)? (actionBody)?
     ;
 
 // `then launch { doc /* ... */ }`（MissionPackage.sysml）のように、
@@ -3423,7 +3445,7 @@ transitionStmt
       // パースエラーにしていた（2026-09-24、参照実装0.62.0はエラー0件）。
       // 本体の accept は遷移のトリガーではなく本体に含まれるアクションで、
       // トリガーは `first X accept T then Y` の位置のものだけ。
-      ( '{' actionBodyElement* '}' | ';' )
+      ( actionBody | ';' )
     ;
 
 // `accept s : Sig do action D then S2;`・`accept Exit then done;`
@@ -3459,11 +3481,12 @@ implicitTransitionStmt
 // より結合が強い後置演算子として、mulDivExprより前に置く。
 expression
     : '-' expression                                            # unaryMinusExpr
-    | 'not' expression                                          # notExpr
+    | '+' expression                                            # unaryPlusExpr
     // `filter ~(as A).z;`・`x = ~3;`（MetadataUsage_Invalid.sysml）のように、
     // KerMLのUnaryExpressionには'-'/'not'に加えて'~'（ビット否定/補数）
     // 単項演算子もある（従来'~'はportUsage等の型節の共役修飾専用だった。
     // 2026-09、参照実装比較レポートで発見）。
+    | 'not' expression                                          # notExpr
     | '~' expression                                            # bitwiseNotExpr
     | expression '#' '(' expression ')'                         # indexExpr
     // `(that as Action).this`（Actions.sysml）・`(that as Occurrence)`・
@@ -3527,7 +3550,7 @@ expression
     // 物理量計算式では`^`と同じ意味の`**`も多用される（2026-08-29、730件
     // ベースライン154件エラー要因分析で発見）。
     | expression op=('^' | '**') expression                     # powerExpr
-    | expression op=('*'|'/') expression                       # mulDivExpr
+    | expression op=('*'|'/'|'%') expression                       # mulDivExpr
     | expression op=('+'|'-') expression                       # addSubExpr
     // `for i in 1..powerProfile->size()-1 { ... }`（10d-Dynamics
     // Analysis.sysml）のように、括弧無しの裸の範囲式`a..b`もある
@@ -3554,8 +3577,8 @@ expression
     // RelationalExpression」（このファイル冒頭のコメント参照）に従い、
     // relationalExprとequalityExprの間（asCastExpr/metaExprと同型）に置く
     // （2026-08-28、730件回帰チェックで発見）。
-    | expression op=('istype'|'hastype') typeRef=namespacePath  # classificationExpr
-    | expression op=('=='|'!=') expression                     # equalityExpr
+    | expression op=('istype'|'hastype'|'@'|'@@') typeRef=namespacePath  # classificationExpr
+    | expression op=('=='|'!='|'==='|'!==') expression                     # equalityExpr
     // `and`/`or`論理演算子（例: `assert constraint boundMatch { (isBound ==
     // mRef.isBound) or (not isBound and mRef.isBound) }`）。比較・等価
     // 演算子より結合が弱いためequalityExprの後に置く（`and`は`or`より
@@ -3564,6 +3587,7 @@ expression
     // 使用範囲が極めて狭いため新設のノード種別は起こさず、同じ`and`/`or`
     // の代替キーワードとして同一alt内に持つ。
     | expression op=('and' | '&') expression                    # logicalAndExpr
+    | expression op='xor' expression                            # logicalXorExpr
     | expression op=('or' | '|') expression                     # logicalOrExpr
     // `implies`論理演算子（例: `allTrue(assumptions()) implies
     // allTrue(constraints())`）。`and`/`or`より結合が弱い（一般的な優先順位、
@@ -3728,7 +3752,7 @@ newArgument
 // visibilityIndicatorが付くことがある（partDefと同型のギャップ。
 // 2026-08-29、235件パース失敗の要因分析で発見）。
 portDef
-    : visibilityIndicator? prefixMetadataAnnotation* isAbstract='abstract'? prefixMetadataAnnotation* 'port' 'def' simpleName inheritanceClause? ( '{' partBodyElement* '}' | ';' )
+    : visibilityIndicator? (variability='variation' | isAbstract='abstract')? prefixMetadataAnnotation* 'port' 'def' simpleName? inheritanceClause? ( partBody | ';' )
     ;
 
 // partUsageと同じredefinition機能一式（visibility・ref・名前省略・型節
@@ -3763,17 +3787,10 @@ portDef
 // attributeUsageには既にあり、portUsageだけ漏れていた（参照実装で0件を確認。
 // 2026-09-25、Viewerで報告）。
 portUsage
-    : variability=('variation' | 'variant')? prefixMetadataAnnotation* visibilityIndicator? isAbstract='abstract'? isConstant='constant'? isRef='ref'? prefixMetadataAnnotation*
-      'port' simpleName?
-      (preKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') preTarget+=namespacePathList)*
-      (('=' | ':=') value=expression)?
-      preMult=multiplicitySpec?
-      (':' conjugated='~'? typeRefs+=namespacePath (',' typeRefs+=namespacePath)*)?
-      postMult=multiplicitySpec?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines' | '::>' | 'references') postTarget+=namespacePathList)*
+    : isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'port' simpleName?
       // `port boundPort : SignalPort = sourcePort;`（型の後の値）（3 つ目の held-out。参照実装は構文エラーを出さない。2026-11-05）
-      (('=' | ':=') postValue=expression)?
-      ( '{' partBodyElement* '}' | ';' )
+      featureTail
+      ( partBody | ';' )
     ;
 
 // --- import (8.2.2.3) --------------------------------------------------------
@@ -3897,7 +3914,7 @@ filterStmt
 // 汎用 DefinitionBody とは異なる。ここでは `end` メンバーは未対応で、
 // part def と同じ body（partBodyElement）を暫定的に流用する簡略形のみ実装。
 interfaceDef
-    : isAbstract='abstract'? prefixMetadataAnnotation* 'interface' 'def' simpleName inheritanceClause? ( '{' partBodyElement* '}' | ';' )
+    : visibilityIndicator? (variability='variation' | isAbstract='abstract')? isIndividual='individual'? prefixMetadataAnnotation* 'interface' 'def' simpleName? inheritanceClause? ( partBody | ';' )
     ;
 
 // --- 単一引用符名 (Name: ID | UNRESTRICTED_NAME) --------------------------------
