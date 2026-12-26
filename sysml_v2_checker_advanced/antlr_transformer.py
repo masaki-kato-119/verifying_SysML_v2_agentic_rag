@@ -3120,6 +3120,17 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             "children": [],
         }
 
+    def visitArrowReferenceExpr(self, ctx: SysMLMinParser.ArrowReferenceExprContext) -> Dict:
+        # `nums->reduce '+'`・`nums->reduce P::f`。関数の名前を括弧無しで渡す形
+        return {
+            "type": "arrow_call",
+            "receiver": self.visit(ctx.expression()),
+            "name": _namespace_path_text(ctx.opName),
+            "arguments": [],
+            "function": _namespace_path_text(ctx.functionName()),
+            "children": [],
+        }
+
     def visitArrowLambdaExpr(self, ctx: SysMLMinParser.ArrowLambdaExprContext) -> Dict:
         # `->forAll { in x : T; expr }`のような波括弧ラムダ式風本体を持つ
         # 反復系collection operation。パラメータ宣言（`lambdaParam`）は

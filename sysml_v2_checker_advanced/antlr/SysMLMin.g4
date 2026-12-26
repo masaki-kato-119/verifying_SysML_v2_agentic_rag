@@ -3514,6 +3514,10 @@ expression
     | expression '->' opName=namespacePath '(' (expression (',' expression)*)? ')'  # arrowCallExpr
     // `->ControlFunctions::forAll({in o; o istype Feature})`（本体を丸括弧で囲む形）（3 つ目の held-out。参照実装は構文エラーを出さない。2026-11-05）
     | expression '->' opName=namespacePath ( '{' arrowLambdaBody '}' | '(' '{' arrowLambdaBody '}' ')' )  # arrowLambdaExpr
+    // `nums->reduce '+'`・`nums->reduce NumericalFunctions::max`（関数の名前を括弧無しで渡す形。KerML の
+    // FunctionReferenceArgument）。名前の区切りは `::` だけで、`->reduce max.x` の `.x` は結果のメンバー
+    // （参照実装で確認、2026-12-26）
+    | expression '->' opName=namespacePath functionName          # arrowReferenceExpr
     // `Triangle::length^2 + Triangle::width^2`のように、`^`べき乗演算子が
     // 公式コーパス17ファイルで使われている（`s^-1`等の単位式が大半）。
     // 算術演算子より強く結合するため`mulDivExpr`より前に置く。
@@ -3839,6 +3843,11 @@ visibilityIndicator
 // 参照実装比較レポートで発見）。
 namespacePath
     : ('$' | ID | QUOTED_NAME | 'participant' | 'type' | 'interaction') (('::' | '.') (ID | QUOTED_NAME | 'participant' | 'type' | 'interaction'))*
+    ;
+
+// `->reduce P::f` の `P::f`。`.` は含まない
+functionName
+    : ('$' '::')? (ID | QUOTED_NAME | 'participant' | 'type' | 'interaction') ('::' (ID | QUOTED_NAME | 'participant' | 'type' | 'interaction'))*
     ;
 
 // part/port usageのredefine/subsets対象は`SpatialItem::localClock`のように

@@ -1970,6 +1970,13 @@ def unresolved_references(ast: dict, external_names: Optional[Iterable[str]] = N
                 status, _found = resolver.resolve(called, owner)
                 if status == NOT_FOUND:
                     out.append((node, called, "Element"))
+        if node.get("type") == "arrow_call" and isinstance(node.get("function"), str):
+            # `xs->reduce f` の f。参照実装は型への参照として調べる（定義でも usage でもよい。2026-12-26 に確認）
+            function = node["function"]
+            if split_qualified(function)[0] not in local_names:
+                status, _found = resolver.resolve(function, owner)
+                if status == NOT_FOUND:
+                    out.append((node, function, "Type"))
         if node.get("type") == "name_ref" and isinstance(node.get("reference"), str):
             # 式の中の名前（`[kg]`、`noSuch == true`、`d.m` の d）。連鎖は先頭だけ確かめる
             first = _chain_head(node["reference"])

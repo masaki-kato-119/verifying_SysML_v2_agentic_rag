@@ -894,6 +894,11 @@ class SysMLMinVisitor(ParseTreeVisitor):
         return self.visitChildren(ctx)
 
 
+    # Visit a parse tree produced by SysMLMinParser#arrowReferenceExpr.
+    def visitArrowReferenceExpr(self, ctx:SysMLMinParser.ArrowReferenceExprContext):
+        return self.visitChildren(ctx)
+
+
     # Visit a parse tree produced by SysMLMinParser#classificationExpr.
     def visitClassificationExpr(self, ctx:SysMLMinParser.ClassificationExprContext):
         return self.visitChildren(ctx)
@@ -956,6 +961,11 @@ class SysMLMinVisitor(ParseTreeVisitor):
 
     # Visit a parse tree produced by SysMLMinParser#namespacePath.
     def visitNamespacePath(self, ctx:SysMLMinParser.NamespacePathContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SysMLMinParser#functionName.
+    def visitFunctionName(self, ctx:SysMLMinParser.FunctionNameContext):
         return self.visitChildren(ctx)
 
 

@@ -3433,6 +3433,29 @@ def test_antlr_arrowexpr_namespacepath_opname():
     assert plain_lambda_ast["children"][0]["value"]["name"] == "forAll"
 
 
+@pytest.mark.parametrize("written, function", [
+    ("max", "max"), ("'+'", "+"), ("NumericalFunctions::max", "NumericalFunctions::max"), ("$::P::f", "$::P::f"),
+])
+def test_arrow_with_a_function_name(written, function):
+    """`nums->reduce '+'` のように、関数の名前を括弧無しで渡す形（参照実装で確認、2026-12-26）。"""
+    value = parse_sysml_antlr(f"attribute x = nums->reduce {written};")["children"][0]["value"]
+    assert value == {"type": "arrow_call", "receiver": {"type": "name_ref", "reference": "nums"}, "name": "reduce",
+                     "arguments": [], "function": function, "children": []}
+
+
+def test_arrow_with_a_function_name_binds_like_a_call():
+    def value(text):
+        return parse_sysml_antlr(f"attribute x = {text};")["children"][0]["value"]
+
+    assert value("a->reduce max + 1")["type"] == "binary_expr"
+    chained = value("a->collect f->reduce '+'")
+    assert (chained["function"], chained["receiver"]["function"]) == ("+", "f")
+    member = value("a->reduce max.x")  # `.x` は関数の名前ではなく、結果のメンバー
+    assert member["type"] != "arrow_call" and "'function': 'max'" in str(member)
+    for bad in ("a->size", "a->reduce max, 2", "a->reduce max {in x; x}"):
+        assert parse_sysml_antlr(f"attribute x = {bad};")["type"] == "error", bad
+
+
 def test_antlr_action_parameter_nested():
     """d69_action_parameter_nesting_missing: SampledFunctions.sysmlの
     `in calc calculation { in x; }`のように、calc種別のパラメータ自身の

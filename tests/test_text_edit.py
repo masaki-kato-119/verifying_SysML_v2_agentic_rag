@@ -207,6 +207,12 @@ def test_rename_reaches_the_right_side_of_a_comparison():
     assert "ok = low < top + 1;" in edit(text, {"op": "rename", "target": "P::high", "name": "top"})
 
 
+def test_rename_reaches_a_function_passed_by_name():
+    text = "package P { calc def f; attribute xs; attribute a = xs->reduce f; attribute b = xs->reduce P::f + 1; }"
+    assert edit(text, {"op": "rename", "target": "P::f", "name": "sum2"}) == text.replace("def f", "def sum2").replace(
+        "reduce f", "reduce sum2").replace("P::f", "P::sum2")
+
+
 def test_rename_of_a_duplicated_name():
     text = "package P {\n    part a;\n    part a;\n}\n"
     assert edit(text, {"op": "rename", "target": "$root::a#2", "name": "b"}) == "package P {\n    part a;\n    part b;\n}\n"

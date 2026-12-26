@@ -384,3 +384,26 @@ def test_expression_chain_kind_word_and_arrow_calls():
         (11, "Couldn't resolve reference to Element 'bx'."),
         (13, "Couldn't resolve reference to Element 'isEmpty'."),
     ]
+
+
+def test_arrow_function_names_are_resolved():
+    # `->reduce f` の f は型への参照として調べる。定義でも usage でもよい（参照実装、2026-12-26 に確認）
+    text = """package K {
+    private import ScalarValues::*;
+    private import NumericalFunctions::*;
+    private import ControlFunctions::reduce;
+    attribute xs : Real[*];
+    calc def f { in a : Real; in b : Real; return : Real = a + b; }
+    calc g : f;
+    attribute v1 = xs->reduce max;
+    attribute v2 = xs->reduce '+';
+    attribute v3 = xs->reduce K::f;
+    attribute v4 = xs->reduce g;
+    attribute v5 = xs->reduce nope;
+    attribute v6 = xs->reduce K::nope;
+}
+"""
+    assert _errors(text) == [
+        (12, "Couldn't resolve reference to Type 'nope'."),
+        (13, "Couldn't resolve reference to Type 'K::nope'."),
+    ]
