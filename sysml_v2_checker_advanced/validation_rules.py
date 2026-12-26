@@ -14,6 +14,7 @@ from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 from .antlr_transformer import extra_of
 from .scope_resolver import (
+    ARROW_CALLS,
     FOUND,
     NOT_FOUND,
     Scope,
@@ -199,7 +200,7 @@ def validation_violations(ast: dict, external_names: Optional[Iterable[str]] = N
         if node_type == "assignment_stmt" and extra_of(node, "assignKeyword"):
             check_assignment(node, owner)
         # 「Must correspond to one input parameter of the invoked type」
-        if node_type == "function_call" and isinstance(node.get("name"), str) and node["name"]:
+        if node_type in ("function_call", *ARROW_CALLS) and isinstance(node.get("name"), str) and node["name"]:
             check_invocation(node, owner)
             check_invoked_kind(node, owner)
         # 「Cannot annotate <メタクラス>」
@@ -538,7 +539,13 @@ def validation_violations(ast: dict, external_names: Optional[Iterable[str]] = N
         parameters, members = invoked
         position = 0
         names = {p.get("name") for p in parameters}
-        for argument in node.get("arguments") or []:
+        arguments = list(node.get("arguments") or [])
+        if node.get("type") in ARROW_CALLS:
+            # `xs->f(1)` の xs は 1 つ目の引数。`xs->f g`・`xs->f {...}` は 2 つ目の引数を渡す（2026-12-26 に確認）
+            arguments.insert(0, node.get("receiver"))
+            if node.get("type") == "arrow_lambda" or node.get("function") is not None:
+                arguments.append(node)
+        for argument in arguments:
             if not isinstance(argument, dict):
                 continue
             if argument.get("type") == "named_argument":

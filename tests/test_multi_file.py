@@ -383,6 +383,7 @@ def test_expression_chain_kind_word_and_arrow_calls():
         (10, "Couldn't resolve reference to Feature 'bx'."),
         (11, "Couldn't resolve reference to Element 'bx'."),
         (13, "Couldn't resolve reference to Element 'isEmpty'."),
+        (13, "Must invoke a behavior or a behavioral feature"),
     ]
 
 
@@ -407,3 +408,84 @@ def test_arrow_function_names_are_resolved():
         (12, "Couldn't resolve reference to Type 'nope'."),
         (13, "Couldn't resolve reference to Type 'K::nope'."),
     ]
+
+
+_ARROW_MODEL = """package K {
+    private import ScalarValues::*;
+    private import NumericalFunctions::*;
+    private import ControlFunctions::*;
+    private import SequenceFunctions::*;
+    part def R { attribute d : Real; }
+    part def W { attribute m : Real; part r : R; }
+    part def W2 :> W { part q; }
+    part ws : W[*];
+    part p1;
+    attribute one : Real;
+    calc def f { in a : W[*]; return : Real = 1; }
+    calc def f2 { in a : W[*]; in b : Real; return : Real = 1; }
+    calc def mk { in a : W[*]; return x : W; }
+    calc def mk2 :> mk;
+    calc def mk3 { in a : W[*]; return x :> ws; }
+    calc def mk4 :> mk { return y : W2; }
+    calc def mk5 { in a : W[*]; ws }
+    calc def mk6 { in a : W[*]; return x = ws; }
+    calc g : mk;
+    ref v = %s;
+}
+"""
+_NOT_A_BEHAVIOR = "Must invoke a behavior or a behavioral feature"
+_NO_PARAMETER = "Must correspond to one input parameter of the invoked type"
+
+
+def _missing(name, kind="Element"):
+    return f"Couldn't resolve reference to {kind} '{name}'."
+
+
+@pytest.mark.parametrize("value, messages", [
+    # 呼び出せないもの
+    ("ws->nope()", [_missing("nope"), _NOT_A_BEHAVIOR]),
+    ("ws->nope {in w : W; w.m > 1}", [_missing("nope"), _NOT_A_BEHAVIOR]),
+    ("ws->nope max", [_missing("nope"), _NOT_A_BEHAVIOR]),
+    ("ws->reduce nope", [_missing("nope", "Type")]),
+    ("ws->one()", [_NOT_A_BEHAVIOR]),
+    ("ws->W()", [_NOT_A_BEHAVIOR]),
+    # 引数（受け手が 1 つ目）
+    ("ws->f()", []),
+    ("ws->f(1)", [_NO_PARAMETER]),
+    ("ws->f max", [_NO_PARAMETER]),
+    ("ws->f2(1)", []),
+    ("ws->f2 max", []),
+    ("ws->f2(1, 2)", [_NO_PARAMETER]),
+    ("ws->f2(b = 1)", []),
+    ("ws->f2(c = 1)", [_missing("c", "Feature"), _NO_PARAMETER]),
+    # 結果のメンバー
+    ("ws->mk().r.d", []),
+    ("ws->mk().zz", [_missing("zz")]),
+    ("ws->mk().r.zz", [_missing("zz", "Feature")]),
+    ("(ws->mk()).r.zz", [_missing("zz", "Feature")]),
+    ("mk(ws).r", []),
+    ("mk(ws).zz", [_missing("zz")]),
+    ("ws->mk2().r", []),
+    ("ws->mk2().zz", [_missing("zz")]),
+    ("ws->mk3().m", []),
+    ("ws->mk3().zz", [_missing("zz")]),
+    ("ws->mk4().r", []),
+    ("ws->mk4().q", []),
+    ("ws->mk5().r", [_missing("r")]),
+    ("ws->mk6().r", []),  # 型の無い `return x = v;` は確かめない
+    ("ws->g().r", []),
+    ("ws->g().zz", [_missing("zz")]),
+    ("ws->select {in w : W; w.m > 1}.m", [_missing("m")]),  # 結果は Anything
+    ("ws->head().m", [_missing("m")]),
+    ("ws->reduce max.zz", [_missing("zz")]),
+    ("ws->nope().zz", [_missing("nope"), _missing("zz"), _NOT_A_BEHAVIOR]),
+    # 本体の引数
+    ("ws->select {in w; w.m > 1}", [_missing("m")]),
+    ("ws->select {in w : Nope; w.m > 1}", [_missing("m"), _missing("Nope", "Type")]),
+    ("ws.?{in w : W; w.m > 1}", []),
+    ("ws.?{in w : W; attribute k = w.m; k > 1}.m", []),
+    ("ws.?{in w : W; w.zz > 1}", [_missing("zz")]),
+    ("ws.{in w : W; w.m}", []),
+])
+def test_arrow_calls_like_the_reference_implementation(value, messages):
+    assert sorted(m for _line, m in _errors(_ARROW_MODEL % value)) == sorted(messages)

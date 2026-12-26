@@ -3511,7 +3511,8 @@ expression
     // （MetadataUsage_Invalid.sysml）のように、演算子名が'::'修飾された
     // ライブラリ関数のフルパス参照を取ることがある（従来simpleName単一
     // セグメントのみだった。2026-09、参照実装比較レポートで発見）。
-    | expression '->' opName=namespacePath '(' (expression (',' expression)*)? ')'  # arrowCallExpr
+    // 引数は位置か名前（`xs->f(b = 1)`）のどちらかで、混ぜられない（参照実装で確認、2026-12-26）
+    | expression '->' opName=namespacePath '(' (expression (',' expression)* | namedArgument (',' namedArgument)*)? ')'  # arrowCallExpr
     // `->ControlFunctions::forAll({in o; o istype Feature})`（本体を丸括弧で囲む形）（3 つ目の held-out。参照実装は構文エラーを出さない。2026-11-05）
     | expression '->' opName=namespacePath ( '{' arrowLambdaBody '}' | '(' '{' arrowLambdaBody '}' ')' )  # arrowLambdaExpr
     // `nums->reduce '+'`・`nums->reduce NumericalFunctions::max`（関数の名前を括弧無しで渡す形。KerML の
@@ -3704,6 +3705,10 @@ lambdaParam
 // 位置引数（bare expression、カンマ区切り）の両方に対応する。
 // `expression`規則には単項の`=`演算子が無い（等価演算子は`==`のみ）ため、
 // `name = expr`という形は第1代替でのみ曖昧性なく解釈される。
+namedArgument
+    : simpleName '=' expression
+    ;
+
 newArgument
     : simpleName '=' expression
     | expression

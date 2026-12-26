@@ -9,7 +9,7 @@ linter.py は素の dict しか見ないため、ここで正しい形の dict �
 linter.py 側は無修正でパーサーの出力にも使える。
 """
 
-from typing import Dict
+from typing import Dict, Optional
 
 from antlr4 import CommonTokenStream, InputStream
 from antlr4.error.ErrorListener import ErrorListener
@@ -64,6 +64,18 @@ def _namespace_path_text(ctx) -> str:
         else:
             parts.append(text)
     return "::".join(parts)
+
+
+def _lambda_param(ctx) -> Optional[Dict]:
+    """`{in x : T; ...}` の引数の宣言（LambdaParamContext。無ければ None）。"""
+    if ctx is None:
+        return None
+    type_ctx = ctx.namespacePath()
+    return _with_extra({
+        "name": _simple_name_text(ctx.simpleName()),
+        "isRef": ctx.isRef is not None,
+        "typeName": _namespace_path_text(type_ctx) if type_ctx is not None else None,
+    }, {"line": ctx.start.line})
 
 
 def _path_text(ctx) -> str:
@@ -3116,7 +3128,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             # 修飾されることがある（従来simpleName単一セグメントのみ
             # だった。2026-09、参照実装比較レポートで発見）。
             "name": _namespace_path_text(ctx.opName),
-            "arguments": [self.visit(e) for e in arg_ctxs],
+            "arguments": [self.visit(e) for e in arg_ctxs or ctx.namedArgument()],
             "children": [],
         }
 
@@ -3138,15 +3150,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         # のように無い場合もある）。doc comment（bareDocComment）は構文サポート
         # のみが目的のため出力には含めない。
         body_ctx = ctx.arrowLambdaBody()
-        param_ctx = body_ctx.lambdaParam()
-        param = None
-        if param_ctx is not None:
-            type_ctx = param_ctx.namespacePath()
-            param = {
-                "name": _simple_name_text(param_ctx.simpleName()),
-                "isRef": param_ctx.isRef is not None,
-                "typeName": _namespace_path_text(type_ctx) if type_ctx is not None else None,
-            }
+        param = _lambda_param(body_ctx.lambdaParam())
         # `(1..numberOfBolts)->forAll { in i : Natural; private attribute
         # lbcf = ...; private attribute trs : Type { ... }; lbcf.transformation
         # == trs }`のように、最終結果式の前に複数のローカル宣言
@@ -3169,15 +3173,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         # （MassRollup.sysml、MassRollup2.sysml）というOCL的selectフィルタ
         # 式。arrowLambdaExprと同型のbody（arrowLambdaBody）を共有する。
         body_ctx = ctx.arrowLambdaBody()
-        param_ctx = body_ctx.lambdaParam()
-        param = None
-        if param_ctx is not None:
-            type_ctx = param_ctx.namespacePath()
-            param = {
-                "name": _simple_name_text(param_ctx.simpleName()),
-                "isRef": param_ctx.isRef is not None,
-                "typeName": _namespace_path_text(type_ctx) if type_ctx is not None else None,
-            }
+        param = _lambda_param(body_ctx.lambdaParam())
         return {
             "type": "select_filter",
             "receiver": self.visit(ctx.expression()),
@@ -3193,15 +3189,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         # （arrowLambdaBody）を共有する（2026-09、参照実装比較レポートで
         # 発見）。
         body_ctx = ctx.arrowLambdaBody()
-        param_ctx = body_ctx.lambdaParam()
-        param = None
-        if param_ctx is not None:
-            type_ctx = param_ctx.namespacePath()
-            param = {
-                "name": _simple_name_text(param_ctx.simpleName()),
-                "isRef": param_ctx.isRef is not None,
-                "typeName": _namespace_path_text(type_ctx) if type_ctx is not None else None,
-            }
+        param = _lambda_param(body_ctx.lambdaParam())
         return {
             "type": "select_filter",
             "receiver": self.visit(ctx.expression()),
@@ -3235,6 +3223,15 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         return {
             "type": "named_argument",
             "name": _simple_name_text(name_ctx),
+            "value": self.visit(ctx.expression()),
+            "children": [],
+        }
+
+    def visitNamedArgument(self, ctx: SysMLMinParser.NamedArgumentContext) -> Dict:
+        # `xs->f(b = 1)` の `b = 1`
+        return {
+            "type": "named_argument",
+            "name": _simple_name_text(ctx.simpleName()),
             "value": self.visit(ctx.expression()),
             "children": [],
         }

@@ -934,6 +934,11 @@ class SysMLMinVisitor(ParseTreeVisitor):
         return self.visitChildren(ctx)
 
 
+    # Visit a parse tree produced by SysMLMinParser#namedArgument.
+    def visitNamedArgument(self, ctx:SysMLMinParser.NamedArgumentContext):
+        return self.visitChildren(ctx)
+
+
     # Visit a parse tree produced by SysMLMinParser#newArgument.
     def visitNewArgument(self, ctx:SysMLMinParser.NewArgumentContext):
         return self.visitChildren(ctx)

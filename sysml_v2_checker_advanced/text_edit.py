@@ -26,7 +26,16 @@ from .antlr_transformer import (
     parse_sysml_with_semantic_model,
     parse_sysml_with_semantic_model_recovering,
 )
-from .scope_resolver import FOUND, UNKNOWN, Scope, ScopeResolver, _declared_names, _merge, _unquote
+from .scope_resolver import (
+    FOUND,
+    LAMBDA_TYPES,
+    UNKNOWN,
+    Scope,
+    ScopeResolver,
+    _declared_names,
+    _merge,
+    _unquote,
+)
 from .syntax_hints import RESERVED_WORDS
 
 DEFAULT_INDENT = "    "
@@ -836,7 +845,7 @@ class _Names:
             if not start <= token.start <= end:
                 continue
             node = self.m.nodes[node_id]["node"]
-            if node.get("type") == "arrow_lambda" and name in _declared_names(node):
+            if node.get("type") in LAMBDA_TYPES and name in _declared_names(node):
                 return self.resolver.root, None, True
             owner = self.resolver.scope_of.get(id(node))
             if owner is None:

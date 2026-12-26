@@ -3456,6 +3456,13 @@ def test_arrow_with_a_function_name_binds_like_a_call():
         assert parse_sysml_antlr(f"attribute x = {bad};")["type"] == "error", bad
 
 
+def test_arrow_call_with_named_arguments():
+    value = parse_sysml_antlr("attribute x = xs->f(b = 1, c = y);")["children"][0]["value"]
+    assert [(a["type"], a["name"]) for a in value["arguments"]] == [("named_argument", "b"), ("named_argument", "c")]
+    # 位置の引数と名前の引数は混ぜられない（参照実装で確認、2026-12-26）
+    assert parse_sysml_antlr("attribute x = xs->f(1, c = y);")["type"] == "error"
+
+
 def test_antlr_action_parameter_nested():
     """d69_action_parameter_nesting_missing: SampledFunctions.sysmlの
     `in calc calculation { in x; }`のように、calc種別のパラメータ自身の
