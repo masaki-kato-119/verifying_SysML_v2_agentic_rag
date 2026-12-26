@@ -20,6 +20,13 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 _INDEX_PATH = Path(__file__).with_name("library_index.json")
+# 関数・振る舞いの引数の名前（scripts/build_library_parameters.py が Pilot で確かめながら作る）
+_PARAMETERS_PATH = Path(__file__).with_name("library_parameters.json")
+# 呼び出せる（KerML の Behavior か Step の）宣言のキーワード
+_INVOCABLE_WORDS = frozenset({
+    "function", "predicate", "behavior", "interaction", "step", "expr", "bool", "calc", "action", "constraint",
+    "requirement", "concern", "case", "analysis", "verification", "state", "viewpoint", "message",
+})
 
 
 @lru_cache(maxsize=1)
@@ -94,6 +101,29 @@ def member_kind(qualified_name: str) -> Optional[str]:
     if length is None or length != len(segments) - 1:
         return None
     return _packages()["::".join(segments[:length])]["members"].get(segments[length])
+
+
+def is_invocable(qualified_name: str) -> Optional[bool]:
+    """`Pkg::名前` を式の中で呼び出せるか（Pilot 0.63.0 で種別ごとに確認、2026-12-26）。分からなければ ``None``。"""
+    if is_library_package(qualified_name):
+        return False
+    words = (member_kind(qualified_name) or "alias").split()
+    if "alias" in words or ("flow" in words and "def" not in words):
+        return None  # 別名は指す先による。flow の usage は宣言によって違う
+    return "flow" in words or not _INVOCABLE_WORDS.isdisjoint(words)
+
+
+@lru_cache(maxsize=1)
+def _parameters() -> Dict[str, List[Optional[str]]]:
+    try:
+        return json.loads(_PARAMETERS_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def parameters(qualified_name: str) -> Optional[List[Optional[str]]]:
+    """`Pkg::名前` の引数の名前（宣言の順。名前を確かめられなかった引数は ``None``）。表に無ければ ``None``。"""
+    return _parameters().get("::".join(_split(qualified_name)))
 
 
 def suggest(qualified_name: str, limit: int = 3) -> List[str]:

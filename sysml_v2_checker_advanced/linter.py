@@ -437,7 +437,7 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
             hint = next((h for key, h in hints.items() if key in message),
                         "型の種類が違う（part → part def、attribute → attribute def / ScalarValues::Real など）"
                         "か、型そのものが解決できていない（先にそちらを直す）")
-            self.issues.append(LintIssue(SEVERITY_ERROR, f"{message} {hint}", node))
+            self.issues.append(LintIssue(SEVERITY_ERROR, f"{message} {hint}", node, line=extra_of(node, "line")))
 
     def _check_accessible_features_scoped(self, ast: Dict, known_external_types: Set[str] | None = None) -> None:
         """接続の端などが、`::` で feature の中をたどったり、外側の型の feature を指したりしていないか。
@@ -1065,6 +1065,8 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
         - 結果の式の末尾の `;`: calc/constraint などの本体の最後の式は `;` で
           終えない（`speed <= limit` と書く）。公式文法の ResultExpressionMember は
           `;` を持たず、式を `;` で終えると構文エラーになる。
+        - 名前も型も無い引数（`return = 1;`・`in;`）と、値だけの引数と名前付きの引数を混ぜた呼び出し
+          （`f(xs, b = 1)`）。2026-12-26 に実測。
         """
 
         def walk(node, owner_type):
@@ -1087,6 +1089,24 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
                         "結果の式の末尾に ';' は書けません。calc/constraint の本体の最後の式は "
                         "`;` を付けずに書く（例: `speed <= limit`。公式文法では構文エラー）。"
                         "式を最後以外に置くこともできない",
+                        node,
+                    ))
+                if node_type in ("param", "calc_parameter") and node.get("direction") and not any(
+                        node.get(key) for key in ("name", "type_name", "kind", "isRef", "isIndividual", "multiplicity",
+                                                  "redefines", "prefixMetadata")):
+                    direction = node["direction"]
+                    self.issues.append(LintIssue(
+                        SEVERITY_ERROR,
+                        f"`{direction}` の後には名前か型が必要です（公式文法では構文エラー）。例: "
+                        f"`{direction} x = 値;`・`{direction} : Real = 値;`",
+                        node,
+                    ))
+                if node_type in ("function_call", "new_instance") \
+                        and validation_rules.mixes_arguments(node.get("arguments") or []):
+                    self.issues.append(LintIssue(
+                        SEVERITY_ERROR,
+                        f"'{node.get('name') or ''}' の引数で、値だけの引数と名前付きの引数（`x = 値`）は混ぜられません"
+                        "（公式文法では構文エラー）。どちらかにそろえる",
                         node,
                     ))
                 if node_type == "import" and not node.get("visibility"):

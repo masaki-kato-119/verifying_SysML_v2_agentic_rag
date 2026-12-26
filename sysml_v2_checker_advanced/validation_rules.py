@@ -12,6 +12,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
+from . import library_index
 from .antlr_transformer import extra_of
 from .scope_resolver import (
     ARROW_CALLS,
@@ -264,8 +265,14 @@ def validation_violations(ast: dict, external_names: Optional[Iterable[str]] = N
         ならない（実測）ので確かめない。
         """
         arguments = [a for a in node.get("arguments") or [] if isinstance(a, dict)]
-        if not arguments:
+        if not arguments or mixes_arguments(arguments):
             return
+        bound: set = set()
+        for argument in arguments:
+            name = argument.get("name") if argument.get("type") == "named_argument" else None
+            if isinstance(name, str) and name in bound:
+                out.append((argument, "Feature already bound"))
+            bound.add(name)
         status, found = resolver.resolve(node["name"], owner)
         if status == NOT_FOUND:
             for argument in arguments:
@@ -511,12 +518,19 @@ def validation_violations(ast: dict, external_names: Optional[Iterable[str]] = N
         """呼び出す先がこのファイルの振る舞いでなければ `Must invoke a behavior or a behavioral feature`
         （`AD(1)` の attribute def・`PD(1)` の part def・`pp(1)` の part。Pilot 0.63.0 で確認、2026-10-29）。
 
-        呼び出す名前が無いときは、未解決と一緒に linter が出す。ライブラリの関数は確かめない。
+        呼び出す名前が無いときは、未解決と一緒に linter が出す。ライブラリの要素は宣言の種別で決める
+        （`Real(1)`・`ISQ::mass(1)` は誤り。2026-12-26）。
         """
         status, found = resolver.resolve(node["name"], owner)
+        found = [resolver._dealias(f) for f in found]
+        if status == FOUND and all(f.library is not None for f in found):
+            # 再公開で同じ要素が複数のパッケージから見えることがある（`Real`）
+            if all(library_index.is_invocable(f.library) is False for f in found):
+                out.append((node, "Must invoke a behavior or a behavioral feature"))
+            return
         if status != FOUND or len(found) != 1:
             return
-        invoked = resolver._dealias(found[0])
+        invoked = found[0]
         if invoked.library is not None or invoked.node is None:
             return
         invoked_type = invoked.node.get("type") or ""
@@ -532,14 +546,20 @@ def validation_violations(ast: dict, external_names: Optional[Iterable[str]] = N
         - `out` の引数に対応した位置の引数は、誤りに加えて方向の食い違い（`G(1.0, 2.0)` の 2 つ目が `out o`）。
         - 名前付きの引数（`F(w = 2.0)`）は、型にその名前の引数が無ければ誤り。型にその名前の feature も
           無ければ、未解決も出す（方向の無い属性 `RR(m = 1.0)` は未解決にならない）。
+        - 同じ引数に 2 回値を渡せない（`F(x = 1.0, x = 2.0)`、`xs->f(a = 1)` の a が 1 つ目の引数。2026-12-26）。
         """
+        arguments = list(node.get("arguments") or [])
+        if mixes_arguments(arguments):
+            return  # 構文エラー（linter が出す）
         invoked = invoked_parameters(node["name"], owner)
+        if invoked is None:
+            invoked = library_parameters(node["name"], owner)
         if invoked is None:
             return
         parameters, members = invoked
         position = 0
         names = {p.get("name") for p in parameters}
-        arguments = list(node.get("arguments") or [])
+        bound: set = set()
         if node.get("type") in ARROW_CALLS:
             # `xs->f(1)` の xs は 1 つ目の引数。`xs->f g`・`xs->f {...}` は 2 つ目の引数を渡す（2026-12-26 に確認）
             arguments.insert(0, node.get("receiver"))
@@ -548,18 +568,38 @@ def validation_violations(ast: dict, external_names: Optional[Iterable[str]] = N
         for argument in arguments:
             if not isinstance(argument, dict):
                 continue
-            if argument.get("type") == "named_argument":
-                if isinstance(argument.get("name"), str) and argument["name"] not in names:
+            if argument.get("type") == "named_argument" and argument is not node:
+                if None in names:
+                    continue  # 名前の分からない引数がある（ライブラリ）
+                if argument.get("name") in names:
+                    if argument["name"] in bound:
+                        out.append((argument, "Parameter already bound"))
+                    bound.add(argument["name"])
+                elif isinstance(argument.get("name"), str):
                     if argument["name"] not in members:
                         out.append((argument, f"Couldn't resolve reference to Feature '{argument['name']}'."))
                     out.append((argument, "Must correspond to one input parameter of the invoked type"))
                 continue
             if position >= len(parameters):
                 out.append((argument, "Must correspond to one input parameter of the invoked type"))
-            elif parameters[position].get("direction") == "out":
+                position += 1
+                continue
+            bound.add(parameters[position].get("name"))
+            if parameters[position].get("direction") == "out":
                 out.append((argument, "Must correspond to one input parameter of the invoked type"))
                 out.append((argument, "Redefining feature must have a compatible direction"))
             position += 1
+
+    def library_parameters(name: str, owner: Scope) -> Optional[Tuple[List[dict], set]]:
+        """ライブラリの関数・振る舞いの引数の並び（library_parameters.json）。分からなければ None。"""
+        status, found = resolver.resolve(name, owner)
+        libraries = [resolver._dealias(f).library for f in found]
+        if status != FOUND or None in libraries:
+            return None
+        parameters = library_index.parameters(libraries[0])
+        if parameters is None or any(library_index.parameters(library) != parameters for library in libraries[1:]):
+            return None
+        return [{"name": parameter, "direction": "in"} for parameter in parameters], set()
 
     def annotation_restrictions(name: str, owner: Scope, depth: int = 0) -> Optional[frozenset]:
         """メタデータの定義が注釈できる要素のメタクラス（`:> annotatedElement : SysML::PartUsage;`）。
@@ -856,6 +896,12 @@ def _invocation_parameters(node: dict) -> List[dict]:
                     child.get("type") in ("param", "calc_parameter") and child.get("direction") in ("in", "out", "inout")):
                 out.append(child)
     return out
+
+
+def mixes_arguments(arguments: Sequence[dict]) -> bool:
+    """位置の引数と名前付きの引数を混ぜた呼び出し（`f(xs, b = 1)`。構文エラー）。"""
+    named = {isinstance(a, dict) and a.get("type") == "named_argument" for a in arguments}
+    return len(named) > 1
 
 
 def _direction_compatible(redefined: Optional[str], redefining: Optional[str]) -> bool:

@@ -3598,6 +3598,8 @@ expression
     | '(' lower=expression '..' upper=expression ')'            # rangeExpr
     // `("a", "b", )` のように末尾のカンマを許す（フォルダ単位のコーパスの sysmod・advent-of-sysml-v2。参照実装は構文エラーを出さない。2026-10-23）
     | '(' expression (',' expression)+ ','? ')'                 # sequenceExpr
+    // `(a, )` は a と同じ（参照実装は構文エラーを出さない。2026-12-26）
+    | '(' expression ',' ')'                                     # sequenceExpr
     // 空の列挙式`()`（例: `attribute :>> dimensions = ();`、
     // `MeasurementReferences.sysml`）。
     | '(' ')'                                                    # emptySequenceExpr
@@ -3696,7 +3698,7 @@ arrowLambdaBody
 // select filter式（`.?{ ... }`）のパラメータ型節は`:`だけでなく`:>`でも
 // 書かれる（2026-08-29、730件ベースライン154件エラー要因分析で発見）。
 lambdaParam
-    : 'in'? isRef='ref'? simpleName ((':' | ':>') namespacePath)?
+    : 'in'? isRef='ref'? simpleName (relation=(':' | ':>') namespacePath)?
       ( '{' (documentationStmt | bareDocComment)* '}' | ';' )
     ;
 

@@ -43,7 +43,20 @@ _REFERENCE_TYPES = {
     "value_binding", "render_stmt",
 }
 # 結果（`return`）を持つ関数
-_RESULT_OWNERS = {"calculation_def", "calc_def", "calculation_usage", "calc_usage", "constraint_def", "constraint_usage"}
+_RESULT_OWNERS = {
+    "calculation_def", "calc_def", "calculation_usage", "calc_usage", "constraint_def", "constraint_usage",
+    "requirement_def", "requirement_usage", "concern_def", "concern_usage", "viewpoint_def", "viewpoint_usage",
+    "case_def", "case_usage", "analysis_case_def", "analysis_case_usage", "verification_case_def",
+    "verification_case_usage", "use_case_def", "use_case_usage",
+}
+# すべてのものが持つ feature（Base::Anything。Pilot 0.63.0 で確認、2026-12-26）
+_ANYTHING_MEMBERS = frozenset({"self", "that"})
+# 結果が Anything の式（`a + b`・`(a, b)`・`if c ? a else b`・`5 [kg]`。Pilot 0.63.0 で確認、2026-12-26）
+_ANYTHING_EXPRESSIONS = frozenset({
+    "literal", "binary_expr", "conditional_expr", "classification_expr", "quantity_literal", "range_expr",
+})
+# 値の型を引き継がない宣言
+_VALUE_TYPE_NOT_INHERITED = frozenset({"param", "calc_parameter", "subject_usage", "actor_usage", "stakeholder_usage"})
 # `->` の呼び出し
 ARROW_CALLS = ("arrow_call", "arrow_lambda")
 # 引数を宣言する本体（`xs->select {in x : T; ...}`・`xs.?{in x : T; ...}`・`xs.{in x : T; ...}`）を持つ式
@@ -151,6 +164,8 @@ class Scope:
 
 
 Result = Tuple[str, List[Scope]]
+# 式の中で宣言した名前 → その (型か部分集合の先, 部分集合の先か) の並び。空なら型が無い（Anything）
+LocalTypes = Dict[str, Tuple[Tuple[str, bool], ...]]
 
 
 def _merge(results: Iterable[Result]) -> Result:
@@ -567,41 +582,131 @@ class ScopeResolver:
             current = found
         return None
 
-    def missing_result_member(self, called: str, names: List[str], context: Scope) -> Optional[str]:
-        """呼び出しの結果のメンバー（`xs->f().b.c`・`f(xs).b.c` の b・c）のうち、無いと言い切れる最初の名前。
+    def call_results(self, called: str, context: Scope) -> Result:
+        """呼び出し（`xs->f()`・`f(xs)`）の結果のメンバーを探す先（expression_results と同じ形）。
 
-        結果の型は、呼び出す関数の `return` の宣言（継承したものも）で決まる。ライブラリの関数
-        （`select`・`head` など）の結果は Anything や数で、引数の型は引き継がない（Pilot 0.63.0 で確認、2026-12-26）。
+        関数の結果の型は `return` の宣言（継承したものも）で決まる。アクション・状態の呼び出しの結果はその動作、
+        関数でない型を呼んだ結果はその型。ライブラリの関数（`select`・`head` など）の結果は Anything や数で、
+        引数の型は引き継がない（Pilot 0.63.0 で確認、2026-12-26）。
         """
         status, found = self.resolve(called, context)
         if len(found) > 1:
             found = [f for f in found if not f.referenced]
-        if status == UNKNOWN or (status == FOUND and len(found) != 1):
+        found = [self._dealias(f) for f in found]
+        if len(found) > 1 and all(f.library is not None for f in found):
+            found = found[:1]  # 再公開で同じ要素が複数のパッケージから見える（`Real`）
+        if status == NOT_FOUND:
+            return FOUND, []  # 無い関数の結果は Anything
+        results = self._results_of(found[0]) if status == FOUND and len(found) == 1 else None
+        return (UNKNOWN, []) if results is None else (FOUND, results)
+
+    def missing_member_of(self, result: Result, names: List[str]) -> Optional[str]:
+        """式の結果のメンバー（`(xs).b.c`・`xs->f().b.c` の b・c）のうち、無いと言い切れる最初の名前。
+
+        result は expression_results の結果。分からない式と、解決できない名前を含む式では何も返さない。
+        """
+        status, results = result
+        if status != FOUND:
             return None
-        results = self._results_of(self._dealias(found[0])) if status == FOUND else []
-        if results is None:
-            return None
+        if not results:
+            return next((name for name in names if name not in _ANYTHING_MEMBERS), None)
         declared = [r for r in results if r.library is None]
         status, members = _merge(self._chain_member(r, names[0]) for r in declared)
         if status == FOUND:
             return self.missing_chain_member(members, names[1:])
-        if status == UNKNOWN:
-            return None
-        if len(declared) < max(len(results), 1) and may_be_inherited_from_library(names[0], implicit=False):
+        if status == UNKNOWN or (len(declared) < len(results)
+                                 and may_be_inherited_from_library(names[0], implicit=False)):
             return None  # ライブラリの型の中身は持たない
         return names[0]
 
+    def local_results(self, references: Tuple[Tuple[str, bool], ...], owner: Scope) -> Result:
+        """式の中で宣言した名前（`{in w : W; ...}` の w）のメンバーを探す先。references は (型か部分集合の先, 後者か)。"""
+        results: List[Scope] = []
+        for reference, feature in references:
+            status, found = self.resolve(reference, owner, feature=feature)
+            if status == UNKNOWN:
+                return UNKNOWN, []
+            results.extend(self._dealias(f) for f in found)
+        return FOUND, results
+
+    def expression_results(self, node, owner: Scope, local_names: frozenset = frozenset(),
+                           local_types: Optional[LocalTypes] = None, exclude: Optional[Scope] = None) -> Result:
+        """式の結果のメンバーを探す先（Pilot 0.63.0 で確認、2026-12-26）。
+
+        (FOUND, 並び) の並びが空なら Anything。解決できない名前を含む式は NOT_FOUND（原因の未解決だけを出す）、
+        分からない式は UNKNOWN。local_names・local_types は式の中で宣言した名前とその型、
+        exclude は式を値に持つ宣言自身。
+        """
+        def of(inner) -> Result:
+            return self.expression_results(inner, owner, local_names, local_types, exclude)
+
+        kind = node.get("type") if isinstance(node, dict) else None
+        if kind in _ANYTHING_EXPRESSIONS or (kind == "name_ref" and node.get("reference") in _EXPRESSION_KEYWORDS):
+            return FOUND, []
+        if kind == "metadata_access":
+            return FOUND, [self._library_scope("Metaobjects::Metaobject")]
+        if kind == "unary_expr":  # `-(xs).b` は `(-(xs)).b` の形の木になるので、中の式で決める
+            return of(node.get("operand"))
+        if kind == "sequence":  # `(xs, )` は xs と同じ
+            elements = node.get("elements") or []
+            return of(elements[0]) if len(elements) == 1 else (FOUND, [])
+        if kind == "index_access":  # `xs#(1)` は xs の要素
+            return of(node.get("base"))
+        if kind == "select_filter":  # `xs.?{...}` は xs の要素、`xs.{...}` は Anything
+            return (FOUND, []) if extra_of(node, "collect") else of(node.get("receiver"))
+        if kind in ("as_cast", "meta_expr", "new_instance", "all_selection"):
+            type_name = node.get("name" if kind == "new_instance" else "type_name")
+            if not isinstance(type_name, str) or not type_name:
+                return UNKNOWN, []
+            status, found = self.resolve(type_name, owner)
+            found = [self._dealias(f) for f in found]
+            return (NOT_FOUND, []) if any(_is_package(f) for f in found) else (status, found)
+        if kind in ("function_call", *ARROW_CALLS):
+            called = node.get("name")
+            if not isinstance(called, str) or not called or _chain_head(called) != called \
+                    or split_qualified(called)[0] in local_names or called in _OPERATOR_NAMES:
+                return UNKNOWN, []
+            return self.call_results(called, owner)
+        head, path = "", []
+        if kind == "member_access" and isinstance(node.get("member"), str):
+            path = [node["member"]]
+            status, current = of(node.get("base"))
+            if status == FOUND and not current:
+                return NOT_FOUND, []  # Anything のメンバー
+        elif kind == "name_ref" and isinstance(node.get("reference"), str):
+            head, path = _split_chain(node)
+            if local_types and head in local_types:
+                status, current = self.local_results(local_types[head], owner)
+                if status == FOUND and (not path or not current):
+                    return (NOT_FOUND if path else FOUND), current  # 式の中で宣言した名前は、その型から探す
+            elif not head or split_qualified(head)[0] in local_names | _EXPRESSION_KEYWORDS:
+                return UNKNOWN, []
+            else:
+                status, current = self.resolve(head, owner, feature=True, exclude=exclude)
+        else:
+            return UNKNOWN, []
+        for name in path:
+            if status != FOUND:
+                break
+            status, current = _merge(self._chain_member(self._dealias(s), name) for s in current)
+        if status != FOUND:
+            return status, []
+        current = [self._dealias(s) for s in current]
+        return (UNKNOWN, []) if any(_is_definition(s) or _is_package(s) for s in current) else (FOUND, current)
+
     def _results_of(self, function: Scope, depth: int = 0) -> Optional[List[Scope]]:
-        """関数の結果の宣言（自分のものと、継承したもの）。ライブラリの関数はその関数自身。分からなければ None。
+        """呼び出しの結果のメンバーを探す先: 関数の結果の宣言（自分のものと、継承したもの）。ライブラリの要素と、
+        関数でないものはそれ自身。分からなければ None。
 
         型の無い `return x = v;` の結果は Anything で、v の型は引き継がない（Pilot 0.63.0 で確認、2026-12-26）。
         """
         if function.library is not None:
-            kind = library_index.member_kind(function.library) or ""
-            return [function] if kind.endswith(("function", "calc def")) else None
+            return [function]
         node = function.node or {}
-        if node.get("type") not in _RESULT_OWNERS or function.super_scopes or depth > 8:
+        if function.super_scopes or depth > 8:
             return None
+        if node.get("type") not in _RESULT_OWNERS:
+            return None if _is_package(function) else [function]
         results: List[Scope] = []
         for child in [*(node.get("params") or []), *(node.get("children") or [])]:
             if not isinstance(child, dict) or child.get("direction") != "return":
@@ -778,6 +883,13 @@ class ScopeResolver:
 
     def _inherited_by_name(self, scope: Scope, name: str, *, outside: bool) -> Result:
         if not scope.supertypes:
+            status, values = self._value_results(scope)
+            if status == UNKNOWN:
+                return UNKNOWN, []
+            # 値の式の名前が解決できないときは、無い継承元と同じく何も引き継がない
+            result = _merge(self._inherited_from(value, name, outside=outside) for value in values)
+            if result[0] != NOT_FOUND:
+                return result
             # 型（定義・usage）は暗黙にライブラリの型を特化する（Part・Action・Calculation など）。
             # その直接のメンバー（`result`・`start` など）は修飾名の先でも見えうる
             node_type = (scope.node or {}).get("type") or ""
@@ -815,6 +927,26 @@ class ScopeResolver:
                     result = self._visible_to_subtype(sup, name)
                 results.append(_without_enum_literals(result))
         return _merge(results)
+
+    def _inherited_from(self, sup: Scope, name: str, *, outside: bool) -> Result:
+        if sup.library is not None:
+            return (UNKNOWN if may_be_inherited_from_library(name, implicit=False) else NOT_FOUND), []
+        return _without_enum_literals(self._visible_from_outside(sup, name) if outside
+                                      else self._visible_to_subtype(sup, name))
+
+    def _value_results(self, scope: Scope) -> Result:
+        """型を書かず値だけを書いた feature（`part x = f.a;`）が引き継ぐ、値の式の結果（NOT_FOUND は引き継がない）。
+
+        引数・subject・actor と `default` の値は引き継がない（Pilot 0.63.0 で確認、2026-12-26）。
+        """
+        node = scope.node or {}
+        value = node.get("expression") if node.get("type") == "part_instance" else node.get("value")
+        if not isinstance(value, dict) or node.get("type") in _VALUE_TYPE_NOT_INHERITED:
+            return NOT_FOUND, []
+
+        def compute() -> Result:
+            return self.expression_results(value, scope.parent or self.root, exclude=scope)
+        return self._memo(("value", id(scope)), compute)
 
     def _visible_to_subtype(self, scope: Scope, name: str) -> Result:
         def compute() -> Result:
@@ -1968,6 +2100,17 @@ def kind_violations(ast: dict, external_names: Optional[Iterable[str]] = None,
         if all(resolver._dealias(f).library is None for f in found) and not kinds & allowed and None not in kinds:
             out.append((node, message))
 
+    in_expressions: Set[int] = set()  # 式の本体で宣言した usage（`{in w; attribute k : T = w; ...}` の k）
+
+    def check_expression_parameter(param, owner: Scope) -> None:
+        """式の中の引数の型（`xs->select {in w : T; ...}` の T）が定義でない（Pilot 0.63.0 で確認、2026-12-26）。"""
+        if not isinstance(param, dict) or not param.get("typeName") or extra_of(param, "typeRelation") == ":>":
+            return
+        status, found = resolver.resolve(param["typeName"], owner)
+        found = [resolver._dealias(f) for f in found]
+        if status == FOUND and found and all(_classes_of(f) == frozenset() and not _is_package(f) for f in found):
+            out.append((param, "A usage must be typed by definitions."))
+
     def is_abstract(scope: Scope) -> bool:
         if scope.library is not None:
             return "abstract" in (library_index.member_kind(scope.library) or "").split()
@@ -1981,8 +2124,11 @@ def kind_violations(ast: dict, external_names: Optional[Iterable[str]] = None,
         if not isinstance(node, dict):
             return
         element = resolver.element_of.get(id(node))
-        if element is not None or node.get("type") in ("param", "calc_parameter"):
+        if element is not None or node.get("type") in ("param", "calc_parameter") or id(node) in in_expressions:
             check_usage(node, owner)
+        if node.get("type") in LAMBDA_TYPES:
+            check_expression_parameter(node.get("param"), owner)
+            in_expressions.update(id(child) for child in node.get("children") or [] if isinstance(child, dict))
         check_metadata(node, owner)
         check_reference(node, owner, element)
         check_ends(node, owner)
@@ -1995,6 +2141,37 @@ def kind_violations(ast: dict, external_names: Optional[Iterable[str]] = None,
     return out
 
 
+def _split_chain(name_ref: dict) -> Tuple[str, List[str]]:
+    """式の中の名前の先頭と、連鎖の 2 番目以降（`a.b.c` → a・[b, c]、`P::a.b` → P::a・[b]）。"""
+    segments = name_ref.get("segments") or []
+    dots = [i for i, (_name, separator) in enumerate(segments) if separator == "."]
+    if dots and all(separator == "." for _name, separator in segments[dots[0]:]) \
+            and not any("::" in name or "." in name for name, _separator in segments):
+        return "::".join(name for name, _separator in segments[:dots[0]]), [name for name, _ in segments[dots[0]:]]
+    return _chain_head(name_ref["reference"]), _chain_tail(name_ref["reference"])
+
+
+def _local_types_of(node, local_types: LocalTypes) -> Optional[Tuple[Tuple[str, bool], ...]]:
+    """式の本体で宣言した引数・usage（`{in part w : W; ref part k :> w; ...}` の w・k）の型。分からなければ None。"""
+    if not isinstance(node, dict) or not isinstance(node.get("name"), str) or node.get("children") \
+            or node.get("prefixMetadata"):
+        return None
+    types = [t for t in dict.fromkeys([node.get("type_name"), *(node.get("type_names") or [])]) if isinstance(t, str) and t]
+    if any(t.startswith("~") for t in types):
+        return None
+    references = [(t, False) for t in types]
+    for entry in node.get("redefines") or []:
+        if not isinstance(entry, dict) or entry.get("kind") != "subsets" or not isinstance(entry.get("target"), str) \
+                or _chain_head(entry["target"]) != entry["target"]:
+            return None
+        target = entry["target"]
+        references += local_types[_unquote(target)] if _unquote(target) in local_types else [(target, True)]
+    if references:
+        return tuple(references)
+    # 型の無い引数は Anything（値の型は引き継がない）。型の無い usage は種類や値による
+    return () if node.get("type") == "param" and node.get("kind") in (None, "ref") else None
+
+
 def unresolved_references(ast: dict, external_names: Optional[Iterable[str]] = None,
                           other_asts: Sequence[dict] = ()) -> List[Tuple[dict, str, str]]:
     """解決できないと言い切れる参照: (ノード, 参照, 種類の名前)。"""
@@ -2003,11 +2180,19 @@ def unresolved_references(ast: dict, external_names: Optional[Iterable[str]] = N
 
     inner_accesses: Set[int] = set()  # `f().b.c` の `f().b`（外側の `.c` と一緒に確かめる）
 
-    def missing_member(names: List[str]) -> Optional[str]:
-        # 型が無いか解決できないもののメンバー（Anything）
-        return None if may_be_inherited_from_library(names[0], implicit=False) else names[0]
+    def missing_type(reference: str, feature: bool, owner: Scope) -> Optional[str]:
+        """式の中の引数の型（`{in w : T; ...}` の T）・部分集合の先（`{in w :> a.b; ...}`）の、見つからない名前。"""
+        if feature:
+            status, found = resolver.resolve(_chain_head(reference), owner, feature=True)
+            if status == NOT_FOUND:
+                return _chain_head(reference)
+            return resolver.missing_chain_member(found, _chain_tail(reference)) if status == FOUND else None
+        status, found = resolver.resolve(reference, owner)
+        missing = status == NOT_FOUND or (
+            status == FOUND and all(kind_matches(resolver._dealias(f), "Type") is False for f in found))
+        return reference if missing else None
 
-    def visit(node, owner: Scope, local_names: frozenset, local_types: Optional[Dict[str, Optional[str]]] = None):
+    def visit(node, owner: Scope, local_names: frozenset, local_types: Optional[LocalTypes] = None):
         local_types = local_types or {}
         if isinstance(node, list):
             for item in node:
@@ -2022,12 +2207,21 @@ def unresolved_references(ast: dict, external_names: Optional[Iterable[str]] = N
             # `{in ref w : WheelAssy; w.wheel.outerDiameter ...}` の連鎖は、型から確かめる。型が無ければ
             # Anything で、受け手の型は引き継がない（参照実装で確認、2026-12-26）
             type_name = param.get("typeName") or None
-            local_types = {**local_types, param["name"]: type_name}
-            if type_name and resolver.resolve(type_name, owner)[0] == NOT_FOUND:
-                out.append((param, type_name, "Type"))
+            feature = extra_of(param, "typeRelation") == ":>"  # `{in p :> ISQ::mass; ...}`
+            reference = _normalized_text(param, "typeName") if feature else type_name
+            local_types = {**local_types, param["name"]: ((reference, feature),) if reference else ()}
+            missing = missing_type(reference, feature, owner) if reference else None
+            if missing:
+                out.append((param, missing, "Feature" if feature else "Type"))
         if node.get("type") in LAMBDA_TYPES:
             # 本体の中で宣言した名前（`{in i; private thisSample : T = ...; ... thisSample.t ...}`）
             local_names = local_names | _declared_names([node.get("body"), node.get("children")])
+            for child in node.get("children") or []:
+                references = _local_types_of(child, local_types)
+                if references is not None:
+                    local_types = {**local_types, child["name"]: references}
+                elif isinstance(child, dict) and isinstance(child.get("name"), str):
+                    local_types = {name: types for name, types in local_types.items() if name != child["name"]}
         if node.get("type") in ("function_call", "new_instance", "arrow_call", "arrow_lambda") \
                 and isinstance(node.get("name"), str):
             # 式の中の呼び出し・インスタンス生成の名前（`Velocity(dt, v)`、`new Publish(t, p)`、
@@ -2048,35 +2242,30 @@ def unresolved_references(ast: dict, external_names: Optional[Iterable[str]] = N
                     out.append((node, function, "Type"))
         if node.get("type") == "name_ref" and isinstance(node.get("reference"), str):
             # 式の中の名前（`[kg]`、`noSuch == true`、`d.m` の d）。連鎖は先頭だけ確かめる
-            first = _chain_head(node["reference"])
-            if first in local_types and first != node["reference"]:
-                tail = _chain_tail(node["reference"])
-                status, types = resolver.resolve(local_types[first], owner) if local_types[first] else (NOT_FOUND, [])
-                missing = (resolver.missing_chain_member(types, tail) if status == FOUND
-                           else missing_member(tail) if status == NOT_FOUND else None)
+            first, tail = _split_chain(node)
+            kind = "Element" if len(tail) == 1 else "Feature"
+            if first in local_types:
+                missing = resolver.missing_member_of(resolver.local_results(local_types[first], owner), tail) if tail else None
                 if missing:
-                    out.append((node, missing, _expression_chain_kind(node["reference"])))
+                    out.append((node, missing, kind))
             elif first and split_qualified(first)[0] not in local_names | _EXPRESSION_KEYWORDS:
                 status, found = resolver.resolve(first, owner, feature=True)
                 if status == NOT_FOUND:
                     out.append((node, first, "Element"))
                 elif status == FOUND:
-                    missing = resolver.missing_chain_member(found, _chain_tail(node["reference"]))
+                    missing = resolver.missing_chain_member(found, tail)
                     if missing:
-                        out.append((node, missing, _expression_chain_kind(node["reference"])))
+                        out.append((node, missing, kind))
         if node.get("type") == "member_access" and id(node) not in inner_accesses:
-            # `xs->f().b`・`f(xs).b.c`: 呼び出しの結果のメンバー
+            # `xs->f().b`・`(xs).b.c`・`xs#(1).b`: 式の結果のメンバー
             names, base = [], node
             while isinstance(base, dict) and base.get("type") == "member_access" and isinstance(base.get("member"), str):
                 names.insert(0, base["member"])
                 inner_accesses.add(id(base))
                 base = base.get("base")
-            if isinstance(base, dict) and base.get("type") in ("function_call", *ARROW_CALLS) \
-                    and isinstance(base.get("name"), str) and base["name"] and _chain_head(base["name"]) == base["name"] \
-                    and split_qualified(base["name"])[0] not in local_names and base["name"] not in _OPERATOR_NAMES:
-                missing = resolver.missing_result_member(base["name"], names, owner)
-                if missing:
-                    out.append((node, missing, "Element" if len(names) == 1 else "Feature"))
+            missing = resolver.missing_member_of(resolver.expression_results(base, owner, local_names, local_types), names) if names else None
+            if missing:
+                out.append((node, missing, "Element" if len(names) == 1 else "Feature"))
         if node.get("type") == "assignment_stmt" and extra_of(node, "assignKeyword")                 and isinstance(node.get("name"), str) and node["name"]:
             # `assign i.b := null;` の代入先。式の名前と同じく、先頭が無ければ `Element`、連鎖の先は 2 つで
             # `Element`・3 つ以上で `Feature`。protected・private のメンバーは見えない（参照実装で確認、2026-10-23）
@@ -2099,7 +2288,8 @@ def unresolved_references(ast: dict, external_names: Optional[Iterable[str]] = N
             if not head or head[0] in _FLOW_CONTEXT_NAMES | _SEND_MEMBERS or any("." in name for name in head):
                 continue  # `.` を含む名前（`port 'a.b'`）は、要素の表に名前が入らない
             if local_types.get(head[0]):
-                status, found = resolver.resolve(local_types[head[0]], owner)
+                status, results = resolver.local_results(local_types[head[0]], owner)
+                status, found = (FOUND, results) if results else (UNKNOWN, [])
             elif head[0] in local_names:
                 continue
             else:
@@ -2123,7 +2313,9 @@ def unresolved_references(ast: dict, external_names: Optional[Iterable[str]] = N
                 if status == NOT_FOUND and node.get("type") not in _SUCCESSION_STATEMENTS:
                     # 端の先頭の名前が無い（`connect a.p to nob.p;` の nob、`connect a to nob2;`）。
                     # 参照実装は先頭を出す（先の `.p` も重ねて出すが、同じ行・同じ種類）
-                    out.append((at, segments[0][1], "Feature"))
+                    # satisfy の `by x` は式なので、名前 1 つなら `Element`（Pilot 0.63.0 で確認、2026-12-26）
+                    is_expression = len(segments) == 1 and node.get("type") == "satisfy_requirement_usage"
+                    out.append((at, segments[0][1], "Element" if is_expression else "Feature"))
                 elif status == FOUND and len(segments) > 1:
                     missing = resolver.missing_chain_member(found, [name for _sep, name in segments[1:]])
                     if missing:
@@ -2155,6 +2347,8 @@ def unresolved_references(ast: dict, external_names: Optional[Iterable[str]] = N
                     # 連鎖（`perform a.b`）は上で確かめた
                     if kind == "Feature" and reference != _referenced_feature(node):
                         head = _chain_head(reference)
+                        if _unquote(head) in local_types:
+                            continue  # 式の中で宣言した名前（`{in w : W; ref part k :> w.r; ...}`）
                         # 先頭が自分の名前（`ref p : Person :> p.asPresident;`）なら自分自身に解決する
                         own = isinstance(node.get("name"), str) and _unquote(node["name"]) == _unquote(head)
                         status, found = resolver.resolve(head, owner, feature=True, exclude=None if own else element)
@@ -2165,6 +2359,8 @@ def unresolved_references(ast: dict, external_names: Optional[Iterable[str]] = N
                             if missing:
                                 out.append((ref_node, missing, "Feature"))
                     continue
+                if kind == "Feature" and _unquote(reference) in local_types:
+                    continue  # 式の中で宣言した名前（`{in w : W; ref part k :> w; ...}`）
                 # 名前の無い再定義（`:>> x`）は x として登録されているので自分を除く。
                 # 名前のある `part p4 :> p4;` は、参照実装でも自分自身に解決する
                 own_name = isinstance(node.get("name"), str) and node.get("name") and not _referenced_feature(node)
@@ -2179,7 +2375,7 @@ def unresolved_references(ast: dict, external_names: Optional[Iterable[str]] = N
         inner = element or owner
         received = _received_names(node)
         local_names = local_names | received.keys()
-        local_types = {**local_types, **{name: type_name for name, type_name in received.items() if type_name}}
+        local_types = {**local_types, **{name: ((type_name, False),) for name, type_name in received.items() if type_name}}
         for key, value in node.items():
             if key not in ("type",) and isinstance(value, (dict, list)):
                 visit(value, inner, local_names, local_types)

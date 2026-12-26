@@ -71,11 +71,14 @@ def _lambda_param(ctx) -> Optional[Dict]:
     if ctx is None:
         return None
     type_ctx = ctx.namespacePath()
+    extra = {"line": ctx.start.line}
+    if type_ctx is not None:
+        extra.update(typeRelation=ctx.relation.text, typeName_source=_path_text(type_ctx))
     return _with_extra({
         "name": _simple_name_text(ctx.simpleName()),
         "isRef": ctx.isRef is not None,
         "typeName": _namespace_path_text(type_ctx) if type_ctx is not None else None,
-    }, {"line": ctx.start.line})
+    }, extra)
 
 
 def _path_text(ctx) -> str:
@@ -3189,14 +3192,15 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         # （arrowLambdaBody）を共有する（2026-09、参照実装比較レポートで
         # 発見）。
         body_ctx = ctx.arrowLambdaBody()
+        # `.?{...}`（受け手の要素を選ぶ）と違い、結果は本体の値なので印を付ける（2026-12-26）
         param = _lambda_param(body_ctx.lambdaParam())
-        return {
+        return _with_extra({
             "type": "select_filter",
             "receiver": self.visit(ctx.expression()),
             "param": param,
             "body": self.visit(body_ctx.expression()),
             "children": [self.visit(el) for el in body_ctx.partBodyElement()],
-        }
+        }, {"collect": True})
 
     def visitNewExpr(self, ctx: SysMLMinParser.NewExprContext) -> Dict:
         # `new TypeName(name = expr, ...)`というKerMLのインスタンス生成式。

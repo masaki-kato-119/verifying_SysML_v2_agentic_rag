@@ -430,6 +430,8 @@ _ARROW_MODEL = """package K {
     calc def mk5 { in a : W[*]; ws }
     calc def mk6 { in a : W[*]; return x = ws; }
     calc g : mk;
+    action def act { in a : W[*]; out o : W; }
+    requirement def rq { subject a : W[*]; ref part k : W; }
     ref v = %s;
 }
 """
@@ -489,3 +491,153 @@ def _missing(name, kind="Element"):
 ])
 def test_arrow_calls_like_the_reference_implementation(value, messages):
     assert sorted(m for _line, m in _errors(_ARROW_MODEL % value)) == sorted(messages)
+
+
+@pytest.mark.parametrize("value, messages", [
+    # 括弧・添字・型の変換・生成の結果のメンバー
+    ("(ws).m", []),
+    ("(ws).zz", [_missing("zz")]),
+    ("(ws).r.zz", [_missing("zz", "Feature")]),
+    ("(ws,).m", []),
+    ("(ws,).zz", [_missing("zz")]),
+    ("ws#(1).m", []),
+    ("ws#(1).zz", [_missing("zz")]),
+    ("(ws as W2).q", []),
+    ("(ws as W2).zz", [_missing("zz")]),
+    ("(ws as Nope).zz", [_missing("Nope", "Type")]),  # 原因だけ
+    ("(as W).zz", [_missing("zz")]),
+    ("new W().r.d", []),
+    ("new W().zz", [_missing("zz")]),
+    ("(all W).zz", [_missing("zz")]),
+    ("(ws meta SysML::PartUsage).name", []),
+    ("(ws meta SysML::PartUsage).zz", [_missing("zz")]),
+    ("(nope).zz", [_missing("nope")]),
+    # 値を選ぶ・集める
+    ("ws.?{in w : W; true}.m", []),
+    ("ws.?{in w : W; true}.zz", [_missing("zz")]),
+    ("ws.{in w : W; w.r}.d", [_missing("d")]),
+    # 結果が Anything の式
+    ("(ws, p1).m", [_missing("m")]),
+    ("(if true ? ws else p1).m", [_missing("m")]),
+    ("(1 + 2).num", [_missing("num")]),
+    ("(1 + 2).self", []),
+    ("(null).zz", [_missing("zz")]),
+    ("K::ws.zz.yy", [_missing("zz", "Feature")]),
+    # 振る舞い・型を呼んだ結果
+    ("ws->act().o", []),
+    ("ws->act().zz", [_missing("zz")]),
+    ("ws->rq().k", [_missing("k")]),
+    ("ws->W().m", [_NOT_A_BEHAVIOR]),
+    ("ws->W().zz", [_NOT_A_BEHAVIOR, _missing("zz")]),
+    # 標準ライブラリの関数
+    ("ws->size()", []),
+    ("ws->size(1)", [_NO_PARAMETER]),
+    ("size(ws, 1)", [_NO_PARAMETER]),
+    ("max(1, 2)", []),
+    ("max(1, 2, 3)", [_NO_PARAMETER]),
+    ("ws->select {in w : W; true}", []),
+    ("ws->size {in w : W; true}", [_NO_PARAMETER]),
+    ("size(seq = ws)", []),
+    ("size(foo = ws)", [_missing("foo", "Feature"), _NO_PARAMETER]),
+    ("Real(1)", [_NOT_A_BEHAVIOR]),
+    ("ISQ::mass(1)", [_NOT_A_BEHAVIOR]),
+    # 同じ引数に 2 回
+    ("f2(b = 1, b = 2)", ["Parameter already bound"]),
+    ("ws->f2(a = ws)", ["Parameter already bound"]),
+    ("new W(m = 1, m = 2)", ["Feature already bound"]),
+    # 式の本体で宣言した名前
+    ("ws->select {in w : W; (w as W2).zz > 1}", [_missing("zz")]),
+    ("ws->select {in w; w#(1).zz > 1}", [_missing("zz")]),
+    ("ws->select {in part w : W; w.m > 1}", []),
+    ("ws->select {in part w : W; w.zz > 1}", [_missing("zz")]),
+    ("ws->select {in w : W, W2; w.q == 1}", []),
+    ("ws->select {in w :> ws; w.m > 1}", []),
+    ("ws->select {in w :> nope; true}", [_missing("nope", "Feature")]),
+    ("ws->select {in w :> ws.zz; true}", [_missing("zz", "Feature")]),
+    ("ws->select {in w = ws; w.m > 1}", [_missing("m")]),
+    ("ws->select {in w : W; ref part k :> w; k.m > 1}", []),
+    ("ws->select {in w : W; ref part k :> w; k.zz > 1}", [_missing("zz")]),
+    ("ws->reduce {in w : W; in x : W; x.zz}", [_missing("zz")]),
+    ("ws->select {in w : K; true}", [_missing("K", "Type")]),
+])
+def test_results_of_expressions_like_the_reference_implementation(value, messages):
+    assert sorted(m for _line, m in _errors(_ARROW_MODEL % value)) == sorted(messages)
+
+
+_VALUE_MODEL = """package K {
+    part def A { attribute m; }
+    part def F { part a : A; part g = a; }
+    part def F2 :> F { part b; }
+    part f : F;
+    part f2 : F2;
+%s
+}
+"""
+
+
+@pytest.mark.parametrize("members, messages", [
+    # 型を書かず値だけを書いた feature は、値の式の結果からメンバーを引き継ぐ
+    ("part k = f; part l = k.a;", []),
+    ("part k = f; part l = k.zz;", [_missing("zz")]),
+    ("part k = f.a; attribute l = k.m;", []),
+    ("part k = f.a; attribute l = k.zz;", [_missing("zz")]),
+    ("part l = f.g.m;", []),
+    ("part l = f.g.zz;", [_missing("zz", "Feature")]),
+    ("part l = new F().g.m;", []),
+    ("part k = new F2(); part l = k.b;", []),
+    ("part k = f as F2; part l = k.b;", []),
+    ("part k = f as F2; part l = k.zz;", [_missing("zz")]),
+    ("item k = f; part l = k.a;", []),
+    ("ref k = f; part l = k.a;", []),
+    ("k = f; part l = k.a;", []),
+    ("attribute k = f->ControlFunctions::select {in x; true}; part l = k.zz;", [_missing("zz")]),
+    ("part k = (f, f2); part l = k.a;", [_missing("a")]),
+    ("part k = f { part own; } part l = k.a; part n = k.own;", []),
+    ("part k = f { ref part u = a; }", []),
+    ("part k = f; part j :> k; part l = j.a;", []),
+    ("part k = f; connect k.a.m to f.a.m;", []),
+    ("part def H { part h = f; } part def H2 :> H { part l = h.a; }", []),
+    # 型を書けば、値の型は引き継がない
+    ("part k : F = f2; part l = k.b;", [_missing("b")]),
+    ("part k :> f = f2; part l = k.b;", [_missing("b")]),
+    # `default` の値と、引数・subject・actor の値も引き継がない
+    ("part k default f; part l = k.a;", [_missing("a")]),
+    ("action def G { in i = f; part l = i.a; }", [_missing("a")]),
+    ("requirement def R { subject s = f; part l = s.a; }", [_missing("a")]),
+    # 値の名前が解決できなければ、何も引き継がない
+    ("part k = nope; part l = k.a;", [_missing("nope"), _missing("a")]),
+    ("part l = (nope).a;", [_missing("nope")]),
+    # 互いを値に持つものは分からない
+    ("part x1 = x2; part x2 = x1; part l = x1.a;", []),
+])
+def test_a_feature_takes_the_type_of_its_value_like_the_reference_implementation(members, messages):
+    assert sorted(m for _line, m in _errors(_VALUE_MODEL % members)) == sorted(messages)
+
+
+def test_a_parameter_in_an_expression_typed_by_a_usage():
+    assert [(line, m.split(". ")[0]) for line, m in _errors(_ARROW_MODEL % "ws->select {in w : ws; true}")] == [
+        (_ARROW_MODEL.count("\n", 0, _ARROW_MODEL.index("ref v")) + 1, "A usage must be typed by definitions")]
+
+
+@pytest.mark.parametrize("member, wrong", [
+    ("calc c { return = 1; }", "`return`"),
+    ("calc c { return; }", "`return`"),
+    ("calc c { in default = 1; }", "`in`"),
+    ("action c { out := 1; }", "`out`"),
+    ("part c { in = 1; }", "`in`"),
+    ("calc c { return : Real = 1; }", None),
+    ("calc c { return x = 1; }", None),
+    ("calc c { return attribute = 1; }", None),
+    ("calc c { return ref = 1; }", None),
+    ("calc c { return [1] = 1; }", None),
+    ("calc c { return ordered = 1; }", None),
+    ("calc c { in :>> x = 1; }", None),
+    ("attribute c = f(1, b = 1);", "'f'"),
+    ("attribute c = f(a = 1, 1);", "'f'"),
+    ("attribute c = new T(1, b = 1);", "'T'"),
+    ("attribute c = f(a = 1, b = 1);", None),
+])
+def test_forms_that_are_syntax_errors_in_the_reference_implementation(member, wrong):
+    found = [m for _line, m in _errors("package K {\n    private import ScalarValues::*;\n    " + member + "\n}\n")
+             if "構文エラー" in m]
+    assert (len(found) == 1 and wrong in found[0]) if wrong else not found

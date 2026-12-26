@@ -51,3 +51,14 @@ def test_nested_library_packages():
 def test_suggestion_prefers_value_types():
     assert library_index.suggest("ISQ::Mass")[0] == "ISQ::MassValue"
     assert library_index.suggest("ISQ::Speed")[0] == "ISQ::SpeedValue"
+
+
+def test_parameters_and_invocability_of_library_elements():
+    assert library_index.parameters("SequenceFunctions::size") == ["seq"]
+    assert library_index.parameters("ControlFunctions::reduce") is not None
+    assert library_index.parameters("ScalarValues::Real") is None
+    assert library_index.parameters("K::nope") is None
+    assert library_index.is_invocable("SequenceFunctions::size") is True
+    assert library_index.is_invocable("ScalarValues::Real") is False
+    assert library_index.is_invocable("SequenceFunctions") is False
+    assert library_index.is_invocable("K::nope") is None
