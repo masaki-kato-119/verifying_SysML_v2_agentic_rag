@@ -472,7 +472,7 @@ def _missing(name, kind="Element"):
     ("ws->mk4().r", []),
     ("ws->mk4().q", []),
     ("ws->mk5().r", [_missing("r")]),
-    ("ws->mk6().r", []),  # 型の無い `return x = v;` は確かめない
+    ("ws->mk6().r", [_missing("r")]),  # 型の無い `return x = v;` は、v の型を引き継がない
     ("ws->g().r", []),
     ("ws->g().zz", [_missing("zz")]),
     ("ws->select {in w : W; w.m > 1}.m", [_missing("m")]),  # 結果は Anything

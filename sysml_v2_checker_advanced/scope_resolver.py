@@ -592,7 +592,10 @@ class ScopeResolver:
         return names[0]
 
     def _results_of(self, function: Scope, depth: int = 0) -> Optional[List[Scope]]:
-        """関数の結果の宣言（自分のものと、継承したもの）。ライブラリの関数はその関数自身。分からなければ None。"""
+        """関数の結果の宣言（自分のものと、継承したもの）。ライブラリの関数はその関数自身。分からなければ None。
+
+        型の無い `return x = v;` の結果は Anything で、v の型は引き継がない（Pilot 0.63.0 で確認、2026-12-26）。
+        """
         if function.library is not None:
             kind = library_index.member_kind(function.library) or ""
             return [function] if kind.endswith(("function", "calc def")) else None
@@ -604,9 +607,8 @@ class ScopeResolver:
             if not isinstance(child, dict) or child.get("direction") != "return":
                 continue
             element = self.element_of.get(id(child))
-            valued = child.get("value") is not None or child.get("defaultValue") is not None
-            if element is None or (valued and not element.supertypes):
-                return None  # 型の無い `return x = v;`
+            if element is None:
+                return None
             results.append(element)
         for reference in function.supertypes:
             status, supers = self.resolve(reference, function.parent or self.root, exclude=function)
