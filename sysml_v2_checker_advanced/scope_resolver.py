@@ -2403,6 +2403,8 @@ def kind_violations(ast: dict, external_names: Optional[Iterable[str]] = None,
                 continue
             for feature in found:
                 feature = resolver._dealias(feature)
+                if feature.node is None:
+                    continue  # ライブラリの feature（`connect Parts::parts to a;`）の型は解決できている
                 types = features.of(feature.node, feature.parent or resolver.root)
                 if types and any(t is _PROXY for t in types):
                     out.append((node, "A usage must be typed by definitions."))

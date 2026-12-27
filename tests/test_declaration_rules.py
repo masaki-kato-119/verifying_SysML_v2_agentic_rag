@@ -569,3 +569,10 @@ def test_an_event_through_a_missing_member():
         "package P { part f { action x; } part def D { event f.x; event f.y; event g.x; } }")
     assert sorted(_short(i["message"]) for i in found if i["severity"] == "error") == [
         "Couldn't resolve reference to Feature 'g'", "Couldn't resolve reference to Feature 'y'"]
+
+
+@pytest.mark.parametrize("statement", ["connect Parts::parts to a;", "bind Parts::parts = a;", "connect (a, Parts::parts, a);"])
+def test_a_library_feature_at_the_end_of_a_connector(statement):
+    """ライブラリの feature には AST のノードが無い（型の種類を確かめるところで例外になっていた）。"""
+    _ast, _issues, found = lint_text_with_locations("package P { part a; " + statement + " }")
+    assert [i["message"] for i in found if i["severity"] == "error"] == []
