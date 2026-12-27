@@ -568,7 +568,7 @@ class DefinitionUsageRulesMixin:
             child_type = child.get("type") or ""
             is_usage = child_type.endswith(_VARIATION_OWNED_USAGE_SUFFIXES)
             variability = child.get("variability")
-            if owner_is_variation and is_usage and variability != "variant":
+            if owner_is_variation and is_usage and variability != "variant" and not child.get("isVariant"):
                 self.issues.append(LintIssue(
                     SEVERITY_ERROR,
                     f"[8.2.2.5] variation '{owner_name}' が所有する "

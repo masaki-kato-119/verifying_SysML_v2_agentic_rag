@@ -18,10 +18,12 @@ from .scope_resolver import (
     ARROW_CALLS,
     FOUND,
     NOT_FOUND,
+    FeatureTypes,
     Scope,
     ScopeResolver,
     _normalized_text,
     _path_segments,
+    _segments_text,
     _unquote,
 )
 
@@ -37,7 +39,20 @@ _CASE_TYPES = frozenset({
 # モデルの水準で評価できない式（メタデータの値・filter の条件に書けない）。参照実装の
 # MetadataUsage_Invalid で確かめた形: 関数の呼び出し、`~`、`->` の呼び出し。
 # `new Image(location = ...)`（インスタンスの生成）は通る（verified/structure の @Icon）
-_NOT_MODEL_LEVEL = frozenset({"function_call", "arrow_call", "arrow_lambda"})
+_NOT_MODEL_LEVEL = frozenset({"function_call", "arrow_call", "arrow_lambda", "quantity_literal", "all_selection"})
+# 結果がいつも Boolean の演算と、決して Boolean にならない式（Pilot 0.63.1 で確認、2026-12-27）。
+# `if c ? true else false`・`a ?? true` の結果は Anything
+_BOOLEAN_OPERATORS = frozenset({
+    "==", "!=", "===", "!==", "<", ">", "<=", ">=", "and", "&", "or", "|", "xor", "implies",
+})
+_NOT_BOOLEAN = frozenset({
+    "conditional_expr", "range_expr", "sequence", "quantity_literal", "metadata_access", "meta_expr",
+})
+
+
+def _is_name(text: str) -> bool:
+    """多重度の境界に書いたものが名前か（`n`・`P::n`・`$::P::n`・`'n m'`）。"""
+    return text not in ("true", "false") and not text.startswith('"') and not text[0].isdigit() and text[0] != "."
 
 
 def _not_model_level(expression) -> bool:
@@ -50,6 +65,8 @@ def _not_model_level(expression) -> bool:
         return True
     if kind == "unary_expr" and expression.get("op") == "~":
         return True
+    if kind == "body_expr" and (expression.get("param") or expression.get("children")):
+        return True  # `{1}` は評価できる。引数や宣言のある `{in x; x}` はできない
     return any(_not_model_level(value) for key, value in expression.items()
                if key != "type" and isinstance(value, (dict, list)))
 
@@ -57,6 +74,7 @@ def _not_model_level(expression) -> bool:
 def validation_violations(ast: dict, external_names: Optional[Iterable[str]] = None,
                           other_asts: Sequence[dict] = ()) -> List[Violation]:
     resolver = ScopeResolver(ast, external_names, other_asts)
+    feature_types = FeatureTypes(resolver)
     out: List[Violation] = []
 
     def resolved_definitions(type_names: List[str], owner: Scope) -> Optional[List[Scope]]:
@@ -78,8 +96,18 @@ def validation_violations(ast: dict, external_names: Optional[Iterable[str]] = N
     def own_objectives(node: dict) -> List[dict]:
         return [c for c in node.get("children") or [] if isinstance(c, dict) and c.get("type") == "objective_usage"]
 
+    # 同じ名前の再定義が何十もあると、同じ要素に何度も来る（覚えておかないと終わらない）
+    objective_counts: Dict[Tuple[int, int], int] = {}
+    end_counts: Dict[Tuple[int, int], Optional[int]] = {}
+
     def inherited_objectives(element: Scope, depth: int = 0) -> int:
         """型・特化の先（このファイルの定義と usage）が持つ objective の数。分からなければ 0。"""
+        key = (id(element), depth)
+        if key not in objective_counts:
+            objective_counts[key] = count_inherited_objectives(element, depth)
+        return objective_counts[key]
+
+    def count_inherited_objectives(element: Scope, depth: int) -> int:
         total = 0
         for reference in element.supertypes:
             status, found = resolver.resolve(reference, element.parent or resolver.root, exclude=element)
@@ -92,6 +120,12 @@ def validation_violations(ast: dict, external_names: Optional[Iterable[str]] = N
 
     def inherited_end_count(element: Scope, depth: int = 0) -> Optional[int]:
         """特化した flow def から継承する端の数（このファイルの定義だけ。分からなければ None）。"""
+        key = (id(element), depth)
+        if key not in end_counts:
+            end_counts[key] = count_inherited_ends(element, depth)
+        return end_counts[key]
+
+    def count_inherited_ends(element: Scope, depth: int) -> Optional[int]:
         total = 0
         for reference in element.supertypes:
             status, found = resolver.resolve(reference, element.parent or resolver.root, exclude=element)
@@ -153,11 +187,12 @@ def validation_violations(ast: dict, external_names: Optional[Iterable[str]] = N
         # 「Must be model-level evaluable」「Must have a Boolean result」: filter の条件とメタデータの値
         if node_type == "filter" and isinstance(node.get("expression"), dict):
             expression = node["expression"]
-            if expression.get("type") == "new_instance" or (
-                    expression.get("type") == "literal" and expression.get("literal_type") != "boolean"):
+            if boolean_result(expression, owner) is False:
                 out.append((node, "Must have a Boolean result"))
             elif _not_model_level(expression):
                 out.append((node, "Must be model-level evaluable"))
+        if node_type == "import" and isinstance(node.get("filter"), dict) and boolean_result(node["filter"], owner) is False:
+            out.append((node, "Must have a Boolean result"))  # `import P::*[...];` の条件
         if node_type == "metadata_usage":
             for child in node.get("children") or []:
                 if isinstance(child, dict) and _not_model_level(child.get("value")):
@@ -193,6 +228,77 @@ def validation_violations(ast: dict, external_names: Optional[Iterable[str]] = N
 
     reported_direction: set = set()
 
+    def boolean_result(expression, owner: Scope, depth: int = 0) -> Optional[bool]:
+        """filter の条件の結果が Boolean か（分からなければ None）。Pilot 0.63.1 で確認、2026-12-27。"""
+        kind = expression.get("type") if isinstance(expression, dict) else None
+        if kind == "literal":
+            return expression.get("literal_type") == "boolean"
+        if kind in ("classification_expr", "metadata_ref"):
+            return True
+        if kind == "binary_expr":
+            return expression.get("op") in _BOOLEAN_OPERATORS
+        if kind == "unary_expr":
+            if expression.get("op") == "~":
+                return None  # `~true` は「評価できない」と指摘する
+            return boolean_result(expression.get("operand"), owner, depth) if expression.get("op") == "not" else False
+        if kind == "body_expr" and not expression.get("param") and not expression.get("children"):
+            return False
+        if kind in _NOT_BOOLEAN or (kind == "name_ref" and expression.get("reference") == "null"):
+            return False
+        if kind == "index_access":
+            return boolean_result(expression.get("base"), owner, depth)
+        if kind == "select_filter":
+            return None if extra_of(expression, "collect") else boolean_result(expression.get("receiver"), owner, depth)
+        if kind in ("as_cast", "new_instance"):
+            type_name = expression.get("type_name" if kind == "as_cast" else "name")
+            if not isinstance(type_name, str) or not type_name:
+                return None
+            status, found = resolver.resolve(type_name, owner)
+            return is_boolean([resolver._dealias(found[0])]) if status == FOUND and len(found) == 1 else None
+        if kind == "member_access":
+            status, found = resolver.expression_results(expression, owner)
+        elif kind == "name_ref" and isinstance(expression.get("reference"), str):
+            text = _segments_text(expression.get("segments")) or expression["reference"]
+            status, found = feature_types.resolve_path(text, owner, None)
+        else:
+            return None
+        if status != FOUND or len(found) != 1:
+            return None
+        verdict = is_boolean(feature_types.of_feature(found[0]))
+        feature = resolver._dealias(found[0])
+        node = feature.node or {}
+        value = node.get("value") or node.get("defaultValue")
+        if verdict is False and value is not None and not node.get("type_name") and depth < 8:
+            # `attribute pt = true;` のように、型を書かずに値だけ書いた feature は、値の型になる
+            return boolean_result(value, feature.parent or resolver.root, depth + 1)
+        return verdict
+
+    def is_boolean(types) -> Optional[bool]:
+        """型のどれかが Boolean かその特化か。"""
+        if types is None:
+            return None
+        seen: set = set()
+
+        def conforms(found) -> Optional[bool]:
+            if not isinstance(found, Scope):
+                return None if getattr(found, "approximate", False) else False  # 型を書いていない宣言の、暗黙の型
+            if found.library is not None:
+                return found.library == "ScalarValues::Boolean"
+            if id(found) in seen:
+                return False
+            seen.add(id(found))
+            unknown = False
+            for reference in found.supertypes:
+                status, supers = resolver.resolve(reference, found.parent or resolver.root, exclude=found)
+                verdicts = [conforms(resolver._dealias(s)) for s in supers] if status == FOUND else [None]
+                if True in verdicts:
+                    return True
+                unknown = unknown or None in verdicts
+            return None if unknown else False
+
+        verdicts = [conforms(t) for t in types]
+        return True if True in verdicts else None if None in verdicts else False
+
     def check_multiplicity_names(node: dict, owner: Scope) -> None:
         """多重度の境界に書いた名前（Pilot 0.63.0 で確かめた規則、2026-11-05）。
 
@@ -208,6 +314,9 @@ def validation_violations(ast: dict, external_names: Optional[Iterable[str]] = N
         names = [b for b in dict.fromkeys((size.get("min"), size.get("max")))
                  if isinstance(b, str) and b and b != "*"]
         for name in names:
+            if not _is_name(name):  # `[1.5]`・`["a"]`・`[true]`
+                out.append((node, "Must have a Natural value"))
+                continue
             status, found = resolver.resolve(_unquote(name), owner, feature=True)
             if status == NOT_FOUND:
                 out.append((node, f"Couldn't resolve reference to Element '{_unquote(name)}'."))

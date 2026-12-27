@@ -85,12 +85,6 @@
    "disagree": 1,
    "value_without_syntax_errors": 1.0
   },
-  "_check_succession_ends_accessible": {
-   "value": 1.0,
-   "agree": 65,
-   "disagree": 0,
-   "value_without_syntax_errors": 1.0
-  },
   "_check_transition": {
    "value": 0.9,
    "agree": 9,

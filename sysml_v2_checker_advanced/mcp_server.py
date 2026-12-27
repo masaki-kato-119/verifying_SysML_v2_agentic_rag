@@ -198,7 +198,7 @@ def _lint_result(text: str, others: OtherFiles, file_path: Optional[str], direct
     # 自作の文法は参照実装より寛容で、`import X::*;`（可視性の無い import）などは読めたうえで
     # _check_official_syntax_constraints が指摘する。参照実装では構文エラーなので、構文エラーとして数える
     for data in issue_dicts:
-        if data.get("rule") == "_check_official_syntax_constraints" and data.get("severity") == "error":
+        if data.get("rule") in ("_check_official_syntax_constraints", "_check_statement_places") and data.get("severity") == "error":
             data["syntax_error"] = True
     official = [d for d in issue_dicts if d.get("syntax_error")]
     note_extra = None

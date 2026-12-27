@@ -60,7 +60,9 @@ _VALUE_TYPE_NOT_INHERITED = frozenset({"param", "calc_parameter", "subject_usage
 # `->` の呼び出し
 ARROW_CALLS = ("arrow_call", "arrow_lambda")
 # 引数を宣言する本体（`xs->select {in x : T; ...}`・`xs.?{in x : T; ...}`・`xs.{in x : T; ...}`）を持つ式
-LAMBDA_TYPES = ("arrow_lambda", "select_filter")
+LAMBDA_TYPES = ("arrow_lambda", "select_filter", "body_expr")
+# 本体が、名前の無い action の usage になる文（`while c { ... }` など）
+_CONTROL_BODIES = frozenset({"loop_stmt", "if_stmt"})
 # frame は `frame concern c;` が宣言、`frame c;` が参照（_referenced_feature。2026-10-23）
 # 子要素を持ちうるが、メンバーの宣言ではない値のキー（参照の列・式）
 _NON_MEMBER_KEYS = {
@@ -412,7 +414,8 @@ class ScopeResolver:
             supertypes.append(referenced)
         # 名前の無い send の本体で宣言した名前（`do send x { item x : Sig; }`）は、その send の中だけで見える
         holds_body = bool(node.get("children")) and (node_type == "send_action" or isinstance(node.get("send"), dict))
-        if not name and not short and not supertypes and node_type != "objective_usage" and not holds_body:
+        if not name and not short and not supertypes and not holds_body \
+                and node_type != "objective_usage" and node_type not in _CONTROL_BODIES:
             # 名前の無い objective（`objective { verify requirement r : R; }`）は透過しない。中の r は case の本体から
             # 見えない（参照実装で確認、P12_ObjectiveLocalReq）
             self._build_children(node, owner)  # 透過
@@ -1267,6 +1270,8 @@ def references_of(node: dict) -> List[Reference]:
     for metadata in node.get("prefixMetadata") or []:
         if isinstance(metadata, str) and metadata:
             refs.append((metadata, "Type", node, False))  # `#refinement dependency ...` の refinement
+    if node_type == "connection_end_member" and isinstance(node.get("crosses"), str):
+        refs.append((node["crosses"], "Feature", node, True))  # `end a : T crosses b.x;`
     if node_type == "metadata_usage" and not node.get("type_name") and isinstance(node.get("name"), str):
         refs.append((node["name"], "Type", node, False))  # `@Rationale { ... }` の Rationale
     if node_type == "dependency":
@@ -1282,7 +1287,7 @@ def references_of(node: dict) -> List[Reference]:
         if isinstance(target, str) and target:
             refs.append((target, "Element", node, False))
     if node_type == "render_stmt" and not node.get("isRendering") and isinstance(node.get("name"), str):
-        refs.append((node["name"], "Feature", node, True))  # `render asTreeDiagram;`
+        refs.append((_normalized_text(node, "name") or node["name"], "Feature", node, True))  # `render asTreeDiagram;`
     if node_type == "transition":
         for key in ("source", "target"):
             if isinstance(node.get(key), str) and node[key]:
@@ -1582,8 +1587,8 @@ def inaccessible_features(ast: dict, external_names: Optional[Iterable[str]] = N
         while context is not None and is_type(context):
             if conforms(context, holder, set()):
                 return True
-            if not outward or _is_definition(context):
-                return False
+            if not outward or _is_definition(context) or (context.node or {}).get("type") == "metadata_usage":
+                return False  # メタデータの値から指せるのは、メタデータの型の feature とパッケージの直下の feature だけ
             context = context.parent
         return False
 
@@ -1596,7 +1601,15 @@ def inaccessible_features(ast: dict, external_names: Optional[Iterable[str]] = N
         reference = "::".join(name if name == "$" else f"'{name}'" for name in head)
         status, found = resolver.resolve_redefined(reference, context, redefining, exclude) if redefining is not None \
             else resolver.resolve(reference, context, feature=True, exclude=exclude)
-        return resolver._dealias(found[0]) if status == FOUND and len(found) == 1 else None
+        target = resolver._dealias(found[0]) if status == FOUND and len(found) == 1 else None
+        if target is not None and len(head) > 1:
+            # `b::x` の b が本体で `:>> x = 1;` と書いていれば、その x は b のもの（定義の x ではない）
+            qualifier = target_of(reference.rsplit("::", 1)[0], context, exclude)
+            for child in (qualifier.node or {}).get("children") or [] if is_usage(qualifier) else []:
+                if isinstance(child, dict) and child.get("type") == "value_binding" and child.get("kind") == "redefines" \
+                        and isinstance(child.get("target"), str) and split_qualified(child["target"])[-1:] == head[-1:]:
+                    return Scope(node=child, name=head[-1], parent=qualifier)
+        return target
 
     def holder_of(target: Optional[Scope]) -> Optional[Scope]:
         """参照先の feature の持ち主。どこからでも指せる（パッケージの直下など）か、分からなければ None。"""
@@ -1656,7 +1669,10 @@ def inaccessible_features(ast: dict, external_names: Optional[Iterable[str]] = N
         # interface_part / connector_part の端は、それを持つ interface / allocation（の所有者の文脈）で扱う
         if node.get("type") in ("binary_interface_part", "binary_connector_part"):
             return
-        ends = [(text, target_of(text, owner, element)) for text in _end_paths(node)]
+        texts = _end_paths(node)
+        if node.get("type") in _FLOW_NODES or node.get("isFlow"):
+            texts = [text for text in texts if _chain_head(text) != text or "::" in text]  # `flow x to y;` は flow の規則が指摘する
+        ends = [(text, target_of(text, owner, element)) for text in texts]
         if node.get("type") in _CONTEXT_FREE_CONNECTORS:
             # 本体の中の `end a ::> x;` も端
             for child in node.get("children") or []:
@@ -1671,16 +1687,32 @@ def inaccessible_features(ast: dict, external_names: Optional[Iterable[str]] = N
                 return
             context = common_context([h for h in holders if h is not None]) if None not in holders else None
         outward = node.get("type") in _ENDS_SEE_OUTER_USAGES
-        for index, ((text, _target), holder) in enumerate(zip(ends, holders)):
+        for index, ((text, target), holder) in enumerate(zip(ends, holders)):
+            if node.get("type") == "satisfy_requirement_usage" and target is not None \
+                    and (_is_package(target) or _is_definition(target)):
+                out.append((node, "::".join(head_of(text)), "valid"))  # `satisfy r by 定義;`（by の先は式）
+                continue
             if holder is None or accessible(context, holder, outward):
                 continue
-            if node.get("type") != "first_stmt" or index > 0 or is_misplaced_source(owner, holder):
+            if node.get("type") != "first_stmt" or index > 0 or (len(ends) > 1 and is_misplaced_source(owner, holder)):
+                report(node, text, owner)  # 続きの無い `first a;` だけでは誤りにならない
+
+    def check_continued_source(node, following, owner: Scope) -> None:
+        """`first a; then b;`・`first a; if g then b;` の a。`first a then b;` の a と同じ。"""
+        if not isinstance(node, dict) or node.get("type") != "first_stmt" or node.get("thenTarget") \
+                or not isinstance(following, dict) \
+                or not (following.get("type") in _SUCCESSION_STATEMENTS - {"first_stmt"} or following.get("isThen")):
+            return
+        for text in _end_paths(node):
+            holder = holder_of(target_of(text, owner))
+            if holder is not None and is_misplaced_source(owner, holder):
                 report(node, text, owner)
 
     def visit(node, owner: Scope, received: frozenset = frozenset()):
         if isinstance(node, list):
-            for item in node:
+            for index, item in enumerate(node):
                 visit(item, owner, received)
+                check_continued_source(item, node[index + 1] if index + 1 < len(node) else None, owner)
             return
         if not isinstance(node, dict):
             return
@@ -1732,6 +1764,7 @@ def inaccessible_features(ast: dict, external_names: Optional[Iterable[str]] = N
 
 # 端の先頭に来うる文脈の名前（`this.x`）。どこを指すかを確かめない
 _FLOW_CONTEXT_NAMES = frozenset({"this", "that", "self"})
+_FLOW_NODES = frozenset({"flow_usage", "flow_from_stmt", "flow_short_stmt"})
 # send の中から見える、ライブラリの SendAction の引数（`action s send payload via p;`）
 _SEND_MEMBERS = frozenset({"payload", "sender", "receiver"})
 
@@ -2565,6 +2598,16 @@ def unresolved_references(ast: dict, external_names: Optional[Iterable[str]] = N
             status == FOUND and all(kind_matches(resolver._dealias(f), "Type") is False for f in found))
         return reference if missing else None
 
+    def chain_head(head: str, owner: Scope, **how) -> Result:
+        """feature の連鎖（`a.b.c`）の先頭。定義やパッケージから `.` ではたどれないので、それらは「無い」とする
+        （`connect z to D.c;`・`perform Q.c;`。Pilot 0.63.1 で確認、2026-12-27）。"""
+        return features_only(*resolver.resolve(head, owner, feature=True, **how))
+
+    def features_only(status: str, found: List[Scope]) -> Result:
+        if status == FOUND and found and all(kind_matches(resolver._dealias(f), "Feature") is False for f in found):
+            return NOT_FOUND, []
+        return status, found
+
     def visit(node, owner: Scope, local_names: frozenset, local_types: Optional[LocalTypes] = None):
         local_types = local_types or {}
         if isinstance(node, list):
@@ -2678,17 +2721,22 @@ def unresolved_references(ast: dict, external_names: Optional[Iterable[str]] = N
             # 判定（inaccessible_features）に任せ、ここでは `.` だけの連鎖を確かめる
             for text, end_node in _end_entries(node):
                 segments = _path_segments(text)
-                if not segments or any(sep == "::" for sep, _ in segments) \
-                        or segments[0][1] in _FLOW_CONTEXT_NAMES:
+                if not segments or segments[0][1] in _FLOW_CONTEXT_NAMES:
                     continue
                 at = end_node if end_node is not None else node  # 端の行に出す（`x ::> a.p` の端）
-                status, found = resolver.resolve(segments[0][1], owner, feature=True)
-                if status == NOT_FOUND and node.get("type") not in _SUCCESSION_STATEMENTS:
+                if any(sep == "::" for sep, _ in segments):
+                    head = _chain_head(text)
+                    if chain_head(head, owner)[0] == NOT_FOUND:
+                        out.append((at, head, "Feature"))  # `connect z to Q::D.c;`・`then Q::nob;`
+                    continue
+                by_name = len(segments) == 1 and node.get("type") == "satisfy_requirement_usage"  # 式
+                status, found = resolver.resolve(segments[0][1], owner, feature=True) if by_name \
+                    else chain_head(segments[0][1], owner)
+                if status == NOT_FOUND:
                     # 端の先頭の名前が無い（`connect a.p to nob.p;` の nob、`connect a to nob2;`）。
                     # 参照実装は先頭を出す（先の `.p` も重ねて出すが、同じ行・同じ種類）
                     # satisfy の `by x` は式なので、名前 1 つなら `Element`（Pilot 0.63.0 で確認、2026-12-26）
-                    is_expression = len(segments) == 1 and node.get("type") == "satisfy_requirement_usage"
-                    out.append((at, segments[0][1], "Element" if is_expression else "Feature"))
+                    out.append((at, segments[0][1], "Element" if by_name else "Feature"))
                 elif status == FOUND and len(segments) > 1:
                     missing = resolver.missing_chain_member(found, [name for _sep, name in segments[1:]])
                     if missing:
@@ -2696,10 +2744,10 @@ def unresolved_references(ast: dict, external_names: Optional[Iterable[str]] = N
         referenced = referenced_usage(node)
         if referenced and _chain_head(referenced) != referenced and (
                 node.get("type") in ("event_occurrence_usage", "satisfy_requirement_usage", "require_usage", "frame_statement", "entry_action", "do_action", "exit_action") or node.get("reference")
-                or extra_of(node, "referenceForm")):
+                or extra_of(node, "referenceForm") or node.get("variability") == "variant"):
             # 参照の連鎖（`perform transportTask.receiveCommand;`）: 先頭と 2 番目以降を確かめる
             head = _chain_head(referenced)
-            status, found = resolver.resolve(head, owner, feature=True, exclude=element)
+            status, found = chain_head(head, owner, exclude=element)
             if status == NOT_FOUND:
                 out.append((node, head, "Feature"))
             elif status == FOUND:
@@ -2728,9 +2776,9 @@ def unresolved_references(ast: dict, external_names: Optional[Iterable[str]] = N
                         # 先頭が自分の名前（`ref p : Person :> p.asPresident;`）なら自分自身に解決する
                         own = isinstance(node.get("name"), str) and _unquote(node["name"]) == _unquote(head)
                         if reference in redefined:
-                            status, found = resolver.resolve_redefined(head, owner, node, element)
+                            status, found = features_only(*resolver.resolve_redefined(head, owner, node, element))
                         else:
-                            status, found = resolver.resolve(head, owner, feature=True, exclude=None if own else element)
+                            status, found = chain_head(head, owner, exclude=None if own else element)
                         if status == NOT_FOUND:
                             out.append((ref_node, head, "Feature"))
                         elif status == FOUND:

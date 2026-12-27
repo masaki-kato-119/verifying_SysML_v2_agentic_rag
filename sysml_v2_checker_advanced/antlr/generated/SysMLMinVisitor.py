@@ -144,6 +144,16 @@ class SysMLMinVisitor(ParseTreeVisitor):
         return self.visitChildren(ctx)
 
 
+    # Visit a parse tree produced by SysMLMinParser#memberBody.
+    def visitMemberBody(self, ctx:SysMLMinParser.MemberBodyContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SysMLMinParser#memberBodyElement.
+    def visitMemberBodyElement(self, ctx:SysMLMinParser.MemberBodyElementContext):
+        return self.visitChildren(ctx)
+
+
     # Visit a parse tree produced by SysMLMinParser#caseBody.
     def visitCaseBody(self, ctx:SysMLMinParser.CaseBodyContext):
         return self.visitChildren(ctx)
@@ -246,6 +256,26 @@ class SysMLMinVisitor(ParseTreeVisitor):
 
     # Visit a parse tree produced by SysMLMinParser#metadataUsageShorthand.
     def visitMetadataUsageShorthand(self, ctx:SysMLMinParser.MetadataUsageShorthandContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SysMLMinParser#metadataBody.
+    def visitMetadataBody(self, ctx:SysMLMinParser.MetadataBodyContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SysMLMinParser#metadataBodyElement.
+    def visitMetadataBodyElement(self, ctx:SysMLMinParser.MetadataBodyElementContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SysMLMinParser#qualifiedValueStmt.
+    def visitQualifiedValueStmt(self, ctx:SysMLMinParser.QualifiedValueStmtContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SysMLMinParser#longPath.
+    def visitLongPath(self, ctx:SysMLMinParser.LongPathContext):
         return self.visitChildren(ctx)
 
 
@@ -419,13 +449,8 @@ class SysMLMinVisitor(ParseTreeVisitor):
         return self.visitChildren(ctx)
 
 
-    # Visit a parse tree produced by SysMLMinParser#enumLiteralValue.
-    def visitEnumLiteralValue(self, ctx:SysMLMinParser.EnumLiteralValueContext):
-        return self.visitChildren(ctx)
-
-
-    # Visit a parse tree produced by SysMLMinParser#enumLiteralBody.
-    def visitEnumLiteralBody(self, ctx:SysMLMinParser.EnumLiteralBodyContext):
+    # Visit a parse tree produced by SysMLMinParser#enumLiteral.
+    def visitEnumLiteral(self, ctx:SysMLMinParser.EnumLiteralContext):
         return self.visitChildren(ctx)
 
 
@@ -796,6 +821,11 @@ class SysMLMinVisitor(ParseTreeVisitor):
 
     # Visit a parse tree produced by SysMLMinParser#namespacePathRefExpr.
     def visitNamespacePathRefExpr(self, ctx:SysMLMinParser.NamespacePathRefExprContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SysMLMinParser#bodyExpr.
+    def visitBodyExpr(self, ctx:SysMLMinParser.BodyExprContext):
         return self.visitChildren(ctx)
 
 

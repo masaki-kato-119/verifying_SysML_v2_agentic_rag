@@ -9,7 +9,7 @@ linter.py は素の dict しか見ないため、ここで正しい形の dict �
 linter.py 側は無修正でパーサーの出力にも使える。
 """
 
-from typing import Dict, Optional
+from typing import Dict, Optional, Tuple
 
 from antlr4 import CommonTokenStream, InputStream
 from antlr4.error.ErrorListener import ErrorListener
@@ -66,6 +66,8 @@ def _namespace_path_text(ctx) -> str:
 
 _BODY_RULES = {  # 要素の規則 -> それを並べる本体の規則
     "partBodyElement": ("partBody",),
+    "memberBodyElement": ("memberBody",),
+    "metadataBodyElement": ("metadataBody",),
     "actionBodyElement": ("actionBody", "useCaseBody"),
     "stateBodyElement": ("stateBody",),
     "enumBodyElement": ("enumBody",),
@@ -87,13 +89,22 @@ def _members(ctx, element: str) -> list:
     return []
 
 
-def _calc_elements(ctx) -> list:
-    """計算の本体（calcBody）の要素と、最後の結果の式。本体が無い（`;` で終わる）ときは空。"""
-    body = ctx.calcBody()
+def _elements_and_result(ctx, element: str) -> list:
+    """本体（calcBody・caseBody・memberBody）の要素と、最後の結果の式。本体が無い（`;` で終わる）ときは空。"""
+    body = getattr(ctx, element.replace("Element", ""))()
     if body is None:
         return []
     result = body.resultExpressionMember()
-    return body.calcBodyElement() + ([result] if result is not None else [])
+    return getattr(body, element)() + ([result] if result is not None else [])
+
+
+def _calc_elements(ctx) -> list:
+    return _elements_and_result(ctx, "calcBodyElement")
+
+
+def _misuse(wrong, message: str) -> Dict:
+    """参照実装が受け付けない書き方の印（付帯情報になる）。"""
+    return {"misuse": message} if wrong else {}
 
 
 def _lambda_param(ctx) -> Optional[Dict]:
@@ -203,7 +214,9 @@ _EXTRA_KEY_SUFFIX = "_source"
 _EXTRA_LINE_SUFFIX = "_line"
 # declaresAction: `entry action x;`・`do action x : T;`・`exit action x;` の action キーワード（宣言。キーワードの
 # 無い `entry x;` は既存の action への参照。Pilot 0.63.0 で確認、2026-10-23）
-_EXTRA_KEYS = frozenset({"referenceForm", "declaresAction", "assignKeyword", "messageTyped", "isInitial"})
+# continues: state の本体の `then x;`・`accept T then x;`（直前の要素からの遷移。`transition` の無い形）
+# misuse: 文法では受け付けるが、参照実装では構文エラーになる書き方の説明（member_rules が指摘する。2026-12-27）
+_EXTRA_KEYS = frozenset({"referenceForm", "declaresAction", "assignKeyword", "messageTyped", "isInitial", "misuse", "continues"})
 
 
 # 宣言の規則が共通に持つラベル（_fill_declaration）
@@ -217,7 +230,7 @@ _TAIL_LABELS = (
     "preMult", "preKind", "preTarget", "midMult", "conjugated", "typeRef", "extraTypeRefs", "postMult",
     "postKind", "postTarget", "lateMult", "value", "defaultValue",
 )
-_TAIL_METHODS: Dict[type, Optional[str]] = {}  # 規則の文脈の型 -> 後半の規則
+_TAIL_METHODS: Dict[type, Tuple[str, ...]] = {}  # 規則の文脈の型 -> 後半の規則（`frame c;` と `frame concern c;` は違う規則）
 _DECLARATION_LABELS: Dict[type, tuple] = {}  # 規則の文脈の型 -> その規則にあるラベル
 # 値を _fill_declaration で読む宣言（ほかの宣言は自分で読む）
 _VALUE_FILLED = frozenset({
@@ -226,10 +239,29 @@ _VALUE_FILLED = frozenset({
     "rendering_usage", "concern_usage", "connection_usage", "interface_usage", "individual_usage",
     "exhibit_state_usage", "assert_constraint_usage", "flow_usage", "action_usage", "enum_usage",
     "message_usage", "perform_action", "portion_usage", "port_usage", "requirement_usage",
-    "satisfy_requirement_usage",
+    "satisfy_requirement_usage", "entry_action", "do_action", "exit_action", "frame_statement", "render_stmt",
+    "verify_requirement_usage", "enum_literal",
 })
 # `:=`（初期値）を書ける宣言。代入文（`assign x := v;`）は宣言ではない
 _NO_INITIAL_VALUE = frozenset({"assignment_stmt"})
+
+
+def _tail_of(tree):
+    """宣言の後半（featureTail など）の文脈。無ければ None。"""
+    return next((tail for tail in (getattr(tree, name)() for name in _TAIL_METHODS.get(type(tree)) or ())
+                 if tail is not None), None)
+
+
+_NO_ASSIGN_KEYWORD = "代入には `assign` が要る（`entry assign x := v;`）"
+_UNARY_CONTEXTS = (SysMLMinParser.UnaryMinusExprContext, SysMLMinParser.UnaryPlusExprContext,
+                   SysMLMinParser.NotExprContext, SysMLMinParser.BitwiseNotExprContext)
+
+
+def _word_texts(ctx) -> list:
+    """文脈の字句の並び（入れ子も含む）。"""
+    if ctx.getChildCount() == 0:
+        return [ctx.getText()]
+    return [text for child in ctx.getChildren() for text in _word_texts(child)]
 
 
 def _with_extra(node: Dict, extra: Dict) -> Dict:
@@ -307,7 +339,8 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         if isinstance(node, dict):
             if "type" in node and self._writes_initial_value(tree) and node["type"] not in _NO_INITIAL_VALUE:
                 if node["type"] == "constraint_stmt":
-                    inner = _move_extra({**node["children"][0], "isInitial": True})
+                    inner = _with_extra(node["children"][0], {
+                        **(getattr(node["children"][0], "extra", None) or {}), "isInitial": True})
                     self._register(tree, inner)
                     node["children"][0] = inner
                 else:
@@ -340,12 +373,12 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
     def _adopt_tail(tree) -> None:
         """宣言の後半（featureTail・caseTail・allocationTail）のラベルを、宣言の文脈へ写す（visitXxx は宣言から読む）。"""
         cls = type(tree)
-        method = _TAIL_METHODS.get(cls, "")
-        if method == "":
-            method = _TAIL_METHODS[cls] = next((m for m in ("featureTail", "caseTail", "allocationTail") if hasattr(cls, m)), None)
-        if method is None:
+        methods = _TAIL_METHODS.get(cls)
+        if methods is None:
+            methods = _TAIL_METHODS[cls] = tuple(m for m in ("featureTail", "caseTail", "allocationTail") if hasattr(cls, m))
+        if not methods:
             return
-        tail = getattr(tree, method)()
+        tail = _tail_of(tree)
         for name in _TAIL_LABELS:
             if tail is not None:
                 setattr(tree, name, getattr(tail, name, None))  # allocation には値が無い
@@ -357,8 +390,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         """値を `:=` で書いた宣言か（`attribute x := 3;`・`attribute x default := 3;`）。"""
         if getattr(tree, "value", None) is None and getattr(tree, "defaultValue", None) is None:
             return False
-        method = _TAIL_METHODS.get(type(tree))
-        tail = getattr(tree, method)() if method else None
+        tail = _tail_of(tree)
         return any(child.getText() == ":=" for at in (tree, tail) if at is not None
                    for child in at.getChildren() if child.getChildCount() == 0)
 
@@ -382,6 +414,11 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
                     node[label] = True
             elif label == "variability":
                 node[label] = node.get(label) or written.text
+                if written.text == "variation" and any(
+                        child.getChildCount() == 0 and child.getText() == "variant" for child in tree.getChildren()):
+                    node["isVariant"] = True  # `variant variation part x;`
+                    if node["type"] == "feature_usage":
+                        node["misuse"] = "`variant` の後ろに `variation` を書くなら、キーワード（`part` など）が要る"
             elif label == "portion":
                 node["portionKind"] = written.text
             elif label in ("value", "defaultValue"):
@@ -582,6 +619,14 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             "children": children,
         }
 
+    @staticmethod
+    def _only_visibility_before(ctx, node: Dict) -> Dict:
+        """subject・actor・stakeholder の前に書けるのは可視性だけ（注釈は後ろ。`actor #M d;`）。"""
+        wrong = ctx.isAbstract is not None or ctx.isRef is not None \
+            or len(ctx.prefixMetadataAnnotation()) > len(ctx.postAnnotations)
+        return _with_extra(node, _misuse(
+            wrong, "subject・actor・stakeholder の前に abstract・ref・注釈は書けない（注釈は `actor #M d;` と後ろに書く）"))
+
     def visitSubjectUsage(self, ctx: SysMLMinParser.SubjectUsageContext) -> Dict:
         # `subject subj :>> Case::subj;`・`subject studyAlternatives :
         # Anything[1..*] { ... }`・`subject subj default Case::result;`・
@@ -591,7 +636,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         node = self._usage_keyword_node("subject_usage", ctx, _members(ctx, "partBodyElement"))
         node["value"] = self.visit(ctx.value) if ctx.value is not None else None
         node["defaultValue"] = self.visit(ctx.defaultValue) if ctx.defaultValue is not None else None
-        return node
+        return self._only_visibility_before(ctx, node)
 
     def visitObjectiveUsage(self, ctx: SysMLMinParser.ObjectiveUsageContext) -> Dict:
         node = self._usage_keyword_node("objective_usage", ctx, _members(ctx, "partBodyElement"))
@@ -605,7 +650,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         node = self._usage_keyword_node("actor_usage", ctx, _members(ctx, "partBodyElement"))
         node["value"] = self.visit(ctx.value) if ctx.value is not None else None
         node["defaultValue"] = self.visit(ctx.defaultValue) if ctx.defaultValue is not None else None
-        return node
+        return self._only_visibility_before(ctx, node)
 
     def visitStakeholderUsage(self, ctx: SysMLMinParser.StakeholderUsageContext) -> Dict:
         # `stakeholder s : S;`（concern def本体内のstakeholder宣言）。
@@ -613,7 +658,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         node = self._usage_keyword_node("stakeholder_usage", ctx, _members(ctx, "partBodyElement"))
         node["value"] = self.visit(ctx.value) if ctx.value is not None else None
         node["defaultValue"] = self.visit(ctx.defaultValue) if ctx.defaultValue is not None else None
-        return node
+        return self._only_visibility_before(ctx, node)
 
     def visitEnumDef(self, ctx: SysMLMinParser.EnumDefContext) -> Dict:
         # `enum def X { ... }`。bodyは専用のenumBodyElement（enum-literal・doc）を持つ。
@@ -632,41 +677,27 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
     def visitEnumBodyElement(self, ctx: SysMLMinParser.EnumBodyElementContext) -> Dict:
         return self.visit(ctx.getChild(0))
 
-    def visitEnumLiteralValue(self, ctx: SysMLMinParser.EnumLiteralValueContext) -> Dict:
-        # `low = 0.25;`という裸の名前+値代入形（`RiskMetadata.sysml`）。
-        # `uncl : ClassificationLevel = 0;`のように型節を伴うこともある
-        # （2026-08-28、730件回帰チェックで発見）。
-        # `#Security enum secret : ... = 2;`のような`#Type`プレフィックス
-        # 注釈（2026-08-28、730件回帰チェックで発見）。
-        # `= 60.0;`のように、名前自体を省略した無名リテラルもある
-        # （2026-08-29、730件ベースライン154件エラー要因分析で発見）。
-        prefix_metadata = [
-            _namespace_path_text(a.namespacePath()) for a in ctx.prefixMetadataAnnotation()
-        ]
+    def visitEnumLiteral(self, ctx: SysMLMinParser.EnumLiteralContext) -> Dict:
+        # `low = 0.25;`・`enum 'literal';`・`open { doc ... }`・`uncl : ClassificationLevel = 0;`・
+        # `= 60.0;`（名前なし）・`#Security enum secret = 2;`・`enum d :> c;`
+        type_name, type_names, redefines = self._tail_types(ctx)
         return {
             "type": "enum_literal",
             "name": _optional_simple_name_text(ctx.simpleName()),
-            "type_name": _namespace_path_text(ctx.typeRef) if ctx.typeRef is not None else None,
-            "prefixMetadata": prefix_metadata,
-            "value": self.visit(ctx.value),
-            "children": [self.visit(el) for el in _members(ctx, "enumBodyElement")],
+            "type_name": type_name,
+            **type_names,
+            **({"redefines": redefines} if redefines else {}),
+            "prefixMetadata": [_namespace_path_text(a.namespacePath()) for a in ctx.prefixMetadataAnnotation()],
+            "value": self.visit(ctx.value) if ctx.value is not None else None,
+            "children": [self.visit(el) for el in _members(ctx, "partBodyElement")],
         }
 
-    def visitEnumLiteralBody(self, ctx: SysMLMinParser.EnumLiteralBodyContext) -> Dict:
-        # `enum 'literal';`という明示的キーワード形、`open { doc ... }`という
-        # 裸の名前+body形のいずれも同じ形状で扱う（`enum`キーワードの有無は
-        # AST上区別しない。意味的にどちらも同じenum-literal宣言のため）。
-        prefix_metadata = [
-            _namespace_path_text(a.namespacePath()) for a in ctx.prefixMetadataAnnotation()
-        ]
-        return {
-            "type": "enum_literal",
-            "name": _simple_name_text(ctx.simpleName()),
-            "type_name": _namespace_path_text(ctx.typeRef) if ctx.typeRef is not None else None,
-            "prefixMetadata": prefix_metadata,
-            "value": None,
-            "children": [self.visit(el) for el in _members(ctx, "enumBodyElement")],
-        }
+    def _tail_types(self, ctx) -> Tuple[Optional[str], Dict, list]:
+        """宣言の後半の (型, 2 つ以上あるときの型の一覧, 特化)。"""
+        names = [_namespace_path_text(t) for t in ([ctx.typeRef] if ctx.typeRef is not None else []) + list(ctx.extraTypeRefs)]
+        return (names[0] if names else None, {"type_names": names} if len(names) > 1 else {},
+                self._redefine_list_namespace(ctx.preKind, ctx.preTarget)
+                + self._redefine_list_namespace(ctx.postKind, ctx.postTarget))
 
     def visitEnumUsage(self, ctx: SysMLMinParser.EnumUsageContext) -> Dict:
         # `enum color : ColorKind;`・`enum color1 = ColorKind::blue;`・
@@ -786,6 +817,8 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             kind = "redefines"
         elif kind_token.text == "specializes":
             kind = "specializes"
+        elif kind_token.text in ("crosses", "=>"):
+            kind = "crosses"
         elif kind_token.text in ("::>", "references"):
             # `#cause causeA ::> a;`（CauseAndEffectExample.sysml）のように、
             # `::>`は`references`キーワードの記号形の同義語であり、
@@ -821,6 +854,22 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
                     redefine = _with_extra(redefine, _colon_source("target", paths[0]))
                 result.append(redefine)
         return result
+
+    def visitMemberBodyElement(self, ctx: SysMLMinParser.MemberBodyElementContext) -> Dict:
+        return self.visit(ctx.getChild(0))
+
+    def visitMetadataBodyElement(self, ctx: SysMLMinParser.MetadataBodyElementContext) -> Dict:
+        return self.visit(ctx.getChild(0))
+
+    def visitQualifiedValueStmt(self, ctx: SysMLMinParser.QualifiedValueStmtContext) -> Dict:
+        # `@M { P::M::f = 3; }` は `:>> P::M::f = 3;` と同じ
+        return {
+            "type": "value_binding",
+            "kind": "redefines",
+            "target": _qualified_name_text(ctx.target),
+            "value": self.visit(ctx.value),
+            "children": [],
+        }
 
     def visitValueBindingStmt(self, ctx: SysMLMinParser.ValueBindingStmtContext) -> Dict:
         kind = "redefines" if ctx.kind.text == ":>>" else "subsets"
@@ -1315,7 +1364,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             # partBodyElement自体がこの4種を含むため単純化できる。
             # 2026-08-29、add_nested_packagedef_in_partbody対応中に
             # 連鎖的に発見）。
-            "children": [self.visit(el) for el in _members(ctx, "partBodyElement")],
+            "children": [self.visit(el) for el in _elements_and_result(ctx, "memberBodyElement")],
         }
 
     # --- decision/fork/join/merge/assignment/send action ------------------------
@@ -1323,10 +1372,14 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
     def visitFlowControlNode(self, ctx: SysMLMinParser.FlowControlNodeContext) -> Dict:
         node_type = f"{ctx.kind.text}_node"
         name_ctx = ctx.simpleName()
+        type_name, type_names, redefines = self._tail_types(ctx)
         children = [self.visit(el) for el in _members(ctx, "actionBodyElement")]
         return {
             "type": node_type,
             "name": _simple_name_text(name_ctx) if name_ctx is not None else None,
+            **({"type_name": type_name} if type_name else {}),
+            **type_names,
+            **({"redefines": redefines} if redefines else {}),
             "children": children,
             **({"isThen": True} if ctx.isThen is not None else {}),
             # `#Security fork;`（Metadata_valid.sysml(xpect)）のような
@@ -1346,12 +1399,13 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         return {
             "type": "terminate_stmt",
             "target": _namespace_path_text(ctx.target) if ctx.target is not None else None,
-            "children": [],
+            "children": [self.visit(el) for el in _members(ctx, "actionBodyElement")],
             **({"isThen": True} if ctx.isThen is not None else {}),
         }
 
     def visitAssignmentStmt(self, ctx: SysMLMinParser.AssignmentStmtContext) -> Dict:
         visibility_ctx = ctx.visibilityIndicator()
+        children = [self.visit(el) for el in _members(ctx, "actionBodyElement")]
         return {
             "type": "assignment_stmt",
             "name": _namespace_path_text(ctx.target),
@@ -1365,6 +1419,10 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             **({"assignKeyword": True} if ctx.isAssign is not None else
                # `action c = v;` は値を持つ action の宣言
                {"declaresAction": True} if ctx.isAction is not None else {}),
+            **({"children": children} if children else {}),
+            **_misuse(ctx.isAssign is not None and ctx.op.text != ":=" or ctx.isAssign is None
+                      and (ctx.actionName is not None or ctx.target.getChildCount() > 1),
+                      "代入は `assign x := v;` と書く"),
         }
 
     def _send_action_payload(self, ctx) -> Dict | str | None:
@@ -1378,6 +1436,8 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         if ctx.payloadLiteral is not None:
             # `send "Command" via p;`（文字列を送る。3 つ目の held-out、Bruce Douglass の書籍の例）
             return self.visit(ctx.payloadLiteral)
+        if ctx.payloadExpression is not None:
+            return self.visit(ctx.payloadExpression)
         return {
             "type": "new_instance",
             "name": _namespace_path_text(ctx.newPayloadType),
@@ -1436,8 +1496,17 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             rest["multiplicity"] = self._multiplicity_dict(ctx.leadingMult)
         if ctx.payloadValue() is not None:
             rest["value"] = self.visit(ctx.payloadValue().value)
+        # 参照実装では、宣言（型・特化・値を書く形）の名前は単純名で、型も特化も値も無い `accept x` は型への参照
+        declares = bool(types or rest.get("redefines") or "value" in rest)
+        qualified = ctx.message is not None and len(ctx.message.getText()) != len(ctx.message.start.text)
+        misuse = _misuse(
+            qualified if declares else ctx.message is None or ctx.shortName is not None
+            or spec is not None and any(text in ("ordered", "nonunique") for text in _word_texts(spec)),
+            "accept に書けるのは、型への参照（`accept Sig`・`accept P::Sig`）か、受け取るものの宣言"
+            "（`accept s : Sig`・`accept : Sig`。名前は単純名）",
+        )
         return (ctx.message, types[0] if types else None,
-                {"payload_spec": _with_extra(rest, {"line": ctx.start.line})} if rest else {})
+                {"payload_spec": _with_extra(rest, {"line": ctx.start.line, **misuse})} if rest or misuse else {})
 
     def _accept_action(self, ctx) -> Dict:
         """acceptParameter（受け取るもの・時間や条件・ポート）を持つ accept_action のノード。"""
@@ -1917,26 +1986,30 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         # redefine節任意）の2つを、`ctx.nameRef`（裸参照代替のみで設定される
         # `nameRef=namespacePath`ラベル）の有無で区別する
         # （2026-08-28、730件パース失敗の要因分析で発見）。
-        redefines = self._redefine_list_namespace(ctx.postKind, ctx.postTarget)
+        type_name, type_names, redefines = self._tail_types(ctx)
         if ctx.nameRef is not None:
             by_ctx = ctx.by
             return {
                 "type": "verify_requirement_usage",
                 "name": _namespace_path_text(ctx.nameRef),
-                "type_name": _namespace_path_text(ctx.typeRef) if ctx.typeRef is not None else None,
+                "type_name": type_name,
+                **type_names,
                 # `requirement` の無い形。name は宣言ではなく既存の requirement への参照
                 "referenceForm": True,
                 "by": _namespace_path_text(by_ctx) if by_ctx is not None else None,
+                **_misuse(ctx.preMult is not None, "`verify r` のすぐ後ろに多重度は書けない（`verify requirement x[1] : R;`）"),
+                **_misuse(by_ctx is not None, "verify に `by` は書けない（`verify r;`）。検証するものは、verification case の"
+                                              "subject で示す"),
                 **_colon_source("name", ctx.nameRef),
                 **_colon_source("by", by_ctx),
                 "redefines": redefines,
                 "children": [self.visit(el) for el in _members(ctx, "partBodyElement")],
             }
-        type_ctx = ctx.typeRef
         return {
             "type": "verify_requirement_usage",
             "name": _optional_simple_name_text(ctx.simpleName()),
-            "type_name": _namespace_path_text(type_ctx) if type_ctx is not None else None,
+            "type_name": type_name,
+            **type_names,
             "by": None,
             "redefines": redefines,
             "children": [self.visit(el) for el in _members(ctx, "partBodyElement")],
@@ -1966,11 +2039,12 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             redefines = self._redefine_list_namespace(ctx.preKind, ctx.preTarget) + self._redefine_list_namespace(
                 ctx.postKind, ctx.postTarget
             )
-            declares = any(child.getText() == "requirement" for child in ctx.getChildren())
             return {
                 "type": "satisfy_requirement_usage",
                 "is_negated": is_negated,
-                "name": _namespace_path_text(ctx.nameRef) if ctx.nameRef is not None else None,
+                **({"shortName": ctx.shortName.text} if ctx.shortName is not None else {}),
+                "name": (_namespace_path_text(ctx.nameRef) if ctx.nameRef is not None
+                         else _optional_simple_name_text(ctx.simpleName())),
                 "type_name": type_names[0] if type_names else None,
                 **({"type_names": type_names} if len(type_names) > 1 else {}),
                 "by": _namespace_path_text(ctx.by) if ctx.by is not None else None,
@@ -1978,7 +2052,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
                 **_colon_source("by", ctx.by),
                 **({"redefines": redefines} if redefines else {}),
                 "children": [self.visit(el) for el in _members(ctx, "partBodyElement")],
-                **({"declaresRequirement": True} if declares else {}),
+                **({"declaresRequirement": True} if ctx.isRequirement is not None else {}),
             }
         type_ctx = ctx.ID()
         return {
@@ -1998,6 +2072,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         prefix_metadata = [
             _namespace_path_text(a.namespacePath()) for a in ctx.prefixMetadataAnnotation()
         ]
+        type_name, type_names, redefines = self._tail_types(ctx)
         return {
             "type": "require_usage",
             "kind": ctx.kind.text,
@@ -2007,9 +2082,12 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             # 対応中に発見）。
             "name": _namespace_path_text(ctx.target),
             **_colon_source("name", ctx.target),
-            "multiplicity": self._multiplicity_dict(ctx.multiplicitySpec()),
+            **({"type_name": type_name} if type_name else {}),
+            **type_names,
+            "multiplicity": self._multiplicity_dict(ctx.preMult),
+            **({"redefines": redefines} if redefines else {}),
             "prefixMetadata": prefix_metadata,
-            "children": [self.visit(el) for el in _members(ctx, "partBodyElement")],
+            "children": [self.visit(el) for el in _calc_elements(ctx)],
         }
 
     # --- フェーズ2: requirement の doc ------------------------------------------
@@ -2110,14 +2188,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         # Behavior-1.sysml）のように、`;`終端の代わりにdocのみのbodyが
         # 付くことがある（transitionStmtと同型。2026-08-29、
         # add_successionstmt_body対応中に発見）。
-        children = [
-            self.visit(child)
-            for child in ctx.getChildren()
-            if isinstance(
-                child,
-                (SysMLMinParser.DocumentationStmtContext, SysMLMinParser.BareDocCommentContext),
-            )
-        ]
+        children = [self.visit(el) for el in _members(ctx, "partBodyElement")]
         return {
             "type": "succession",
             "firstEnd": self.visit(ctx.firstEnd),
@@ -2145,11 +2216,11 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             # ペイロード型節`of Type`を持つこともある（2026-08-31、
             # add_successionusageflow_of_type_clause対応中に発見）。
             **({"item_type": _namespace_path_text(ctx.itemType)} if ctx.itemType is not None else {}),
-            "fromEnd": _namespace_path_text(ctx.fromEnd),
-            "toEnd": _namespace_path_text(ctx.toEnd),
+            "fromEnd": _namespace_path_text(ctx.fromEnd) if ctx.fromEnd is not None else None,
+            "toEnd": _namespace_path_text(ctx.toEnd) if ctx.toEnd is not None else None,
             **_colon_source("fromEnd", ctx.fromEnd),
             **_colon_source("toEnd", ctx.toEnd),
-            "children": [],
+            "children": [self.visit(el) for el in _members(ctx, "partBodyElement")],
         }
 
     def visitSuccessionUsageFirstThen(self, ctx: SysMLMinParser.SuccessionUsageFirstThenContext) -> Dict:
@@ -2194,9 +2265,10 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         # 要因分析で発見）。既存のexact-equality辞書テストを壊さないよう、
         # 無い場合はキー自体を省略する。
         visibility_ctx = ctx.visibilityIndicator()
+        children = [self.visit(el) for el in _members(ctx, "partBodyElement")]
         return {
             "type": "first_stmt",
-            "name": _qualified_name_text(ctx.target),
+            "name": _namespace_path_text(ctx.target) if "$" in ctx.target.getText() else _path_text(ctx.target),
             **(
                 {"guard": self.visit(ctx.guard), "thenTarget": _qualified_name_text(ctx.thenTarget)}
                 if ctx.guard is not None
@@ -2207,6 +2279,9 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             # 発見）。既存のexact-equality辞書テストを壊さないよう、無い
             # 場合はキー自体を省略する。
             **({"visibility": visibility_ctx.getText()} if visibility_ctx is not None else {}),
+            **({"children": children} if children else {}),
+            **_misuse(ctx.guard is None and any(child.getText() == "." for child in ctx.target.getChildren()),
+                      "`first` だけの文には `.` の連鎖を書けない（`first a.b then c;` のように、続きと一緒に書く）"),
         }
 
     def visitBareThenStmt(self, ctx: SysMLMinParser.BareThenStmtContext) -> Dict:
@@ -2259,6 +2334,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
                 "type_name": None,
                 "redefines": [],
                 "assign": self.visit(ctx.assign),
+                **_misuse(ctx.assign.isAssign is None, _NO_ASSIGN_KEYWORD),
                 "children": [],
             }
         # `entry send new CallGiveItems("All the items") via apisp.APIS_HTTP;`
@@ -2266,20 +2342,17 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         # 同型、2026-08-29、add_ahfnorwaytopics_composite_gaps対応中に発見）。
         if ctx.inlineSendOrAccept() is not None:
             return self._inline_action("entry_action", ctx)
-        # `entry action entryAction :>> 'entry';`（States.sysml）のように
-        # 型節・redefine節も持つ（対象は`entry`自体が予約語のためQUOTED_NAME
-        # で囲む）。`entry performSelfTest{ in vehicle = operatingVehicle; }`
-        # （State Actions.sysml）のように、`;`終端の代わりに
-        # `{ actionBodyElement* }`本体を持つこともある（2026-08-29、235件
-        # パース失敗の要因分析で発見）。
-        id_ctx = ctx.ID()
+        # `entry;`・`entry action a : A;`（宣言）・`entry a;`（既存の action への参照）。後ろには普通の宣言と同じものを書ける
+        type_name, type_names, redefines = self._tail_types(ctx)
         return {
             "type": "entry_action",
             "kind": "entry",
-            "action_reference": _optional_qualified_name_text(ctx.qualifiedName()),
-            **({"declaresAction": True} if getattr(ctx, "isAction", None) is not None else {}),
-            "type_name": id_ctx.getText() if id_ctx is not None else None,
-            "redefines": self._redefine_list_namespace(ctx.postKind, ctx.postTarget),
+            "action_reference": (_qualified_name_text(ctx.ref) if ctx.ref is not None
+                                 else _optional_simple_name_text(ctx.simpleName())),
+            **({"declaresAction": True} if ctx.isAction is not None else {}),
+            "type_name": type_name,
+            **type_names,
+            "redefines": redefines,
             "assign": None,
             "children": [self.visit(el) for el in _members(ctx, "actionBodyElement")],
         }
@@ -2307,38 +2380,50 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
                 "redefines": [],
                 "send": None,
                 "assign": self.visit(ctx.assign),
+                **_misuse(ctx.assign.isAssign is None, _NO_ASSIGN_KEYWORD),
                 "children": [],
             }
-        id_ctx = ctx.ID()
+        # `do;`・`do action a : A;`（宣言）・`do a;`（既存の action への参照）。後ろには普通の宣言と同じものを書ける
+        type_name, type_names, redefines = self._tail_types(ctx)
         return {
             "type": "do_action",
             "kind": "do",
-            "action_reference": _optional_qualified_name_text(ctx.qualifiedName()),
-            **({"declaresAction": True} if getattr(ctx, "isAction", None) is not None else {}),
-            "type_name": id_ctx.getText() if id_ctx is not None else None,
-            "redefines": self._redefine_list_namespace(ctx.postKind, ctx.postTarget),
+            "action_reference": (_qualified_name_text(ctx.ref) if ctx.ref is not None
+                                 else _optional_simple_name_text(ctx.simpleName())),
+            **({"declaresAction": True} if ctx.isAction is not None else {}),
+            "type_name": type_name,
+            **type_names,
+            "redefines": redefines,
             "send": None,
             "assign": None,
-            # `do action providePower { ... }`（State Actions.sysml）のように、
-            # `;`終端の代わりに`{ actionBodyElement* }`本体を持つことも
-            # ある（2026-08-29、235件パース失敗の要因分析で発見）。
             "children": [self.visit(el) for el in _members(ctx, "actionBodyElement")],
         }
 
     def visitExitActionMember(self, ctx: SysMLMinParser.ExitActionMemberContext) -> Dict:
         if ctx.inlineSendOrAccept() is not None:
             return self._inline_action("exit_action", ctx)
-        id_ctx = ctx.ID()
+        if ctx.assign is not None:
+            return {
+                "type": "exit_action",
+                "kind": "exit",
+                "action_reference": None,
+                "type_name": None,
+                "redefines": [],
+                "assign": self.visit(ctx.assign),
+                **_misuse(ctx.assign.isAssign is None, _NO_ASSIGN_KEYWORD),
+                "children": [],
+            }
+        # `exit;`・`exit action a : A;`（宣言）・`exit a;`（既存の action への参照）。後ろには普通の宣言と同じものを書ける
+        type_name, type_names, redefines = self._tail_types(ctx)
         return {
             "type": "exit_action",
             "kind": "exit",
-            "action_reference": _optional_qualified_name_text(ctx.qualifiedName()),
-            **({"declaresAction": True} if getattr(ctx, "isAction", None) is not None else {}),
-            "type_name": id_ctx.getText() if id_ctx is not None else None,
-            "redefines": self._redefine_list_namespace(ctx.postKind, ctx.postTarget),
-            # `exit action applyParkingBrake { ... }`（State Actions.sysml）
-            # のように、`;`終端の代わりに`{ actionBodyElement* }`本体を
-            # 持つこともある（2026-08-29、235件パース失敗の要因分析で発見）。
+            "action_reference": (_qualified_name_text(ctx.ref) if ctx.ref is not None
+                                 else _optional_simple_name_text(ctx.simpleName())),
+            **({"declaresAction": True} if ctx.isAction is not None else {}),
+            "type_name": type_name,
+            **type_names,
+            "redefines": redefines,
             "children": [self.visit(el) for el in _members(ctx, "actionBodyElement")],
         }
 
@@ -2397,22 +2482,25 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
                        else {"send": self._inline_send(inline_ctx)}),
                     **({"children": body} if body and not accepts else {}),
                 }
-            elif effect_ctx.effect is not None:
-                # `do action undockFromStation : UndockFromStation
-                # {in undockCommand = ...;}`（MiningFrigate.sysml）のように、
-                # 無名参照だけでなく型節・インライン本体を持つ名前付き
-                # アクション定義も取りうる（entry/do/exitActionMemberと
-                # 同型の設計。2026-09、参照実装比較レポートで発見）。
+            else:
+                # `do x`（既存の action への参照）と、`do action undockFromStation : UndockFromStation
+                # {in undockCommand = ...;}`（宣言。MiningFrigate.sysml）。後ろには普通の宣言と同じものを書ける
+                self._adopt_tail(effect_ctx)
+                type_name, type_names, redefines = self._tail_types(effect_ctx)
+                multiplicity = effect_ctx.preMult or effect_ctx.midMult or effect_ctx.postMult or effect_ctx.lateMult
+                value = effect_ctx.value or effect_ctx.defaultValue
                 effect = _with_extra({
                     "kind": "effect",
-                    "action_reference": _namespace_path_text(effect_ctx.effect),
-                    "type_name": _namespace_path_text(effect_ctx.typeRef)
-                    if effect_ctx.typeRef is not None
-                    else None,
+                    "action_reference": (_namespace_path_text(effect_ctx.effect) if effect_ctx.effect is not None
+                                         else _optional_simple_name_text(effect_ctx.simpleName())),
+                    "type_name": type_name,
+                    **type_names,
+                    **({"redefines": redefines} if redefines else {}),
+                    **({"multiplicity": self._multiplicity_dict(multiplicity)} if multiplicity is not None else {}),
+                    **({"value": self.visit(value)} if value is not None else {}),
                     "children": [self.visit(el) for el in _members(effect_ctx, "actionBodyElement")],
                 }, {**_colon_source("action_reference", effect_ctx.effect),
-                    **({"declaresAction": True} if any(c.getText() == "action" for c in effect_ctx.getChildren()) else {})})
-
+                    **({"declaresAction": True} if effect_ctx.isAction is not None else {})})
         return trigger, guard, effect
 
     def visitTransitionStmt(self, ctx: SysMLMinParser.TransitionStmtContext) -> Dict:
@@ -2453,6 +2541,9 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         trigger, guard, effect = self._transition_trigger_guard_effect(ctx)
         return {
             "type": "transition",
+            "continues": True,
+            **_misuse(ctx.transitionTrigger() is None and ctx.guard is None,
+                      "`do` だけの遷移は書けない（`transition first a do x then b;` と書く）"),
             "name": None,
             "source": None,
             "target": _namespace_path_text(ctx.target),
@@ -2469,6 +2560,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         # （_check_transitionはsource=Noneの場合チェックをスキップする）。
         return {
             "type": "transition",
+            "continues": True,
             "name": None,
             "source": None,
             "target": _qualified_name_text(ctx.target),
@@ -2614,7 +2706,21 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             "defaultValue": self.visit(ctx.defaultValue) if ctx.defaultValue is not None else None,
             "variability": ctx.variability.text if ctx.variability is not None else None,
             "children": children,
+            **_misuse(ctx.variability is not None and ctx.variability.text == "variant" and self._is_bad_variant(ctx),
+                      "`variant` の後ろには、既存の usage の名前（`variant x;`）か、キーワードのある宣言"
+                      "（`variant part x = v;`）を書く"),
         }
+
+    def _is_bad_variant(self, ctx) -> bool:
+        """キーワードの無い `variant ...` のうち、参照でないもの（`variant x = v;`・`variant x[1];`・`variant;`）。"""
+        if ctx.isRef is not None:
+            return False
+        if ctx.isAbstract is not None or ctx.isConstant is not None or ctx.isDerived is not None \
+                or ctx.prefixMetadataAnnotation():
+            return True
+        name = ctx.ref or ctx.simpleName()
+        return (name is None or ctx.shortName is not None or ctx.value is not None or ctx.defaultValue is not None
+                or any(m is not None for m in (ctx.preMult, ctx.midMult, ctx.postMult, ctx.lateMult)))
 
     # --- フェーズ2続き: import -----------------------------------------------------
 
@@ -2744,6 +2850,8 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             **({"filter": filter_expr} if filter_expr is not None else {}),
             "children": [],
         }
+        expose_node = _with_extra(expose_node, _misuse("." in _path_text(ctx.namespacePath()),
+                                                       "expose には `.` の連鎖を書けない（`expose P::a::b;` のように `::` で書く）"))
         self._register(ctx, expose_node)
         return {"type": "special_stmt", "children": [expose_node]}
 
@@ -2863,7 +2971,10 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         cross_target = (
             _qualified_name_text(ctx.crossTarget) if ctx.crossTarget is not None else None
         )
+        if ctx.directKind is not None and ctx.directKind.text in ("crosses", "=>"):
+            cross_target, direct_reference = _path_text(ctx.directTarget), None  # `end a => b.x;` は参照ではない
         return {
+            **_misuse(bool(prefix_metadata) and ctx.isRef is not None, "`end` の後ろに、注釈（`#M`）と `ref` の両方は書けない"),
             "type": "connection_end_member",
             "name": inner_name or end_name,
             "endName": end_name,
@@ -2875,7 +2986,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             "redefines": redefines,
             "prefixMetadata": prefix_metadata,
             "reference": direct_reference,
-            **_colon_source("reference", ctx.directTarget),
+            **(_colon_source("reference", ctx.directTarget) if direct_reference is not None else {}),
             **({"referenceMultiplicity": direct_reference_mult} if direct_reference_mult is not None else {}),
             **({"crosses": cross_target} if cross_target is not None else {}),
             # `end :>> source = producer.publicationPort;`
@@ -3118,20 +3229,26 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             "right": self.visit(right),
         }
 
+    def _unary(self, ctx, op: str) -> Dict:
+        operand = ctx.expression()
+        return {"type": "unary_expr", "op": op, "operand": self.visit(operand),
+                **_misuse(isinstance(operand, _UNARY_CONTEXTS),
+                          f"単項演算子を続けて書けない（`{op}({operand.getText()})` のように括弧を付ける）")}
+
     def visitUnaryMinusExpr(self, ctx: SysMLMinParser.UnaryMinusExprContext) -> Dict:
-        return {"type": "unary_expr", "op": "-", "operand": self.visit(ctx.expression())}
+        return self._unary(ctx, "-")
 
     def visitUnaryPlusExpr(self, ctx: SysMLMinParser.UnaryPlusExprContext) -> Dict:
-        return {"type": "unary_expr", "op": "+", "operand": self.visit(ctx.expression())}
+        return self._unary(ctx, "+")
 
     def visitNotExpr(self, ctx: SysMLMinParser.NotExprContext) -> Dict:
-        return {"type": "unary_expr", "op": "not", "operand": self.visit(ctx.expression())}
+        return self._unary(ctx, "not")
 
     def visitBitwiseNotExpr(self, ctx: SysMLMinParser.BitwiseNotExprContext) -> Dict:
         # `filter ~(as A).z;`・`x = ~3;`（MetadataUsage_Invalid.sysml）
         # というKerMLのビット否定/補数単項演算子（2026-09、参照実装比較
         # レポートで発見）。
-        return {"type": "unary_expr", "op": "~", "operand": self.visit(ctx.expression())}
+        return self._unary(ctx, "~")
 
     def visitParenExpr(self, ctx: SysMLMinParser.ParenExprContext) -> Dict:
         # 括弧はグルーピングのみの意味なので、内側の式をそのまま返す。
@@ -3306,6 +3423,16 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             "param": param,
             "body": self.visit(body_ctx.expression()),
             "children": [self.visit(el) for el in _members(body_ctx, "partBodyElement")],
+        }
+
+    def visitBodyExpr(self, ctx: SysMLMinParser.BodyExprContext) -> Dict:
+        # `{1}`・`{in x; x}`・`{}`（式の本体そのものを値にする。公式文法の BodyExpression）
+        body_ctx = ctx.arrowLambdaBody()
+        return {
+            "type": "body_expr",
+            "param": _lambda_param(body_ctx.lambdaParam()) if body_ctx is not None else None,
+            "body": self.visit(body_ctx.expression()) if body_ctx is not None else None,
+            "children": [self.visit(el) for el in _members(body_ctx, "partBodyElement")] if body_ctx is not None else [],
         }
 
     def visitSelectFilterExpr(self, ctx: SysMLMinParser.SelectFilterExprContext) -> Dict:
@@ -3520,6 +3647,8 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         }
         if not any(child.getText() == "constraint" for child in ctx.getChildren()):
             inner["referenceForm"] = True  # `assert c;` は既存の constraint への参照
+            inner.update(_misuse(ctx.value is not None or ctx.defaultValue is not None,
+                                 "`assert c` に値は書けない（値を持つ宣言は `assert constraint c = v;`）"))
         inner = _move_extra(inner)
         self._register(ctx, inner)
         return {"type": "constraint_stmt", "children": [inner]}
@@ -3586,6 +3715,8 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             body_ctxs = _members(ctx, "actionBodyElement")
         elif hasattr(ctx, "caseBody"):
             body_ctxs = _members(ctx, "caseBodyElement")
+        elif hasattr(ctx, "metadataBody"):
+            body_ctxs = _members(ctx, "metadataBodyElement")
         else:
             body_ctxs = _members(ctx, "partBodyElement")
         # `metadata engineSelectionRationale : Rationale about engine4cyl
@@ -3699,15 +3830,17 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         # asElementTable { ... }`（ViewTest.sysml他）。`rendering`キーワードは
         # 新規rendering usageのインライン宣言か、既存/ライブラリ組み込み
         # renderingへの単純な参照かを区別するフラグとして残す。
+        type_name, type_names, redefines = self._tail_types(ctx)
         return {
             "type": "render_stmt",
             # `render rendering :>> asTable;` のように名前が無いことがある（2026-11-05、3 つ目の held-out）
-            "name": _namespace_path_text(ctx.ref) if ctx.ref is not None else None,
+            "name": _namespace_path_text(ctx.ref) if ctx.ref is not None else _optional_simple_name_text(ctx.simpleName()),
             **_colon_source("name", ctx.ref),
             "isRendering": ctx.isRendering is not None,
-            "type_name": _namespace_path_text(ctx.typeRef) if ctx.typeRef is not None else None,
-            "multiplicity": self._multiplicity_dict(ctx.multiplicitySpec()),
-            **({"redefines": self._redefine_list_namespace(ctx.postKind, ctx.postTarget)} if ctx.postKind else {}),
+            "type_name": type_name,
+            **type_names,
+            "multiplicity": self._multiplicity_dict(ctx.preMult),
+            **({"redefines": redefines} if redefines else {}),
             "children": [self.visit(el) for el in _members(ctx, "partBodyElement")],
         }
 
@@ -3732,7 +3865,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             **({"about": [_namespace_path_text(t) for t in about_targets]} if about_targets else {}),
             # `@tag1 : TwoColumnTag { }` の宣言名（2026-11-05、3 つ目の held-out）
             **({"declaredName": _simple_name_text(ctx.declaredName)} if ctx.declaredName is not None else {}),
-            "children": [self.visit(el) for el in _members(ctx, "partBodyElement")],
+            "children": [self.visit(el) for el in _members(ctx, "metadataBodyElement")],
         }
 
     # --- フェーズ2続き: comment / documentation / textual representation (8.2.2.4) --
@@ -3841,7 +3974,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         try:
             return int(text)
         except ValueError:
-            return text
+            return text  # 名前（`[n]`・`[P::n]`）か、自然数でないリテラル（`[1.5]`・`["a"]`）
 
     def _multiplicity_dict(self, spec_ctx):
         """MultiplicitySpecContext(bracket + 任意のordered/nonunique修飾子)から
@@ -3872,7 +4005,10 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         modifiers_ctx = spec_ctx.multiplicityModifiers()
         is_ordered = modifiers_ctx is not None and modifiers_ctx.ordered is not None
         is_unique = modifiers_ctx is None or modifiers_ctx.nonunique is None
-        return {"size": size, "is_ordered": is_ordered, "is_unique": is_unique}
+        null = isinstance(size, dict) and "null" in (size["min"], size["max"])
+        multiplicity = {"size": size, "is_ordered": is_ordered, "is_unique": is_unique}
+        return _with_extra(multiplicity, {"line": spec_ctx.start.line, **_misuse(null, "多重度に null は書けない")}
+                           if null else {})
 
     def visitImportStmt(self, ctx: SysMLMinParser.ImportStmtContext) -> Dict:
         # `**`べき乗演算子の追加（2026-08-29）により`::**`は単一の`**`
@@ -3965,12 +4101,10 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         # X への参照（OwnedReferenceSubsetting）。`event occurrence x;`が宣言。
         # リンターが区別できるよう印を残す（2026-09-24）。既存の exact-equality
         # 辞書テストを壊さないよう、宣言形ではキー自体を省略する。
-        has_occurrence_keyword = any(child.getText() == "occurrence" for child in ctx.getChildren())
-        is_reference = ctx.name is not None and not has_occurrence_keyword
         return {
             "type": "event_occurrence_usage",
             **({"shortName": ctx.shortName.text} if ctx.shortName is not None else {}),
-            "name": _namespace_path_text(ctx.name) if ctx.name is not None else None,
+            "name": _namespace_path_text(ctx.name) if ctx.name is not None else _optional_simple_name_text(ctx.simpleName()),
             **_colon_source("name", ctx.name),
             "direction": direction_ctx.getText() if direction_ctx is not None else None,
             "type_name": _namespace_path_text(ctx.typeRef) if ctx.typeRef is not None else None,
@@ -3982,7 +4116,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             "ownedReferenceSubsetting": None,
             "children": [self.visit(el) for el in _members(ctx, "partBodyElement")],
             **({"isThen": True} if ctx.isThen is not None else {}),
-            **({"isReference": True} if is_reference else {}),
+            **({"isReference": True} if ctx.isOccurrence is None else {}),
         }
 
     def visitExhibitStateUsageStmt(self, ctx: SysMLMinParser.ExhibitStateUsageStmtContext) -> Dict:
@@ -3991,12 +4125,13 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         # （2026-08-29、235件パース失敗の要因分析で発見）。`state`付き代替
         # には無い`ref`の有無で代替を判別する。
         if ctx.ref is not None:
-            redefines = self._redefine_list_namespace(ctx.postKind, ctx.postTarget)
+            type_name, type_names, redefines = self._tail_types(ctx)
             return {
                 "type": "exhibit_state_usage",
                 "name": _namespace_path_text(ctx.ref),
                 **_colon_source("name", ctx.ref),
-                "type_name": None,
+                "type_name": type_name,
+                **type_names,
                 # `state` の無い形。name は既存の state への参照
                 "referenceForm": True,
                 "redefines": redefines,
@@ -4060,7 +4195,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             "type_name": _namespace_path_text(ctx.typeRef) if ctx.typeRef is not None else None,
             **({"type_names": [_namespace_path_text(t) for t in [ctx.typeRef, *ctx.extraTypeRefs]]}
                if ctx.extraTypeRefs else {}),
-            "children": [self.visit(el) for el in _members(ctx, "partBodyElement")],
+            "children": [self.visit(el) for el in _elements_and_result(ctx, "memberBodyElement")],
         }
 
     def visitFrameStatement(self, ctx: SysMLMinParser.FrameStatementContext) -> Dict:
@@ -4069,18 +4204,20 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         # （DontPanic-SysMLv2-Batmobile.sysml）のように、requirement/
         # concern/viewpoint定義本体内でframed concern参照を宣言する
         # `frame`文（2026-08-29、235件パース失敗の要因分析で発見）。
+        type_name, type_names, redefines = self._tail_types(ctx)
         return {
             "type": "frame_statement",
             "isConcern": ctx.isConcern is not None,
             # `frame StakeholderReqPkg::CommandValidation;`（修飾名で既存の concern を参照する。3 つ目の held-out）
-            "name": _namespace_path_text(ctx.name) if ctx.name is not None else None,
-            **_colon_source("name", ctx.name),
-            "multiplicity": self._multiplicity_dict(ctx.multiplicitySpec()),
-            "type_name": _namespace_path_text(ctx.typeRef) if ctx.typeRef is not None else None,
+            "name": _namespace_path_text(ctx.ref) if ctx.ref is not None else _optional_simple_name_text(ctx.simpleName()),
+            **_colon_source("name", ctx.ref),
+            "multiplicity": self._multiplicity_dict(ctx.preMult),
+            "type_name": type_name,
+            **type_names,
             # `frame WorkoutUsabilityNeed { ... }`（本体のある形）
             **({"children": [self.visit(el) for el in _members(ctx, "partBodyElement")]} if _members(ctx, "partBodyElement") else {}),
             # `frame p :>> A::b :> C::d;`（既存の完全一致のテストを壊さないよう、無ければキーを足さない）
-            **({"redefines": self._redefine_list_namespace(ctx.postKind, ctx.postTarget)} if ctx.postKind else {}),
+            **({"redefines": redefines} if redefines else {}),
         }
 
     def visitBareIncludeStmt(self, ctx: SysMLMinParser.BareIncludeStmtContext) -> Dict:
@@ -4088,16 +4225,18 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         # `include 'add fuel'[0..*] { ... }`（Use Case Usage Example.sysml）
         # のように、`use case`キーワードを完全に省略した裸のinclude短縮形
         # （2026-08-29、235件パース失敗の要因分析で発見）。
+        type_name, type_names, redefines = self._tail_types(ctx)
         return {
             "type": "include_use_case_usage",
             "name": _namespace_path_text(ctx.ref),
             "referenceForm": True,  # `include use case c;` は宣言、`include c;` は参照
             **_colon_source("name", ctx.ref),
-            "type_name": None,
-            "multiplicity": self._multiplicity_dict(ctx.multiplicitySpec()),
-            "redefines": [],
+            "type_name": type_name,
+            **type_names,
+            "multiplicity": self._multiplicity_dict(ctx.preMult),
+            "redefines": redefines,
             "inheritance": None,
-            "children": [self.visit(el) for el in _members(ctx, "partBodyElement")],
+            "children": [self.visit(el) for el in _elements_and_result(ctx, "caseBodyElement")],
             **({"isThen": True} if ctx.isThen is not None else {}),
         }
 
@@ -4169,6 +4308,8 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         children = [self.visit(el) for el in _members(ctx, "partBodyElement")]
         multiplicity = {"size": None, "is_ordered": False, "is_unique": True} if ctx.emptyMult is not None else None
         return {
+            **_misuse(bool(ctx.prefixMetadataAnnotation()) and not ctx.postAnnotations,
+                      "注釈は `individual` の後ろに書く（`individual #M def D;`）"),
             "type": "individual_def",
             "name": _optional_simple_name_text(ctx.simpleName()),
             "multiplicity": multiplicity,

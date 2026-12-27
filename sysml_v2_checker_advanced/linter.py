@@ -8,7 +8,7 @@ import itertools
 import re
 from typing import Dict, List, Sequence, Set
 
-from . import declaration_rules, library_index, scope_resolver, validation_rules
+from . import declaration_rules, library_index, member_rules, scope_resolver, validation_rules
 from .antlr_transformer import extra_of
 from .constants import (
     BUILTIN_TYPES,
@@ -77,7 +77,7 @@ _NOT_A_PREDECESSOR_TYPES = {"documentation", "comment", "param", "calc_parameter
 _NON_OCCURRENCE_USAGE_TYPES = {"attribute_usage", "enumeration_usage", "reference_usage"}
 
 # actor を所有できる要素の AST の型名に含まれる語（_check_official_syntax_constraints）
-_ACTOR_OWNER_WORDS = ("requirement", "concern", "viewpoint", "case", "satisfy", "verify", "objective")
+_ACTOR_OWNER_WORDS = ("requirement", "concern", "viewpoint", "case", "satisfy", "verify", "objective", "frame")
 
 
 class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, StateMachineRulesMixin, CaseAndViewRulesMixin, TypeAndInheritanceRulesMixin, UsageAndExpressionRulesMixin, ActionBehaviorRulesMixin, ConnectionAndAnnotationRulesMixin):
@@ -309,9 +309,6 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
         # たどる必要があるため、祖先をたどれる全木走査で行う。
         self._check_flow_ends(ast)
 
-        # 第14.65パス: succession の参照先が外側の要素を直接指していないか（2026-09-25）
-        self._check_succession_ends_accessible(ast)
-
         # 第14.7パス: sequence ビューに描かれない message（warning、2026-09-24）
         self._check_message_ends_for_sequence_view(ast)
 
@@ -388,6 +385,7 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
         self._check_usage_kinds_scoped(ast, known_external_types)
         self._check_accessible_features_scoped(ast, known_external_types)
         self._check_pilot_validations(ast, known_external_types)
+        self._check_statement_places(ast)
 
     def _check_pilot_validations(self, ast: Dict, known_external_types: Set[str] | None = None) -> None:
         """参照実装の個別の検証ルール（段階 D、validation_rules.py・declaration_rules.py）。
@@ -406,6 +404,15 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
             if message.startswith(declaration_rules.RELATED_ELEMENTS):
                 self._check_at_least_two_related_elements(node, message)
             else:
+                self.issues.append(LintIssue(SEVERITY_ERROR, message, node, line=extra_of(node, "line")))
+
+    def _check_statement_places(self, ast: Dict) -> None:
+        """参照実装の文法が、その本体には認めない文と、認めない書き方（member_rules.py）。"""
+        already = {id(issue.node) for issue in self.issues
+                   if issue.severity == SEVERITY_ERROR and issue.node and "公式文法では構文エラー" in issue.message}
+        for node, message in member_rules.member_violations(ast):
+            if id(node) not in already:
+                already.add(id(node))
                 self.issues.append(LintIssue(SEVERITY_ERROR, message, node, line=extra_of(node, "line")))
 
     def _check_at_least_two_related_elements(self, node: Dict, message: str) -> None:

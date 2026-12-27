@@ -229,7 +229,7 @@ def test_antlr_expose_simple_produces_compatible_superset_of_old_lark():
         ],
     }
     issues = lint_ast(ast)
-    assert len(issues) == 1  # Qが未定義のためエラーになる想定
+    assert len(issues) == 2  # Q が未定義。expose は view の usage の本体にだけ書ける
 
 
 def test_antlr_connection_def_uses_flat_children_not_old_lark_nesting():
@@ -3635,7 +3635,9 @@ def test_antlr_braced_default_expression():
     )
     braced_node = braced_ast["children"][0]["params"][0]
     assert braced_node["name"] == "whileTest"
-    assert braced_node["defaultValue"] == {"type": "literal", "literal_type": "boolean", "value": True}
+    assert braced_node["defaultValue"] == {
+        "type": "body_expr", "param": None, "body": {"type": "literal", "literal_type": "boolean", "value": True}, "children": [],
+    }
     assert braced_node["children"] == [
         {"type": "documentation", "identification": None, "locale": None, "body": "c", "children": []},
     ]
@@ -8767,11 +8769,13 @@ def test_antlr_accept_action_do_action_body_in_state():
         "}"
     )
     children = ast["children"][0]["children"]
-    accept_node = next(c for c in children if c["type"] == "accept_action")
-    assert accept_node["message"] == "cl"
-    assert accept_node["message_type"] == "CallGiveItems"
-    assert accept_node["port"] == "tellu.APIS_HTTP"
-    assert [c["type"] for c in accept_node["children"]] == ["first_stmt", "send_action"]
+    # `accept … do action { … } then x;` は 1 つの遷移（以前は accept と then に分かれていた。2026-12-27）
+    transition = next(c for c in children if c["type"] == "transition")
+    assert transition["trigger"] == {
+        "kind": "trigger", "reference": "cl", "type_name": "CallGiveItems", "via": "tellu::APIS_HTTP",
+    }
+    assert transition["target"] == "WaitOnData"
+    assert [c["type"] for c in transition["effect"]["children"]] == ["first_stmt", "send_action"]
 
     # 既存の`;`終端形（"children"キー自体が無いこと）が引き続き機能することを確認する。
     semi_ast = parse_sysml_antlr(

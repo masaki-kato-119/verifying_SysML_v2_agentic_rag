@@ -234,6 +234,13 @@ def declaration_violations(ast: dict, external_names: Optional[Iterable[str]] = 
                 count = max(count, inherited)
         return count
 
+    def check_crossing(node: dict) -> None:
+        """「Cross subsetting must be owned by one of two or more end features」: `crosses` は端だけに書ける。"""
+        if node.get("type") != "connection_end_member" and not node.get("isEnd") and any(
+                isinstance(entry, dict) and entry.get("kind") == "crosses" for entry in node.get("redefines") or []):
+            out.append((node, "Cross subsetting must be owned by one of two or more end features. "
+                              "`crosses`（`=>`）は、2 つ以上ある端（`end`）にだけ書ける"))
+
     def check_related_elements(node: dict, owner: Scope, element: Optional[Scope]) -> None:
         """「Must have at least two related elements」: abstract でない接続は 2 つ以上の要素を結ぶ。
 
@@ -444,6 +451,7 @@ def declaration_violations(ast: dict, external_names: Optional[Iterable[str]] = 
         if node_type:
             check_specialization(node, owner, element)
             check_redefinition(node, owner, element, container)
+            check_crossing(node)
             check_related_elements(node, owner, element)
             check_variable(node, container, container_owner)
             check_placement(node, container)
