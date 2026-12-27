@@ -216,7 +216,8 @@ _EXTRA_LINE_SUFFIX = "_line"
 # 無い `entry x;` は既存の action への参照。Pilot 0.63.0 で確認、2026-10-23）
 # continues: state の本体の `then x;`・`accept T then x;`（直前の要素からの遷移。`transition` の無い形）
 # misuse: 文法では受け付けるが、参照実装では構文エラーになる書き方の説明（member_rules が指摘する。2026-12-27）
-_EXTRA_KEYS = frozenset({"referenceForm", "declaresAction", "assignKeyword", "messageTyped", "isInitial", "misuse", "continues"})
+_EXTRA_KEYS = frozenset({"referenceForm", "declaresAction", "assignKeyword", "messageTyped", "isInitial", "misuse", "continues",
+                         "afterParameter"})
 
 
 # 宣言の規則が共通に持つラベル（_fill_declaration）
@@ -1225,19 +1226,35 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
 
     # --- フェーズ2: action の item パラメータ -----------------------------------
 
+    def _split_params(self, elements) -> Tuple[list, list]:
+        """本体の要素を、引数（param）とそれ以外に分ける。
+
+        分けると並びが分からなくなるので、引数のすぐ後ろの要素には、その引数のキーワードを `afterParameter` に残す
+        （`in action k; then s;` は書けて、`in k; then s;` は書けない。member_rules）。
+        """
+        params: list = []
+        children: list = []
+        previous = None  # すぐ前の要素が引数なら、その引数
+        for element in elements:
+            node = self.visit(element)
+            if isinstance(node, dict) and node.get("type") == "param":
+                params.append(node)
+                previous = node
+                continue
+            if previous is not None and isinstance(node, dict):
+                node = _with_extra(node, {**(getattr(node, "extra", None) or {}),
+                                          "afterParameter": previous.get("kind") or ""})
+                self._register(element, node)
+            children.append(node)
+            previous = None
+        return params, children
+
     def visitActionDef(self, ctx: SysMLMinParser.ActionDefContext) -> Dict:
         # "param"型の子だけをparamsへ、それ以外(decide_node/send_action/
         # assignment_stmt等)はchildrenへ分離する。linter.pyの
         # _check_control_nodes_in_action等はaction_node["children"]しか
         # 見ないため、この分離を維持する必要がある。
-        params = []
-        children = []
-        for el in _members(ctx, "actionBodyElement"):
-            node = self.visit(el)
-            if isinstance(node, dict) and node.get("type") == "param":
-                params.append(node)
-            else:
-                children.append(node)
+        params, children = self._split_params(_members(ctx, "actionBodyElement"))
         return {
             "type": "action_def",
             "name": _optional_simple_name_text(ctx.simpleName()),
@@ -1404,7 +1421,12 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         }
 
     def visitAssignmentStmt(self, ctx: SysMLMinParser.AssignmentStmtContext) -> Dict:
-        visibility_ctx = ctx.visibilityIndicator()
+        return self._assignment(ctx, ctx.visibilityIndicator(), ctx.isThen)
+
+    def visitEffectAssignment(self, ctx: SysMLMinParser.EffectAssignmentContext) -> Dict:
+        return self._assignment(ctx)  # 遷移の `do assign x := v then s;`
+
+    def _assignment(self, ctx, visibility_ctx=None, is_then=None) -> Dict:
         children = [self.visit(el) for el in _members(ctx, "actionBodyElement")]
         return {
             "type": "assignment_stmt",
@@ -1412,16 +1434,18 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             **_colon_source("name", ctx.target),
             "operator": ctx.op.text,
             "value": self.visit(ctx.value),
-            **({"isThen": True} if ctx.isThen is not None else {}),
+            **({"isThen": True} if is_then is not None else {}),
             **({"visibility": visibility_ctx.getText()} if visibility_ctx is not None else {}),
             **({"actionName": _simple_name_text(ctx.actionName)} if ctx.actionName is not None else {}),
+            **self._node_specialization(ctx.nodeSpecialization(), ctx.shortName),
             # `assign x := v;`（代入の action）。キーワードの無い `x = v;` は feature x の宣言
             **({"assignKeyword": True} if ctx.isAssign is not None else
                # `action c = v;` は値を持つ action の宣言
                {"declaresAction": True} if ctx.isAction is not None else {}),
             **({"children": children} if children else {}),
             **_misuse(ctx.isAssign is not None and ctx.op.text != ":=" or ctx.isAssign is None
-                      and (ctx.actionName is not None or ctx.target.getChildCount() > 1),
+                      and (ctx.actionName is not None or ctx.shortName is not None
+                           or ctx.nodeSpecialization() is not None or ctx.target.getChildCount() > 1),
                       "代入は `assign x := v;` と書く"),
         }
 
@@ -1591,14 +1615,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         """send action本体の要素を、actionParameter形（`in :>> payload = s;`）と
         それ以外の子要素に振り分ける。本体が無い（`;`で終わる）代替でも
         `actionBodyElement()`は空リストを返すので、そのまま呼べる。"""
-        params = []
-        children = []
-        for el in _members(ctx, "actionBodyElement"):
-            node = self.visit(el)
-            if isinstance(node, dict) and node.get("type") == "param":
-                params.append(node)
-            else:
-                children.append(node)
+        params, children = self._split_params(_members(ctx, "actionBodyElement"))
         return params, children
 
     def visitAcceptActionStmt(self, ctx: SysMLMinParser.AcceptActionStmtContext) -> Dict:
@@ -1646,14 +1663,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             # `perform illuminateRegion.sendOnOffCmd { out onOffCmd =
             # onOffCmdPort.onOffCmd; }`のような裸参照形のbody
             # （2026-08-28、730件パース失敗の要因分析で発見）。
-            params = []
-            children = []
-            for el in _members(ctx, "actionBodyElement"):
-                node = self.visit(el)
-                if isinstance(node, dict) and node.get("type") == "param":
-                    params.append(node)
-                else:
-                    children.append(node)
+            params, children = self._split_params(_members(ctx, "actionBodyElement"))
             return {
                 "type": "perform_action",
                 "reference": _namespace_path_text(npath_ctx),
@@ -1682,14 +1692,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         # `perform action performLunarMission : PerformLunarMission;`の
         # ような型節も持ちうる（2026-08-28、730件パース失敗の要因分析で
         # 発見）。
-        params = []
-        children = []
-        for el in _members(ctx, "actionBodyElement"):
-            node = self.visit(el)
-            if isinstance(node, dict) and node.get("type") == "param":
-                params.append(node)
-            else:
-                children.append(node)
+        params, children = self._split_params(_members(ctx, "actionBodyElement"))
         redefines = self._redefine_list_namespace(ctx.postKind, ctx.postTarget)
         return {
             "type": "perform_action",
@@ -1728,6 +1731,8 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         # リストとして表現する（2026-08-29、連鎖的に発見）。
         if ctx.elseIf is not None:
             else_body = [self.visit(ctx.elseIf)]
+        elif ctx.elseAction is not None:
+            else_body = [self.visit(ctx.elseAction)]
         elif has_else:
             else_body = [self.visit(el) for el in ctx.elseElement]
         else:
@@ -1735,9 +1740,36 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         return {
             "type": "if_stmt",
             "condition": self.visit(ctx.condition),
-            "then": [self.visit(el) for el in ctx.thenElement],
+            "then": [self.visit(el) for el in ([ctx.thenAction] if ctx.thenAction is not None else ctx.thenElement)],
             "else": else_body,
             **({"isThen": True} if ctx.isThen is not None else {}),
+        }
+
+    def _control_body(self, ctx) -> list:
+        """`while c { ... }`・`while c action b { ... }` の本体（action の宣言なら、その action だけを持つ）。"""
+        body = ctx.bodyAction()
+        return [self.visit(body)] if body is not None else [self.visit(el) for el in _members(ctx, "actionBodyElement")]
+
+    def visitBodyAction(self, ctx: SysMLMinParser.BodyActionContext) -> Dict:
+        """制御の本体に書いた action（`if c action a : A { ... }`）。`action a : A { ... }` と同じ形にする。"""
+        params, children = self._split_params(_members(ctx, "actionBodyElement"))
+        type_name, type_names, redefines = self._tail_types(ctx)
+        return {
+            "type": "action_usage",
+            "name": _optional_simple_name_text(ctx.simpleName()),
+            "shortName": None,
+            "type_name": type_name,
+            **type_names,
+            "multiplicity": self._multiplicity_dict(ctx.preMult if ctx.preMult is not None else ctx.postMult),
+            "value": self.visit(ctx.value) if ctx.value is not None else None,
+            "guard": None,
+            "isAbstract": False,
+            "isRef": False,
+            "isIndividual": False,
+            "visibility": None,
+            "redefines": redefines,
+            "params": params,
+            "children": children,
         }
 
     def visitForLoopActionStmt(self, ctx: SysMLMinParser.ForLoopActionStmtContext) -> Dict:
@@ -1750,7 +1782,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             "name": _simple_name_text(ctx.loopVar),
             "type_name": _namespace_path_text(type_ctx) if type_ctx is not None else None,
             "iterable": self.visit(ctx.iterable),
-            "children": [self.visit(el) for el in _members(ctx, "actionBodyElement")],
+            "children": self._control_body(ctx),
             **({"isThen": True} if ctx.isThen is not None else {}),
         }
 
@@ -1764,24 +1796,19 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             "kind": "while" if is_while else "loop",
             "guard": self.visit(ctx.guard) if ctx.guard is not None else None,
             "untilGuard": self.visit(ctx.untilGuard) if ctx.untilGuard is not None else None,
-            "children": [self.visit(el) for el in _members(ctx, "actionBodyElement")],
+            "children": self._control_body(ctx),
             **({"isThen": True} if ctx.isThen is not None else {}),
         }
 
     def visitActionUsageStmt(self, ctx: SysMLMinParser.ActionUsageStmtContext) -> Dict:
         # actionDef同様、param型の子だけをparamsへ、それ以外はchildrenへ分離する。
-        params = []
-        children = []
-        for el in _members(ctx, "actionBodyElement"):
-            node = self.visit(el)
-            if isinstance(node, dict) and node.get("type") == "param":
-                params.append(node)
-            else:
-                children.append(node)
+        params, children = self._split_params(_members(ctx, "actionBodyElement"))
         # `action stop terminate;`（Terminate Actions Example-1.sysml）の
         # ように、本体が波括弧無しの`terminate;`単体であることもある。
-        if ctx.terminateActionStmt() is not None:
-            children.append(self.visit(ctx.terminateActionStmt()))
+        control = ctx.ifActionStmt() or ctx.forLoopActionStmt()  # `action x if c { ... }`・`action x for i in s { ... }`
+        for single in (ctx.terminateActionStmt(), control, ctx.bodyAction()):
+            if single is not None:
+                children.append(self.visit(single))
         # `abstract ref action performedActions: Action[0..*] :> actions,
         # enactedPerformances { ... }`（Parts.sysml）のように、他のusage
         # キーワード規則と同型のredefinition機能一式を持つ。
@@ -1799,7 +1826,13 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             ctx.postKind, ctx.postTarget
         )
         visibility_ctx = ctx.visibilityIndicator()
+        has_value = ctx.value is not None or ctx.defaultValue is not None
         return {
+            **_misuse(has_value and (control or ctx.guard is not None or ctx.postLoop is not None),
+                      "`if`・`for`・`while`・`loop` の action には値を書けない"),
+            **_misuse(control is not None and control.isThen is not None, "`then` は `action` の前に書く"),
+            **_misuse(ctx.bodyAction() is not None and ctx.guard is None and ctx.postLoop is None,
+                      "`action` の後ろに、もう 1 つの `action` は書けない"),
             "type": "action_usage",
             "name": _optional_simple_name_text(ctx.simpleName()),
             # `action <'xxx'> Name { ... }`のようなShortName注釈。
@@ -2467,7 +2500,15 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         effect_ctx = ctx.transitionEffect()
         if effect_ctx is not None:
             inline_ctx = effect_ctx.inlineSendOrAccept()
-            if inline_ctx is not None:
+            if effect_ctx.effectAssignment() is not None:
+                effect = {
+                    "kind": "effect",
+                    "action_reference": None,
+                    "type_name": None,
+                    "assign": self.visit(effect_ctx.effectAssignment()),
+                    "children": [],
+                }
+            elif inline_ctx is not None:
                 # `do send new 'Start Signal'() to vehicle1_c1.vehicleController`
                 # というインラインsendアクション。2026-08-28、参照実装比較
                 # レポートP0-5で発見。`do action q send x { ... }`・`do accept x : Sig` も
@@ -2800,7 +2841,11 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             self._binary_part("binary_interface_part", bare_ends[0], bare_ends[1], span_ctx=ctx)
             if len(bare_ends) == 2 else None
         )
+        has_connect = any(child.getText() == "connect" for child in ctx.getChildren())
         return {
+            **_misuse((bare_ends or nary_ends) and not has_connect
+                      and (ctx.simpleName() is not None or bare_type is not None or redefines),
+                      "名前や型のある interface の端は `connect` の後ろに書く（`interface i connect a to b;`）"),
             "type": "interface_usage",
             "name": _optional_simple_name_text(ctx.simpleName()),
             "type_name": bare_type,
@@ -2919,82 +2964,53 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         return self.visit(ctx.getChild(0))
 
     def visitConnectionEndMember(self, ctx: SysMLMinParser.ConnectionEndMemberContext) -> Dict:
-        # `end occurrence source: Occurrence :>> Message::source,
-        # FlowTransfer::source;`・`end theCauses [*] occurrence theCause :>
-        # causes :>> source { ... }`のように、`occurrence`/`port`/`item`
-        # キーワード・`ref`修飾子・redefine節・body・connector end自体の
-        # 別名（`endName [mult]`）を持つ。`name`は常に内側featureの実際の
-        # 宣言名（キーワード無し形では`endName`がそれを兼ねる）を優先する。
-        inner_mult_ctx = None
-        for m in ctx.multiplicitySpec():
-            # `end mother ::> woman[1];`（family.sysml）のように、
-            # `directMult`という別のmultiplicitySpec occurrenceが追加された
-            # ため、`type_name`側の内側多重度探索から除外する必要がある
-            # （directMultは直接参照自体の多重度であり、内側型の多重度とは
-            # 別概念。2026-08-29、
-            # add_connectionendmember_directtarget_multiplicity対応中に
-            # 発見）。
-            if m is not ctx.endMult and m is not ctx.directMult:
-                inner_mult_ctx = m
-                break
         redefines = self._redefine_list_namespace(ctx.postKind, ctx.postTarget)
         end_name = _optional_simple_name_text(ctx.endName)
         inner_name = _optional_simple_name_text(ctx.innerName)
-        # `end p2: ~P;`という共役ポート参照。portUsageと同じく、`~`を
-        # type_nameの先頭に合成する（2026-08-28、参照実装比較レポートP1-4で
-        # 発見）。`end heatPortSource : Interfaces::HeatPort;`のように、
-        # 型節が'::'区切りの型参照を取ることもある（従来ID単一セグメント
-        # のみだった。2026-09、参照実装比較レポートで発見）。
-        type_name = None
-        if ctx.typeRef is not None:
-            type_name = ("~" + _namespace_path_text(ctx.typeRef)) if ctx.conjugated is not None else _namespace_path_text(ctx.typeRef)
-        # `end #cause cause1 : Causer1;`のような`#Type`プレフィックス注釈
-        # （2026-08-28、730件回帰チェックで発見）。
+        type_names = [_namespace_path_text(t) for t in ctx.typeRefs]
+        if type_names and ctx.conjugated is not None:
+            type_names[0] = "~" + type_names[0]
         prefix_metadata = [
             _namespace_path_text(a.namespacePath()) for a in ctx.prefixMetadataAnnotation()
         ]
-        # `end #cause ::> a;`（CauseAndEffectExample.sysml）のような、
-        # 名前・型節を一切伴わない直接参照形（`::>`/`references`+参照先の
-        # み）。他のフィールドは既定値のまま（2026-08-28、発見）。
-        direct_reference = (
-            _namespace_path_text(ctx.directTarget) if ctx.directTarget is not None else None
-        )
-        # `end mother ::> woman[1];`（family.sysml L204）のように、`::>`
-        # 直接参照の直後に多重度`[1]`が付くこともある（2026-08-29、
-        # add_connectionendmember_directtarget_multiplicity対応中に発見）。
-        direct_reference_mult = self._multiplicity_dict(ctx.directMult)
-        # `end item cart: ShoppingCart[1] crosses selectedProduct.inCart;`
-        # のように、型節・多重度の後に`crosses`節（対となる相方end側の
-        # フィーチャーチェーンパス）を置くこともある（2026-08-29、
-        # 連鎖的に発見）。既存のexact-equality辞書テストを壊さないよう、
-        # 無い場合はキー自体を省略する。
-        cross_target = (
-            _qualified_name_text(ctx.crossTarget) if ctx.crossTarget is not None else None
-        )
-        if ctx.directKind is not None and ctx.directKind.text in ("crosses", "=>"):
-            cross_target, direct_reference = _path_text(ctx.directTarget), None  # `end a => b.x;` は参照ではない
+        reference = cross_target = None  # `::> x` と `crosses b.x`（`=> b.x`）
+        for written in ctx.endReference():
+            if written.directTarget is None:
+                continue  # エラー回復後の木
+            crosses = written.directKind.text in ("crosses", "=>")
+            if crosses and cross_target is None:
+                cross_target = written
+            elif not crosses and reference is None:
+                reference = written
+            else:  # 2 つ目からは特化の列に入れる
+                redefines.append(_with_extra(
+                    self._redefine_dict(written.directKind, [_namespace_path_text(written.directTarget)]),
+                    _colon_source("target", written.directTarget)))
+        multiplicities = [*ctx.tailMult, *(r.directMult for r in ctx.endReference() if r.directMult is not None)]
+        reference_multiplicity = reference.directMult if reference is not None else None
+        # 多重度は 1 つ。`::> x[1]` の [1] は参照の多重度として別に持つ
+        own = next((m for m in multiplicities if m is not reference_multiplicity), None)
         return {
             **_misuse(bool(prefix_metadata) and ctx.isRef is not None, "`end` の後ろに、注釈（`#M`）と `ref` の両方は書けない"),
+            **_misuse(len(multiplicities) > 1, "多重度は 1 つだけ書ける"),
             "type": "connection_end_member",
             "name": inner_name or end_name,
             "endName": end_name,
             "kind": ctx.kind.text if ctx.kind is not None else "use case" if ctx.kindUse is not None else None,
             "isRef": ctx.isRef is not None,
-            "type_name": type_name,
-            "multiplicity": self._multiplicity_dict(inner_mult_ctx),
+            "type_name": type_names[0] if type_names else None,
+            **({"type_names": type_names} if len(type_names) > 1 else {}),
+            "multiplicity": self._multiplicity_dict(own),
             "endMultiplicity": self._multiplicity_dict(ctx.endMult),
             "redefines": redefines,
             "prefixMetadata": prefix_metadata,
-            "reference": direct_reference,
-            **(_colon_source("reference", ctx.directTarget) if direct_reference is not None else {}),
-            **({"referenceMultiplicity": direct_reference_mult} if direct_reference_mult is not None else {}),
-            **({"crosses": cross_target} if cross_target is not None else {}),
-            # `end :>> source = producer.publicationPort;`
-            # （ServerSequenceRealization-2.sysml）のように、redefine節の
-            # ターゲットに`::>`直接参照ではなく`= value`値代入が続くことも
-            # ある（attributeUsage/portUsageと同型。2026-08-29、
-            # add_connectionendmember_equals_value_assign対応中に発見）。
+            "reference": _namespace_path_text(reference.directTarget) if reference is not None else None,
+            **(_colon_source("reference", reference.directTarget) if reference is not None else {}),
+            **({"referenceMultiplicity": self._multiplicity_dict(reference_multiplicity)}
+               if reference_multiplicity is not None else {}),
+            **({"crosses": _path_text(cross_target.directTarget)} if cross_target is not None else {}),
             **({"value": self.visit(ctx.value)} if ctx.value is not None else {}),
+            **({"defaultValue": self.visit(ctx.defaultValue)} if ctx.defaultValue is not None else {}),
             "children": [self.visit(el) for el in _members(ctx, "partBodyElement")],
         }
 
@@ -4161,6 +4177,15 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         }
 
     def visitPortionUsageStmt(self, ctx: SysMLMinParser.PortionUsageStmtContext) -> Dict:
+        if ctx.portionConnector() is not None:
+            # `snapshot connection c connect a to b;`。中の宣言に portionKind を足す（_fill_declaration）
+            inner = ctx.portionConnector().getChild(0)
+            node = self.visit(inner)
+            if any(getattr(inner, label, None) is not None for label in (*_MODIFIERS, "variability")) \
+                    or getattr(inner, "visibilityIndicator", lambda: None)() is not None:
+                node.setdefault("misuse", "修飾子は `snapshot`・`timeslice` の前に書く")
+                node = _move_extra(node)
+            return node
         # `snapshot leftFrontWheel_t0 : Wheel_1 :>> leftFrontWheel;`
         # （Individuals and Roles-1.sysml）のように、型節・多重度の後にも
         # redefine節を持ちうる（従来型節の前(preKind)にしか無かった。
@@ -4351,14 +4376,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
 
     def visitInteractionDef(self, ctx: SysMLMinParser.InteractionDefContext) -> Dict:
         # actionDef同様、param型の子だけをparamsへ、それ以外はchildrenへ分離する。
-        params = []
-        children = []
-        for el in ctx.interactionBodyElement():
-            node = self.visit(el)
-            if isinstance(node, dict) and node.get("type") == "param":
-                params.append(node)
-            else:
-                children.append(node)
+        params, children = self._split_params(ctx.interactionBodyElement())
         return {
             "type": "interaction_def",
             "name": _optional_simple_name_text(ctx.simpleName()),

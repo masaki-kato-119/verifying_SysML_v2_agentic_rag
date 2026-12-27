@@ -25,6 +25,7 @@ from .scope_resolver import (
     _path_segments,
     _segments_text,
     _unquote,
+    directed_parameters,
 )
 
 Violation = Tuple[dict, str]
@@ -39,6 +40,8 @@ _CASE_TYPES = frozenset({
 # モデルの水準で評価できない式（メタデータの値・filter の条件に書けない）。参照実装の
 # MetadataUsage_Invalid で確かめた形: 関数の呼び出し、`~`、`->` の呼び出し。
 # `new Image(location = ...)`（インスタンスの生成）は通る（verified/structure の @Icon）
+# メタデータがライブラリの Metaobject から継承する feature
+_METAOBJECT_FEATURES = frozenset({"annotatedElement", "self", "that"})
 _NOT_MODEL_LEVEL = frozenset({"function_call", "arrow_call", "arrow_lambda", "quantity_literal", "all_selection"})
 # 結果がいつも Boolean の演算と、決して Boolean にならない式（Pilot 0.63.1 で確認、2026-12-27）。
 # `if c ? true else false`・`a ?? true` の結果は Anything
@@ -197,7 +200,7 @@ def validation_violations(ast: dict, external_names: Optional[Iterable[str]] = N
             for child in node.get("children") or []:
                 if isinstance(child, dict) and _not_model_level(child.get("value")):
                     out.append((child, "Must be model-level evaluable"))
-            check_metadata_body(node, owner)
+            check_metadata_body(node, owner, element)
         # 「Must have a Natural value」: 多重度の名前（`attribute t : Real [s];` の単位など）
         check_multiplicity_names(node, owner)
         # 「Must correspond to one feature of the instantiated type」: `new T(...)` の引数
@@ -375,29 +378,59 @@ def validation_violations(ast: dict, external_names: Optional[Iterable[str]] = N
                 out.append((argument, f"Couldn't resolve reference to Feature '{_unquote(name)}'."))
                 out.append((argument, "Must correspond to one feature of the instantiated type"))
 
-    def check_metadata_body(node: dict, owner: Scope) -> None:
-        """メタデータの本体の `x = v;` は、メタデータの型の feature を再定義する（Pilot 0.63.0 で確かめた規則、
-        2026-11-05）。型が解決できない（`@Risk { totalRisk = 1; }` で ModelingMetadata を import していない）か、
-        型にその名前の feature が無ければ `Must redefine an owning-type feature`（未解決の指摘と重ねて出る）。"""
+    def check_metadata_body(node: dict, owner: Scope, element: Optional[Scope]) -> None:
+        """メタデータの本体の値（`x = v;`・`:>> x = v;`・`ref x : T = v;`・`f { g = v; }` の g）は、持ち主の型の
+        feature を再定義する（Pilot 0.63.1 で確かめた規則、2026-12-28）。無ければ `Must redefine an owning-type
+        feature`。同じ名前の外側の feature も無ければ、未解決の指摘も重ねて出る。"""
         type_name = node.get("type_name") or node.get("name")
         if not isinstance(type_name, str) or not type_name:
             return
         status, found = resolver.resolve(type_name, owner)
-        if status not in (FOUND, NOT_FOUND):
-            return
-        definitions = [resolver._dealias(f) for f in found] if status == FOUND else []
-        if any(d.library is not None or d.node is None or d.supertypes for d in definitions):
-            return  # ライブラリの型・特化した型の feature は確かめない
+        if status in (FOUND, NOT_FOUND):
+            check_metadata_values(node, [resolver._dealias(found[0])] if status == FOUND else [], element or owner)
+
+    def members_named(definitions: List[Scope], name: str, depth: int = 0) -> Optional[List[Scope]]:
+        """definitions（継承元も含む）の、name という名前のメンバー。分からなければ None。"""
+        out_members: List[Scope] = []
+        for definition in definitions:
+            if definition.library is not None or definition.node is None or definition.super_scopes or depth > 6:
+                return None
+            own = [m for m in definition.members if name in m.names()]
+            if own:
+                out_members.extend(own)
+                continue
+            for reference in definition.supertypes:
+                status, found = resolver.resolve(reference, definition.parent or resolver.root, exclude=definition)
+                if status != FOUND:
+                    return None
+                inherited = members_named([resolver._dealias(f) for f in found], name, depth + 1)
+                if inherited is None:
+                    return None
+                out_members.extend(inherited)
+        return out_members
+
+    def check_metadata_values(node: dict, definitions: List[Scope], scope: Scope) -> None:
         for child in node.get("children") or []:
-            if not isinstance(child, dict) or child.get("type") != "feature_usage" or child.get("type_name"):
+            if not isinstance(child, dict):
                 continue
-            name = child.get("name")
-            if not isinstance(name, str) or not name:
+            redefined = next((entry.get("target") for entry in child.get("redefines") or []
+                              if isinstance(entry, dict) and entry.get("kind") == "redefines"), None)
+            if child.get("type") == "value_binding" and child.get("kind") == "redefines":
+                redefined = child.get("target")
+            name = redefined or child.get("name")
+            if child.get("type") not in ("feature_usage", "value_binding") or not isinstance(name, str) or not name \
+                    or "::" in name or "." in name or _unquote(name) in _METAOBJECT_FEATURES:
                 continue
-            if status == NOT_FOUND or not any(
-                    any(name in m.names() for m in d.members) for d in definitions):
+            members = members_named(definitions, _unquote(name))
+            if members is None:
+                continue
+            if members:
+                check_metadata_values(child, members, scope)
+                continue
+            status = resolver.resolve(name, scope, feature=True, exclude=resolver.element_of.get(id(child)))[0]
+            if not redefined and (status == NOT_FOUND or not definitions and status != FOUND):
                 out.append((child, f"Couldn't resolve reference to Feature '{_unquote(name)}'."))
-                out.append((child, "Must redefine an owning-type feature"))
+            out.append((child, "Must redefine an owning-type feature"))
 
     def check_directions(node: dict, owner: Scope, element: Optional[Scope]) -> None:
         """再定義の方向（Pilot 0.63.0 で確かめた規則、2026-10-23）。
@@ -414,12 +447,12 @@ def validation_violations(ast: dict, external_names: Optional[Iterable[str]] = N
         node_type = node.get("type") or ""
         if node_type in _BEHAVIOR_USAGE_TYPES:
             type_names = explicit_types(node)
-            own = _directed_parameters(node)
+            own = directed_parameters(node)
             if len(type_names) == 1 and own:
                 definitions = resolved_definitions(type_names, owner)
                 if definitions and len(definitions) == 1 and definitions[0].node is not None \
                         and definitions[0].library is None and not definitions[0].supertypes:
-                    for redefined, redefining in zip(_directed_parameters(definitions[0].node), own):
+                    for redefined, redefining in zip(directed_parameters(definitions[0].node), own):
                         if not _direction_compatible(redefined.get("direction"), redefining.get("direction")):
                             report_direction(redefining)
         targets = []
@@ -941,17 +974,6 @@ _BEHAVIOR_USAGE_TYPES = frozenset({
     "case_usage", "analysis_case_usage", "verification_case_usage", "use_case_usage", "constraint_usage",
     "assert_constraint_usage", "requirement_usage",
 })
-
-
-def _directed_parameters(node: dict) -> List[dict]:
-    """方向（in / out / inout）のある引数（宣言の順。return は除く）。"""
-    out = []
-    for key in ("params", "children"):
-        for child in node.get(key) or []:
-            if isinstance(child, dict) and child.get("type") in ("param", "calc_parameter") \
-                    and child.get("direction") in ("in", "out", "inout"):
-                out.append(child)
-    return out
 
 
 def _chain_references(node: dict) -> List[Tuple[str, dict]]:

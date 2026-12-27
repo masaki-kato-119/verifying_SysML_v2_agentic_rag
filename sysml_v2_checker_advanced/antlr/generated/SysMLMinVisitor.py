@@ -69,6 +69,11 @@ class SysMLMinVisitor(ParseTreeVisitor):
         return self.visitChildren(ctx)
 
 
+    # Visit a parse tree produced by SysMLMinParser#portionConnector.
+    def visitPortionConnector(self, ctx:SysMLMinParser.PortionConnectorContext):
+        return self.visitChildren(ctx)
+
+
     # Visit a parse tree produced by SysMLMinParser#occurrenceDef.
     def visitOccurrenceDef(self, ctx:SysMLMinParser.OccurrenceDefContext):
         return self.visitChildren(ctx)
@@ -361,6 +366,11 @@ class SysMLMinVisitor(ParseTreeVisitor):
 
     # Visit a parse tree produced by SysMLMinParser#connectionEndMember.
     def visitConnectionEndMember(self, ctx:SysMLMinParser.ConnectionEndMemberContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SysMLMinParser#endReference.
+    def visitEndReference(self, ctx:SysMLMinParser.EndReferenceContext):
         return self.visitChildren(ctx)
 
 
@@ -679,6 +689,11 @@ class SysMLMinVisitor(ParseTreeVisitor):
         return self.visitChildren(ctx)
 
 
+    # Visit a parse tree produced by SysMLMinParser#bodyAction.
+    def visitBodyAction(self, ctx:SysMLMinParser.BodyActionContext):
+        return self.visitChildren(ctx)
+
+
     # Visit a parse tree produced by SysMLMinParser#guardedTargetSuccessionStmt.
     def visitGuardedTargetSuccessionStmt(self, ctx:SysMLMinParser.GuardedTargetSuccessionStmtContext):
         return self.visitChildren(ctx)
@@ -796,6 +811,11 @@ class SysMLMinVisitor(ParseTreeVisitor):
 
     # Visit a parse tree produced by SysMLMinParser#transitionEffect.
     def visitTransitionEffect(self, ctx:SysMLMinParser.TransitionEffectContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SysMLMinParser#effectAssignment.
+    def visitEffectAssignment(self, ctx:SysMLMinParser.EffectAssignmentContext):
         return self.visitChildren(ctx)
 
 

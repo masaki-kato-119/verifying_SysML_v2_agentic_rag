@@ -60,6 +60,8 @@ _SUBJECT_FIRST_NODE_TYPES = (
     # `include use case e : Enter { actor :>> driver; }`・`viewpoint def VP { stakeholder s : P; }` も
     # （Pilot 0.63.0 で確認、2026-10-23）
     "include_use_case_usage", "viewpoint_def", "viewpoint_usage",
+    # `satisfy r { actor a; }`（by の無い形）・`frame c { ... }`・`objective { ... }`・`verify r { ... }` も（2026-12-28）
+    "satisfy_requirement_usage", "frame_statement", "objective_usage", "verify_requirement_usage",
 )
 
 # action の本体を持つノード → 報告での呼び方（_check_leading_then_in_action_bodies）
@@ -349,6 +351,9 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
         unresolved = scope_resolver.unresolved_references(ast, external_names=known_external_types,
                                                           other_asts=self.other_asts)
 
+        unresolved_names = {scope_resolver.split_qualified(reference)[-1] for _node, reference, _kind in unresolved if reference}
+        flow_hints: Dict[str, str] = {}
+
         def replaced(issue: LintIssue) -> bool:
             if issue.severity != SEVERITY_ERROR:
                 return False
@@ -356,6 +361,13 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
                 return bool(self._FLAT_TYPE_MESSAGE.search(issue.message))
             if issue.rule in self._FLAT_NAMESPACE_RULES:
                 return "存在しない" in issue.message or "Couldn't resolve reference" in issue.message
+            if issue.rule == "_check_one_flow_end" and issue.message.startswith("Couldn't resolve reference"):
+                # flow の端の名前は、名前解決が端の行に出す（feature の一覧は下で引き継ぐ）
+                name, hint = issue.message.split("'")[1], issue.message.partition("'.")[2]
+                if name in unresolved_names:
+                    flow_hints.setdefault(name, hint)
+                    return True
+                return False
             if issue.rule == "_check_transition_trigger_type":
                 # accept の型は名前解決が accept の行に出す（ヒントは下で引き継ぐ）
                 return issue.message.startswith("Couldn't resolve reference")
@@ -375,6 +387,8 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
                     and not node.get("type_name"):
                 message += (" accept のトリガーは型（item def・attribute def など）で書く。`event X;` は型を"
                             f"宣言しない（例: `item def {reference};` を定義して `accept {reference}` とする）")
+            elif kind == "Feature" and node.get("type") in ("flow_end", "flow_usage", "flow_from_stmt", "flow_short_stmt"):
+                message += flow_hints.get(scope_resolver.split_qualified(reference)[-1], "")
             # 接続の端・accept のトリガーは、要素の先頭ではなく自分の行を持つ
             self.issues.append(LintIssue(SEVERITY_ERROR, message, node, line=extra_of(node, "line")))
             if isinstance(node, dict) and (node.get("type") == "function_call" or (
@@ -401,6 +415,9 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
             if (id(node), message) in already:
                 continue
             already.add((id(node), message))
+            if message == declaration_rules._NOT_SUCCEEDED and any(
+                    issue.node is node and "ターゲットステート" in issue.message for issue in self.issues):
+                continue  # 同じ誤り（遷移の先が state ではない）を、_check_transition が指摘している
             if message.startswith(declaration_rules.RELATED_ELEMENTS):
                 self._check_at_least_two_related_elements(node, message)
             else:
@@ -548,7 +565,8 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
                 self.types.add(full_name)
                 self.types.add(name)  # 短縮名も追加
 
-        elif node_type in ELEMENT_REFERENCE_ONLY_USAGE_TYPES:
+        elif node_type in ELEMENT_REFERENCE_ONLY_USAGE_TYPES or (
+                node_type == "param" and node.get("kind") in ("state", "action")):
             # part_instance等のusage/instanceノード。型解決用のself.symbols/self.typesには
             # 登録せず、要素参照専用のself.element_refsにのみ登録する
             # (インスタンス名を型名として誤って有効扱いしないため)。
@@ -674,7 +692,7 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
         # （2026-09-04。calc def / action def には適用されない＝subjectを持たない）。
         # 各_check_*関数に1行ずつ足すより、ここで一括して呼ぶ方が対象範囲が
         # 一箇所で読める。
-        if node_type in _SUBJECT_FIRST_NODE_TYPES:
+        if node_type in _SUBJECT_FIRST_NODE_TYPES and not node.get("by"):
             self._check_requirement_subject(node, namespace)
 
         # objectiveは1つまで(8.2.2.22-25)。対象範囲は
@@ -1309,6 +1327,16 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
 
         def report(item, where):
             target = item.get("name") or ""
+            if item.get("isThen") or extra_of(item, "afterParameter") in ("action", "state"):
+                # 宣言（`then action a;`）は書けるが、結ぶ相手の無い succession になる
+                self.issues.append(LintIssue(
+                    SEVERITY_ERROR,
+                    f"{declaration_rules.RELATED_ELEMENTS} {where}が `then {target}` で始まっています。"
+                    f"Succession{declaration_rules._RELATED}（`then` は直前の要素からの succession の略記で、"
+                    "先行する要素が要る）。`then` を取るか、先に行う action を前に書く",
+                    item,
+                ))
+                return
             self.issues.append(LintIssue(
                 SEVERITY_ERROR,
                 f"{where}が `then {target}` で始まっています。`then` は直前の要素からの "
@@ -1332,6 +1360,11 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
                             check_body(node[key], label)
                 elif node_type in _ACTION_BODY_OWNER_TYPES:
                     check_body(node.get("children"), _ACTION_BODY_OWNER_TYPES[node_type])
+                elif node_type not in ("root", "package") and not node_type.endswith("_stmt"):
+                    # 続きの元が無い `then action a;` は、どの本体でも誤り（`calc def C { then action a; 3 }`。2026-12-28）
+                    item = leading_item(node.get("children"))
+                    if item is not None and item.get("isThen"):
+                        report(item, "本体")
                 for value in node.values():
                     if isinstance(value, (dict, list)):
                         walk(value)
@@ -1753,8 +1786,7 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
         `<package>::seatBelt`のように**package直下**へ登録される。したがって
         `::vehicle1_c1::interior::seatBelt`で終わる登録名は存在せず、末尾
         セグメントのフォールバックも多セグメント文字列との比較になるので必ず外れる
-        （connectのエンド参照と同じ構造的な原因。
-        `_end_reference_is_missing`のdocstring参照）。
+        （connectのエンド参照と同じ構造的な原因）。
 
         そこで**各セグメントが単独で解決できるか**だけを見る。多セグメントを
         丸ごと判定対象外にするより検出を残せる。
@@ -1864,6 +1896,10 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
         "entry_action",
         "do_action",
         "exit_action",
+        "exhibit_state_usage",
+        "calculation_usage",
+        "flow_usage",
+        "param",  # `in state a;`（state・action の引数だけを _collect_symbols が登録する）
     )
 
     

@@ -83,8 +83,7 @@ class StateMachineRulesMixin:
            正規化したもの）。シンボル表は入れ子を保持せずpackage直下に平坦登録
            する（`StateTest::S3`）ため、`::S2::S3`で終わる登録名は存在せず、
            末尾セグメントのフォールバックも多セグメント文字列と比較になるので
-           必ず外れる。connectのエンド参照と同じ構造的な原因
-           （`_end_reference_is_missing`のdocstring参照）。
+           必ず外れる。connectのエンド参照と同じ構造的な原因。
         2. **`done`**（`accept Exit then done;`・`then done;`）。ローカル宣言では
            なく標準ライブラリ側の暗黙の状態なので、どの登録にも現れない。
 

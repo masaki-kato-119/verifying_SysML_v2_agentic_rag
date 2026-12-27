@@ -339,6 +339,12 @@ portionUsageStmt
       // にしか無かった。2026-09、参照実装比較レポートで発見）。
       featureTail
       ( memberBody | ';' )
+    // `snapshot connection c connect a to b;`・`timeslice flow of T from a.x to b.y;`（端を持つ接続。参照実装は受け付ける。2026-12-28）
+    | isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? portion=('snapshot' | 'timeslice') portionConnector
+    ;
+
+portionConnector
+    : connectUsage | connectionUsage | interfaceUsage | allocationUsage | flowUsage | messageUsage
     ;
 
 // --- occurrence def / occurrence usage / individual def / individual usage (8.2.2.9) --
@@ -1209,7 +1215,7 @@ interfaceUsage
     | isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* 'interface' simpleName?
       featureTail
       ( 'connect'? bareFromMult=multiplicitySpec? connectorEndPath 'to' bareToMult=multiplicitySpec? connectorEndPath
-      | 'connect' '(' naryEnds+=connectorEndPath (',' naryEnds+=connectorEndPath)+ ')'
+      | 'connect'? '(' naryEnds+=connectorEndPath (',' naryEnds+=connectorEndPath)+ ')'  // `interface (a, b);`
       )?
       ( partBody | ';' )
     ;
@@ -1253,7 +1259,11 @@ allocationUsage
     // 裸形（第2alt）にもbody（ネストした裸allocate文を含む）を持ちうる
     // （従来`;`終端のみだった。2026-08-29、730件ベースライン154件エラー
     // 要因分析で発見）。
-    | variability='variant'? 'allocate' connectorEndPath 'to' connectorEndPath ( partBody | ';' )
+    | variability='variant'? 'allocate'
+      ( connectorEndPath 'to' connectorEndPath
+      | '(' naryEnds+=connectorEndPath (',' naryEnds+=connectorEndPath)+ ')'
+      )
+      ( partBody | ';' )
     ;
 
 // 本体は他の全ての_def（part_def, item_def, port_def, interface_def等）と
@@ -1322,39 +1332,21 @@ connectionEndMember
       | kindLead='include'? kindUse='use' 'case' )?
       isRef='ref'?
       innerName=simpleName?
-      // `end heatPortSource : Interfaces::HeatPort;`
-      // （The-SysMLv2-Book-DroneSystemModel-Example.sysml）のように、
-      // 型節が'::'区切りの型参照を取ることがある（従来ID単一セグメント
-      // のみだった。2026-09、参照実装比較レポートで発見）。
-      ((':' | 'defined' 'by') conjugated='~'? typeRef=namespacePath)?
-      multiplicitySpec?
-      // `end item cart: ShoppingCart[1] crosses selectedProduct.inCart;`
-      // （ProductSelection_UnownedEnds.sysml）のように、型節・多重度の後に
-      // `crosses`節（KerMLのCrossSubsetting、対となる相方end側の
-      // フィーチャーチェーンパスを参照）を置くこともある（2026-08-29、
-      // add_connectionendmember_leading_multiplicity対応中に連鎖的に
-      // 発見）。
-      ('crosses' crossTarget=qualifiedName)?
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines') postTarget+=namespacePathList)*
-      // `end mother ::> woman[1];`（family.sysml L204）のように、
-      // `::>`直接参照の直後に多重度`[1]`が付くこともある（2026-08-29、
-      // add_connectionendmember_directtarget_multiplicity対応中に発見）。
-      ( (directKind=('::>' | 'references' | 'crosses' | '=>') directTarget=namespacePath directMult=multiplicitySpec?)
-      // `end :>> source = producer.publicationPort;`
-      // （ServerSequenceRealization-2.sysml）のように、redefine節の
-      // ターゲットに`::>`直接参照ではなく`= value`値代入が続くことも
-      // ある（attributeUsage/portUsageと同型。2026-08-29、
-      // add_portusage_performaction_redefine_assign対応中に連鎖的に
-      // 発見）。
-      | (valueOp=('=' | ':=') value=expression)
-      )?
-      // `end ref end1 ::> d1 :> q;`（ConnectionTest.sysml L53）のように、
-      // `::>`直接参照の後にさらに`:>`subsets節が続くこともある（従来
-      // postKind*はdirectKind節より前にしか置けなかった。同じ行で
-      // 連鎖的に発見）。同じラベルに追記するだけなので既存の前置postKind
-      // と合算されて`redefines`に反映される。
-      (postKind+=(':>' | ':>>' | 'subsets' | 'redefines') postTarget+=namespacePathList)*
+      // 型・多重度・`crosses`・`::>`・特化は、どの順に並べてもよい（`end b : B, D ::> q crosses a.x;`・`end part a [1] : T;`。
+      // 参照実装と同じ。2026-12-28 までは決まった順だけだった）。型は `::` 区切りも取り、`::> woman[1]` のように参照の
+      // 直後にも多重度が付く（family.sysml L204）
+      ( (':' | 'defined' 'by') conjugated='~'? typeRefs+=namespacePath (',' typeRefs+=namespacePath)*
+      | tailMult+=multiplicitySpec
+      | endReference
+      | postKind+=(':>' | ':>>' | 'subsets' | 'redefines') postTarget+=namespacePathList
+      )*
+      // `end :>> source = producer.publicationPort;`（ServerSequenceRealization-2.sysml）
+      ( valueOp=('=' | ':=') value=expression | 'default' ('=' | ':=')? defaultValue=expression )?
       ( partBody | ';' )
+    ;
+
+endReference
+    : directKind=('::>' | 'references' | 'crosses' | '=>') directTarget=namespacePath directMult=multiplicitySpec?
     ;
 
 // part_defと同じ簡略形のみ実装する。`allocation_usage`
@@ -2468,7 +2460,7 @@ useCaseBody
 // `calcBodyElement`と同型に`partBodyElement`への委譲を末尾（フォール
 // バック）として持つ。action def本体専用の要素（decision/fork等の制御
 // ノード・代入文・send/accept/perform/message/if文・action flow文）は
-// 先に列挙する（`flow from a to b;`が`partBodyElement`の`flowUsage`と
+// 先に列挙する（message は messageUsage で受ける。`flow from a to b;`が`partBodyElement`の`flowUsage`と
 // `actionFlowStmt`の両方で受理可能な曖昧性を持つため、`actionFlowStmt`を
 // 先に置いて既存の`flow_stmt`出力を優先させる必要がある）。
 actionBodyElement
@@ -2478,7 +2470,6 @@ actionBodyElement
     | sendActionStmt
     | acceptActionStmt
     | performActionStmt
-    | messageStmt
     | ifActionStmt
     // 波括弧必須のifActionStmtとは別の、ガード付きsuccession短縮形。
     | guardedTargetSuccessionStmt
@@ -2501,11 +2492,11 @@ actionBodyElement
 
 forLoopActionStmt
     : isThen='then'? 'for' loopVar=simpleName (':' typeRef=namespacePath)? 'in' iterable=expression
-      actionBody
+      ( actionBody | bodyAction )
     ;
 
 loopActionStmt
-    : isThen='then'? ( 'while' guard=expression | 'loop' ) actionBody
+    : isThen='then'? ( 'while' guard=expression ( actionBody | bodyAction ) | 'loop' actionBody )
       ( 'until' untilGuard=expression ';' )?
     ;
 
@@ -2669,7 +2660,7 @@ terminateActionStmt
 // ため、simpleNameではなくnamespacePathを使う（2026-08-28、参照実装比較
 // レポートP0-1/P0-5で発見）。
 assignmentStmt
-    : isThen='then'? visibilityIndicator? (isAction='action' actionName=simpleName?)? isAssign='assign'? target=namespacePath op=('=' | ':=') value=expression ( actionBody | ';' )
+    : isThen='then'? visibilityIndicator? (isAction='action' ('<' shortName=(ID | QUOTED_NAME) '>')? actionName=simpleName? nodeSpecialization?)? isAssign='assign'? target=namespacePath op=('=' | ':=') value=expression ( actionBody | ';' )
     ;
 
 // --- send action (Section 7.17 SendActionUsage) ------------------------------
@@ -2909,7 +2900,7 @@ messageUsage
       lateMult=multiplicitySpec?
       ((':' | 'defined' 'by') conjugated='~'? postTypeRef=namespacePath)?
       ( 'default' ('=' | ':=')? defaultValue=expression | ('=' | ':=') value=expression )?
-      ( 'from' fromEnd=namespacePath 'to' toEnd=namespacePath )?
+      ( 'from'? fromEnd=namespacePath 'to' toEnd=namespacePath )?
       ( partBody | ';' )
     ;
 
@@ -2926,8 +2917,13 @@ messageUsage
 // のように、先頭に裸`then`を持つこともある（assignmentStmt/
 // performActionStmt等と同じ考え方。2026-08-29、連鎖的に発見）。
 ifActionStmt
-    : isThen='then'? 'if' condition=expression '{' thenElement+=actionBodyElement* '}'
-      ( 'else' ( elseIf=ifActionStmt | '{' elseElement+=actionBodyElement* '}' ) )?
+    : isThen='then'? 'if' condition=expression ( thenAction=bodyAction | '{' thenElement+=actionBodyElement* '}' )
+      ( 'else' ( elseIf=ifActionStmt | elseAction=bodyAction | '{' elseElement+=actionBodyElement* '}' ) )?
+    ;
+
+// 制御の本体に書く action の宣言（`if c action a { ... } else action b { ... }`。参照実装の ActionBodyParameter。2026-12-28）
+bodyAction
+    : isAction='action' simpleName? featureTail actionBody
     ;
 
 // `if '前方衝突を警告する'.'警告灯' then '前方衝突警告灯'::'警告灯を
@@ -3005,6 +3001,7 @@ actionUsageStmt
       // （フォルダ単位のコーパスの sysmod。参照実装は構文エラーを出さない。2026-10-23）
       featureTail
       ( 'while' guard=expression | postLoop='loop' )?
+      // `action x if c { ... }`・`action x for i in s { ... }`（名前のある if・for。参照実装は受け付ける。2026-12-28）
       // `then action aLoop while i > 0 { ... } until b;`
       // （StructuredControlTest.sysml）のように、`while`ガード付きの
       // named action usageは、body直後に継続条件`until <cond>`を
@@ -3013,7 +3010,7 @@ actionUsageStmt
       // `action stop terminate;`（Terminate Actions Example-1.sysml）の
       // ように、named action usage自体の本体が波括弧無しの`terminate;`
       // 単体であることもある（2026-08-29、連鎖的に発見）。
-      ( actionBody ( 'until' untilGuard=expression ';' )? | terminateActionStmt | ';' )
+      ( actionBody ( 'until' untilGuard=expression ';' )? | bodyAction ( 'until' untilGuard=expression ';' )? | terminateActionStmt | ifActionStmt | forLoopActionStmt | ';' )
     ;
 
 // --- フェーズ2: requirement の doc (8.2.2.21) -------------------------------
@@ -3483,6 +3480,13 @@ transitionEffect
     : inlineSendOrAccept ( hasBody=actionBody )?
     | isAction='action' simpleName? featureTail (actionBody)?
     | effect=namespacePath featureTail (actionBody)?
+    | effectAssignment
+    ;
+
+// 遷移の `do assign x := v then s;`・`do action a : A assign x := v { ... } then s;`（2026-12-28）
+effectAssignment
+    : (isAction='action' ('<' shortName=(ID | QUOTED_NAME) '>')? actionName=simpleName? nodeSpecialization?)?
+      isAssign='assign' target=namespacePath op=('=' | ':=') value=expression actionBody?
     ;
 
 // `then launch { doc /* ... */ }`（MissionPackage.sysml）のように、

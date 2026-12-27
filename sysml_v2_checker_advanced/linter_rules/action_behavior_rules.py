@@ -628,6 +628,8 @@ class ActionBehaviorRulesMixin:
                         return
                     outer = True
                     break
+            if outer and flow_node.get("variability") == "variant":
+                return  # `variation action v { variant flow f.x to g.y; }`（参照実装も指摘しない）
             if outer:
                 message = (
                     f"Must be an accessible feature (use dot notation for nesting): '{first}' は "

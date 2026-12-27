@@ -379,7 +379,9 @@ class CaseAndViewRulesMixin:
         """
 
         def walk(node: Dict, parent_type: str | None, grandparent_type: str | None) -> None:
-            for child in node.get("children", []):
+            # 引数・if の枝・遷移の `do action { ... }` の本体も見る
+            for child in (item for key in ("params", "children", "then", "else", "effect") for item in (
+                    [node[key]] if isinstance(node.get(key), dict) else node.get(key) or [])):
                 if not isinstance(child, dict):
                     continue
                 if child.get("type") == "verify_requirement_usage":

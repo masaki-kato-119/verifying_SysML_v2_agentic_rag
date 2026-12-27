@@ -195,6 +195,7 @@ class ScopeResolver:
         ファイルの最上位の import はそのファイルの中だけに効く。判定するのは ast の参照だけ。
         """
         self.external_names = frozenset(_unquote(n) for n in external_names or ())
+        self.asts: List[dict] = [ast, *other_asts]
         self.root = Scope(node={"type": "root"}, name=None)
         self.file_roots: List[Scope] = [self.root]
         self.scope_of: Dict[int, Scope] = {}  # id(AST ノード) → それを所有する（参照を解決する）名前空間
@@ -430,6 +431,8 @@ class ScopeResolver:
             # 型付きの usage の本体の型なしの引数（`action focus : Focus { out item image; }`）は、
             # 型の同名の引数を暗黙に再定義し、その型を持つ（`focus.image.isWellFocused`）
             supertypes.append(name)
+        if node_type == "feature_usage" and name and _in_metadata(owner):
+            supertypes.append(name)  # `@M { f { :>> g = 3; } }` の f は、M の f の再定義で、中身を引き継ぐ
         element.supertypes = supertypes
         element.referenced = referenced
         if node.get("variability") == "variant" and (owner.node or {}).get("variability") == "variation":
@@ -1076,12 +1079,31 @@ _REFERENCING_USAGE_TYPES = {"satisfy_requirement_usage", "verify_requirement_usa
                             "exhibit_state_usage", "include_use_case_usage", "require_usage", "assert_constraint_usage"}
 
 
+def _in_metadata(scope: Scope) -> bool:
+    """メタデータの本体（`@M { ... }` と、その中の `f { ... }`）か。"""
+    current: Optional[Scope] = scope
+    while current is not None and (current.node or {}).get("type") == "feature_usage":
+        current = current.parent
+    return current is not None and (current.node or {}).get("type") == "metadata_usage"
+
+
+def is_effect(node: dict) -> bool:
+    """遷移の `do action a ...`・`do f ...`（ノードに type が無い）。"""
+    return node.get("type") is None and node.get("kind") == "effect"
+
+
 def _referenced_feature(node: dict) -> Optional[str]:
     """`satisfy r by d;`・`verify r;`・`perform x;`・`exhibit s;`・`include u;` が参照する先。"""
     node_type = node.get("type")
-    if node_type == "feature_usage" and node.get("variability") == "variant" and isinstance(node.get("name"), str)             and not node.get("type_name") and not node.get("redefines"):
-        # variation の中の `variant '6cylEngine';`（キーワードも型も無い形）は既存の usage を参照する
+    if node_type == "feature_usage" and node.get("variability") == "variant" and isinstance(node.get("name"), str) \
+            and not node.get("isRef") and not node.get("prefixMetadata"):
+        # variation の中の `variant '6cylEngine';`・`variant x : T;`（キーワードの無い形）は既存の usage を参照する
         return _normalized_text(node, "name") or node["name"]
+    if node_type == "render_stmt" and not node.get("isRendering") and isinstance(node.get("name"), str) and node["name"]:
+        return _normalized_text(node, "name") or node["name"]  # `render asTreeDiagram;`・`render r : T;`
+    if is_effect(node) and isinstance(node.get("action_reference"), str) and node["action_reference"] \
+            and not extra_of(node, "declaresAction") and not any(key in node for key in ("send", "accept", "assign")):
+        return _normalized_text(node, "action_reference")  # 遷移の `do f`
     if node_type in ("do_action", "entry_action", "exit_action") and isinstance(node.get("action_reference"), str) \
             and node["action_reference"] and not node.get("type_name") and not extra_of(node, "declaresAction"):
         # state の `do senseTemperature { out temp; }` は既存の action を参照する（`senseTemperature.temp`）
@@ -1264,12 +1286,15 @@ def references_of(node: dict) -> List[Reference]:
     if node_type == "value_binding" and isinstance(node.get("target"), str) and node["target"]:
         refs.append((node["target"], "Feature", node, True))  # `:>> x = v;`
     referenced = _referenced_feature(node)
-    if referenced and (node_type in ("satisfy_requirement_usage", "require_usage", "frame_statement", "entry_action", "do_action", "exit_action") or node.get("reference")
-                       or extra_of(node, "referenceForm")):
+    if referenced and (node_type in ("satisfy_requirement_usage", "require_usage", "frame_statement", "entry_action", "do_action", "exit_action", "render_stmt")
+                       or node.get("reference") or extra_of(node, "referenceForm") or is_effect(node)
+                       or node.get("variability") == "variant"):
         refs.append((referenced, "Feature", node, True))
     for metadata in node.get("prefixMetadata") or []:
         if isinstance(metadata, str) and metadata:
             refs.append((metadata, "Type", node, False))  # `#refinement dependency ...` の refinement
+    if node_type in ("requirement_usage", "concern_usage") and isinstance(node.get("reference"), str) and node["reference"]:
+        refs.append((_normalized_text(node, "reference") or node["reference"], "Feature", node, True))  # `requirement c references f;`
     if node_type == "connection_end_member" and isinstance(node.get("crosses"), str):
         refs.append((node["crosses"], "Feature", node, True))  # `end a : T crosses b.x;`
     if node_type == "metadata_usage" and not node.get("type_name") and isinstance(node.get("name"), str):
@@ -1286,8 +1311,6 @@ def references_of(node: dict) -> List[Reference]:
     for target in node.get("about") or []:
         if isinstance(target, str) and target:
             refs.append((target, "Element", node, False))
-    if node_type == "render_stmt" and not node.get("isRendering") and isinstance(node.get("name"), str):
-        refs.append((_normalized_text(node, "name") or node["name"], "Feature", node, True))  # `render asTreeDiagram;`
     if node_type == "transition":
         for key in ("source", "target"):
             if isinstance(node.get(key), str) and node[key]:
@@ -1566,11 +1589,13 @@ def inaccessible_features(ast: dict, external_names: Optional[Iterable[str]] = N
 
     def conforms(scope: Scope, holder: Scope, seen: Set[int]) -> bool:
         """scope が holder 自身か、その特化か。継承元が分からないときも True（指摘しない）。"""
-        if scope is holder or scope.super_scopes:
+        if scope is holder or any(base is not scope.parent for base in scope.super_scopes):
             return True
         if id(scope) in seen or scope.library is not None:
             return False
         seen.add(id(scope))
+        if any(conforms(base, holder, seen) for base in scope.super_scopes):
+            return True  # variant は variation の一種
         for reference in scope.supertypes:
             if reference == _OPAQUE_SUPERTYPE:
                 return True
@@ -1667,8 +1692,8 @@ def inaccessible_features(ast: dict, external_names: Optional[Iterable[str]] = N
 
     def check_ends(node: dict, owner: Scope, element: Optional[Scope]) -> None:
         # interface_part / connector_part の端は、それを持つ interface / allocation（の所有者の文脈）で扱う
-        if node.get("type") in ("binary_interface_part", "binary_connector_part"):
-            return
+        if node.get("type") in ("binary_interface_part", "binary_connector_part") or node.get("variability") == "variant":
+            return  # variant の接続（`variation part v { variant connect f to g; }`）は確かめない（参照実装と同じ）
         texts = _end_paths(node)
         if node.get("type") in _FLOW_NODES or node.get("isFlow"):
             texts = [text for text in texts if _chain_head(text) != text or "::" in text]  # `flow x to y;` は flow の規則が指摘する
@@ -1733,12 +1758,8 @@ def inaccessible_features(ast: dict, external_names: Optional[Iterable[str]] = N
         for kind, target in specialization_targets(node):
             if not (id(node) in checked_ends and kind == "references"):
                 check(node, target, owner, element, node if kind == "redefines" else None)
-        # 名前だけの参照（`perform x;`・`event A::b;`・`satisfy r;`・`render r;` など）と、遷移の `do x`
-        effect = node.get("effect") if node_type == "transition" and isinstance(node.get("effect"), dict) else {}
-        for text in (referenced_usage(node), None if extra_of(effect, "declaresAction") or effect.get("type_name")
-                     or "send" in effect or "accept" in effect else _normalized_text(effect, "action_reference"),
-                     _normalized_text(node, "name") if node_type == "render_stmt" and not node.get("isRendering") else None):
-            check(node, text, owner, element)
+        # 名前だけの参照（`perform x;`・`event A::b;`・`satisfy r;`・`render r;`・遷移の `do x` など）
+        check(node, referenced_usage(node), owner, element)
         if node_type == "transition":
             source = _normalized_text(node, "source")
             holder = holder_of(target_of(source, owner)) if source else None
@@ -1852,7 +1873,7 @@ _DEFAULT_TYPE_PARENTS: Dict[str, Tuple[str, ...]] = {
     "View": ("Part",), "Rendering": ("Part",),
     "Connection": ("Part",), "Interface": ("Connection",), "Allocation": ("Connection",),
     "Performance": ("Occurrence",), "Action": ("Performance",), "StateAction": ("Action",),
-    "Message": ("Action", "Connection"), "Calculation": ("Action",),
+    "Message": ("Action",), "Calculation": ("Action",),
     "ConstraintCheck": ("Performance",), "RequirementCheck": ("ConstraintCheck",),
     "ConcernCheck": ("RequirementCheck",), "ViewpointCheck": ("RequirementCheck",),
     "Case": ("Calculation",), "AnalysisCase": ("Case",), "VerificationCase": ("Case",), "UseCase": ("Case",),
@@ -1898,7 +1919,8 @@ _DEFAULT_OF_USAGE: Dict[str, str] = {
     "individual_usage": "Occurrence", "port_usage": "Port", "connection_usage": "Connection",
     "interface_usage": "Interface", "allocation_usage": "Allocation", "flow_usage": "Message",
     "message_usage": "Message", "action_usage": "Action", "perform_action": "Action", "accept_action": "Action",
-    "send_action": "Action", "do_action": "Action", "entry_action": "Action", "exit_action": "Action",
+    "send_action": "Action", "fork_node": "Action", "join_node": "Action", "merge_node": "Action",
+    "decide_node": "Action", "do_action": "Action", "entry_action": "Action", "exit_action": "Action",
     "state_usage": "StateAction", "exhibit_state_usage": "StateAction", "calculation_usage": "Calculation",
     "constraint_usage": "ConstraintCheck", "assert_constraint_usage": "ConstraintCheck",
     "requirement_usage": "RequirementCheck", "satisfy_requirement_usage": "RequirementCheck",
@@ -1906,7 +1928,7 @@ _DEFAULT_OF_USAGE: Dict[str, str] = {
     "concern_usage": "ConcernCheck", "frame_statement": "ConcernCheck", "viewpoint_usage": "ViewpointCheck",
     "case_usage": "Case", "analysis_case_usage": "AnalysisCase", "verification_case_usage": "VerificationCase",
     "use_case_usage": "UseCase", "include_use_case_usage": "UseCase", "view_usage": "View",
-    "rendering_usage": "Rendering", "actor_usage": "Part", "stakeholder_usage": "Part",
+    "rendering_usage": "Rendering", "render_stmt": "Rendering", "actor_usage": "Part", "stakeholder_usage": "Part",
     "subject_usage": "Anything", "feature_usage": "Anything",
 }
 # ライブラリの usage（索引の種類の最後の語）→ 既定の型
@@ -1930,7 +1952,7 @@ def _usage_rule(types: Iterable[str], required: str, message: str, one: bool = F
 _usage_rule(["attribute_usage", "enum_usage"], "DataType", "An attribute must be typed by attribute definitions.")
 _usage_rule(["enum_usage"], "Enumeration", "An enumeration must be typed by one enumeration definition.", True)
 _usage_rule(["part_instance", "item_usage", "occurrence_usage", "portion_usage",
-             "event_occurrence_usage", "individual_usage", "view_usage", "rendering_usage"], "Class",
+             "event_occurrence_usage", "individual_usage", "view_usage", "rendering_usage", "render_stmt"], "Class",
             "An occurrence, item or part must be typed by occurrence definitions.")
 _usage_rule(["port_usage"], "PortDef", "A port must be typed by port definitions.")
 _usage_rule(["connection_usage"], "Association", "A connection must be typed by connection definitions.")
@@ -1940,7 +1962,9 @@ _usage_rule(["allocation_usage"], "AllocationDef", "An allocation must be typed 
 # 0.63.0 で文言が変わった（0.62.0 は `A flow connection must be typed by flow connection definitions.`。段階 E）
 _usage_rule(["flow_usage", "message_usage"], "Interaction",
             "A flow usage must be typed by flow definitions.")
-_usage_rule(["do_action", "entry_action", "exit_action", "action_usage", "perform_action"], "Behavior", "An action must be typed by action definitions.")
+_usage_rule(["do_action", "entry_action", "exit_action", "action_usage", "perform_action", "accept_action",
+             "send_action", "fork_node", "join_node", "merge_node", "decide_node"], "Behavior",
+            "An action must be typed by action definitions.")
 _usage_rule(["state_usage", "exhibit_state_usage"], "Behavior", "A state must be typed by state definitions.")
 _usage_rule(["calculation_usage"], "Function", "A calculation must be typed by one calculation definition.", True)
 _usage_rule(["constraint_usage", "assert_constraint_usage"], "Predicate",
@@ -1948,7 +1972,7 @@ _usage_rule(["constraint_usage", "assert_constraint_usage"], "Predicate",
 # frame（`frame c;` は既存の concern を参照し、その型を持つ。型が解決できなければ参照実装はこの文言を
 # frame の行に出す。3 つ目の held-out の de4sdv、2026-11-05）。viewpoint も requirement の一種
 _usage_rule(["requirement_usage", "concern_usage", "satisfy_requirement_usage", "verify_requirement_usage",
-             "frame_statement", "viewpoint_usage"],
+             "frame_statement", "viewpoint_usage", "objective_usage"],
             "RequirementDef",
             "A requirement must be typed by one requirement definition.", True)
 _usage_rule(["case_usage"], "CaseDef", "A case must be typed by one case definition.", True)
@@ -1960,7 +1984,7 @@ _usage_rule(["use_case_usage", "include_use_case_usage"], "UseCaseDef",
             "A use case must be typed by one use case definition.", True)
 _usage_rule(["view_usage"], "ViewDef", "A view must be typed by one view definition.", True)
 _usage_rule(["viewpoint_usage"], "ViewpointDef", "A viewpoint must be typed by one viewpoint definition.", True)
-_usage_rule(["rendering_usage"], "RenderingDef", "A rendering must be typed by one rendering definition.", True)
+_usage_rule(["rendering_usage", "render_stmt"], "RenderingDef", "A rendering must be typed by one rendering definition.", True)
 _usage_rule(["metadata_usage"], "Metaclass", "A metadata usage must be typed by one metadata definition.", True)
 _usage_rule(["feature_usage", "subject_usage", "actor_usage", "stakeholder_usage"], "Classifier",
             "A usage must be typed by definitions.")
@@ -1983,8 +2007,10 @@ def usage_kind(node: dict) -> str:
     node_type = node.get("type") or ""
     if node_type == "require_usage":
         return "constraint_usage"  # `require c;`・`assume c;`
-    if node_type == "assignment_stmt" and extra_of(node, "declaresAction"):
-        return "action_usage"  # `action a = v;`
+    if node_type == "assignment_stmt" and (extra_of(node, "declaresAction") or node.get("type_name") or node.get("redefines")):
+        return "action_usage"  # `action a = v;`・`action a : A assign x := v;`
+    if is_effect(node):
+        return "do_action"  # 遷移の `do action a : A`
     if node_type not in KEYWORD_DECLARATIONS:
         return node_type
     if node.get("portionKind"):
@@ -2027,8 +2053,7 @@ def _classes_of(scope: Scope) -> Optional[frozenset]:
     return frozenset()  # usage・パッケージは定義ではない
 
 
-def _usage_rules_of(node: dict) -> List[Tuple[str, str, bool]]:
-    kind = usage_kind(node)
+def _usage_rules_of(node: dict, kind: str) -> List[Tuple[str, str, bool]]:
     rules = _USAGE_TYPE_RULES.get(kind, [])
     if rules and (kind == "individual_usage" or node.get("isIndividual")):
         return [*rules, _INDIVIDUAL_RULE]
@@ -2072,6 +2097,9 @@ def specialization_targets(node: dict) -> List[Tuple[str, str]]:
         out.extend((kind, target) for target in (entry.get("targets") or [])[1:] if isinstance(target, str) and target)
     if node.get("type") == "connection_end_member" and isinstance(node.get("reference"), str) and node["reference"]:
         out.append(("references", _normalized_text(node, "reference") or node["reference"]))  # `end x ::> a;`
+    if node.get("type") in ("requirement_usage", "concern_usage") and isinstance(node.get("reference"), str) \
+            and node["reference"]:
+        out.append(("references", _normalized_text(node, "reference") or node["reference"]))  # `requirement c references f;`
     return out
 
 
@@ -2100,8 +2128,77 @@ class FeatureTypes:
 
     def __init__(self, resolver: ScopeResolver):
         self.resolver = resolver
+        self._port_ends: Set[int] = set()  # interface の、キーワードの無い端（ポートになる）
+        self._positions: Dict[int, Tuple[dict, int]] = {}  # 方向のある引数 → (持ち主, 何番目か)
+        for ast in resolver.asts:
+            self._index(ast)
         self._cache: Dict[int, Optional[List[FeatureType]]] = {}
         self._ancestors: Dict[int, frozenset] = {}
+
+    def _index(self, node) -> None:
+        if isinstance(node, list):
+            for item in node:
+                self._index(item)
+            return
+        if not isinstance(node, dict):
+            return
+        for position, parameter in enumerate(directed_parameters(node)):
+            self._positions[id(parameter)] = (node, position)
+        if node.get("type") in ("interface_def", "interface_usage") or node.get("subKind") == "interface":
+            self._port_ends.update(id(child) for child in node.get("children") or [] if isinstance(child, dict)
+                                   and child.get("type") == "connection_end_member" and not child.get("kind")
+                                   and not child.get("isRef"))
+        for value in node.values():
+            if isinstance(value, (dict, list)):
+                self._index(value)
+
+    def kind_of(self, node: dict) -> str:
+        """宣言の種類。interface のキーワードの無い端（`end a;`）はポート。"""
+        return "port_usage" if id(node) in self._port_ends else usage_kind(node)
+
+    def _redefined_by_position(self, node: dict, owner: Scope, depth: int) -> Optional[List[FeatureType]]:
+        """振る舞いの方向のある引数と objective が、`:>>` が無くても再定義するものの型（2026-12-28）。
+
+        引数は、持ち主が特化するもの（型・部分集合の先など）それぞれの、同じ順番の引数を再定義する。objective は、
+        それぞれの objective を再定義する。flow と message は、ライブラリの 2 つの引数（Occurrence）を持つ。
+        """
+        if node.get("type") == "objective_usage":
+            return self._inherited_types(owner, None, depth)
+        container, position = self._positions.get(id(node), (None, 0))
+        kind = usage_kind(container) if container is not None else ""
+        if container is None or not (kind in _BEHAVIOR_KINDS or (
+                kind.endswith("_def") and "Behavior" in (_DEF_CLASSES.get(kind) or ()))):
+            return []
+        implied = 2 if kind in ("flow_usage", "message_usage") else 1 if kind in ("accept_action", "send_action") else 0
+        types: List[FeatureType] = [DefaultType("Occurrence")] if position < implied else []
+        element = self.resolver.element_of.get(id(container))
+        inherited = self._inherited_types(element, position, depth) if element is not None else []
+        return None if inherited is None else types + inherited
+
+    def _inherited_types(self, scope: Scope, position: Optional[int], depth: int) -> Optional[List[FeatureType]]:
+        """scope が特化するものの、position 番目の引数（None なら objective）の型。"""
+        if depth > 6 or scope.super_scopes:
+            return None
+        types: List[FeatureType] = []
+        for reference in scope.supertypes:
+            if reference == _OPAQUE_SUPERTYPE:
+                return None
+            status, found = self.resolve_path(reference, scope.parent or self.resolver.root, scope, definitions=True)
+            if status == UNKNOWN:
+                return None
+            for general in found:
+                if general.library is not None or general.node is None:
+                    return None
+                own = directed_parameters(general.node) if position is not None else [
+                    child for child in general.node.get("children") or []
+                    if isinstance(child, dict) and child.get("type") == "objective_usage"]
+                index = position or 0
+                inherited = self.of(own[index], general, depth + 1) if index < len(own) \
+                    else self._inherited_types(general, position, depth + 1)
+                if inherited is None:
+                    return None
+                types.extend(inherited)
+        return types
 
     def of(self, node: dict, owner: Scope, depth: int = 0) -> Optional[List[FeatureType]]:
         key = id(node)
@@ -2126,8 +2223,8 @@ class FeatureTypes:
                 types.append(_PROXY)
             elif status == FOUND:
                 found = [resolver._dealias(f) for f in found]
-                # 再公開で同じ要素が複数のパッケージから見える（`Real`）
-                types.extend(found[:1] if all(f.library is not None for f in found) else found)
+                # 再公開で同じ要素が複数のパッケージから見える（`Real`）。同じ名前の宣言が並んでいれば最初のもの
+                types.extend(found[:1] if all(f.library is not None or f.parent is found[0].parent for f in found) else found)
             else:
                 return None
         element = resolver.element_of.get(id(node))
@@ -2165,9 +2262,22 @@ class FeatureTypes:
                 if inherited is None:
                     return None
                 types.extend(inherited)
-            elif owner.supertypes and node.get("type") in (*KEYWORD_DECLARATIONS, "subject_usage", "objective_usage"):
-                return None  # 型付きの usage の引数・端は、型の引数・端を暗黙に再定義する
-        default = _DEFAULT_OF_USAGE.get(usage_kind(node))
+            elif owner.supertypes and node.get("type") in (*KEYWORD_DECLARATIONS, "subject_usage") \
+                    and id(node) not in self._positions:
+                return None  # 型付きの usage の端・subject は、型の端・subject を暗黙に再定義する
+        if node.get("type") == "objective_usage" or id(node) in self._positions:
+            inherited = self._redefined_by_position(node, owner, depth)
+            if inherited is None:
+                return None
+            types.extend(inherited)
+        if node.get("variability") == "variant" and (owner.node or {}).get("variability") == "variation":
+            # variant は variation の一種（`variation part def V { variant item a; }` の a は V の型も持つ）
+            inherited = [owner] if _is_definition(owner) else self.of(
+                owner.node, owner.parent or resolver.root, depth + 1)
+            if inherited is None:
+                return None
+            types.extend(inherited)
+        default = _DEFAULT_OF_USAGE.get(self.kind_of(node))
         if default is not None:
             types.append(DefaultType(default))
         return self._most_specific(types)
@@ -2175,7 +2285,7 @@ class FeatureTypes:
     @staticmethod
     def _subset_value(node: dict) -> Optional[dict]:
         """型を引き継ぐ値（方向のある引数・subject など・`default` の値は引き継がない）。"""
-        if node.get("type") in _VALUE_TYPE_NOT_INHERITED:
+        if node.get("type") in _VALUE_TYPE_NOT_INHERITED or extra_of(node, "assignKeyword"):
             return None
         value = node.get("expression") if node.get("type") == "part_instance" else node.get("value")
         return value if isinstance(value, dict) else None
@@ -2219,6 +2329,10 @@ class FeatureTypes:
         # satisfy すると `'r2'` がもう一方の satisfy にも解決し、互いをたどって型が分からなくなって
         # いた。宣言そのものがあればそちらだけを見る（3 つ目の held-out の murillosva、2026-11-05）
         found = [f for f in found if not self.resolver._dealias(f).referenced] or found
+        if len(found) > 1:  # 要件の定義と usage が同じ ID を持つなら、usage
+            found = [f for f in found if not _is_definition(self.resolver._dealias(f))] or found
+        if len(found) > 1 and all(f.library is None and f.parent is found[0].parent for f in found):
+            found = found[:1]  # 同じ場所に同じ名前の宣言が並んでいれば、最初のもの（参照実装と同じ）
         for _sep, name in segments[index:]:
             if status != FOUND:
                 return status, []
@@ -2241,6 +2355,8 @@ class FeatureTypes:
             return None
         if kind in ("literal", "classification_expr", "range_expr"):
             return data
+        if kind == "body_expr":  # `{1}`
+            return [DefaultType("Performance")]
         if kind == "binary_expr":
             return anything if node.get("op") == "??" else data
         if kind == "unary_expr":
@@ -2368,11 +2484,29 @@ class FeatureTypes:
         return [found for found in unique.values() if not is_general(found)]
 
 
+# 引数が、特化の先の引数を順番に再定義する usage
+_BEHAVIOR_KINDS = frozenset({
+    "action_usage", "perform_action", "accept_action", "send_action", "do_action", "entry_action", "exit_action",
+    "state_usage", "exhibit_state_usage", "calculation_usage", "constraint_usage", "assert_constraint_usage",
+    "requirement_usage", "concern_usage", "viewpoint_usage", "satisfy_requirement_usage", "verify_requirement_usage",
+    "frame_statement", "objective_usage", "case_usage", "analysis_case_usage", "verification_case_usage",
+    "use_case_usage", "include_use_case_usage", "flow_usage", "message_usage",
+})
+
+
+def directed_parameters(node: dict) -> List[dict]:
+    """方向（in / out / inout）のある引数（宣言の順。return は除く）。"""
+    return [child for key in ("params", "children") for child in node.get(key) or []
+            if isinstance(child, dict) and child.get("type") in ("param", "calc_parameter")
+            and child.get("direction") in ("in", "out", "inout")]
+
+
 # 参照先の種類（`perform x;`・`perform action p ::> x;` の x）: 種類 → (許す種類, メッセージ) の並び
 _ACTION_KINDS = frozenset({
     "action_usage", "perform_action", "accept_action", "send_action", "calculation_usage", "state_usage",
     "exhibit_state_usage", "case_usage", "analysis_case_usage", "verification_case_usage", "use_case_usage",
     "include_use_case_usage", "flow_usage", "message_usage", "do_action", "entry_action", "exit_action",
+    "fork_node", "join_node", "merge_node", "decide_node",
 })
 _REQUIREMENT_KINDS = frozenset({
     "requirement_usage", "concern_usage", "satisfy_requirement_usage", "verify_requirement_usage", "viewpoint_usage",
@@ -2431,9 +2565,23 @@ def kind_violations(ast: dict, external_names: Optional[Iterable[str]] = None,
                 if types and any(t is _PROXY for t in types):
                     out.append((node, "A usage must be typed by definitions."))
                     return
+        for text in _end_paths(node):
+            status, found = features.resolve_path(text, owner, None)
+            feature = found[0] if status == FOUND and found else None
+            if feature is None or feature.library is not None or feature.node is None:
+                continue
+            kind = features.kind_of(feature.node)
+            if node.get("type") == "message_usage" and (kind in _NOT_OCCURRENCE_KINDS or kind == "enum_literal"):
+                out.append((node, "Must reference an occurrence."))
+            elif node.get("type") == "interface_usage" and kind != "port_usage":
+                # interface の端はポート。結ぶ feature の型も、すべて port def でなければならない（型の無い ref は通る）
+                types = features.of(feature.node, feature.parent or resolver.root)
+                classes = [classes_of_type(t) for t in features._most_specific([*types, DefaultType("Port")])] if types else []
+                if classes and None not in classes and any("PortDef" not in c for c in classes):
+                    out.append((node, "A port must be typed by port definitions."))
 
     def check_usage(node: dict, owner: Scope) -> None:
-        rules = _usage_rules_of(node)
+        rules = _usage_rules_of(node, features.kind_of(node))
         if not rules or node.get("type") == "metadata_usage" and not node.get("type_name"):
             return
         explicit = explicit_type_names(node)
@@ -2490,7 +2638,7 @@ def kind_violations(ast: dict, external_names: Optional[Iterable[str]] = None,
                 return
 
     def check_reference(node: dict, owner: Scope, element: Optional[Scope]) -> None:
-        node_type = node.get("type")
+        node_type = "do_action" if is_effect(node) else node.get("type")
         rules = _REFERENCE_RULES.get(node_type or "")
         if not rules:
             return
@@ -2743,8 +2891,8 @@ def unresolved_references(ast: dict, external_names: Optional[Iterable[str]] = N
                         out.append((at, missing, "Feature"))
         referenced = referenced_usage(node)
         if referenced and _chain_head(referenced) != referenced and (
-                node.get("type") in ("event_occurrence_usage", "satisfy_requirement_usage", "require_usage", "frame_statement", "entry_action", "do_action", "exit_action") or node.get("reference")
-                or extra_of(node, "referenceForm") or node.get("variability") == "variant"):
+                node.get("type") in ("event_occurrence_usage", "satisfy_requirement_usage", "require_usage", "frame_statement", "entry_action", "do_action", "exit_action", "render_stmt") or node.get("reference")
+                or extra_of(node, "referenceForm") or node.get("variability") == "variant" or is_effect(node)):
             # 参照の連鎖（`perform transportTask.receiveCommand;`）: 先頭と 2 番目以降を確かめる
             head = _chain_head(referenced)
             status, found = chain_head(head, owner, exclude=element)

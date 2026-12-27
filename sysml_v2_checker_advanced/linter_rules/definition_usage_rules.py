@@ -38,7 +38,7 @@ _SUBJECT_PARAMETER_LIKE_TYPES = (
 # （2026-09-04）: `variation part def A { part def Inner; attribute def X;
 # doc /* d */ }`のように、入れ子のdefやdocは違反にならない。usageだけが対象。
 # `part_instance`はこのパーサーでのpart usageのノード型名。
-_VARIATION_OWNED_USAGE_SUFFIXES = ("_usage", "_instance")
+_VARIATION_OWNED_USAGE_SUFFIXES = ("_usage", "_instance", "_end_member")
 
 # package直下のfeatureはredefineできない(8.2.2.6)。`_def`で終わる型は定義
 # （feature ではない）ので数えない。`part_instance` はこのパーサーでの
@@ -562,6 +562,9 @@ class DefinitionUsageRulesMixin:
         ファイルとしては検出できる）。
         """
         children = [c for c in node.get("children", []) if isinstance(c, dict)]
+        # 制約の文は、包み（constraint_stmt）の中にある
+        children = [inner for c in children for inner in (
+            [i for i in c.get("children") or [] if isinstance(i, dict)] if c.get("type") == "constraint_stmt" else [c])]
         owner_is_variation = node.get("variability") == "variation"
         owner_name = node.get("name", namespace)
         for child in children:
@@ -776,60 +779,6 @@ class DefinitionUsageRulesMixin:
             node.get("name"), type_name, definition_name, definition_kind_label
         )
 
-    def _end_reference_is_missing(self, reference_subsetting: Dict) -> bool:
-        """`connect` のエンド参照が「存在しない」と**断定できる**場合だけTrueを返す。
-
-        断定できるのは単一セグメントの名前のときだけである。所有者付きのパス
-        （`tankAssy.fuelTankPort`。パーサーは`.`を`::`へ正規化するのでASTでは
-        `tankAssy::fuelTankPort`）は、所有者の**型**をたどらないと解決できない
-        ―― `fuelTankPort`を持っているのは`tankAssy`自身ではなく、その型である
-        `part def FuelTankAssembly`。ところがシンボル表は入れ子を保持せず
-        package直下に平坦に登録する（`Interface Example::fuelTankPort`）ため、
-        多セグメントのパスはどの登録名とも一致しない。つまり従来の実装は
-        **所有者付きのエンドを一律にエラーにしていた**。
-
-        2026-09-07の実測（730件コーパスのルール別一致率）で、このルールの
-        confidenceは0.200（単独発火10ファイル中8件が参照実装と不一致）と
-        local_only_errorの最大要因だった。決め手はxpectの**valid**フィクスチャ
-        `validation/valid/InterfaceUsage.sysml`で、`// XPECT noErrors`と宣言
-        されているのに`tankAssy.fuelTankPort`と`eng.engineFuelPort`の両エンドを
-        落としていた。
-
-        参照実装（jar 0.61.0）へ問い合わせて確定した境界（2026-09-07、canaryを
-        前後に挟んで実施）:
-
-        - `connect supplierPort ::> tankAssy.fuelTankPort to ...`（解決できる
-          所有者付きパス）→ **クリーン**
-        - `tankAssy.noSuchPort`（所有者は実在、フィーチャが無い）→ エラー
-          `Couldn't resolve reference to Feature 'noSuchPort'.`
-        - `noSuchPart.fuelTankPort`（所有者が無い）→ エラー2件
-        - `noSuchThing`（単純名で存在しない）→ エラー
-        - `connect tankAssy.fuelTankPort to ...`（`::>`を使わない短い形）も同じ
-
-        つまり制約自体は実在し、単純名の判定は正しい。所有者付きパスの解決には
-        型解決が要るので、**その形は判定対象外にする**（検出漏れは許容し、
-        偽陽性は出さない。他の意味ルールと同じ方針）。
-
-        `allocate`（`_check_allocation_usage`）のエンドも同じ形・同じ原因な
-        ので、この判定を共有する。allocation側でも別途参照実装へ問い合わせて
-        同じ境界であることを確かめた（2026-09-07）:
-        `allocate l.component to p.assembly.element;`（AST上は
-        `l::component` と `p::assembly::element`）はクリーン、
-        `l.noSuchPart` と単純名の `noSuchThing` はエラー。決め手は
-        `simpletests/AllocationTest.sysml`（`// XPECT noErrors`）。
-        """
-        reference = reference_subsetting.get("referenced_feature", "")
-        if not reference:
-            return False
-        # 所有者付きのパスは型解決が必要なので判定しない。
-        if "::" in reference:
-            return False
-        # importで持ち込まれた名前・中身の見えない名前空間由来の可能性がある
-        # 参照も判定しない（単一ファイルlintでは不在を証明できない）。
-        if self._is_unverifiable_reference(reference):
-            return False
-        return not self._find_element_in_symbols(reference)
-
     def _check_interface_usage(self, node: Dict, namespace: str) -> None:
         """
         インターフェース使用のチェック (8.2.2.14)
@@ -862,28 +811,6 @@ class DefinitionUsageRulesMixin:
                 ),
             ))
 
-        # InterfacePartのチェック（エンドの判定条件は_end_reference_is_missing参照）
-        interface_part = node.get("interface_part")
-        if interface_part:
-            if interface_part.get("type") == "binary_interface_part":
-                from_end = interface_part.get("from_end")
-                to_end = interface_part.get("to_end")
-                if from_end and to_end:
-                    # エンドの参照チェック
-                    from_ref = from_end.get("reference_subsetting")
-                    to_ref = to_end.get("reference_subsetting")
-                    if from_ref and self._end_reference_is_missing(from_ref):
-                        self.issues.append(LintIssue(
-                            SEVERITY_ERROR,
-                            f"[8.2.2.14] Interface usage '{node.get('name', 'unknown')}' の from エンドが存在しない要素を参照しています",
-                            from_end
-                        ))
-                    if to_ref and self._end_reference_is_missing(to_ref):
-                        self.issues.append(LintIssue(
-                            SEVERITY_ERROR,
-                            f"[8.2.2.14] Interface usage '{node.get('name', 'unknown')}' の to エンドが存在しない要素を参照しています",
-                            to_end
-                        ))
     def _check_allocation_def(self, node: Dict, namespace: str) -> None:
         """
         アロケーション定義のチェック (8.2.2.15)
@@ -935,29 +862,6 @@ class DefinitionUsageRulesMixin:
                 ),
             ))
 
-        # ConnectorPartのチェック
-        connector_part = node.get("connector_part")
-        if connector_part:
-            # BinaryConnectorPartまたはNaryConnectorPartのチェック
-            if connector_part.get("type") == "binary_connector_part":
-                from_end = connector_part.get("from_end")
-                to_end = connector_part.get("to_end")
-                if from_end and to_end:
-                    # エンドの参照チェック
-                    from_ref = from_end.get("reference_subsetting")
-                    to_ref = to_end.get("reference_subsetting")
-                    if from_ref and self._end_reference_is_missing(from_ref):
-                        self.issues.append(LintIssue(
-                            SEVERITY_ERROR,
-                            f"[8.2.2.15] Allocation usage '{node.get('name', 'unknown')}' の from エンドが存在しない要素を参照しています",
-                            from_end
-                        ))
-                    if to_ref and self._end_reference_is_missing(to_ref):
-                        self.issues.append(LintIssue(
-                            SEVERITY_ERROR,
-                            f"[8.2.2.15] Allocation usage '{node.get('name', 'unknown')}' の to エンドが存在しない要素を参照しています",
-                            to_end
-                        ))
     def _check_calculation_def(self, node: Dict, namespace: str) -> None:
         """
         計算定義のチェック (8.2.2.19)

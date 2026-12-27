@@ -167,6 +167,9 @@ def member_violations(ast: dict) -> List[Violation]:
         kind = statement_kind(node)
         if body == _STATE and kind in _CONTINUATIONS:
             return  # check_continuation が見る
+        if node.get("type") == "succession_usage" and node.get("guard") and (body not in _STEPS or not node.get("name")):
+            report(node, "条件の付いた succession（`succession s first a if g then b;`）は、名前を付けて、"
+                         "action・calc・case の本体にだけ書けます")
         if kind is not None:
             allowed, word, place = _RULES[kind]
             if body not in allowed:
@@ -215,19 +218,20 @@ def member_violations(ast: dict) -> List[Violation]:
             report(node, "`then`・`if … then`・`else` の続きは、action や `first a;` などのすぐ後ろにだけ書けます"
                          "（doc や部品が間に入ってもいけない）。`first a then b;` と書く")
 
-    def visit_members(members: list, body: str, parameters: list) -> None:
-        # 引数は本体の並びから分けてあるので、位置が分からない。action の引数があれば、続きの元とみなす
-        previous = next((p for p in parameters if isinstance(p, dict) and _continues_from(p, body)), None)
+    def visit_members(members: list, body: str) -> None:
+        previous = None
         entered = False  # 続きの元が entry か
         for member in members:
             if isinstance(member, dict) and member.get("type") in _WRAPPERS:
-                visit_members(member.get("children") or [], body, [])
+                visit_members(member.get("children") or [], body)
                 previous = next((c for c in member.get("children") or [] if isinstance(c, dict)), None)
                 continue
             visit(member, body)
             if not isinstance(member, dict):
                 continue
             check(member, body)
+            if extra_of(member, "afterParameter") is not None:  # 引数は本体の並びから分けてある
+                previous = {"type": "param", "kind": extra_of(member, "afterParameter")}
             check_continuation(member, previous, entered, body)
             entered = member.get("type") == "entry_action" or entered and bool(extra_of(member, "continues"))
             previous = member
@@ -247,7 +251,7 @@ def member_violations(ast: dict) -> List[Violation]:
         body = around if around == _METADATA and node.get("type") == "feature_usage" else body_kind(node)
         for key, value in node.items():
             if key in ("children", "params", "then", "else") and isinstance(value, list):
-                visit_members(value, body, (node.get("params") or []) if key == "children" else [])
+                visit_members(value, body)
             elif key != "type" and isinstance(value, (dict, list)):
                 visit(value)
 

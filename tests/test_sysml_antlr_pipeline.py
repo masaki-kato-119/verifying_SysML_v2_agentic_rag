@@ -1823,12 +1823,10 @@ def test_antlr_perform_action():
 def test_antlr_message_stmt():
     text = "action def Act { message requestMsg from client.sendRequest to server.receiveRequest; }"
     ast = parse_sysml_antlr(text)
-    assert ast["children"][0]["children"][0] == {
-        "type": "message",
-        "name": "requestMsg",
-        "from_end": "client.sendRequest",
-        "to_end": "server.receiveRequest",
-    }
+    message = ast["children"][0]["children"][0]
+    # action の中でも、ほかの場所の message と同じノード（端の名前を確かめる。2026-12-28）
+    assert (message["type"], message["name"]) == ("message_usage", "requestMsg")
+    assert (message["from_end"], message["to_end"]) == ("client::sendRequest", "server::receiveRequest")
 
 
 def test_antlr_if_else_with_full_action_body():
