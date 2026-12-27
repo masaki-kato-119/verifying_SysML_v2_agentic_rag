@@ -25,3 +25,10 @@ def test_declarations_like_the_reference_implementation(group):
         if errors != expected:
             wrong.append((model, expected, errors))
     assert wrong == []
+
+
+@pytest.mark.parametrize("body", ["while true { end x; }", "assign f := 3 { end part x; }", "if true { end x; }"])
+def test_an_end_in_the_body_of_a_statement_is_not_an_end_of_the_definition(body):
+    """定義の端の規則が、文の本体に書いた `end` で例外を出さないこと。"""
+    text = f"package P {{ attribute f; action def Z {{ {body} }} }}"
+    lint_text_with_locations(text)

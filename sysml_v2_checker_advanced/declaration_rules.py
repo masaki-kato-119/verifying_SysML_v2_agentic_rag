@@ -324,9 +324,12 @@ def declaration_violations(ast: dict, external_names: Optional[Iterable[str]] = 
         """「An association end must have exactly one type」: 接続の定義の端の型は 1 つ。"""
         if node.get("type") != "connection_end_member" or not (container.get("type") or "").endswith("_def"):
             return
+        siblings = [child for child in container.get("children") or []
+                    if isinstance(child, dict) and child.get("type") == "connection_end_member"]
+        position = next((index for index, child in enumerate(siblings) if child is node), None)
+        if position is None:
+            return  # `while c { end x; }` など、定義の端ではない
         types = features.of(node, owner)
-        position = [child for child in container.get("children") or []
-                    if isinstance(child, dict) and child.get("type") == "connection_end_member"].index(node)
         for reference in bases_of(container):  # 継承した端を、同じ順番で再定義する
             status, found = resolver.resolve(reference, owner.parent or resolver.root, exclude=owner)
             general = resolver._dealias(found[0]) if status == FOUND and found else None
