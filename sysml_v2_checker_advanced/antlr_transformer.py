@@ -9,7 +9,7 @@ linter.py は素の dict しか見ないため、ここで正しい形の dict �
 linter.py 側は無修正でパーサーの出力にも使える。
 """
 
-from typing import Dict, Optional, Tuple
+from typing import Dict, List, Optional, Tuple
 
 from antlr4 import CommonTokenStream, InputStream
 from antlr4.error.ErrorListener import ErrorListener
@@ -321,6 +321,9 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         # このマップを使って行う（visit()はpost-orderで呼ばれるため、visit()の
         # 中では親のstable_idがまだ決まっておらずここでは計算できない）。
         self._ctx_by_node_id: Dict[int, object] = {}
+        # 登録したノード。作り直して捨てたノードの id が別のノードに使い回されると、関係の無いctxが付くので、
+        # 読み終わるまで捨てない（2026-12-28）
+        self._registered: List[Dict] = []
 
     # エラー回復後の木を読むとき（parse_sysml_with_semantic_model_recovering）。True なら、形の崩れた
     # 部分木（子の無い文脈など）で例外になっても、その部分木だけを {"type": "recovered_error"} にして
@@ -446,6 +449,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         ctxが登録されない。拡張仕様書5.2章のカバレッジギャップへの対応。
         """
         self._ctx_by_node_id[id(node)] = ctx
+        self._registered.append(node)
 
     # --- フェーズ1 ---------------------------------------------------------
 

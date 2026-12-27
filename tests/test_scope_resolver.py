@@ -263,3 +263,14 @@ def test_kind_violations(text, expected):
 ])
 def test_held_out_forms(text, expected):
     assert _unresolved(text) == sorted(expected)
+
+
+def test_a_recovered_part_does_not_take_the_position_of_another_element():
+    """読めなかった部分に、隣の要素の位置が付かないこと（作り直した節点の id が使い回されていた。2026-12-28）。"""
+    text = ("package P {\n  action def Z {\n    in item a : A;\n    out item b : B;\n\n    action m : M;\n"
+            "    action decide : D;\n    action z : E;\n  }\n}\n")
+    _ast, model, errors = parse_sysml_with_semantic_model_recovering(text)
+    assert errors
+    recovered = [node for node in model["nodes"].values() if node["type"] == "recovered_error"]
+    assert recovered
+    assert [node["source_range"] for node in recovered] == [None] * len(recovered)
