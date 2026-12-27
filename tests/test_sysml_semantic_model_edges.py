@@ -617,7 +617,7 @@ def test_flow_usage_resolves_when_both_ends_are_local():
     _, model = build_semantic_model(text.strip())
     edge = next(e for e in model["edges"] if e["kind"] == "flow")
     assert edge["from_id"] == "$root::Act::step1"
-    assert edge["to_id"] == "$root::Helper"
+    assert edge["to_id"] == "$root::Helper::step2"
     assert edge["resolved"] is True
     assert edge["resolution_status"] == "resolved"
 

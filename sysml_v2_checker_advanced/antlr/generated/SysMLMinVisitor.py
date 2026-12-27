@@ -519,6 +519,11 @@ class SysMLMinVisitor(ParseTreeVisitor):
         return self.visitChildren(ctx)
 
 
+    # Visit a parse tree produced by SysMLMinParser#dottedName.
+    def visitDottedName(self, ctx:SysMLMinParser.DottedNameContext):
+        return self.visitChildren(ctx)
+
+
     # Visit a parse tree produced by SysMLMinParser#flowUsage.
     def visitFlowUsage(self, ctx:SysMLMinParser.FlowUsageContext):
         return self.visitChildren(ctx)

@@ -631,10 +631,11 @@ class ActionBehaviorRulesMixin:
                 if "." in name or "::" in name or name in owner_members or name in _FLOW_CONTEXT_WORDS:
                     continue
                 outer = False
-                for ancestor in owners[:-1]:
+                for ancestor in reversed(owners[:-1]):
                     found = members(ancestor)
                     if found is not None and name in found:
-                        outer = True
+                        # パッケージの直下の feature は、どこからでも指せる
+                        outer = (ancestor.get("type") or "root") not in ("root", "package")
                         break
                 if outer:
                     self.issues.append(LintIssue(

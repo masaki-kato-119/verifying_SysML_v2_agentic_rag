@@ -118,7 +118,7 @@ def test_short_name_of_the_enclosing_type_may_qualify_its_feature():
                "occurrence def Other { ref part company2 : Person; } "
                "occurrence o : Other { ref part :>> company2 = PRJ::company; } }\n")
     assert _errors(inside)[1] == []
-    assert [rule for _line, rule in _errors(outside)[1]] == ["_check_accessible_feature_paths"]
+    assert [rule for _line, rule in _errors(outside)[1]] == ["_check_accessible_features_scoped"]
 
 
 def test_frame_without_concern_keyword_references_an_existing_concern():

@@ -31,19 +31,17 @@ class _CollectingErrorListener(ErrorListener):
 
 
 def _qualified_name_text(ctx) -> str:
-    """QualifiedNameContext を 'a.b.c' 形式の文字列にする（feature chain用、`.`区切り）。
+    """QualifiedNameContext（式の中では DottedNameContext）を、書いたままの区切りの文字列（'a.b.c'・'Q::a.b'）にする。
     各セグメントはIDまたはQUOTED_NAME（`'Boil Water'.w`のように単一引用符名も
     パスの一部に使える。引用符を外しエスケープを解除する）。"""
     parts = []
     for child in ctx.getChildren():
         text = child.getText()
-        if text == ".":
-            continue
         if text.startswith("'") and text.endswith("'"):
             parts.append(text[1:-1].replace("\\'", "'").replace("\\\\", "\\"))
         else:
             parts.append(text)
-    return ".".join(parts)
+    return "".join(parts)
 
 
 def _namespace_path_text(ctx) -> str:
@@ -2008,6 +2006,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             # ある（2026-08-29、add_requireusage_feature_chain_target
             # 対応中に発見）。
             "name": _namespace_path_text(ctx.target),
+            **_colon_source("name", ctx.target),
             "multiplicity": self._multiplicity_dict(ctx.multiplicitySpec()),
             "prefixMetadata": prefix_metadata,
             "children": [self.visit(el) for el in _members(ctx, "partBodyElement")],
@@ -2148,6 +2147,8 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             **({"item_type": _namespace_path_text(ctx.itemType)} if ctx.itemType is not None else {}),
             "fromEnd": _namespace_path_text(ctx.fromEnd),
             "toEnd": _namespace_path_text(ctx.toEnd),
+            **_colon_source("fromEnd", ctx.fromEnd),
+            **_colon_source("toEnd", ctx.toEnd),
             "children": [],
         }
 
@@ -2218,12 +2219,13 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             "type": "guarded_then_stmt",
             "guard": self.visit(ctx.guard),
             "name": _namespace_path_text(ctx.target),
+            **_colon_source("name", ctx.target),
         }
 
     def visitDefaultTargetSuccessionStmt(
         self, ctx: SysMLMinParser.DefaultTargetSuccessionStmtContext
     ) -> Dict:
-        return {"type": "else_stmt", "name": _namespace_path_text(ctx.target)}
+        return {"type": "else_stmt", "name": _namespace_path_text(ctx.target), **_colon_source("name", ctx.target)}
 
     def visitActionFlowFrom(self, ctx: SysMLMinParser.ActionFlowFromContext) -> Dict:
         flow_node = {
@@ -2401,14 +2403,15 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
                 # 無名参照だけでなく型節・インライン本体を持つ名前付き
                 # アクション定義も取りうる（entry/do/exitActionMemberと
                 # 同型の設計。2026-09、参照実装比較レポートで発見）。
-                effect = {
+                effect = _with_extra({
                     "kind": "effect",
                     "action_reference": _namespace_path_text(effect_ctx.effect),
                     "type_name": _namespace_path_text(effect_ctx.typeRef)
                     if effect_ctx.typeRef is not None
                     else None,
                     "children": [self.visit(el) for el in _members(effect_ctx, "actionBodyElement")],
-                }
+                }, {**_colon_source("action_reference", effect_ctx.effect),
+                    **({"declaresAction": True} if any(c.getText() == "action" for c in effect_ctx.getChildren()) else {})})
 
         return trigger, guard, effect
 
@@ -2432,7 +2435,9 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             # `first` の無い形（`transition initial then off;`）の名前に見えるものは始点
             "source": (_namespace_path_text(ctx.source) if ctx.source is not None
                        else _namespace_path_text(ctx.bareSource) if ctx.bareSource is not None else None),
+            **_colon_source("source", ctx.source or ctx.bareSource),
             "target": _namespace_path_text(ctx.target),
+            **_colon_source("target", ctx.target),
             "trigger": trigger,
             "guard": guard,
             "effect": effect,
@@ -2451,6 +2456,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             "name": None,
             "source": None,
             "target": _namespace_path_text(ctx.target),
+            **_colon_source("target", ctx.target),
             "trigger": trigger,
             "guard": guard,
             "effect": effect,
@@ -2466,6 +2472,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             "name": None,
             "source": None,
             "target": _qualified_name_text(ctx.target),
+            **_colon_source("target", ctx.target),
             "trigger": None,
             "guard": None,
             "effect": None,
@@ -2587,7 +2594,8 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             # （ForestFireDetectionSystemModel.sysml）のようなShortName注釈
             # （2026-09、参照実装比較レポートで発見）。
             "shortName": ctx.shortName.text if ctx.shortName is not None else None,
-            "name": _optional_simple_name_text(ctx.simpleName()),
+            "name": _namespace_path_text(ctx.ref) if ctx.ref is not None else _optional_simple_name_text(ctx.simpleName()),
+            **_colon_source("name", ctx.ref),
             "type_name": type_name,
             **({"type_names": type_names} if len(type_names) > 1 else {}),
             # `ref presidentOfCountry[0..1] : Person ...;`のように、型節の
@@ -2867,6 +2875,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             "redefines": redefines,
             "prefixMetadata": prefix_metadata,
             "reference": direct_reference,
+            **_colon_source("reference", ctx.directTarget),
             **({"referenceMultiplicity": direct_reference_mult} if direct_reference_mult is not None else {}),
             **({"crosses": cross_target} if cross_target is not None else {}),
             # `end :>> source = producer.publicationPort;`
@@ -3375,7 +3384,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         return {"type": "all_selection", "type_name": _namespace_path_text(ctx.target)}
 
     def visitNameRefExpr(self, ctx: SysMLMinParser.NameRefExprContext) -> Dict:
-        return {"type": "name_ref", "reference": _qualified_name_text(ctx.qualifiedName())}
+        return {"type": "name_ref", "reference": _qualified_name_text(ctx.dottedName())}
 
     def visitNamespacePathRefExpr(self, ctx: SysMLMinParser.NamespacePathRefExprContext) -> Dict:
         # `::`修飾名（`MeasurementUnit::unitPowerFactors`）による式。
@@ -3499,7 +3508,8 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             "type": "assert_constraint_usage",
             "kind": ctx.assertKind.text,
             "is_negated": is_negated,
-            "name": _optional_simple_name_text(ctx.simpleName()),
+            "name": _namespace_path_text(ctx.ref) if ctx.ref is not None else _optional_simple_name_text(ctx.simpleName()),
+            **_colon_source("name", ctx.ref),
             "type_name": assert_type_names[0] if assert_type_names else "",
             **({"type_names": assert_type_names} if len(assert_type_names) > 1 else {}),
             "result_expression": result_expression,
@@ -3509,7 +3519,8 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             "children": children,
         }
         if not any(child.getText() == "constraint" for child in ctx.getChildren()):
-            inner = _with_extra(inner, {"referenceForm": True})  # `assert c;` は既存の constraint への参照
+            inner["referenceForm"] = True  # `assert c;` は既存の constraint への参照
+        inner = _move_extra(inner)
         self._register(ctx, inner)
         return {"type": "constraint_stmt", "children": [inner]}
 
@@ -3692,6 +3703,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             "type": "render_stmt",
             # `render rendering :>> asTable;` のように名前が無いことがある（2026-11-05、3 つ目の held-out）
             "name": _namespace_path_text(ctx.ref) if ctx.ref is not None else None,
+            **_colon_source("name", ctx.ref),
             "isRendering": ctx.isRendering is not None,
             "type_name": _namespace_path_text(ctx.typeRef) if ctx.typeRef is not None else None,
             "multiplicity": self._multiplicity_dict(ctx.multiplicitySpec()),
@@ -3959,6 +3971,7 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             "type": "event_occurrence_usage",
             **({"shortName": ctx.shortName.text} if ctx.shortName is not None else {}),
             "name": _namespace_path_text(ctx.name) if ctx.name is not None else None,
+            **_colon_source("name", ctx.name),
             "direction": direction_ctx.getText() if direction_ctx is not None else None,
             "type_name": _namespace_path_text(ctx.typeRef) if ctx.typeRef is not None else None,
             "defaultValue": self.visit(ctx.defaultValue) if ctx.defaultValue is not None else None,

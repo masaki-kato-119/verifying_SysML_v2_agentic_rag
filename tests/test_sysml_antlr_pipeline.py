@@ -1671,7 +1671,7 @@ def test_send_with_an_unknown_name(send, kind, name):
 @pytest.mark.parametrize("owner, body, inaccessible", [
     ("action def A", "send new Sig() via p;", 1),  # 入れ子の定義から、外側の part def の feature
     ("action def A", "send new Sig() to pt.p;", 1),
-    ("action def A", "action s1 send via p to t;", 1),
+    ("action def A", "action s1 send via p to t;", 2),
     ("state def S", "entry send new Sig() via p; do send new Sig() via p; exit send new Sig() to t;", 3),
     ("state def S", "state a; state b; transition first a do send new Sig() to t then b;", 1),
     ("action a", "send sg via pt::p;", 1),  # usage の中を `::` でたどる

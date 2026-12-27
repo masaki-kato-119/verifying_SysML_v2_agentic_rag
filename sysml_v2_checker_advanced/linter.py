@@ -20,6 +20,7 @@ from .constants import (
     STANDARD_LIBRARY_PACKAGES,
 )
 from .expression_type_inference import ExpressionTypeInference
+from .fix_candidates import use_dot_for_nesting
 from .lint_issue import LintIssue
 from .linter_rules.action_behavior_rules import ActionBehaviorRulesMixin
 from .linter_rules.case_and_view_rules import (
@@ -287,13 +288,6 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
         # 第13パス: ConjugatedPortTyping 特殊ルールチェック (8.2.2.12)
         self._check_conjugated_port_typing_rules()
 
-        # 第14パス: accessible feature path チェック (8.2.2.7 feature chaining、
-        # 参照実装比較レポートで発見した偽陰性)。`children`等の決まった
-        # キーだけを辿る_check_rulesの再帰では`expression`/`from_end`/
-        # `to_end`等のネストしたreferenceフィールドまで届かないため、
-        # 専用の全木走査で行う。
-        self._check_accessible_feature_paths(ast)
-
         # 第14.5パス: 公式文法が構文エラーとする形のうち、この文法が受理して
         # しまうもの（2026-09-24）。詳細は _check_official_syntax_constraints。
         self._check_official_syntax_constraints(ast)
@@ -357,20 +351,10 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
         """
         unresolved = scope_resolver.unresolved_references(ast, external_names=known_external_types,
                                                           other_asts=self.other_asts)
-        definition_names = {name.split("::")[-1] for name, node in self.symbols.items()
-                            if isinstance(node, dict) and str(node.get("type") or "").endswith("_def")}
-        # 定義の protected・private のメンバー（`PD::b`）だけ。usage の中を `::` でたどる形（`vehicle::x`）は
-        # 名前解決が確かめきれないので、従来どおり accessible のほうを残す
-        unresolved_nodes = {id(node) for node, reference, _kind in unresolved
-                            if "::" in reference and reference.split("::")[-2] in definition_names}
 
         def replaced(issue: LintIssue) -> bool:
             if issue.severity != SEVERITY_ERROR:
                 return False
-            if issue.rule == "_check_accessible_feature_paths":
-                # `PD::b` の b が protected・private なら、参照実装は `::` の使い方ではなく未解決を出す
-                # （2026-10-23 に確認。public の `PD::a` は `Must be an accessible feature`）
-                return id(issue.node) in unresolved_nodes
             if issue.rule in self._FLAT_TYPE_RULES:
                 return bool(self._FLAT_TYPE_MESSAGE.search(issue.message))
             if issue.rule in self._FLAT_NAMESPACE_RULES:
@@ -452,8 +436,7 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
         """接続の端などが、`::` で feature の中をたどったり、外側の型の feature を指したりしていないか。
 
         参照実装の `Must be an accessible feature (use dot notation for nesting)`。境界は
-        scope_resolver.inaccessible_features の docstring（2026-10-16 に参照実装で確認）。
-        既存のルール（_check_accessible_feature_paths・flow の端点）が同じ要素に出していれば重ねない。
+        scope_resolver.inaccessible_features の docstring。既存のルール（flow の端点）が同じ要素に出していれば重ねない。
         """
         already = {id(issue.node) for issue in self.issues
                    if issue.severity == SEVERITY_ERROR and issue.node and "accessible" in issue.message}
@@ -470,7 +453,7 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
                 continue
             if id(node) in already:
                 continue
-            already.add(id(node))
+            path = [(name, separator) for separator, name in scope_resolver.path_head(reference)]
             self.issues.append(LintIssue(
                 SEVERITY_ERROR,
                 f"Must be an accessible feature (use dot notation for nesting): '{reference}'。"
@@ -479,6 +462,7 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
                 "自分の feature からたどる",
                 node,
                 line=extra_of(node, "line"),
+                suggestion=use_dot_for_nesting(path, len(path) - 1) if kind == "nested" else None,
             ))
 
     def _collect_symbols(self, node: Dict, namespace: str = "") -> None:

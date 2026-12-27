@@ -21,12 +21,6 @@
  "basis": "pilot_line_kind_precision",
  "caveat": "このルールの指摘のうち、参照実装（Pilot）が同じ行に同じ種類のエラー（未解決参照・型の種類など）を出した割合。文言まで同じとは限らない。Pilot に構文エラーのあるファイルも含む（エラー回復の違いで下がる）。",
  "rules": {
-  "_check_accessible_feature_paths": {
-   "value": 0.333,
-   "agree": 28,
-   "disagree": 56,
-   "value_without_syntax_errors": 0.875
-  },
   "_check_accessible_features_scoped": {
    "value": 0.534,
    "agree": 133,

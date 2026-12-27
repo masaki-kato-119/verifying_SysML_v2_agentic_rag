@@ -53,7 +53,7 @@ def test_accessible_feature_path_finding_carries_the_rewrite():
         "part def A { part g = f::a; } }"
     )
     ast = parse_sysml(text)
-    issues = [i for i in lint_sysml(ast) if i.rule == "_check_accessible_feature_paths"]
+    issues = [i for i in lint_sysml(ast) if i.rule == "_check_accessible_features_scoped"]
     assert issues, "このテストは accessible feature path ルールが発火する前提"
 
     suggestion = issues[0].to_dict()["suggestion"]

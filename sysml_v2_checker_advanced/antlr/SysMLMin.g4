@@ -954,7 +954,7 @@ assertConstraintUsage
     // 存在するため、ここでは`assert`のみに限定する（`requireUsage`との
     // 曖昧な衝突を避けるため。2026-08-29、730件ベースライン154件エラー
     // 要因分析で発見）。
-    | isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* assertKind='assert' prefixMetadataAnnotation* ('not')? simpleName
+    | isThen='then'? visibilityIndicator? variability='variant'? isDerived='derived'? (variability='variation' | isAbstract='abstract')? isConstant='constant'? isRef='ref'? isIndividual='individual'? prefixMetadataAnnotation* assertKind='assert' prefixMetadataAnnotation* ('not')? (simpleName | ref=namespacePath)
       ( '{' documentationStmt* resultExpr=expression '}' | calcBody | ';' )
     ;
 
@@ -1970,6 +1970,10 @@ featureUsage
       // add_ahfnorwaytopics_composite_gaps対応中に発見）。
       featureTail
       ( partBody | ';' )
+    // `variant Q::v;`・`variant a.b { ... }`（既存の usage への参照。2026-12-27）
+    | visibilityIndicator? variability='variant' prefixMetadataAnnotation* ref=namespacePath
+      featureTail
+      ( partBody | ';' )
     ;
 
 // KerML.xtext の Feature 系usage宣言（`part a : A;`）。part def同様、
@@ -2113,7 +2117,7 @@ attributeUsage
 // （他の多くのfeatureUsage系規則ではすでに両方許可しているのと同型。
 // 2026-08-31、add_valuebindingstmt_walrus_assign_operator対応中に発見）。
 valueBindingStmt
-    : kind=(':>' | ':>>') target=qualifiedName ('=' | ':=') value=expression ';'
+    : kind=(':>' | ':>>') target=dottedName ('=' | ':=') value=expression ';'
     ;
 
 // `[n..m]` に続けて `ordered`/`nonunique` 修飾子を付けられる
@@ -2282,7 +2286,13 @@ connectorEndPath
 // 宣言位置だけでなく参照位置でも使われる（`'Boil Water' then join1;`）ため、
 // qualifiedNameを再利用する全ての規則（connect/flow/transition/message/
 // dependency等）で参照位置での単一引用符名がサポートされる。
+// `first Q::x then b;`・`do Q::x;`・`connection c connect a to Q::x;`（パッケージを付けた名前。2026-12-27）
 qualifiedName
+    : (ID | QUOTED_NAME) (('.' | '::') (ID | QUOTED_NAME))*
+    ;
+
+// 式の中の名前。`::` を含むものは namespacePathRefExpr になる
+dottedName
     : (ID | QUOTED_NAME) ('.' (ID | QUOTED_NAME))*
     ;
 
@@ -3659,7 +3669,7 @@ expression
     // コレクション選択式（指定した分類子の全インスタンスを選択）が式文法に
     // ない（2026-08-29、730件ベースラインの154件エラー要因分析で発見）。
     | 'all' target=namespacePath                                # allSelectionExpr
-    | qualifiedName                                             # nameRefExpr
+    | dottedName                                                # nameRefExpr
     // `::`修飾名による式（例: `MeasurementUnit::unitPowerFactors`、
     // `calcParameter`の値束縛`in x = MeasurementUnit::y;`で使用）。既存の
     // `qualifiedName`は`.`区切りのみのため、`::`区切りの`namespacePath`を
