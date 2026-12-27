@@ -1041,9 +1041,10 @@ constraintUsage
 // ある（2026-08-29、730件ベースライン154件エラー要因分析で発見）。
 satisfyRequirementUsage
     : 'assert' ('not')? 'satisfiedBy' ( 'requirement' simpleName ':' ID | simpleName ) ';'
-    | ('assert')? ('not')? 'satisfy' 'requirement'? nameRef=namespacePath (':' typeRef=namespacePath)? ('by' by=namespacePath)? ( partBody | ';' )
-    // `satisfy requirement : R by x;`（名前の無い requirement usage の宣言。advent-of-sysml-v2 lesson24）
-    | ('assert')? ('not')? 'satisfy' 'requirement' ':' typeRef=namespacePath ('by' by=namespacePath)? ( partBody | ';' )
+    // `satisfy requirement : R by x;`（名前の無い requirement usage の宣言。advent-of-sysml-v2 lesson24）。
+    // 後半はほかの宣言と同じ（`satisfy requirement c :> g = v by x;`。2026-12-27）
+    | ('assert')? ('not')? 'satisfy' ('requirement' nameRef=namespacePath? | nameRef=namespacePath)
+      featureTail ('by' by=namespacePath)? ( partBody | ';' )
     ;
 
 // `verify requirement : R;`・`verify requirement massRequirement :
@@ -2609,7 +2610,7 @@ terminateActionStmt
 // ため、simpleNameではなくnamespacePathを使う（2026-08-28、参照実装比較
 // レポートP0-1/P0-5で発見）。
 assignmentStmt
-    : isThen='then'? visibilityIndicator? ('action' actionName=simpleName?)? isAssign='assign'? target=namespacePath op=('=' | ':=') value=expression ';'
+    : isThen='then'? visibilityIndicator? (isAction='action' actionName=simpleName?)? isAssign='assign'? target=namespacePath op=('=' | ':=') value=expression ';'
     ;
 
 // --- send action (Section 7.17 SendActionUsage) ------------------------------

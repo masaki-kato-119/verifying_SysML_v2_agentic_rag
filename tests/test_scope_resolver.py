@@ -205,11 +205,12 @@ def _kinds(text: str) -> list:
     # 参照先の種類と、参照先から継承する型
     ("package Q { action def A; part pp; part def Sys; part sys : Sys; requirement r; "
      "perform pp; action a1 : A; perform a1; satisfy sys by r; }",
-     ["A requirement must be typed by one requirement definition.", "Must reference a requirement.",
-      "Must reference an action."]),
+     ["A requirement must be typed by one requirement definition.", "An action must be typed by action definitions.",
+      "Must reference a constraint.", "Must reference a requirement.", "Must reference an action."]),
     # 前置メタデータが metadata def でない・抽象
     ("package Q { part def NotMeta; abstract metadata def AbsMeta; #NotMeta part a; @AbsMeta; }",
-     ["A metadata usage must be typed by one metadata definition.", "Must have a concrete type"]),
+     ["A metadata usage must be typed by one metadata definition.", "Must have a concrete type",
+      "Must have a concrete type"]),
     # individual は individual def がちょうど 1 つ（ほかの型が混ざってもよい）
     ("package Q { part def Wheel; individual part def Wheel1 :> Wheel; part def Car { part w : Wheel; } "
      "part c : Car { individual w1 : Wheel1 :>> w; individual w2 : Wheel :>> w; } }",

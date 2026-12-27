@@ -675,9 +675,13 @@ class ActionBehaviorRulesMixin:
             return
         if first not in owner_members:
             outer = False
-            for ancestor in owners[:-1]:
+            for ancestor in reversed(owners[:-1]):
                 found = members(ancestor)
                 if found is not None and first in found:
+                    if (ancestor.get("type") or "root") in ("root", "package"):
+                        # パッケージの直下の feature（`package P { part a; part def D { flow from a.x to ...; } }`）は
+                        # 指せる。その先のメンバーは unresolved_references が確かめる（2026-12-27）
+                        return
                     outer = True
                     break
             if outer:

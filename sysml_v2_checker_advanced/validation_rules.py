@@ -20,7 +20,6 @@ from .scope_resolver import (
     NOT_FOUND,
     Scope,
     ScopeResolver,
-    _classes_of,
     _normalized_text,
     _path_segments,
     _unquote,
@@ -136,12 +135,6 @@ def validation_violations(ast: dict, external_names: Optional[Iterable[str]] = N
             if definitions and any((d.node or {}).get("type") == "enum_def" for d in definitions):
                 out.append((node, "An enumeration attribute cannot have more than one type."))
 
-        # 「At most one individual definition is allowed.」
-        if node_type == "individual_usage" and len(explicit_types(node)) > 1:
-            definitions = resolved_definitions(explicit_types(node), owner)
-            if definitions and sum(1 for d in definitions if "IndividualDef" in (_classes_of(d) or ())) > 1:
-                out.append((node, "At most one individual definition is allowed."))
-
         # 「A flow definition can have at most two ends.」（0.62.0 は `A flow connection definition ...`。0.63.0 で文言が変わった）
         if node_type == "flow_def" and element is not None:
             ends = own_ends(node)
@@ -156,23 +149,6 @@ def validation_violations(ast: dict, external_names: Optional[Iterable[str]] = N
         # Occurrences::HappensBefore { end [*] ref cause : Situation; ... }`。Pilot は通す）
         if node_type in _KERML_END_MESSAGES and element is not None and not own_ends(node)                 and inherits_kerml_ends(element):
             out.append((node, _KERML_END_MESSAGES[node_type]))
-
-        # 「An interface end must be a port.」
-        if node_type in ("interface_def", "interface_usage"):
-            for end in own_ends(node):
-                if end.get("kind") not in (None, "port"):
-                    out.append((end, "An interface end must be a port."))
-
-        # 「Owned usages of a port definition (other than ports) must be referential.」
-        # 「Nested usages in a port usage (other than ports) must be referential.」
-        if node_type in ("port_def", "port_usage"):
-            message = ("Owned usages of a port definition (other than ports) must be referential."
-                       if node_type == "port_def" else
-                       "Nested usages in a port usage (other than ports) must be referential.")
-            for child in node.get("children") or []:
-                if isinstance(child, dict) and child.get("type") in ("part_instance", "item_usage", "occurrence_usage") \
-                        and not child.get("isRef"):
-                    out.append((child, message))
 
         # 「Must be model-level evaluable」「Must have a Boolean result」: filter の条件とメタデータの値
         if node_type == "filter" and isinstance(node.get("expression"), dict):

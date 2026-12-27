@@ -1703,7 +1703,7 @@ def test_send_action_with_via_and_to():
 
 @pytest.mark.parametrize("send", ["send sg via p", "send new Sig() to t", "action q send sg", "action q : Act send sg via p to t",
                                   "action send sg", "action <k> q :> actu [1] send sg.on", "accept x : Sig via p",
-                                  "action q accept x : Sig", "action accept Sig", "accept after 5", "accept x : Sig when f"])
+                                  "action q accept x : Sig", "action accept Sig", "accept after 5 [SI::s]", "accept x : Sig when f"])
 def test_send_and_accept_written_in_a_state_action(send):
     """entry・do・exit・遷移の `do` の send・accept は、名前・型・本体を持てる（2026-12-26 に参照実装で確認）。"""
     outer = "action def Act; action actu; attribute f : Boolean;"
@@ -1740,7 +1740,7 @@ def test_state_action_nodes_with_send_and_accept():
 
 _PAYLOADS = [": Sig", "x :> sg", ":> sg", ":>> sg", "x :>> sg", "x : Sig :> sg", "x : Sig[1]", "x[0..1] : Sig", "Sig[1]",
              "[1] Sig", "[1] : Sig", "x = sg", "x : Sig = sg", "x default sg", "x := sg", "x subsets sg", "x ::> sg",
-             "x defined by Sig", "x : Sig, Sig", "<k> x : Sig", "x :> sg after 5"]
+             "x defined by Sig", "x : Sig, Sig", "<k> x : Sig", "x :> sg after 5 [SI::s]"]
 
 
 @pytest.mark.parametrize("payload", _PAYLOADS)
@@ -4971,8 +4971,9 @@ def test_antlr_occurrence_and_individual_do_not_crash_linter():
     かつ多重度あり等）を満たす出力を生成できないため、実際には引き続き
     issueは0件になる。"""
     for text in ["occurrence def A;", "occurrence A;", "individual def A[];", "individual A;"]:
-        ast = parse_sysml_antlr(text)
-        assert lint_ast(ast) == []
+        issues = lint_ast(parse_sysml_antlr(text))
+        # individual def で型付けしない individual は誤り（Pilot 0.63.1 で確認、2026-12-27）
+        assert len(issues) == (text == "individual A;")
 
 
 # --- qualifiedNameのQUOTED_NAME対応・bare first/then・action本体flow_stmt ------

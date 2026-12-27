@@ -28,20 +28,10 @@ def _messages(text: str) -> list:
      "flow def K { end a; end b; } }",
      ["A flow definition can have at most two ends.",  # Pilot 0.63.0 の文言
       "A flow definition can have at most two ends."]),
-    # interface の端は port
-    ("package Q { interface def IF { end port a; end part b; } }", ["An interface end must be a port."]),
-    # port def と port の中の port 以外の usage は ref
-    ("package Q { part def B; port def PD { part b2 : B; ref part b3 : B; attribute x; port pp; } "
-     "part q { port pu : PD { part b4 : B; } } }",
-     ["Nested usages in a port usage (other than ports) must be referential.",
-      "Owned usages of a port definition (other than ports) must be referential."]),
     # filter の条件とメタデータの値はモデルの水準で評価できる式。new はよい（verified/structure の @Icon）
     ("package Q { metadata def A { attribute z; } calc def f { in x; } "
      "filter f((as A).z); filter new A(); @A { z = f(1); } @A { z = new A(); } }",
      ["Must be model-level evaluable", "Must be model-level evaluable", "Must have a Boolean result"]),
-    # individual def は 1 つまで
-    ("package Q { individual part def A1; individual part def B1; individual two : A1, B1; }",
-     ["At most one individual definition is allowed."]),
 ])
 def test_validation_violations(text, expected):
     assert _messages(text) == sorted(expected)

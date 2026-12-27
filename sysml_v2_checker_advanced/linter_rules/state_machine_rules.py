@@ -205,7 +205,9 @@ class StateMachineRulesMixin:
             return
         name = node.get("name", namespace)
         for child in node.get("children", []):
-            if isinstance(child, dict) and child.get("type") == "transition":
+            # `then state b;`・`first a then b;`（succession）も（2026-12-27）
+            if isinstance(child, dict) and (child.get("type") in ("transition", "succession", "succession_usage")
+                                            or child.get("isThen")):
                 self.issues.append(LintIssue(
                     SEVERITY_ERROR,
                     f"[8.2.2.11] parallel state '{name}' は遷移を持てません",

@@ -20,7 +20,8 @@ def test_initial_value_and_default_with_colon_equals_parse():
         "}\n"
     )
     assert ast.get("type") != "error"
-    assert errors == []
+    # 書き方は正しいが、attribute def の持つ feature は時間とともに変わらない（`Initialized feature must be variable`）
+    assert errors == [(2, "_check_pilot_validations")] * 2
 
 
 def test_port_inside_state_def_parses():

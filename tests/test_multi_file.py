@@ -564,6 +564,7 @@ def test_results_of_expressions_like_the_reference_implementation(value, message
     assert sorted(m for _line, m in _errors(_ARROW_MODEL % value)) == sorted(messages)
 
 
+_PART_TYPE = "An occurrence, item or part must be typed by occurrence definitions."
 _VALUE_MODEL = """package K {
     part def A { attribute m; }
     part def F { part a : A; part g = a; }
@@ -581,9 +582,9 @@ _VALUE_MODEL = """package K {
     ("part k = f; part l = k.zz;", [_missing("zz")]),
     ("part k = f.a; attribute l = k.m;", []),
     ("part k = f.a; attribute l = k.zz;", [_missing("zz")]),
-    ("part l = f.g.m;", []),
+    ("part l = f.g.m;", [_PART_TYPE]),  # 型の無い attribute は DataValue
     ("part l = f.g.zz;", [_missing("zz", "Feature")]),
-    ("part l = new F().g.m;", []),
+    ("part l = new F().g.m;", [_PART_TYPE]),
     ("part k = new F2(); part l = k.b;", []),
     ("part k = f as F2; part l = k.b;", []),
     ("part k = f as F2; part l = k.zz;", [_missing("zz")]),
@@ -611,7 +612,7 @@ _VALUE_MODEL = """package K {
     ("part x1 = x2; part x2 = x1; part l = x1.a;", []),
 ])
 def test_a_feature_takes_the_type_of_its_value_like_the_reference_implementation(members, messages):
-    assert sorted(m for _line, m in _errors(_VALUE_MODEL % members)) == sorted(messages)
+    assert sorted(m.split(" 型の種類")[0] for _line, m in _errors(_VALUE_MODEL % members)) == sorted(messages)
 
 
 def test_a_parameter_in_an_expression_typed_by_a_usage():

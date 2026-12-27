@@ -4,10 +4,11 @@ SysML v2 Advanced Checker Linter
 高度なルールチェッカー
 """
 
+import itertools
 import re
 from typing import Dict, List, Sequence, Set
 
-from . import library_index, scope_resolver, validation_rules
+from . import declaration_rules, library_index, scope_resolver, validation_rules
 from .antlr_transformer import extra_of
 from .constants import (
     BUILTIN_TYPES,
@@ -28,7 +29,6 @@ from .linter_rules.case_and_view_rules import (
     CaseAndViewRulesMixin,
 )
 from .linter_rules.connection_and_annotation_rules import (
-    _RELATED_ELEMENTS_NODE_TYPES,
     ConnectionAndAnnotationRulesMixin,
 )
 from .linter_rules.definition_usage_rules import DefinitionUsageRulesMixin
@@ -406,18 +406,27 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
         self._check_pilot_validations(ast, known_external_types)
 
     def _check_pilot_validations(self, ast: Dict, known_external_types: Set[str] | None = None) -> None:
-        """参照実装の個別の検証ルール（段階 D、validation_rules.py）。
+        """参照実装の個別の検証ルール（段階 D、validation_rules.py・declaration_rules.py）。
 
         既存のルールが同じ要素に同じ文言で出していれば重ねない。
         """
         already = {(id(issue.node), issue.message.split(":")[0].split("。")[0])
                    for issue in self.issues if issue.severity == SEVERITY_ERROR and issue.node}
-        for node, message in validation_rules.validation_violations(ast, external_names=known_external_types,
-                                                                    other_asts=self.other_asts):
+        for node, message in itertools.chain(
+                validation_rules.validation_violations(ast, external_names=known_external_types, other_asts=self.other_asts),
+                declaration_rules.declaration_violations(ast, external_names=known_external_types,
+                                                         other_asts=self.other_asts)):
             if (id(node), message) in already:
                 continue
             already.add((id(node), message))
-            self.issues.append(LintIssue(SEVERITY_ERROR, message, node))
+            if message.startswith(declaration_rules.RELATED_ELEMENTS):
+                self._check_at_least_two_related_elements(node, message)
+            else:
+                self.issues.append(LintIssue(SEVERITY_ERROR, message, node, line=extra_of(node, "line")))
+
+    def _check_at_least_two_related_elements(self, node: Dict, message: str) -> None:
+        """2 つ以上の要素を結ばない接続（declaration_rules が見つけたもの。ルール名と信頼度のために分ける）。"""
+        self.issues.append(LintIssue(SEVERITY_ERROR, message, node))
 
     def _check_usage_kinds_scoped(self, ast: Dict, known_external_types: Set[str] | None = None) -> None:
         """usage の型の種類と、perform / exhibit / satisfy の参照先の種類（段階 C）。
@@ -693,10 +702,6 @@ class SysMLAdvancedLinter(DefinitionUsageRulesMixin, MultiplicityRulesMixin, Sta
         # parallel stateは遷移を持てない(8.2.2.11)。
         if node_type in _PARALLEL_STATE_NODE_TYPES:
             self._check_parallel_state_has_no_transitions(node, namespace)
-
-        # 関連は2つ以上の要素を結ばなければならない(8.2.2.12/8.2.2.14)。
-        if node_type in _RELATED_ELEMENTS_NODE_TYPES:
-            self._check_at_least_two_related_elements(node, namespace)
 
         if node_type in check_functions:
             check_functions[node_type](node, namespace)

@@ -205,7 +205,7 @@ _EXTRA_KEY_SUFFIX = "_source"
 _EXTRA_LINE_SUFFIX = "_line"
 # declaresAction: `entry action x;`・`do action x : T;`・`exit action x;` の action キーワード（宣言。キーワードの
 # 無い `entry x;` は既存の action への参照。Pilot 0.63.0 で確認、2026-10-23）
-_EXTRA_KEYS = frozenset({"referenceForm", "declaresAction", "assignKeyword", "messageTyped"})
+_EXTRA_KEYS = frozenset({"referenceForm", "declaresAction", "assignKeyword", "messageTyped", "isInitial"})
 
 
 # 宣言の規則が共通に持つラベル（_fill_declaration）
@@ -228,7 +228,10 @@ _VALUE_FILLED = frozenset({
     "rendering_usage", "concern_usage", "connection_usage", "interface_usage", "individual_usage",
     "exhibit_state_usage", "assert_constraint_usage", "flow_usage", "action_usage", "enum_usage",
     "message_usage", "perform_action", "portion_usage", "port_usage", "requirement_usage",
+    "satisfy_requirement_usage",
 })
+# `:=`（初期値）を書ける宣言。代入文（`assign x := v;`）は宣言ではない
+_NO_INITIAL_VALUE = frozenset({"assignment_stmt"})
 
 
 def _with_extra(node: Dict, extra: Dict) -> Dict:
@@ -304,6 +307,13 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         else:
             node = super().visit(tree)
         if isinstance(node, dict):
+            if "type" in node and self._writes_initial_value(tree) and node["type"] not in _NO_INITIAL_VALUE:
+                if node["type"] == "constraint_stmt":
+                    inner = _move_extra({**node["children"][0], "isInitial": True})
+                    self._register(tree, inner)
+                    node["children"][0] = inner
+                else:
+                    node["isInitial"] = True
             node = _move_extra(node)
         if isinstance(node, dict) and "type" in node:
             self._register(tree, node)
@@ -343,6 +353,16 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
                 setattr(tree, name, getattr(tail, name, None))  # allocation には値が無い
             elif not hasattr(tree, name):  # 後半の無い選択肢（`exhibit s;` など）と、エラー回復後の木
                 setattr(tree, name, [] if name in _TAIL_LISTS else None)
+
+    @staticmethod
+    def _writes_initial_value(tree) -> bool:
+        """値を `:=` で書いた宣言か（`attribute x := 3;`・`attribute x default := 3;`）。"""
+        if getattr(tree, "value", None) is None and getattr(tree, "defaultValue", None) is None:
+            return False
+        method = _TAIL_METHODS.get(type(tree))
+        tail = getattr(tree, method)() if method else None
+        return any(child.getText() == ":=" for at in (tree, tail) if at is not None
+                   for child in at.getChildren() if child.getChildCount() == 0)
 
     def _fill_declaration(self, tree, node: Dict) -> None:
         """宣言の修飾子・値・多重度のうち、規則ごとの visitXxx が読まなかったものを補う（2026-12-27）。
@@ -1344,7 +1364,9 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             **({"visibility": visibility_ctx.getText()} if visibility_ctx is not None else {}),
             **({"actionName": _simple_name_text(ctx.actionName)} if ctx.actionName is not None else {}),
             # `assign x := v;`（代入の action）。キーワードの無い `x = v;` は feature x の宣言
-            **({"assignKeyword": True} if ctx.isAssign is not None else {}),
+            **({"assignKeyword": True} if ctx.isAssign is not None else
+               # `action c = v;` は値を持つ action の宣言
+               {"declaresAction": True} if ctx.isAction is not None else {}),
         }
 
     def _send_action_payload(self, ctx) -> Dict | str | None:
@@ -1934,47 +1956,31 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         # 要因分析で発見。従来は`ctx.by`の有無で判別していたが、`by`省略
         # 対応でこの判別が壊れるため`ctx.nameRef`に切り替えた）。
         is_negated = any(child.getText() == "not" for child in ctx.getChildren())
-        if ctx.nameRef is not None:
-            # `satisfy Drone_StakeholderRequirements::longDistance by drone;`
-            # のように、対象参照名が`::`修飾を取りうるため、この代替では
-            # simpleNameではなく`nameRef=namespacePath`ラベルを使う
-            # （2026-08-28、730件パース失敗の要因分析で発見）。
-            # `satisfy requirement req1 : Req1 by system;`
-            # （RequirementDerivationExample.sysml）のように、nameRefと
-            # `by`の間に型節`: Type`を挟むこともある（2026-08-29、730件
-            # ベースライン154件エラー要因分析で発見）。
-            by_ctx = ctx.by
+        if ctx.featureTail() is not None:
+            # `satisfy Drone_StakeholderRequirements::longDistance by drone;`（参照）・
+            # `satisfy requirement req1 : Req1 by system;`・`satisfy requirement : R by x;`（宣言）。
+            # `satisfy requirement r by d;` は r を参照せず、新しい requirement usage を宣言する（参照実装は、
+            # 束縛済みの subject を持つ r に対しても通す）。`satisfy r by d;` と区別できるよう印を残す
+            # （2026-09-25）。書かれていないものはキー自体を省略する
+            type_names = ([_namespace_path_text(ctx.typeRef)] if ctx.typeRef is not None else []) + [
+                _namespace_path_text(t) for t in ctx.extraTypeRefs
+            ]
+            redefines = self._redefine_list_namespace(ctx.preKind, ctx.preTarget) + self._redefine_list_namespace(
+                ctx.postKind, ctx.postTarget
+            )
+            declares = any(child.getText() == "requirement" for child in ctx.getChildren())
             return {
                 "type": "satisfy_requirement_usage",
                 "is_negated": is_negated,
-                "name": _namespace_path_text(ctx.nameRef),
-                "type_name": _namespace_path_text(ctx.typeRef) if ctx.typeRef is not None else None,
-                "by": _namespace_path_text(by_ctx) if by_ctx is not None else None,
+                "name": _namespace_path_text(ctx.nameRef) if ctx.nameRef is not None else None,
+                "type_name": type_names[0] if type_names else None,
+                **({"type_names": type_names} if len(type_names) > 1 else {}),
+                "by": _namespace_path_text(ctx.by) if ctx.by is not None else None,
                 **_colon_source("name", ctx.nameRef),
-                **_colon_source("by", by_ctx),
+                **_colon_source("by", ctx.by),
+                **({"redefines": redefines} if redefines else {}),
                 "children": [self.visit(el) for el in _members(ctx, "partBodyElement")],
-                # `satisfy requirement r by d;` は r を参照せず、新しい requirement usage を
-                # 宣言する（参照実装は、束縛済みの subject を持つ r に対しても通す）。
-                # `satisfy r by d;` と区別できるよう印を残す（2026-09-25）。既存の
-                # exact-equality 辞書テストを壊さないよう、無い場合はキー自体を省略する。
-                **(
-                    {"declaresRequirement": True}
-                    if any(child.getText() == "requirement" for child in ctx.getChildren())
-                    else {}
-                ),
-            }
-        if ctx.typeRef is not None:
-            # `satisfy requirement : R by x;`（名前の無い requirement usage の宣言）
-            by_ctx = ctx.by
-            return {
-                "type": "satisfy_requirement_usage",
-                "is_negated": is_negated,
-                "name": None,
-                "type_name": _namespace_path_text(ctx.typeRef),
-                "by": _namespace_path_text(by_ctx) if by_ctx is not None else None,
-                **_colon_source("by", by_ctx),
-                "children": [self.visit(el) for el in _members(ctx, "partBodyElement")],
-                "declaresRequirement": True,
+                **({"declaresRequirement": True} if declares else {}),
             }
         type_ctx = ctx.ID()
         return {
@@ -3502,6 +3508,8 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
             "prefixMetadata": prefix_metadata,
             "children": children,
         }
+        if not any(child.getText() == "constraint" for child in ctx.getChildren()):
+            inner = _with_extra(inner, {"referenceForm": True})  # `assert c;` は既存の constraint への参照
         self._register(ctx, inner)
         return {"type": "constraint_stmt", "children": [inner]}
 
@@ -4070,6 +4078,8 @@ class SysMLMinASTVisitor(SysMLMinVisitor):
         return {
             "type": "include_use_case_usage",
             "name": _namespace_path_text(ctx.ref),
+            "referenceForm": True,  # `include use case c;` は宣言、`include c;` は参照
+            **_colon_source("name", ctx.ref),
             "type_name": None,
             "multiplicity": self._multiplicity_dict(ctx.multiplicitySpec()),
             "redefines": [],
